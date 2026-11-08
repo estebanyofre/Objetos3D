@@ -1,5 +1,6 @@
 """Lote PR-K (parque). Paso 26: PR-K1, portal, senderos, puentes, bancos, servicios y miradores (19 IDs).
 Paso 29: PR-K2, arte, jardín, agua, fauna y casetas (21 IDs).
+Paso 30: PR-K3, herramientas, riego, iluminación, gimnasio y juegos (27 IDs).
 
 Metros, Z arriba, frente hacia −Y, apoyado en z = 0. Reutiliza las primitivas de household.py, furniture.py y
 neighborhood.py (barrido con ingletes, telas, toros, hojas en atlas y arbusto parametrizado).
@@ -13,7 +14,7 @@ from mathutils import Vector, Matrix, noise
 
 import pbr
 from geo import box, cylinder, rod, tube_path, sphere
-from household import AXES, CUTTERS, _mesh_obj, lathe, loft, prism_x, poly, cutter_box, cutter, cut, merge, finish, handle_bar, slots
+from household import AXES, CUTTERS, _mesh_obj, lathe, loft, prism_x, poly, cutter_box, cutter, cut, merge, finish, handle_bar, slots, knob
 from furniture import text_mesh, frame_rect
 from neighborhood import (sweep, rect_section, extrude_y, torus, fabric, joined_cutter, leaf_cloud, branches, moved,
                           _soil, shrub, PITOSPORO, LIGUSTRINA)
@@ -62,6 +63,34 @@ DESCRIPTIONS = {
     447: "Cobertizo de chapa nervada de 2 × 1,5 m con puertas corredizas, techo a dos aguas y rejillas.",
     448: "Tolva de fertilizante de empuje con disco esparcidor, ruedas, manija y palanca de caudal.",
     449: "Carretilla de jardín con batea esmaltada, rueda neumática, varales de madera y patas.",
+    # PR-K3 (paso 30).
+    451: "Rastrillo de jardín de 14 dientes de acero con arcos, virola y mango de madera, apoyado en el suelo.",
+    452: "Azada de jardín con hoja de acero, cuello curvo, ojo y mango de madera, apoyada en el suelo.",
+    453: "Tijera de podar de mano con hoja y contrahoja, perno, resorte, traba y empuñaduras rojas.",
+    454: "Cortacésped a explosión de empuje con carcasa, motor, arranque, cuatro ruedas, manija y bolsa recolectora.",
+    455: "Sopladora de hojas de mano con carcasa naranja, motor, arranque, manija con gatillo y tubo soplador.",
+    457: "Compostera comunitaria de tres bateas de tablas de madera con compost en distintas etapas y cartel.",
+    458: "Tanque de captación de agua de lluvia de 700 L con embudo y filtro, rebalse, canilla, rótulo y bloques.",
+    459: "Programador automático de riego en gabinete sobre poste, con display, selector, botones y caja de válvulas.",
+    460: "Muestra de cantero con tres líneas de riego por goteo, goteros, conectores, colector, filtro y estacas.",
+    461: "Reflector de jardín LED orientable en estaca, con aletas de disipación, vidrio y cable.",
+    462: "Luminaria solar de sendero de acero inoxidable con difusor, sombrero y panel fotovoltaico.",
+    463: "Baliza de sendero de aluminio de 0,62 m con ranuras de luz, tapa y placa de anclaje.",
+    464: "Guirnalda de luces de 5 m entre dos postes de madera, con cable en catenaria y once lámparas de filamento.",
+    465: "Cámara de fototrampeo camuflada con lente, sensor, leds infrarrojos y correa, sujeta a un tramo de tronco.",
+    466: "Panel solar fotovoltaico de 60 celdas sobre estructura de aluminio inclinada 30° y bases de hormigón.",
+    467: "Banco de abdominales de gimnasio público con tabla inclinada, barra de pies con rodillos y cartel.",
+    468: "Barras de dominadas de gimnasio público a dos alturas sobre tres postes, con cartel de instrucciones.",
+    469: "Bicicleta fija de gimnasio público con bastidor, asiento, manubrio, volante cubierto y pedales.",
+    470: "Elíptico de exterior con poste, brazos, manijas, pedales sobre bielas y volantes.",
+    471: "Escaladora de exterior con poste, manillar y dos pedales basculantes con amortiguador.",
+    472: "Rueda para ejercicios de hombros: dos ruedas con rayos y perillas sobre un cabezal en poste.",
+    473: "Estación de elongación con tres postes, barras a tres alturas, apoyos de pierna y cartel.",
+    475: "Tobogán infantil con torre de cuatro postes, plataforma, barandas, escalera, techo y canal plástico.",
+    476: "Subibaja de 3 m con soporte de pivote, viga, asientos, manijas y topes de caucho.",
+    478: "Trepador de cuerdas cónico de 3 m con mástil, red de cuerdas radiales y anulares con nudos y anclajes.",
+    479: "Arenero de 2,5 × 2,5 m con bordes y asientos de madera, arena con relieve, balde y pala.",
+    480: "Tirolesa infantil de 8 m con caballetes, plataforma con escalones, cable, carro, cuerda y asiento de disco.",
 }
 
 
@@ -1269,6 +1298,532 @@ def wheelbarrow():
     rod("Travesaño", (-.24, .30, .52), (.24, .30, .52), .012, M("acero_galvanizado"), 10)
 
 
+# --------------------------------------------------------------------------- PR-K3: herramientas, riego, iluminación, gimnasio y juegos (paso 30)
+
+def _plate(name, x, y, z, w, h, title, lines="", rot_z=0.0):
+    """Cartel de instrucciones sobre su chapa (texto en relieve), mirando a −Y antes de girar."""
+    parts = [box(name, (0, 0, 0), (w, .006, h), M("chapa_prepintada"), bevel=.002),
+             text_mesh(name + " título", title, (0, -.004, h * .30), h * .16, M("lona_verde"), depth=.0015)]
+    if lines:
+        parts.append(text_mesh(name + " texto", lines, (0, -.004, -h * .12), h * .075, M("plastico_negro"), depth=.001))
+    plate = merge(name, parts)
+    plate.location = (x, y, z)
+    plate.rotation_euler.z = rot_z
+    return plate
+
+
+def garden_rake():
+    steel, wood = M("pintura_verde"), M("madera_exterior")
+    head = Vector((0, 0, .075))
+    box("Travesaño", tuple(head), (.035, .40, .025), steel, bevel=.004)
+    merge("Dientes", [lathe("Diente", [(0, 0), (.006, 0), (.002, .07), (0, .072)], steel, (0, -.18 + k * .0277, .066), "-z", 8) for k in range(14)])
+    for s in (-1, 1):
+        tube_path("Arco", [(0, s * .19, .085), (.05, s * .12, .11), (.12, s * .02, .09), (.15, 0, .085)], .005, steel, vertices=8, bend=.04)
+    lathe("Virola", [(0, 0), (.018, 0), (.018, .07), (.016, .08), (0, .08)], steel, (.14, 0, .084), "+x", 16).rotation_euler.y = math.radians(90 + 2.4)
+    rod("Mango", (.20, 0, .081), (1.55, 0, .022), .016, wood, 16)
+    lathe("Puño", [(0, 0), (.019, 0), (.019, .12), (.012, .13), (0, .13)], M("plastico_negro"), (1.43, 0, .027), "+x", 16).rotation_euler.y = math.radians(90 + 2.4)
+
+
+def garden_hoe():
+    steel, wood = M("acero_grafito"), M("madera_exterior")
+    blade = extrude_y("Hoja", [(-.075, 0), (.075, 0), (.068, .13), (-.068, .13)], -.0025, .0025, steel, bevel=.001)
+    blade.rotation_euler = (0, math.radians(-28), math.pi / 2)
+    blade.location = (.012, 0, .004)
+    tube_path("Cuello", [(.012, 0, .03), (.04, 0, .05), (.075, 0, .03), (.10, 0, .02)], .008, steel, vertices=10, bend=.02)
+    lathe("Ojo", [(0, 0), (.021, 0), (.021, .06), (0, .06)], steel, (.09, 0, .0205), "+x", 16)
+    rod("Mango", (.12, 0, .0165), (1.45, 0, .0165), .016, wood, 16)
+
+
+def pruning_shears():
+    """Tijera de podar de mano apoyada en el suelo (en el plano XY)."""
+    steel, red = M("cromo"), M("esmalte_rojo_liso")
+    def flat(name, outline, mat, z, t):
+        o = extrude_y(name, outline, -t / 2, t / 2, mat, bevel=.0008)
+        o.rotation_euler.x = math.pi / 2
+        o.location.z = z
+        return o
+    flat("Hoja de corte", [(0, -.004), (.02, -.006), (.075, .002), (.08, .010), (.04, .010), (0, .006)], steel, .014, .004)
+    flat("Contrahoja", [(0, .002), (.03, -.004), (.065, -.012), (.07, -.004), (.03, .008), (0, .008)], M("acero_grafito"), .009, .005)
+    for s in (-1, 1):
+        outline = [(.004, -s * .002), (-.135, s * .024), (-.14, s * .032), (-.004, s * .010)]
+        flat("Mango", outline if s > 0 else outline[::-1], M("acero_grafito"), .011, .008)
+        tube_path("Empuñadura", [(-.04, -s * .011, .011), (-.09, -s * .019, .011), (-.138, -s * .027, .011)], .0095, red, vertices=24, bend=.02)
+    cylinder("Perno", (0, 0, .0115), .006, .011, steel, 16, bevel=.001)
+    tube_path("Resorte", [(-.032, -.012, .012), (-.018, 0, .012), (-.032, .012, .012)], .0015, steel, vertices=6, bend=.006)
+    box("Traba", (-.012, 0, .019), (.012, .006, .004), red, bevel=.001)
+
+
+def lawn_mower():
+    deck_m = M("esmalte_rojo_liso")
+    loft("Carcasa", [(0, 0, .08, .27, .30, 4), (0, 0, .20, .26, .29, 4), (0, 0, .24, .20, .22, 3)], deck_m, count=64)
+    for x in (-.25, .25):
+        for y in (-.24, .22):
+            cylinder("Rueda", (x * 1.24, y, .09), .09, .045, M("caucho"), 36, AXES["+x"], bevel=.008)
+            lathe("Maza", [(0, 0), (.05, 0), (.05, .03), (0, .03)], M("plastico_negro"), (x * 1.24 + (.02 if x > 0 else -.02), y, .09), "+x" if x > 0 else "-x", 24)
+    eng = M("pintura_equipo")
+    lathe("Motor", [(0, .24), (.12, .24), (.12, .40), (.10, .44), (0, .45)], eng, (0, -.02, 0), segments=40)
+    lathe("Arranque", [(0, .45), (.08, .45), (.08, .49), (0, .50)], M("plastico_negro"), (0, -.02, 0), segments=32)
+    box("Filtro de aire", (-.12, -.10, .38), (.10, .08, .10), M("plastico_negro"), bevel=.012)
+    lathe("Tapa de combustible", [(0, 0), (.022, 0), (.022, .025), (0, .03)], M("plastico_naranja"), (.08, -.10, .44))
+    tube_path("Cuerda de arranque", [(0, .02, .50), (.05, .15, .62), (.12, .32, .78)], .002, M("plastico_negro"), vertices=6, bend=.05)
+    for s in (-1, 1):
+        tube_path("Manija", [(s * .20, .22, .22), (s * .21, .45, .55), (s * .22, .70, .95)], .014, eng, vertices=12, bend=.06)
+    rod("Manillar", (-.22, .70, .95), (.22, .70, .95), .015, eng, 12)
+    rod("Barra de seguridad", (-.20, .66, .92), (.20, .66, .92), .009, deck_m, 10)
+    loft("Recolector", [(0, .45, .12, .20, .14, 4), (0, .48, .36, .21, .16, 4), (0, .44, .44, .18, .12, 4)], M("lona_verde"), count=40)
+
+
+def leaf_blower():
+    orange = M("plastico_naranja")
+    loft("Carcasa", [(0, 0, .02, .10, .14, 3), (0, 0, .20, .11, .15, 3), (0, 0, .28, .08, .11, 3)], orange, count=48)
+    box("Motor", (0, .02, .14), (.16, .16, .18), M("pintura_equipo"), bevel=.02)
+    tube_path("Manija superior", [(0, -.08, .28), (0, -.06, .36), (0, .08, .36), (0, .10, .28)], .016, orange, vertices=12, bend=.04)
+    box("Gatillo", (0, -.02, .335), (.02, .04, .02), M("plastico_negro"), bevel=.004)
+    lathe("Arranque", [(0, 0), (.05, 0), (.05, .02), (0, .025)], M("plastico_negro"), (.11, .03, .14), "+x", 24)
+    lathe("Tubo", [(.045, 0), (.05, 0), (.04, .55), (.035, .70), (.03, .70)], orange, (0, -.14, .12), "-y", 32, closed=True)
+    tube_path("Tubo flexible", [(0, -.10, .12), (0, -.15, .12)], .045, M("plastico_negro"), vertices=16, bend=0)
+    for x in (-.07, .07):
+        box("Pie", (x, .05, .01), (.04, .20, .02), M("caucho"), bevel=.006)
+
+
+def community_compost():
+    wood = M("madera_exterior")
+    L, D, H = 3.0, 1.0, .90
+    posts = [box("Poste", (x, y, H / 2), (.08, .08, H), wood, bevel=.004) for x in (-1.5, -.5, .5, 1.5) for y in (-.5, .5)]
+    merge("Postes", posts)
+    slats = []
+    for k in range(6):
+        z = .08 + k * .14
+        slats.append(box("Tabla trasera", (0, .52, z), (L, .025, .11), wood, bevel=.003))
+        for x in (-1.5, -.5, .5, 1.5):
+            slats.append(box("Tabla lateral", (x + (.04 if x < 0 else -.04) * 0, 0, z), (.025, D, .11), wood, bevel=.003))
+        if k < 3:
+            for xc in (-1.0, 0, 1.0):
+                slats.append(box("Tabla frontal", (xc, -.52, z), (.95, .025, .11), wood, bevel=.003))
+    merge("Tablas", slats)
+    for xc, h in ((-1.0, .65), (0, .45), (1.0, .25)):
+        loft("Compost", [(xc, .02, 0, .46, .46, 3), (xc, .05, h * .7, .40, .38, 2.5), (xc, .08, h, .22, .20, 2)], M("tierra"), count=32)
+    rng = random.Random(457)
+    merge("Restos", [rock("Resto", (xc + rng.uniform(-.25, .25), rng.uniform(-.2, .3), h * .8 + .02), (.04, .03, .015), 4570 + k, mat=M("corteza"))
+                     for k, (xc, h) in enumerate([(-1.0, .65)] * 6 + [(0, .45)] * 5 + [(1.0, .25)] * 3)])
+    box("Poste del cartel", (1.75, -.40, .60), (.06, .06, 1.20), wood, bevel=.004)
+    _plate("Cartel", 1.75, -.435, 1.08, .55, .30, "COMPOSTERA\nCOMUNITARIA", "1 · RESTOS FRESCOS\n2 · MADURANDO\n3 · LISTO")
+
+
+def _wrap_cylinder(obj, radius):
+    """Curva un texto plano (en y = −radio) sobre la cara de un cilindro vertical centrado en el origen."""
+    obj.data.transform(obj.matrix_world)
+    obj.matrix_world = Matrix.Identity(4)
+    for v in obj.data.vertices:
+        out = -v.co.y - radius
+        a = v.co.x / radius
+        v.co.x, v.co.y = (radius + out) * math.sin(a), -(radius + out) * math.cos(a)
+    obj.data.update()
+    return obj
+
+
+def rain_tank():
+    green = M("plastico_verde")
+    for x in (-.25, .25):
+        box("Bloque", (x, 0, .10), (.20, .80, .20), M("hormigon"), bevel=.006)
+    lathe("Tanque", [(0, .20), (.42, .20), (.45, .24), (.45, 1.20), (.42, 1.26), (0, 1.27)], green, segments=64)
+    merge("Nervios", [torus("Nervio", (0, 0, z), .452, .008, green, "+z", 64, 6) for z in (.45, .75, 1.05)])
+    lathe("Tapa", [(0, 1.27), (.14, 1.27), (.14, 1.31), (0, 1.32)], green, segments=40)
+    lathe("Embudo de entrada", [(.07, 0), (.09, 0), (.11, .07), (.095, .07), (.075, .015)], M("plastico_negro"), (.21, .17, 1.255), segments=40, closed=True)
+    lathe("Filtro de hojas", [(0, 0), (.085, 0), (.085, .004), (0, .004)], M("acero_galvanizado"), (.21, .17, 1.275), segments=40)
+    rod("Rebalse", (-.45, 0, 1.12), (-.62, 0, 1.12), .02, M("plastico_negro"), 16)
+    tube_path("Caño de rebalse", [(-.62, 0, 1.12), (-.70, 0, 1.08), (-.70, 0, .05)], .02, M("plastico_negro"), vertices=12, bend=.04)
+    rod("Canilla", (0, -.45, .30), (0, -.53, .30), .012, M("bronce"), 16)
+    box("Llave", (0, -.53, .33), (.02, .02, .05), M("esmalte_rojo_liso"), bevel=.004)
+    lathe("Pico", [(0, 0), (.012, 0), (.010, .05), (0, .05)], M("bronce"), (0, -.53, .30), "-z", 16)
+    _wrap_cylinder(text_mesh("Rótulo", "AGUA DE LLUVIA\nNO POTABLE", (0, -.452, .90), .032, M("plastico_blanco_liso"), depth=.002), .45)
+
+
+def irrigation_controller():
+    box("Poste", (0, .06, .55), (.08, .08, 1.10), M("acero_galvanizado"), bevel=.004)
+    body = box("Gabinete", (0, -.03, .95), (.24, .10, .30), M("plastico_blanco"), bevel=.012)
+    box("Visera", (0, -.06, 1.104), (.26, .07, .012), M("plastico_blanco"), bevel=.004)
+    box("Display", (0, -.081, 1.02), (.10, .004, .04), M("vidrio_negro"), bevel=.0015)
+    text_mesh("Hora", "PROG A  06:00", (0, -.0832, 1.02), .012, M("led_verde"), depth=.0006)
+    knob("Selector", (-.05, -.080, .93), .025, .015, M("plastico_negro"))
+    merge("Botones", [box("Botón", (.03 + k * .025, -.081, .93), (.018, .006, .014), M("plastico_azul"), bevel=.003) for k in range(3)])
+    text_mesh("Rótulo", "RIEGO · 6 ZONAS", (0, -.0806, .86), .012, M("plastico_negro"), depth=.0008)
+    tube_path("Caño de cables", [(0, -.03, .80), (0, -.03, .40), (.05, -.10, .10), (.30, -.25, .10)], .012, M("plastico_negro"), vertices=10, bend=.06)
+    box("Caja de válvulas", (.40, -.30, .07), (.40, .28, .14), M("plastico_verde"), bevel=.01)
+    box("Tapa de válvulas", (.40, -.30, .145), (.42, .30, .02), M("plastico_verde"), bevel=.006)
+    text_mesh("Leyenda", "VÁLVULAS", (.40, -.30, .157), .03, M("plastico_blanco_liso"), rotation=(0, 0, 0), depth=.0015)
+
+
+def drip_line():
+    L, W = 1.8, 1.0
+    _soil("Cantero", L / 2, W / 2, 0.0, .08)
+    rod("Colector", (-L / 2 - .10, -W / 2 + .05, .075), (L / 2 + .10, -W / 2 + .05, .075), .012, M("plastico_negro"), 16)
+    rng = random.Random(460)
+    drippers = []
+    for k, x in enumerate((-.6, 0, .6)):
+        pts = [(x, -W / 2 + .05, .075)]
+        for i in range(1, 13):
+            t = i / 12
+            pts.append((x + .18 * math.sin(t * math.pi * 2.0), -W / 2 + .05 + t * (W - .12), .07 + .008 * (1 - (2 * t - 1) ** 2)))
+        tube_path("Cinta de goteo", pts, .008, M("plastico_negro"), vertices=10, bend=.05)
+        for p in pts[1:]:
+            drippers.append(cylinder("Gotero", (p[0], p[1], p[2] + .008), .006, .012, M("plastico_verde"), 10, bevel=.002))
+        lathe("Conector", [(0, 0), (.012, 0), (.012, .03), (0, .03)], M("plastico_verde"), (x, -W / 2 + .05, .075), "+y", 16)
+    merge("Goteros", drippers)
+    merge("Estacas", [rod("Estaca", (x, y, .02), (x, y, .10), .003, M("acero_galvanizado"), 6) for x, y in ((-.6, 0), (0, .2), (.6, -.1), (-.4, .35), (.4, .3))])
+    lathe("Filtro", [(0, 0), (.04, 0), (.04, .12), (0, .12)], M("plastico_azul"), (-L / 2 - .10, -W / 2 + .05, .075), "-x", 24)
+
+
+def garden_spotlight():
+    black = M("pintura_equipo")
+    lathe("Estaca", [(0, -.0), (.012, .02), (.02, .20), (.018, .22), (0, .22)], M("plastico_negro"), segments=16)
+    box("Rótula", (0, 0, .235), (.03, .03, .03), black, bevel=.008)
+    housing = lathe("Cuerpo", [(0, 0), (.040, 0), (.042, .02), (.042, .14), (.038, .15), (0, .15)], black, (0, 0, 0), "-y", 40)
+    housing.rotation_euler = (math.radians(90 - 35), 0, 0)
+    housing.location = (0, .02, .26)
+    lens = lathe("Vidrio", [(0, 0), (.036, 0), (.036, .004), (0, .004)], M("difusor_frio"), (0, 0, 0), "-y", 32)
+    lens.rotation_euler = (math.radians(90 - 35), 0, 0)
+    lens.location = (0, .02 - .15 * math.cos(math.radians(35)), .26 + .15 * math.sin(math.radians(35)))
+    d = Vector((0, -math.cos(math.radians(35)), math.sin(math.radians(35))))
+    fins = []
+    for k in range(5):
+        fin = torus("Aleta", (0, 0, 0), .044, .0025, black, "+z", 40, 6)
+        fin.rotation_euler = (math.radians(90 - 35), 0, 0)
+        fin.location = Vector((0, .02, .26)) + d * (.015 + .012 * k)
+        fins.append(fin)
+    merge("Aletas", fins)
+    tube_path("Cable", [(0, .03, .24), (.03, .08, .18), (.06, .20, .02), (.20, .30, .01)], .004, M("plastico_negro"), vertices=8, bend=.05)
+
+
+def solar_path_light():
+    inox = M("inox_electro")
+    lathe("Estaca", [(0, -.0), (.010, .03), (.018, .12), (0, .12)], M("plastico_negro"), segments=16)
+    lathe("Columna", [(0, .12), (.03, .12), (.03, .42), (0, .42)], inox, segments=32)
+    lathe("Difusor", [(.028, .42), (.034, .42), (.034, .50), (.028, .50)], M("difusor"), segments=32, closed=True)
+    lathe("Sombrero", [(0, .50), (.06, .50), (.062, .51), (.05, .53), (0, .53)], inox, segments=40)
+    box("Panel solar", (0, 0, .532), (.07, .07, .004), M("vidrio_negro"), bevel=.001)
+    merge("Celdas", [box("Línea", (x, 0, .5342), (.001, .066, .0005), M("cromo"), bevel=0) for x in (-.017, 0, .017)])
+
+
+def path_bollard():
+    alu = M("acero_grafito")
+    box("Placa", (0, 0, .006), (.18, .18, .012), alu, bevel=.002)
+    body = box("Cuerpo", (0, 0, .31), (.12, .12, .60), alu, bevel=.008)
+    cut(body, joined_cutter([cutter_box((0, 0, .50 + k * .025), size) for k in range(4) for size in ((.09, .20, .012), (.20, .09, .012))]))
+    lathe("Fuente de luz", [(0, .48), (.045, .48), (.045, .58), (0, .58)], M("difusor"), segments=24)
+    box("Tapa", (0, 0, .615), (.13, .13, .015), alu, bevel=.004)
+    for x in (-.065, .065):
+        for y in (-.065, .065):
+            cylinder("Tornillo", (x, y, .013), .006, .004, M("cromo"), 6, bevel=.001)
+
+
+def string_lights():
+    wood = M("madera_exterior")
+    span, top = 5.0, 2.60
+    for x in (-span / 2, span / 2):
+        box("Poste", (x, 0, top / 2), (.09, .09, top), wood, bevel=.004)
+        box("Base", (x, 0, .04), (.30, .30, .08), M("hormigon"), bevel=.006)
+        torus("Cáncamo", (x + (.06 if x < 0 else -.06), 0, top - .08), .015, .003, M("acero_galvanizado"), "+y", 16, 6)
+    sag = .30
+    cable = [(x, 0, top - .08 - sag * (1 - (2 * x / (span - .12)) ** 2)) for x in [-(span - .12) / 2 + (span - .12) * k / 40 for k in range(41)]]
+    tube_path("Cable", cable, .004, M("plastico_negro"), vertices=8, bend=0)
+    bulbs, sockets, filaments = [], [], []
+    for k in range(1, 12):
+        x = -(span - .12) / 2 + (span - .12) * k / 12
+        z = top - .08 - sag * (1 - (2 * x / (span - .12)) ** 2)
+        sockets.append(lathe("Portalámpara", [(0, 0), (.014, 0), (.014, .045), (0, .05)], M("plastico_negro"), (x, 0, z - .05)))
+        bulbs.append(lathe("Lámpara", [(0, 0), (.02, .005), (.032, .03), (.03, .055), (.012, .07), (0, .072)], M("vidrio"), (x, 0, z - .05), "-z", 24))
+        filaments.append(cylinder("Filamento", (x, 0, z - .095), .004, .03, M("difusor"), 8, bevel=0))
+    merge("Portalámparas", sockets)
+    merge("Lámparas", bulbs)
+    merge("Filamentos", filaments)
+
+
+def trail_camera():
+    lathe("Tronco", [(0, 0), (.16, 0), (.15, 1.60), (0, 1.60)], M("corteza"), segments=32)
+    cam_y = -.155
+    body = box("Cámara", (0, cam_y - .05, 1.10), (.12, .09, .17), M("plastico_verde"), bevel=.015)
+    box("Visera", (0, cam_y - .095, 1.17), (.11, .02, .015), M("plastico_negro"), bevel=.004)
+    lathe("Lente", [(0, 0), (.016, 0), (.016, .006), (0, .008)], M("vidrio_negro"), (0, cam_y - .096, 1.13), "-y", 24)
+    box("Sensor", (0, cam_y - .096, 1.07), (.05, .006, .025), M("vidrio_negro"), bevel=.006)
+    merge("Leds infrarrojos", [cylinder("Led", (-.035 + i * .0175, cam_y - .097, 1.04 + j * .015), .005, .003, M("plastico_negro"), 8, AXES["-y"], bevel=0) for i in range(5) for j in range(2)])
+    box("Cerradura", (.064, cam_y - .05, 1.10), (.012, .03, .03), M("acero_grafito"), bevel=.004)
+    def strap(u, v):
+        t = -math.pi * .95 + u * math.pi * 1.9
+        r = .162
+        return Vector((r * math.sin(t), r * math.cos(t) * (-1), 1.08 + v * .03))
+    fabric("Correa", 40, 1, strap, M("plastico_negro"), .003, soft=False)
+
+
+def solar_panel():
+    alu = M("acero_cepillado")
+    tilt = math.radians(30)
+    W, H = 1.72, 1.13
+    for x in (-.75, .75):
+        box("Pie", (x, 0, .04), (.20, 1.10, .08), M("hormigon"), bevel=.006)
+        rod("Pata trasera", (x, .40, .08), (x, .40, .08 + H * math.sin(tilt) * .95), .02, alu, 8)
+        rod("Riel", (x, -.48, .10), (x, -.48 + H * math.cos(tilt), .10 + H * math.sin(tilt)), .02, alu, 8)
+    center = Vector((0, -.48 + H / 2 * math.cos(tilt), .14 + H / 2 * math.sin(tilt)))
+    parts = [box("Marco", (0, 0, 0), (W, H, .035), alu, bevel=.003)]
+    glass = box("Vidrio", (0, 0, .018), (W - .03, H - .03, .002), M("vidrio_negro"), bevel=0)
+    parts.append(glass)
+    for i in range(1, 10):
+        parts.append(box("Separación", (-W / 2 + .015 + i * (W - .03) / 10, 0, .0195), (.002, H - .03, .0005), M("cromo"), bevel=0))
+    for j in range(1, 6):
+        parts.append(box("Separación", (0, -H / 2 + .015 + j * (H - .03) / 6, .0195), (W - .03, .002, .0005), M("cromo"), bevel=0))
+    for i in range(10):
+        for b in (-1, 1):
+            parts.append(box("Barra colectora", (-W / 2 + .015 + (i + .5) * (W - .03) / 10 + b * .04, 0, .0196), (.0012, H - .03, .0004), M("cromo"), bevel=0))
+    parts.append(box("Caja de conexión", (0, .30, -.03), (.12, .08, .03), M("plastico_negro"), bevel=.006))
+    panel = merge("Panel", parts)
+    bpy.context.view_layer.update()
+    panel.rotation_euler.x = tilt
+    panel.location = center
+    tube_path("Cable", [(.05, .40, .55), (.10, .45, .30), (.20, .45, .02), (.60, .45, .02)], .004, M("plastico_negro"), vertices=8, bend=.05)
+
+
+def _gym_post(x, y, h, mat):
+    parts = [lathe("Poste", [(0, 0), (.057, 0), (.057, h - .02), (.05, h), (0, h)], mat, (x, y, 0), segments=32),
+             lathe("Base", [(0, 0), (.12, 0), (.12, .015), (.06, .03), (0, .03)], mat, (x, y, 0), segments=32)]
+    return merge("Poste", parts)
+
+
+def situp_bench():
+    green, yellow = M("pintura_verde"), M("pintura_amarilla")
+    a = math.radians(22)
+    L = 1.60
+    for s in (-1, 1):
+        rod("Larguero", (s * .22, -.75, .20), (s * .22, -.75 + L * math.cos(a), .20 + L * math.sin(a)), .03, green, 16)
+        rod("Pata delantera", (s * .22, -.70, 0), (s * .22, -.70, .21), .03, green, 16)
+        rod("Pata trasera", (s * .22, .70, 0), (s * .22, .70, .20 + (.70 + .75) * math.tan(a)), .03, green, 16)
+    board = box("Tabla", (0, -.75 + L / 2 * math.cos(a), .25 + L / 2 * math.sin(a)), (.40, L - .10, .04), M("plastico_negro"), bevel=.012)
+    board.rotation_euler.x = a
+    yb, zb = -.75 + 1.50 * math.cos(a), .20 + 1.50 * math.sin(a) + .20
+    rod("Barra de pies", (-.30, yb, zb), (.30, yb, zb), .022, yellow, 16)
+    for s in (-1, 1):
+        rod("Soporte de barra", (s * .22, yb, zb - .18), (s * .22, yb, zb), .022, yellow, 12)
+        cylinder("Rodillo", (s * .12, yb, zb), .045, .14, M("caucho"), 24, AXES["+x"], bevel=.01)
+    _plate("Instrucciones", .55, -.20, .90, .35, .25, "ABDOMINALES", "15 REPETICIONES\nX 3 SERIES")
+    rod("Poste del cartel", (.55, -.18, 0), (.55, -.18, .78), .025, green, 12)
+
+
+def pullup_bars():
+    green, yellow = M("pintura_verde"), M("pintura_amarilla")
+    hs = (2.10, 2.40, 2.10)
+    xs = (-1.1, 0, 1.1)
+    for x, h in zip(xs, hs):
+        _gym_post(x, 0, h + .05, green)
+        lathe("Tapón", [(0, 0), (.06, 0), (.04, .04), (0, .05)], yellow, (x, 0, h + .05))
+    rod("Barra", (-1.1, 0, 1.90), (0, 0, 1.90), .016, yellow, 16)
+    rod("Barra", (0, 0, 2.30), (1.1, 0, 2.30), .016, yellow, 16)
+    _plate("Instrucciones", 1.40, -.10, 1.40, .35, .25, "DOMINADAS", "TOMAR LA BARRA\nY SUBIR EL MENTÓN")
+    rod("Poste del cartel", (1.40, -.08, 0), (1.40, -.08, 1.28), .025, green, 12)
+
+
+def exercise_bike():
+    green, yellow = M("pintura_verde"), M("pintura_amarilla")
+    box("Placa base", (0, 0, .01), (.50, 1.10, .02), green, bevel=.004)
+    tube_path("Bastidor", [(0, -.40, .02), (0, -.20, .45), (0, .10, .55), (0, .35, .75)], .04, yellow, vertices=16, bend=.12)
+    rod("Columna del asiento", (0, .35, .75), (0, .38, .90), .03, yellow, 12)
+    loft("Asiento", [(0, .40, .90, .14, .16, 3), (0, .40, .96, .13, .15, 3)], M("caucho"), count=32)
+    tube_path("Manillar", [(0, -.20, .45), (0, -.30, .95), (0, -.25, 1.05)], .03, yellow, vertices=12, bend=.08)
+    rod("Manubrio", (-.25, -.25, 1.05), (.25, -.25, 1.05), .02, yellow, 12)
+    for s in (-1, 1):
+        lathe("Puño", [(0, 0), (.025, 0), (.025, .10), (0, .10)], M("caucho"), (s * .20, -.25, 1.05), "+x" if s > 0 else "-x", 16)
+        lathe("Cubierta del volante", [(0, 0), (.20, 0), (.20, .03), (0, .03)], green, (s * .03, -.05, .42), "+x" if s > 0 else "-x", 40)
+        tube_path("Biela", [(s * .07, -.05, .42), (s * .07, .05, .32)], .015, M("acero_grafito"), vertices=8, bend=0)
+        box("Pedal", (s * .14, .05, .32), (.10, .12, .025), M("caucho"), bevel=.006)
+    _plate("Instrucciones", 0, -.28, 1.18, .20, .12, "BICICLETA", "", 0)
+
+
+def elliptical():
+    green, yellow = M("pintura_verde"), M("pintura_amarilla")
+    _gym_post(0, 0, 1.30, green)
+    rod("Eje", (-.30, 0, 1.10), (.30, 0, 1.10), .03, yellow, 16)
+    for s in (-1, 1):
+        x = s * .25
+        rod("Brazo", (x, 0, 1.10), (x, -.15, .25), .025, yellow, 12)
+        rod("Manija", (x, 0, 1.10), (x, .08, 1.55), .022, yellow, 12)
+        lathe("Puño", [(0, 0), (.026, 0), (.026, .14), (0, .14)], M("caucho"), (x, .08, 1.42), segments=16)
+        tube_path("Biela", [(x, -.15, .25), (x, .30, .20), (x, .55, .40)], .02, yellow, vertices=10, bend=.05)
+        box("Pedal", (x, .10, .26), (.14, .32, .03), M("caucho"), bevel=.006)
+        lathe("Volante", [(0, 0), (.16, 0), (.16, .03), (0, .03)], green, (s * .10, .55, .40), "+x" if s > 0 else "-x", 32)
+    rod("Eje trasero", (-.12, .55, .40), (.12, .55, .40), .025, green, 12)
+    rod("Soporte trasero", (0, .55, .40), (0, .55, 0), .05, green, 16)
+    _plate("Instrucciones", 0, -.07, 1.40, .28, .16, "ELÍPTICO", "")
+
+
+def stepper():
+    green, yellow = M("pintura_verde"), M("pintura_amarilla")
+    _gym_post(0, .30, 1.20, green)
+    rod("Manillar", (-.30, .25, 1.15), (.30, .25, 1.15), .025, yellow, 16)
+    for s in (-1, 1):
+        rod("Brazo de manillar", (s * .30, .25, 1.15), (s * .30, .05, 1.10), .022, yellow, 12)
+        lathe("Puño", [(0, 0), (.026, 0), (.026, .12), (0, .12)], M("caucho"), (s * .30, .05, 1.10), "-y", 16)
+        rod("Brazo de pedal", (s * .14, .28, .45), (s * .14, -.25, .20 + (.08 if s > 0 else 0)), .025, yellow, 12)
+        box("Pedal", (s * .14, -.28, .21 + (.08 if s > 0 else 0)), (.13, .22, .03), M("caucho"), bevel=.006)
+    rod("Eje", (-.20, .28, .45), (.20, .28, .45), .025, green, 12)
+    lathe("Amortiguador", [(0, 0), (.02, 0), (.02, .25), (0, .25)], M("plastico_negro"), (.14, .10, .10), segments=16)
+    _plate("Instrucciones", 0, .23, 1.30, .28, .16, "ESCALADORA", "")
+
+
+def shoulder_wheel():
+    green, yellow = M("pintura_verde"), M("pintura_amarilla")
+    _gym_post(0, 0, 1.60, green)
+    box("Cabezal", (0, 0, 1.45), (.30, .14, .14), green, bevel=.012)
+    for s in (-1, 1):
+        x = s * .20
+        rod("Eje", (0, 0, 1.45), (x, 0, 1.45), .025, yellow, 12)
+        torus("Rueda", (x, 0, 1.45), .32, .02, yellow, "+x", 64, 8)
+        merge("Rayos", [rod("Rayo", (x, 0, 1.45), (x, .32 * math.cos(t), 1.45 + .32 * math.sin(t)), .012, yellow, 8) for t in [k * math.tau / 6 for k in range(6)]])
+        lathe("Maza", [(0, 0), (.06, 0), (.06, .05), (0, .05)], green, (x, 0, 1.45), "+x" if s > 0 else "-x", 24)
+        rod("Perilla", (x, .32 * math.cos(.7), 1.45 + .32 * math.sin(.7)), (x + s * .10, .32 * math.cos(.7), 1.45 + .32 * math.sin(.7)), .018, M("caucho"), 12)
+    _plate("Instrucciones", 0, -.08, 1.08, .28, .16, "RUEDA DE HOMBROS", "")
+
+
+def stretching_station():
+    green, yellow = M("pintura_verde"), M("pintura_amarilla")
+    xs = (-.9, 0, .9)
+    for x in xs:
+        _gym_post(x, 0, 1.40, green)
+    for z in (.60, .95, 1.30):
+        rod("Barra", (-.9, 0, z), (.9, 0, z), .02, yellow, 16)
+    rod("Apoyo de pierna", (-.9, -.35, .45), (-.9, 0, .45), .02, yellow, 12)
+    rod("Apoyo de pierna", (.9, -.35, .75), (.9, 0, .75), .02, yellow, 12)
+    _plate("Instrucciones", 0, -.06, 1.60, .50, .25, "ELONGACIÓN", "MANTENER 20 SEGUNDOS\nSIN REBOTE")
+    rod("Soporte del cartel", (0, -.03, 1.40), (0, -.03, 1.48), .015, green, 8)
+
+
+def playground_slide():
+    green, yellow, chute = M("pintura_verde"), M("pintura_amarilla"), M("plastico_azul")
+    H = 1.20
+    for x in (-.40, .40):
+        for y in (-.40, .40):
+            _gym_post(x, y, H + 1.0, green)
+    box("Plataforma", (0, 0, H), (.86, .86, .05), M("plastico_negro"), bevel=.008)
+    for y in (-.40, .40):
+        rod("Baranda", (-.40, y, H + .80), (.40, y, H + .80), .022, yellow, 12)
+        rod("Baranda", (-.40, y, H + .45), (.40, y, H + .45), .018, yellow, 12)
+    # Escalera por −X.
+    for s in (-1, 1):
+        rod("Larguero de escalera", (-.43, s * .25, H + .02), (-1.15, s * .25, 0), .025, yellow, 12)
+    merge("Peldaños", [rod("Peldaño", (-.43 - .72 * k / 5, -.25, H * (1 - k / 5)), (-.43 - .72 * k / 5, .25, H * (1 - k / 5)), .018, yellow, 12) for k in range(1, 5)])
+    # Tobogán en canal por +X.
+    path = [(.43, 0, H + .02), (.70, 0, H - .05), (1.90, 0, .45), (2.40, 0, .30), (2.80, 0, .28)]
+    prof = [(-.28, .00), (-.28, .22), (-.25, .22), (-.25, .03), (.25, .03), (.25, .22), (.28, .22), (.28, 0)]
+    sweep("Tobogán", path, [(-a, b) for a, b in prof], chute, up=(0, 0, 1))
+    for x in (1.90, 2.70):
+        rod("Pata del tobogán", (x, -.20, 0), (x, -.20, .28 if x > 2 else .44), .025, green, 12)
+        rod("Pata del tobogán", (x, .20, 0), (x, .20, .28 if x > 2 else .44), .025, green, 12)
+    box("Techo", (0, 0, H + 1.02), (.95, .95, .04), M("plastico_naranja"), bevel=.012)
+
+
+def seesaw():
+    green, yellow = M("pintura_verde"), M("pintura_amarilla")
+    box("Placa", (0, 0, .01), (.50, .40, .02), green, bevel=.004)
+    for s in (-1, 1):
+        rod("Pata", (0, s * .15, .02), (0, s * .08, .45), .03, green, 12)
+    rod("Eje", (0, -.12, .45), (0, .12, .45), .025, yellow, 12)
+    tilt = math.radians(9)
+    beam = box("Viga", (0, 0, .50), (3.0, .10, .08), yellow, bevel=.012)
+    for x in (-1.25, 1.25):
+        loft("Asiento", [(x, 0, .545, .18, .14, 3), (x, 0, .575, .17, .13, 3)], M("plastico_azul"), count=32)
+        tube_path("Manija", [(x + (.25 if x < 0 else -.25), -.10, .54), (x + (.25 if x < 0 else -.25), -.10, .80), (x + (.25 if x < 0 else -.25), .10, .80), (x + (.25 if x < 0 else -.25), .10, .54)], .015, green, vertices=10, bend=.04)
+    bpy.context.view_layer.update()
+    pivot_m = Matrix.Translation((0, 0, .50)) @ Matrix.Rotation(tilt, 4, "Y") @ Matrix.Translation((0, 0, -.50))
+    for o in [o for o in bpy.context.scene.objects if o.name.startswith(("Viga", "Asiento", "Manija"))]:
+        o.matrix_world = pivot_m @ o.matrix_world
+    for x in (-1.25, 1.25):
+        lathe("Tope de caucho", [(0, 0), (.10, 0), (.11, .03), (.10, .06), (0, .06)], M("caucho"), (x, 0, 0), segments=32)
+
+
+def rope_climber():
+    rope = M("soga")
+    H, R, n = 3.0, 1.9, 8
+    lathe("Mástil", [(0, 0), (.06, 0), (.06, H), (0, H + .02)], M("pintura_amarilla"), segments=24)
+    lathe("Remate", [(0, 0), (.10, 0), (.08, .08), (0, .12)], M("pintura_verde"), (0, 0, H), segments=24)
+    anchors = [Vector((R * math.cos(k * math.tau / n), R * math.sin(k * math.tau / n), .05)) for k in range(n)]
+    top = Vector((0, 0, H - .05))
+    ropes = []
+    for a in anchors:
+        ropes.append(rod("Cuerda radial", a, top, .012, rope, 8))
+        lathe("Anclaje", [(0, 0), (.10, 0), (.10, .05), (0, .05)], M("hormigon"), (a.x, a.y, 0), segments=16)
+    for f in (.18, .34, .50, .66, .80):
+        ring = [a.lerp(top, f) for a in anchors]
+        ropes.append(tube_path("Cuerda anular", ring + [ring[0]], .010, rope, vertices=8, bend=0))
+        for p in ring:
+            ropes.append(sphere("Nudo", tuple(p), .022, M("plastico_negro"), segments=8))
+    merge("Red de cuerdas", ropes)
+
+
+def sandbox():
+    wood = M("madera_exterior")
+    S = 2.5
+    for s in (-1, 1):
+        box("Borde", (0, s * (S / 2), .15), (S + .10, .10, .30), wood, bevel=.006)
+        box("Borde", (s * (S / 2), 0, .15), (.10, S - .10, .30), wood, bevel=.006)
+        box("Asiento", (0, s * (S / 2 + .05), .315), (S + .30, .30, .03), wood, bevel=.004)
+        box("Asiento", (s * (S / 2 + .05), 0, .315), (.30, S - .30, .03), wood, bevel=.004)
+    bm = bmesh.new()
+    rng = random.Random(479)
+    n = 30
+    grid = []
+    for i in range(n + 1):
+        row = []
+        for j in range(n + 1):
+            x, y = -S / 2 + .05 + (S - .10) * i / n, -S / 2 + .05 + (S - .10) * j / n
+            z = .22 + .05 * noise.noise(Vector((x * 1.3, y * 1.3, 4.79))) + .03 * math.exp(-((x - .4) ** 2 + (y + .3) ** 2) / .08)
+            row.append(bm.verts.new((x, y, z)))
+        grid.append(row)
+    for i in range(n):
+        for j in range(n):
+            bm.faces.new((grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]))
+    sand = _mesh_obj("Arena", bm, M("arena"))
+    mod = sand.modifiers.new("Espesor", "SOLIDIFY")
+    mod.thickness, mod.offset = .20, -1
+    lathe("Balde", [(0, 0), (.08, 0), (.10, .14), (.095, .14), (.075, .006), (0, .006)], M("plastico_naranja"), (.40, -.30, .25), segments=32)
+    tube_path("Asa del balde", [(.30, -.30, .38), (.40, -.30, .45), (.50, -.30, .38)], .004, M("plastico_naranja"), vertices=6, bend=.05)
+    def sand_z(x, y):
+        return .22 + .05 * noise.noise(Vector((x * 1.3, y * 1.3, 4.79))) + .03 * math.exp(-((x - .4) ** 2 + (y + .3) ** 2) / .08)
+    px, py = -.30, .35
+    pala = extrude_y("Pala", [(-.045, -.06), (.045, -.06), (.04, .05), (.012, .07), (-.012, .07), (-.04, .05)], -.003, .003, M("plastico_azul"), bevel=.002)
+    pala.rotation_euler = (math.pi / 2 - math.radians(6), 0, .6)
+    pala.location = (px, py, sand_z(px, py) + .006)
+    u = Vector((-math.sin(.6), math.cos(.6), 0))
+    a, b = Vector((px, py, 0)) + u * .07, Vector((px, py, 0)) + u * .24
+    rod("Mango de la pala", (a.x, a.y, sand_z(px, py) + .014), (b.x, b.y, sand_z(b.x, b.y) + .010), .009, M("plastico_azul"), 12)
+
+
+def kids_zipline():
+    green, yellow = M("pintura_verde"), M("pintura_amarilla")
+    span = 8.0
+    H0, H1 = 2.60, 2.10
+    for x, h in ((0, H0), (span, H1)):
+        for y in (-.60, .60):
+            rod("Pata", (x - .30 * (1 if x == 0 else -1) * 0, y, 0), (x, 0, h), .05, green, 16)
+        rod("Travesaño", (x, -.30, h * .5), (x, .30, h * .5), .03, green, 12)
+    box("Plataforma", (.55, 0, .80), (.80, .80, .05), M("madera_exterior"), bevel=.006)
+    for x in (.20, .90):
+        for y in (-.35, .35):
+            rod("Poste de plataforma", (x, y, 0), (x, y, .80), .035, green, 12)
+    merge("Escalones", [box("Escalón", (.55, -.525 - .25 * k, .80 - .20 * (k + 1)), (.70, .25, .04), M("madera_exterior"), bevel=.004) for k in range(3)])
+    for x in (.21, .89):
+        rod("Larguero de escalones", (x, -.40, .80), (x, -1.20, 0), .025, green, 12)
+    cable = [Vector((0, 0, H0 - .05)), Vector((span, 0, H1 - .05))]
+    sag = .15
+    pts = [cable[0].lerp(cable[1], t) - Vector((0, 0, sag * 4 * t * (1 - t))) for t in [k / 30 for k in range(31)]]
+    tube_path("Cable", [tuple(p) for p in pts], .006, M("acero_galvanizado"), vertices=8, bend=0)
+    t = .86
+    pc = cable[0].lerp(cable[1], t) - Vector((0, 0, sag * 4 * t * (1 - t)))
+    box("Carro", (pc.x, 0, pc.z - .04), (.22, .05, .10), yellow, bevel=.01)
+    for dx in (-.06, .06):
+        cylinder("Polea", (pc.x + dx, 0, pc.z), .025, .03, M("plastico_negro"), 20, AXES["+y"], bevel=.004)
+    tube_path("Cuerda", [(pc.x, 0, pc.z - .09), (pc.x, 0, .45)], .012, M("soga"), vertices=10, bend=0)
+    lathe("Asiento", [(0, 0), (.17, 0), (.17, .03), (.15, .045), (0, .05)], M("plastico_naranja"), (pc.x, 0, .40), segments=40)
+    pe = cable[0].lerp(cable[1], .93) - Vector((0, 0, sag * 4 * .93 * .07))
+    lathe("Tope", [(0, 0), (.06, 0), (.06, .30), (0, .30)], M("caucho"), (pe.x - .15, 0, pe.z), "+x", 20)
+
+
 BUILDERS = {
     401: park_gate, 404: gravel_path, 405: boardwalk, 407: garden_bridge, 408: landscape_steps, 409: rope_barrier,
     410: park_bench, 412: public_grill, 413: park_bin, 414: organic_bin, 415: drinking_fountain, 416: bottle_filler,
@@ -1279,6 +1834,12 @@ BUILDERS = {
     432: water_lily, 433: splash_pad, 434: cascade, 435: stream, 436: stone_bridge, 440: nest_box, 441: insect_hotel,
     442: beehive, 443: bird_feeder, 444: bird_waterer, 445: bird_bath, 446: ranger_station, 447: tool_shed,
     448: fertilizer_spreader, 449: wheelbarrow,
+    # PR-K3 (paso 30).
+    451: garden_rake, 452: garden_hoe, 453: pruning_shears, 454: lawn_mower, 455: leaf_blower, 457: community_compost,
+    458: rain_tank, 459: irrigation_controller, 460: drip_line, 461: garden_spotlight, 462: solar_path_light,
+    463: path_bollard, 464: string_lights, 465: trail_camera, 466: solar_panel, 467: situp_bench, 468: pullup_bars,
+    469: exercise_bike, 470: elliptical, 471: stepper, 472: shoulder_wheel, 473: stretching_station, 475: playground_slide,
+    476: seesaw, 478: rope_climber, 479: sandbox, 480: kids_zipline,
 }
 
 

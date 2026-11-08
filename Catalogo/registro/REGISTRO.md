@@ -28,6 +28,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 27 | 2026-11-08 | Unity URP: importación y validación U1 de todo el catálogo | URP 363 prefabs sin problemas; estado de motor en el manifiesto |
 | 28 | 2026-11-08 | Revisión humana: 17 fichas atendidas, estado "corregido", física y documentación de traspaso | HDRP 364 y URP 363 sin problemas; 16 fichas para volver a revisar |
 | 29 | 2026-11-08 | Lote PR-K2: arte, jardín, agua, fauna y casetas (21 IDs) y segunda vuelta de revisión humana | 21 Pasa; HDRP 385 y URP 384 sin problemas; alfa real de Poly Haven |
+| 30 | 2026-11-08 | Lote PR-K3: herramientas, riego, iluminación, gimnasio y juegos (27 IDs); Parque completo | 27 Pasa; HDRP 412 y URP 411 sin problemas |
 
 ---
 
@@ -893,3 +894,38 @@ El [veredicto vigente](evidencias/paso-13-auditoria/DICTAMEN-AAA.md) registra la
     - 122 tragaluz: el zócalo de hormigón debería estar hueco.
     - 384 rejilla pluvial: la rejilla está superpuesta al hormigón sin hueco.
     - 385 boca de tormenta: la boca parece superpuesta y titila al mover la cámara.
+
+## Paso 30. Lote PR-K3: herramientas, riego, iluminación, gimnasio y juegos del parque (27 IDs) — 2026-11-08
+
+- **Alcance:** 451–455, 457–473, 475, 476 y 478–480. Con este lote la categoría Parque (401–480) queda completa.
+- **Textura nueva** (ambientCG 2K CC0, [texturas.json](evidencias/paso-30-parque-juegos/texturas.json)): Ground054 (arena).
+- **Materiales nuevos** ([materiales.json](evidencias/paso-30-parque-juegos/materiales.json)): `arena`, `pintura_verde` y `pintura_amarilla` (pintura en polvo de los equipos de gimnasio y juegos, no metálica). Los tres quedan dentro del rango PBR.
+- **Generador:** se agregó a `tools/park.py`.
+  - `_plate()`: cartel de instrucciones con texto en relieve.
+  - `_gym_post()`: poste de equipamiento con base.
+  - `_wrap_cylinder()`: curva un texto sobre la cara de un cilindro (rótulo del tanque de lluvia).
+- **Diseño por grupos:**
+  - **Herramientas apoyadas en el suelo:** rastrillo, azada, tijera de podar, cortacésped y sopladora.
+  - **Riego y compost:** compostera de tres bateas, tanque de lluvia, programador con caja de válvulas y cinta de goteo.
+  - **Iluminación y energía:** reflector, luminaria solar, baliza, guirnalda en catenaria, cámara de fototrampeo y panel fotovoltaico.
+  - **Gimnasio:** siete equipos verdes y amarillos con cartel.
+  - **Juegos:** tobogán, subibaja, trepador de cuerdas, arenero y tirolesa.
+- **Revisión** ([prueba](evidencias/paso-30-parque-juegos/hoja-prueba-1.png), [generales](evidencias/paso-30-parque-juegos/hoja-general-1.png) y [de cerca](evidencias/paso-30-parque-juegos/hoja-cerca-1.png)). Correcciones antes de construir:
+  - Tobogán: la escalera pasa a −X para que las barandas no crucen la entrada; las patas del canal no lo atraviesan.
+  - Tirolesa: escalones al costado de la plataforma, con largueros; el carro queda estacionado cerca del tope.
+  - Subibaja: los topes de caucho van en el suelo, no colgados de la viga.
+  - Tanque de lluvia: se quitó la bajada que colgaba en el aire (ahora tiene embudo con filtro en la tapa) y el rótulo se curva sobre el tanque.
+  - Programador: los controles quedaban dentro del gabinete; ahora están en su frente.
+  - Reflector: aletas de disipación como anillos alrededor del cuerpo.
+  - Baliza: las ranuras cortaban el cuerpo en rodajas; ahora quedan las esquinas.
+  - Tijera: empuñaduras sobre los mangos.
+  - Cámara de fototrampeo: carcasa plástica en vez de tela.
+  - Arenero: la pala apoya sobre la arena.
+- **Física:** masa para las herramientas, el reflector y la luminaria solar, y colisión por malla para la compostera, el tobogán, el trepador, el arenero y la tirolesa. Se sincronizó con `Preparar.ps1`.
+- **Verificación:** [validacion-blender.json](evidencias/paso-30-parque-juegos/validacion-blender.json), 27 sin problemas. Perfiles, `web.glb` y etiquetas.
+- **Unity:** **HDRP 412 y URP 411 prefabs, 0 con problemas** ([hoja HDRP](evidencias/paso-30-parque-juegos/hoja-sala-HDRP.png), [hoja URP](evidencias/paso-30-parque-juegos/hoja-sala-URP.png)). El estado U1 del paso 30 está en el manifiesto.
+- **Dictamen** ([dictamen-lotes.json](evidencias/paso-30-parque-juegos/dictamen-lotes.json)): 27 **Pasa**. Observaciones:
+  - Las lámparas de la guirnalda no emiten luz en el motor.
+  - La tirolesa no tiene animación de recorrido.
+- **Total del catálogo:** 412 exportados (382 del inventario). Calidad: 354 Pasa, 1 No pasa, 21 No demostrado y 36 sin revisar. **Pendientes del inventario: 158.**
+- **Revisión humana:** sin cambios. Siguen abiertas 122 (tragaluz), 384 (rejilla pluvial) y 385 (boca de tormenta).

@@ -1,4 +1,4 @@
-"""Registra la revisión de calidad de los lotes PH-1 (paso 15), PR-A (paso 16), PR-B (paso 17), PR-C (paso 19), PR-D/E (paso 20), PR-F (paso 21), PR-G1 (paso 22), PR-G2 (paso 23), PR-H1 (paso 24), PR-H2 (paso 25), PR-K1 (paso 26) y PR-K2 (paso 29).
+"""Registra la revisión de calidad de los lotes PH-1 (paso 15), PR-A (paso 16), PR-B (paso 17), PR-C (paso 19), PR-D/E (paso 20), PR-F (paso 21), PR-G1 (paso 22), PR-G2 (paso 23), PR-H1 (paso 24), PR-H2 (paso 25), PR-K1 (paso 26), PR-K2 (paso 29) y PR-K3 (paso 30).
 
 Uso: blender -b --factory-startup --python tools/record_quality_lotes.py -- <evidencia.json>  (importa los generadores, que usan bpy)
 Criterios: Catalogo/registro/CRITERIOS-AAA.md. La revisión es propia, visual en Blender (miniatura, hoja de lote
@@ -47,7 +47,9 @@ BATCHES = {
                   review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2"),
     "PR-K1": dict(ids=sorted(n for n in park.BUILDERS if n < 426), folder="paso-26-parque-senderos", sala="paso-26-parque-senderos", date="2026-11-08",
                   review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2"),
-    "PR-K2": dict(ids=sorted(n for n in park.BUILDERS if n >= 426), folder="paso-29-parque-agua-fauna", sala="paso-29-parque-agua-fauna", date="2026-11-08",
+    "PR-K2": dict(ids=sorted(n for n in park.BUILDERS if 426 <= n < 450), folder="paso-29-parque-agua-fauna", sala="paso-29-parque-agua-fauna", date="2026-11-08",
+                  review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP y URP; modelado procedural con texturas fotoescaneadas; falta U2"),
+    "PR-K3": dict(ids=sorted(n for n in park.BUILDERS if n >= 450), folder="paso-30-parque-juegos", sala="paso-30-parque-juegos", date="2026-11-08",
                   review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP y URP; modelado procedural con texturas fotoescaneadas; falta U2"),
 }
 HOUSE_NOTE = "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales."
@@ -178,6 +180,15 @@ NOTES.update({
     436: "Arco rebajado de 3 m con dovelas en relieve y sillares Bricks100.",
     442: "Sin abejas modeladas.",
 })
+NOTES.update({
+    454: "Cortacésped genérico, sin marca.",
+    455: "Sopladora genérica, sin marca.",
+    459: "Display con texto en relieve; programador genérico, sin marca.",
+    464: "Las lámparas no emiten luz en el motor (filamento con material de difusor); el juego debe agregar las luces.",
+    466: "Celdas y barras colectoras en relieve sobre vidrio oscuro; sin marca.",
+    479: "Arena con relieve procedural y textura Ground054.",
+    480: "El carro está estacionado cerca del tope; no tiene animación de recorrido.",
+})
 # Corregidos por la revisión humana del catálogo (paso 28): la evidencia vigente son los renders "después".
 REVISED = {
     22: "Revisión humana (paso 28): las grapas de amure se soldaron al dorso del marco; antes quedaban separadas de la reja.",
@@ -230,7 +241,7 @@ def main():
                 note = SIGN_NOTE
             elif batch == "PR-C":
                 note = ROAD_NOTE if number in ROAD_MODULES else ""
-            elif batch in ("PR-D/E", "PR-F", "PR-G1", "PR-G2", "PR-H1", "PR-H2", "PR-K1", "PR-K2"):
+            elif batch in ("PR-D/E", "PR-F", "PR-G1", "PR-G2", "PR-H1", "PR-H2", "PR-K1", "PR-K2", "PR-K3"):
                 note = HOUSE_NOTE
             else:
                 note = ""

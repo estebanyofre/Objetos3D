@@ -111,6 +111,10 @@ LIBRARY = {
     "bambu":             dict(name="Caña de bambú", src="Bamboo001B", res=2048, size=(.5, .5), estimated=True),
     "petalo_rojo":       dict(name="Pétalo de rosa roja", src="Fabric066", res=2048, size=(.15, .15), estimated=True, tint=(.30, .012, .025), ratio_min=.75, ratio_max=1.4, rough_mean=.55, normal_strength=.3),
     "petalo_blanco":     dict(name="Pétalo blanco rosado", src="Fabric066", res=2048, size=(.15, .15), estimated=True, tint=(.68, .52, .55), ratio_max=1.25, rough_mean=.55, normal_strength=.3),
+    # Paso 30 (lote PR-K3): arena y pinturas en polvo de gimnasio y juegos al aire libre.
+    "arena":             dict(name="Arena de arenero", src="Ground054", res=2048, size=(1.5, 1.5), estimated=True, ratio_min=.6, ratio_max=1.5),
+    "pintura_verde":     dict(name="Pintura en polvo verde (equipamiento de plaza)", src="Metal034", res=2048, size=(1.0, 1.0), estimated=True, tint=(.040, .220, .055), metallic=0.0, rough_mean=.40, wear=(.25, .10), ratio_min=.8, ratio_max=1.3),
+    "pintura_amarilla":  dict(name="Pintura en polvo amarilla (equipamiento de plaza)", src="Metal034", res=2048, size=(1.0, 1.0), estimated=True, tint=(.78, .50, .02), metallic=0.0, rough_mean=.40, wear=(.25, .10), ratio_min=.8, ratio_max=1.25),
     "espejo":            dict(name="Espejo de plata", src="Metal009", res=2048, size=(1.0, 1.0), estimated=True, tint=(.80, .80, .80), ratio_min=.97, ratio_max=1.03, metallic=1.0, rough_mean=.02, rough_flat=True, normal_strength=0.0),  # sRGB ~231 (metal)
     # Plantas fotoescaneadas de Poly Haven: usan sus propias UV (keep_uv) y mapas arm (R oclusión, G rugosidad, B metal).
     "planta_gazania":    dict(name="Gazania (Poly Haven)", polyhaven="flower_gazania", res=2048, size=(1, 1), double_sided=True),

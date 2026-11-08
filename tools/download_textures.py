@@ -29,6 +29,8 @@ SELECTION = {
     "Travertine009": "2K",
     # Paso 24: lote PR-H1 (hojas en atlas con opacidad, tierra de cantero, corteza y arcilla para tejas).
     "LeafSet022": "2K", "LeafSet024": "2K", "Ground048": "2K", "Bark012": "2K", "Clay005": "2K",
+    # Paso 25: lote PR-H2 (venecitas de pileta).
+    "Tiles067": "2K",
 }
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
 

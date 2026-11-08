@@ -23,6 +23,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 22 | 2026-11-07 | Lote PR-G1: acceso, circulación e incendio (22 IDs) | 22 Pasa; HDRP 221 prefabs sin problemas |
 | 23 | 2026-11-07 | Lote PR-G2: servicios, envolvente, estructura y equipamiento (38 IDs) | 38 Pasa; HDRP 296 prefabs sin problemas |
 | 24 | 2026-11-08 | Lote PR-H1: cercos, portones, servicios domiciliarios, techos y plantas (22 IDs) | 22 Pasa; HDRP 318 prefabs sin problemas; hojas con recorte alfa y LOD de follaje |
+| 25 | 2026-11-08 | Lote PR-H2: patio, pileta, mascotas, residuos y seguridad (27 IDs) | 27 Pasa; HDRP 345 prefabs sin problemas; PR-H completo |
 
 ---
 
@@ -728,3 +729,30 @@ El [veredicto vigente](evidencias/paso-13-auditoria/DICTAMEN-AAA.md) registra la
   - Calidad: 260 Pasa, 1 No pasa (193), 21 No demostrado (piloto) y 36 sin revisar (de otra sesión).
   - **Pendientes del inventario: 252.**
 - **Unity URP:** el editor URP que bloqueaba la CLI ya está cerrado. `unity/Shared` está más nuevo que `unity/URP` en `CityCatalogTools.cs` y `CityPlayer.cs` (cambios de otra sesión). Antes de importar en URP hay que correr `Preparar.ps1`.
+
+## Paso 25. Lote PR-H2: patio, pileta, mascotas, residuos y seguridad (27 IDs) — 2026-11-08
+
+- **Alcance:** los 27 IDs restantes de PR-H: 200–204, 206–221, 229, 231–234 y 237. Con esto queda cerrado el lote de barrio y exteriores. 233 (teléfono, descartado de Poly Haven en el paso 15) se hizo aquí.
+- **Textura nueva:** Tiles067 (venecitas hexagonales celestes), ambientCG 2K CC0 ([texturas.json](evidencias/paso-25-barrio-patio/texturas.json)).
+- **Materiales nuevos** ([materiales.json](evidencias/paso-25-barrio-patio/materiales.json)), todos en el rango PBR:
+  - `venecita`, `barro`, `plastico_verde`, `alimento`, `ceniza` y `bolsa_residuos`.
+  - Lonas (`lona_azul`, `lona_cruda`, `lona_verde`), tintes de la muestra de lino Fabric066.
+- **Generador:** los constructores se agregaron a `tools/neighborhood.py`.
+  - `fabric()`: tela como grilla con espesor, usada en la hamaca, la sombrilla, la reposera, el cobertor y la ropa tendida.
+  - `joined_cutter()`: une varios cortadores en un solo booleano.
+  - El arbusto de city-195 pasó a ser `shrub()`, parametrizado por escala y cota. El macetón (221) lo reutiliza a escala 0,52; city-195 no cambia (misma semilla y mismo orden de sorteo).
+- **Revisión** ([hoja-prueba-1](evidencias/paso-25-barrio-patio/hoja-prueba-1.png), [generales](evidencias/paso-25-barrio-patio/hoja-general-1.png) y [de cerca](evidencias/paso-25-barrio-patio/hoja-cerca-1.png), hojas 1 a 5). Correcciones:
+  - 229: faltaba importar `caster`, así que el carrito no se construía.
+  - 200: el agua era un volumen de 1,30 m y su refracción dejaba el vaso casi negro. Ahora es una lámina de 3 cm y se ven las venecitas, la escalera romana y la luz.
+  - 203: las brasas parecían piedras sueltas sobre la mesada. Se agregó un lecho de ceniza y tres montículos de carbón con brasas en el centro, uno de ellos en el brasero.
+  - 218: la bolsa de residuos era una esfera lisa y brillante. Ahora tiene arrugas (desplazamiento Voronoi) y un polietileno mate propio.
+  - 213: 140 croquetas biseladas daban 33.146 triángulos; sin bisel quedan 5706.
+- **Verificación:** [validacion-blender.json](evidencias/paso-25-barrio-patio/validacion-blender.json), 27 sin problemas. Perfiles, `web.glb` y etiquetas de las 27. La pieza más pesada es la jaula para aves: 26.732 triángulos en LOD0.
+- **Unity HDRP** ([unity-HDRP.log](evidencias/paso-25-barrio-patio/unity-HDRP.log)): **345 prefabs, 0 con problemas**, y 27 capturas de la sala ([hoja-sala-HDRP.png](evidencias/paso-25-barrio-patio/hoja-sala-HDRP.png)). El agua y los vidrios transparentes, las lonas y el pitosporo del macetón se ven bien.
+- **Dictamen** ([dictamen-lotes.json](evidencias/paso-25-barrio-patio/dictamen-lotes.json)): 27 **Pasa**. Observaciones:
+  - La pileta es un bloque de corte con el terreno a la vista, para encastrarla en el juego.
+  - Nombre de la cucha inventado (TOBY).
+  - Leyendas genéricas en la garita (SEGURIDAD) y en el teléfono, sin marcas.
+- **Total del catálogo:** 345 exportados (315 del inventario).
+  - Calidad: 287 Pasa, 1 No pasa (193), 21 No demostrado (piloto) y 36 sin revisar (de otra sesión).
+  - **Pendientes del inventario: 225.**

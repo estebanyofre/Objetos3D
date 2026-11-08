@@ -1,4 +1,4 @@
-"""Registra la revisión de calidad de los lotes PH-1 (paso 15), PR-A (paso 16), PR-B (paso 17), PR-C (paso 19), PR-D/E (paso 20), PR-F (paso 21), PR-G1 (paso 22), PR-G2 (paso 23) y PR-H1 (paso 24).
+"""Registra la revisión de calidad de los lotes PH-1 (paso 15), PR-A (paso 16), PR-B (paso 17), PR-C (paso 19), PR-D/E (paso 20), PR-F (paso 21), PR-G1 (paso 22), PR-G2 (paso 23), PR-H1 (paso 24) y PR-H2 (paso 25).
 
 Uso: blender -b --factory-startup --python tools/record_quality_lotes.py -- <evidencia.json>  (importa los generadores, que usan bpy)
 Criterios: Catalogo/registro/CRITERIOS-AAA.md. La revisión es propia, visual en Blender (miniatura, hoja de lote
@@ -40,8 +40,10 @@ BATCHES = {
                   review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2"),
     "PR-G2": dict(ids=sorted(building_services.BUILDERS), folder="paso-23-edificio-servicios", sala="paso-23-edificio-servicios",
                   review="visual en Blender (hojas de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2"),
-    "PR-H1": dict(ids=sorted(neighborhood.BUILDERS), folder="paso-24-barrio-cercos", sala="paso-24-barrio-cercos", date="2026-11-08",
+    "PR-H1": dict(ids=sorted(n for n in neighborhood.BUILDERS if n < 200), folder="paso-24-barrio-cercos", sala="paso-24-barrio-cercos", date="2026-11-08",
                   review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas y hojas en atlas con recorte alfa; falta U2"),
+    "PR-H2": dict(ids=sorted(n for n in neighborhood.BUILDERS if n >= 200), folder="paso-25-barrio-patio", sala="paso-25-barrio-patio", date="2026-11-08",
+                  review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2"),
 }
 HOUSE_NOTE = "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales."
 PH_NOTE = "Fotoescaneo CC0 a escala real con mapas fotográficos {res}; conversión al estándar del proyecto y LOD0/1/2."
@@ -146,6 +148,14 @@ NOTES.update({
     195: "Planta procedural: unas 9000 hojas en atlas LeafSet024 con recorte alfa sobre ramas con corteza; LOD por raleo de hojas.",
     196: "Planta procedural: unas 22.000 hojas en atlas LeafSet022 con recorte alfa; tallos visibles en la base; LOD por raleo de hojas.",
 })
+NOTES.update({
+    200: "Pileta enterrada mostrada como bloque de corte (terreno a la vista) para ubicarla en el juego; el agua es una lámina transparente.",
+    212: "Nombre inventado en la plaquita (TOBY).",
+    213: "Alimento balanceado modelado grano por grano (140 croquetas).",
+    221: "El pitosporo es el mismo generador del arbusto city-195, a escala 0,52.",
+    231: "Leyenda genérica SEGURIDAD, sin marcas.",
+    233: "Teléfono público genérico, sin marca de operador.",
+})
 # Fallas detectadas después de la revisión visual (paso 18).
 FAILS = {
     193: "No pasa: LOD0 de 3,86 millones de triángulos (hojas como geometría), fuera de cualquier presupuesto de juego; colgó la importación de Unity. "
@@ -170,7 +180,7 @@ def main():
                 note = SIGN_NOTE
             elif batch == "PR-C":
                 note = ROAD_NOTE if number in ROAD_MODULES else ""
-            elif batch in ("PR-D/E", "PR-F", "PR-G1", "PR-G2", "PR-H1"):
+            elif batch in ("PR-D/E", "PR-F", "PR-G1", "PR-G2", "PR-H1", "PR-H2"):
                 note = HOUSE_NOTE
             else:
                 note = ""

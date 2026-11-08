@@ -90,6 +90,16 @@ LIBRARY = {
     "herreria_negra":    dict(name="Herrería pintada negro satinado", src="Metal034", res=2048, size=(1.0, 1.0), estimated=True, tint=(.028, .029, .031), metallic=0.0, rough_mean=.40, wear=(.22, .06), ratio_max=1.4),  # sRGB ~46
     "plastico_beige":    dict(name="Polietileno tricapa beige", src="Plastic010", res=2048, size=(.5, .5), estimated=True, tint=(.52, .45, .32), ratio_min=.8, ratio_max=1.2, rough_mean=.45),  # sRGB ~(191,179,154)
     "chapa_prepintada":  dict(name="Chapa prepintada blanca", src="Metal034", res=2048, size=(1.0, 1.0), estimated=True, tint=(.68, .68, .66), metallic=0.0, rough_mean=.35, wear=(.20, 0.0), ratio_min=.85, ratio_max=1.15),  # sRGB ~216
+    # Paso 25 (lote PR-H2): venecitas de pileta, lonas, barro de horno, plástico verde y alimento balanceado.
+    "venecita":          dict(name="Venecitas celestes de pileta", src="Tiles067", res=2048, size=(.6, .6), estimated=True, rough_mean=.12, normal_strength=.8),
+    "lona_azul":         dict(name="Lona acrílica azul marino", src="Fabric066", res=2048, size=(.4, .4), estimated=True, tint=(.030, .060, .150), ratio_max=1.4),
+    "lona_cruda":        dict(name="Lona de algodón cruda", src="Fabric066", res=2048, size=(.4, .4), estimated=True, tint=(.50, .44, .33), ratio_max=1.35),
+    "lona_verde":        dict(name="Lona acrílica verde inglés", src="Fabric066", res=2048, size=(.4, .4), estimated=True, tint=(.035, .110, .065), ratio_max=1.4),
+    "barro":             dict(name="Barro con paja alisado", src="Clay005", res=2048, size=(.8, .8), estimated=True, tint=(.27, .17, .10), ratio_min=.6, ratio_max=1.5, rough_mean=.85),
+    "plastico_verde":    dict(name="Polietileno verde de contenedor", src="Plastic010", res=2048, size=(.5, .5), estimated=True, tint=(.030, .170, .060), ratio_min=.8, ratio_max=1.25, rough_mean=.50),
+    "ceniza":            dict(name="Ceniza de parrilla", src="Concrete034", res=2048, size=(.6, .6), estimated=True, tint=(.11, .105, .10), ratio_min=.6, ratio_max=1.6, rough_mean=.95, normal_strength=.5),
+    "bolsa_residuos":    dict(name="Bolsa de residuos de polietileno negro", src="Plastic010", res=2048, size=(.3, .3), estimated=True, tint=(.024, .024, .026), ratio_max=1.3, rough_mean=.62, normal_strength=.4),
+    "alimento":          dict(name="Alimento balanceado", src="Clay005", res=2048, size=(.2, .2), estimated=True, tint=(.24, .12, .05), ratio_min=.6, ratio_max=1.5, rough_mean=.75),
     "espejo":            dict(name="Espejo de plata", src="Metal009", res=2048, size=(1.0, 1.0), estimated=True, tint=(.80, .80, .80), ratio_min=.97, ratio_max=1.03, metallic=1.0, rough_mean=.02, rough_flat=True, normal_strength=0.0),  # sRGB ~231 (metal)
     # Plantas fotoescaneadas de Poly Haven: usan sus propias UV (keep_uv) y mapas arm (R oclusión, G rugosidad, B metal).
     "planta_gazania":    dict(name="Gazania (Poly Haven)", polyhaven="flower_gazania", res=2048, size=(1, 1), double_sided=True),

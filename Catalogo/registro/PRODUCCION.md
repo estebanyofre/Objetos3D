@@ -48,7 +48,7 @@ y el estado por asset en [../ESTADO.md](../ESTADO.md), que se genera desde `mani
 | **PR-G1** Acceso, circulación e incendio | 081–094, 096–103 (22) | Procedural (`tools/building.py`) | **Exportado y revisado (paso 22)** |
 | **PR-G2** Servicios, envolvente y equipamiento de edificio | 104, 105, 109, 110, 112–114, 116–134, 136, 137, 139–145, 148, 149, 160 (38) | Procedural (`tools/building_services.py`) | **Exportado y revisado (paso 23)** |
 | **PR-H1** Cercos, servicios domiciliarios, techos y plantas | 166–168, 170–174, 178, 180, 181, 184–188, 190–192, 194–196 (22) | Procedural (`tools/neighborhood.py`) con hojas en atlas LeafSet y recorte alfa | **Exportado y revisado (paso 24)**. 180 y 195 (descartados de PH-1) se hicieron aquí |
-| PR-H2 Patio, pileta, mascotas, residuos y seguridad | 200–204, 206–221, 229, 231–234, 237 (27) | Procedural; agregar a `tools/neighborhood.py` | Pendiente. 233 (descartado de PH-1) va aquí |
+| **PR-H2** Patio, pileta, mascotas, residuos y seguridad | 200–204, 206–221, 229, 231–234, 237 (27) | Procedural (`tools/neighborhood.py`) | **Exportado y revisado (paso 25)**. 233 (descartado de PH-1) se hizo aquí |
 | PR-I Edificios completos | 161–165, 241–269, 417, 446 | Generador de edificios por módulos de fachada 4K | Pendiente; requiere generador nuevo |
 | PR-J Vehículos | 222–228, 275–288, 313, 314, 371–379 | Modelado dedicado | Pendiente; de alto riesgo para AAA procedural |
 | PR-K Parque | 401–405, 407–409, 412–436, 440–449, 451–455, 457–460, 462–473, 475, 476, 478–480 | Procedural + Poly Haven (rocas, plantas) | Pendiente |
@@ -78,6 +78,20 @@ Los rangos de los lotes pendientes son una propuesta de agrupación por familia.
 - Que cada modelo de Poly Haven corresponda al objeto pedido y a una ciudad contemporánea neutra. Algunos tienen estética vintage o rótulos en coreano; cada caso queda anotado en su dictamen.
 - Que las medidas reales del manifiesto coincidan con el objeto (`dimensions`).
 - Que en Unity los materiales con recorte alfa (hojas) se vean bien en URP y HDRP.
+
+## Estado al cierre del paso 25 (2026-11-08)
+
+- **Exportados:** 315 de los 540 IDs del inventario, más las 30 variantes 541–570. PR-H (barrio y exteriores) está completo.
+- **Calidad:** 287 **Pasa**, 1 **No pasa** (193), 21 **No demostrado** y 36 **sin revisar**. **Aprobados: 0** (falta U2 y URP).
+- **Unity HDRP:** 345 prefabs, 0 con problemas. **URP:** pendiente.
+- **Herramientas nuevas en `tools/neighborhood.py`:** `fabric()` (telas), `joined_cutter()`, `shrub()` (arbusto parametrizado), `leaf_cloud()`, `branches()`, `sweep()` y `torus()`.
+- **Pendientes:** 225 IDs: 013, 161, 162, 163, 164, 165, 222, 223, 224, 225, 226, 227, 228, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 299, 300, 301, 302, 303, 304, 305, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 340, 341, 342, 343, 344, 355, 356, 357, 358, 359, 360, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 391, 392, 393, 394, 395, 396, 397, 398, 401, 404, 405, 407, 408, 409, 410, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 451, 452, 453, 454, 455, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 475, 476, 478, 479, 480, 496, 497, 498, 499, 500, 501, 503, 504, 505, 506, 507, 508, 509, 510, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540.
+
+### Siguiente lote recomendado (desde el paso 25)
+
+1. **Unity URP:** correr `Preparar.ps1` y después `ImportAndShowroom` con los exportados menos 193.
+2. **Rehacer city-193** con `leaf_cloud()` y `branches()`, por debajo de 150.000 triángulos.
+3. **PR-K (parque)** y **PR-L (comercio y mobiliario urbano)**; por último **PR-I** (edificios) y **PR-J** (vehículos).
 
 ## Estado al cierre del paso 24 (2026-11-08)
 

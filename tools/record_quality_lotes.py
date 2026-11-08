@@ -1,4 +1,4 @@
-"""Registra la revisión de calidad de los lotes PH-1 (paso 15), PR-A (paso 16), PR-B (paso 17), PR-C (paso 19), PR-D/E (paso 20), PR-F (paso 21), PR-G1 (paso 22) y PR-G2 (paso 23).
+"""Registra la revisión de calidad de los lotes PH-1 (paso 15), PR-A (paso 16), PR-B (paso 17), PR-C (paso 19), PR-D/E (paso 20), PR-F (paso 21), PR-G1 (paso 22), PR-G2 (paso 23) y PR-H1 (paso 24).
 
 Uso: blender -b --factory-startup --python tools/record_quality_lotes.py -- <evidencia.json>  (importa los generadores, que usan bpy)
 Criterios: Catalogo/registro/CRITERIOS-AAA.md. La revisión es propia, visual en Blender (miniatura, hoja de lote
@@ -19,6 +19,7 @@ import household
 import furniture
 import building
 import building_services
+import neighborhood
 
 DATE = "2026-11-07"
 PASS, FAIL = "AAA en Blender", "Por debajo de AAA"
@@ -39,6 +40,8 @@ BATCHES = {
                   review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2"),
     "PR-G2": dict(ids=sorted(building_services.BUILDERS), folder="paso-23-edificio-servicios", sala="paso-23-edificio-servicios",
                   review="visual en Blender (hojas de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2"),
+    "PR-H1": dict(ids=sorted(neighborhood.BUILDERS), folder="paso-24-barrio-cercos", sala="paso-24-barrio-cercos", date="2026-11-08",
+                  review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas y hojas en atlas con recorte alfa; falta U2"),
 }
 HOUSE_NOTE = "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales."
 PH_NOTE = "Fotoescaneo CC0 a escala real con mapas fotográficos {res}; conversión al estándar del proyecto y LOD0/1/2."
@@ -135,6 +138,14 @@ NOTES.update({
     148: "Productos genéricos sin marcas: latas y paquetes de color liso.",
     160: "Nombre y número inventados (TORRE NORTE 1250).",
 })
+NOTES.update({
+    172: "Reutiliza el medidor de luz de city-109 dentro del nicho del pilar; número de casa inventado (1450).",
+    174: "Número inventado (1450).",
+    180: "Tramo de 8 m modelado a 0,5 m del piso para ubicarlo entre postes en el juego.",
+    192: "Plantas florales fotoescaneadas de Poly Haven (gazania, vinca y ursinia), las mismas del puesto de flores.",
+    195: "Planta procedural: unas 9000 hojas en atlas LeafSet024 con recorte alfa sobre ramas con corteza; LOD por raleo de hojas.",
+    196: "Planta procedural: unas 22.000 hojas en atlas LeafSet022 con recorte alfa; tallos visibles en la base; LOD por raleo de hojas.",
+})
 # Fallas detectadas después de la revisión visual (paso 18).
 FAILS = {
     193: "No pasa: LOD0 de 3,86 millones de triángulos (hojas como geometría), fuera de cualquier presupuesto de juego; colgó la importación de Unity. "
@@ -159,7 +170,7 @@ def main():
                 note = SIGN_NOTE
             elif batch == "PR-C":
                 note = ROAD_NOTE if number in ROAD_MODULES else ""
-            elif batch in ("PR-D/E", "PR-F", "PR-G1", "PR-G2"):
+            elif batch in ("PR-D/E", "PR-F", "PR-G1", "PR-G2", "PR-H1"):
                 note = HOUSE_NOTE
             else:
                 note = ""
@@ -169,7 +180,7 @@ def main():
                      f"registro/evidencias/{info.get('sala', 'paso-18-sala')}/sala-HDRP/{asset['id']}.png"]
             files = [f for f in files if (catalog.CATALOG / f).exists()]
             ok = number not in FAILS
-            asset["quality"] = {"level": PASS if ok else FAIL, "reviewed": True, "review": info["review"], "date": DATE,
+            asset["quality"] = {"level": PASS if ok else FAIL, "reviewed": True, "review": info["review"], "date": info.get("date", DATE),
                                 "result": "Pasa" if ok else "No pasa", "notes": note if ok else FAILS[number] + " " + note,
                                 "batch": batch, "evidence": files}
             evidence.append({"id": asset["id"], "name": asset["name"], **asset["quality"]})

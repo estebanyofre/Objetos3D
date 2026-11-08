@@ -22,6 +22,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 21 | 2026-11-07 | Lote PR-F: mobiliario interior (31 IDs) | 31 Pasa; HDRP 199 prefabs sin problemas |
 | 22 | 2026-11-07 | Lote PR-G1: acceso, circulación e incendio (22 IDs) | 22 Pasa; HDRP 221 prefabs sin problemas |
 | 23 | 2026-11-07 | Lote PR-G2: servicios, envolvente, estructura y equipamiento (38 IDs) | 38 Pasa; HDRP 296 prefabs sin problemas |
+| 24 | 2026-11-08 | Lote PR-H1: cercos, portones, servicios domiciliarios, techos y plantas (22 IDs) | 22 Pasa; HDRP 318 prefabs sin problemas; hojas con recorte alfa y LOD de follaje |
 
 ---
 
@@ -689,3 +690,41 @@ El [veredicto vigente](evidencias/paso-13-auditoria/DICTAMEN-AAA.md) registra la
   - Se agregó `.gitignore` y se dejó de versionar `unity/*/Library`, `Temp`, `Logs`, `UserSettings` y los `.csproj`/`.sln`. Eran unos 39.000 archivos que Unity regenera; quedan en el disco.
   - Los binarios del catálogo siguen en git normal. A partir de aquí, un commit por lote.
 
+
+## Paso 24. Lote PR-H1: cercos, portones, servicios domiciliarios, techos y plantas (22 IDs) — 2026-11-08
+
+- **Alcance:** el lote PR-H (barrio y exteriores, 49 IDs pendientes) se dividió en dos. H1 son los 22 de 166–196: portones, cercos, muros, servicios de la casa, antenas, tanque, techos, pluviales, canteros y plantas. H2 (200–237: patio, pileta, mascotas, residuos y seguridad) queda pendiente. Los edificios 161–165 son de PR-I y los vehículos 222–228 de PR-J.
+- **Plantas:** Poly Haven no tiene un arbusto ornamental ni un cerco podado; sus arbustos son matas silvestres o arbustos secos del Karoo (por eso se descartó 195 en el paso 15). Se hicieron procedurales con hojas reales:
+  - Atlas de hojas CC0 de ambientCG con mapa de opacidad: LeafSet022 (lanceoladas, para la ligustrina) y LeafSet024 (redondeadas, para el pitosporo). Elección en `descargas/acg-prev/leaf/hoja.png` (no versionado).
+  - Cada hoja es un cuadrilátero con la UV de su recorte del atlas, medida sobre el mapa de opacidad.
+  - Ligustrina: unas 22.000 hojas sobre la superficie podada con aristas redondeadas, más ralas abajo para que se vean los tallos. Arbusto: unas 9000 hojas en ramitas y en una capa exterior ondulada, sobre ramas con corteza.
+  - **LOD de follaje** (`pbr._thin_foliage`): el decimado deformaría las hojas sueltas, así que el LOD conserva el 50 % (LOD1) o el 22 % (LOD2) de las hojas y las agranda para mantener la cobertura. Se activa con la propiedad `foliage` del objeto.
+- **Texturas nuevas** (ambientCG 2K CC0, [texturas.json](evidencias/paso-24-barrio-cercos/texturas.json)): LeafSet022, LeafSet024, Ground048 (tierra), Bark012 (corteza) y Clay005 (arcilla para tejas).
+- **Materiales nuevos** ([materiales.json](evidencias/paso-24-barrio-cercos/materiales.json), valores finales):
+  - `hoja_ligustrina` y `hoja_pitosporo`, con recorte alfa y doble cara.
+  - `tierra`, `corteza`, `follaje_sombra` (masa interior oscura que evita ver a través del follaje) y `terracota`.
+  - `herreria_negra`, `chapa_prepintada` y `plastico_beige`.
+  - `pbr.py` ahora admite `alpha_clip`: la opacidad va al alfa del color base, el fondo del atlas se rellena con el color medio de la hoja para que los mipmaps no hagan halos, y las estadísticas se miden solo sobre la hoja. Unity lo recibe como `alphaClip` en el perfil de material.
+- **Generador:** `tools/neighborhood.py`, que reutiliza las primitivas de los lotes anteriores (el pilar de luz y el medidor de gas reutilizan el medidor de luz y la llave de paso de `building_services.py`). Agrega:
+  - `sweep()`: barrido con ingletes, para el caño rectangular y la zapata de la bajada pluvial.
+  - `extrude_y()` (tablas con punta, revoque recortado), `angle_bar()` (perfiles L de la torre del tanque), `torus()`, `leaf_cloud()` y `branches()`.
+- **Revisión** ([hoja-prueba-1](evidencias/paso-24-barrio-cercos/hoja-prueba-1.png), vistas [generales](evidencias/paso-24-barrio-cercos/hoja-general-1.png) y [de cerca](evidencias/paso-24-barrio-cercos/hoja-cerca-1.png), hojas 1 a 4). Correcciones:
+  - 195: las hojas se concentraban arriba y la masa interior se veía como una maceta. Se repartieron las puntas por todo el volumen y se agregó una capa exterior ondulada.
+  - 192: plantas chicas y ralas; pasaron de 6 a 20 en tresbolillo.
+  - 188: terracota demasiado clara y rosada (sRGB 178/95/64 → 162/87/58). Además las cobijas no tapaban la junta entre canales: los canales pasaron a ir cada 0,32 m.
+  - 195 y 196: brillos blancos en las hojas; se subió la rugosidad (0,40 → 0,52 y 0,45 → 0,58).
+  - 184: las riostras del trípode quedaban por fuera de las patas.
+  - 181: el cable troncal sobresalía hacia arriba como una antena; ahora baja por detrás del soporte.
+  - 174: el portadiarios atravesaba el poste.
+  - 178: la óptica de lentes quedaba tapada por el fondo de la carcasa. Ahora la carcasa queda abierta abajo, con un bisel y un vidrio de la misma forma superelíptica.
+  - 191 y 185: los aros hechos con `ring()` daban 124.000 triángulos en la reja, porque el suavizado de esquinas de `tube_path` subdivide cada punto del aro. Se reemplazaron por toros torneados: la reja quedó en 18.196 y la antena satelital en 8.776.
+- **Verificación:** [validacion-blender.json](evidencias/paso-24-barrio-cercos/validacion-blender.json), 22 sin problemas. Perfiles, `web.glb` y etiquetas de las 22. La pieza más pesada es la ligustrina: 46.304 triángulos en LOD0.
+- **Unity HDRP** ([unity-HDRP.log](evidencias/paso-24-barrio-cercos/unity-HDRP.log)): **318 prefabs, 0 con problemas**, y 22 capturas de la sala ([hoja-sala-HDRP.png](evidencias/paso-24-barrio-cercos/hoja-sala-HDRP.png)). Las hojas con recorte alfa se ven bien en HDRP. En URP queda por comprobar.
+- **Dictamen** ([dictamen-lotes.json](evidencias/paso-24-barrio-cercos/dictamen-lotes.json)): 22 **Pasa**. Observaciones:
+  - Número de casa inventado (1450).
+  - El cable de fibra está modelado a 0,5 m del piso, para ubicarlo entre postes.
+  - El cantero usa las plantas de Poly Haven del puesto de flores.
+- **Total del catálogo:** 318 exportados (288 del inventario).
+  - Calidad: 260 Pasa, 1 No pasa (193), 21 No demostrado (piloto) y 36 sin revisar (de otra sesión).
+  - **Pendientes del inventario: 252.**
+- **Unity URP:** el editor URP que bloqueaba la CLI ya está cerrado. `unity/Shared` está más nuevo que `unity/URP` en `CityCatalogTools.cs` y `CityPlayer.cs` (cambios de otra sesión). Antes de importar en URP hay que correr `Preparar.ps1`.

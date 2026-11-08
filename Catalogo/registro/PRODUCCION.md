@@ -47,7 +47,8 @@ y el estado por asset en [../ESTADO.md](../ESTADO.md), que se genera desde `mani
 | **PR-F** Mobiliario interior | 008–010, 019–022, 025–028, 036, 045, 069, 146, 158, 159, 511–524 (31; 007 lo hizo otra sesión) | Procedural (`tools/furniture.py`) | **Exportado y revisado (paso 21)** |
 | **PR-G1** Acceso, circulación e incendio | 081–094, 096–103 (22) | Procedural (`tools/building.py`) | **Exportado y revisado (paso 22)** |
 | **PR-G2** Servicios, envolvente y equipamiento de edificio | 104, 105, 109, 110, 112–114, 116–134, 136, 137, 139–145, 148, 149, 160 (38) | Procedural (`tools/building_services.py`) | **Exportado y revisado (paso 23)** |
-| PR-H Barrio y exteriores | 161–175, 178, 181, 183–188, 190–192, 194, 196, 200–204, 206–221, 229–232, 234, 237 | Procedural + Poly Haven (plantas) | Pendiente |
+| **PR-H1** Cercos, servicios domiciliarios, techos y plantas | 166–168, 170–174, 178, 180, 181, 184–188, 190–192, 194–196 (22) | Procedural (`tools/neighborhood.py`) con hojas en atlas LeafSet y recorte alfa | **Exportado y revisado (paso 24)**. 180 y 195 (descartados de PH-1) se hicieron aquí |
+| PR-H2 Patio, pileta, mascotas, residuos y seguridad | 200–204, 206–221, 229, 231–234, 237 (27) | Procedural; agregar a `tools/neighborhood.py` | Pendiente. 233 (descartado de PH-1) va aquí |
 | PR-I Edificios completos | 161–165, 241–269, 417, 446 | Generador de edificios por módulos de fachada 4K | Pendiente; requiere generador nuevo |
 | PR-J Vehículos | 222–228, 275–288, 313, 314, 371–379 | Modelado dedicado | Pendiente; de alto riesgo para AAA procedural |
 | PR-K Parque | 401–405, 407–409, 412–436, 440–449, 451–455, 457–460, 462–473, 475, 476, 478–480 | Procedural + Poly Haven (rocas, plantas) | Pendiente |
@@ -77,6 +78,23 @@ Los rangos de los lotes pendientes son una propuesta de agrupación por familia.
 - Que cada modelo de Poly Haven corresponda al objeto pedido y a una ciudad contemporánea neutra. Algunos tienen estética vintage o rótulos en coreano; cada caso queda anotado en su dictamen.
 - Que las medidas reales del manifiesto coincidan con el objeto (`dimensions`).
 - Que en Unity los materiales con recorte alfa (hojas) se vean bien en URP y HDRP.
+
+## Estado al cierre del paso 24 (2026-11-08)
+
+- **Exportados:** 288 de los 540 IDs del inventario (los 266 de los pasos 15 a 23 más los 22 de PR-H1), más las 30 variantes 541–570.
+- **Calidad** (ESTADO.md): 260 **Pasa**, 1 **No pasa** (193), 21 **No demostrado** (piloto) y 36 **sin revisar** (002–007 y 541–570). **Aprobados: 0** (falta U2 y URP).
+- **Unity HDRP:** 318 prefabs, 0 con problemas.
+- **Unity URP:** el editor ya no está abierto. `unity/Shared` tiene cambios de otra sesión más nuevos que `unity/URP` (`CityCatalogTools.cs`, `CityPlayer.cs`), así que hay que correr `Preparar.ps1` antes de `ImportAndShowroom`.
+- **Hojas con recorte alfa:** materiales `hoja_*` con `alpha_clip` en `pbr.LIBRARY`. Los objetos de hojas llevan `keep_uv` (UV del atlas) y `foliage` (LOD por raleo, no por decimado). Para plantas nuevas, usar `leaf_cloud()` y `branches()` de `tools/neighborhood.py`.
+- **Aros:** no usar `geo.ring()` para piezas repetidas. Su `tube_path` subdivide cada punto, y 19 aros daban 124.000 triángulos; usar `neighborhood.torus()`.
+- **Pendientes:** 252 IDs: 013, 161, 162, 163, 164, 165, 200, 201, 202, 203, 204, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 231, 232, 233, 234, 237, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 299, 300, 301, 302, 303, 304, 305, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 340, 341, 342, 343, 344, 355, 356, 357, 358, 359, 360, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 391, 392, 393, 394, 395, 396, 397, 398, 401, 404, 405, 407, 408, 409, 410, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 451, 452, 453, 454, 455, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 475, 476, 478, 479, 480, 496, 497, 498, 499, 500, 501, 503, 504, 505, 506, 507, 508, 509, 510, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540.
+
+### Siguiente lote recomendado (desde el paso 24)
+
+1. **PR-H2** (27 IDs de patio, pileta, mascotas, residuos y seguridad), en `tools/neighborhood.py` con las mismas primitivas.
+2. **Unity URP:** correr `Preparar.ps1` y después `ImportAndShowroom` con los exportados menos 193.
+3. **Rehacer city-193:** el árbol ahora se puede hacer con `leaf_cloud()` y `branches()`, por debajo de 150.000 triángulos.
+4. **PR-K (parque)**, después **PR-L**, y por último **PR-I** y **PR-J**, que necesitan modelado dedicado.
 
 ## Estado al cierre de la sesión del 2026-11-07 (pasos 15 a 23)
 

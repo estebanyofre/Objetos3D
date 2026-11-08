@@ -80,6 +80,16 @@ LIBRARY = {
     "esmalte_rojo_liso": dict(name="Esmalte rojo de equipo contra incendio", src="Metal034", res=2048, size=(1.0, 1.0), wear=(.18, 0.0), estimated=True, tint=(.497, .013, .006), metallic=0.0, rough_mean=.30),  # RAL 3000/3020 sin rayones
     # Paso 23 (lote PR-G2): revestimiento de travertino.
     "travertino":        dict(name="Travertino crema apomazado", src="Travertine009", res=2048, size=(1.0, 1.0), estimated=True, upright=True, rough_mean=.45, normal_strength=.6),
+    # Paso 24 (lote PR-H1): hojas en atlas con recorte alfa (UV propias del atlas), tierra, corteza, terracota y herrería.
+    "hoja_ligustrina":   dict(name="Hoja de ligustrina", src="LeafSet022", res=2048, size=(1, 1), alpha_clip=True, double_sided=True, tint=(.040, .085, .016), ratio_min=.6, ratio_max=1.5, rough_mean=.52, normal_strength=.6),  # verde oscuro brillante, sRGB ~(56,82,33)
+    "hoja_pitosporo":    dict(name="Hoja de pitosporo", src="LeafSet024", res=2048, size=(1, 1), alpha_clip=True, double_sided=True, tint=(.055, .115, .026), ratio_min=.6, ratio_max=1.5, rough_mean=.58, normal_strength=.6),
+    "tierra":            dict(name="Tierra negra de jardín", src="Ground048", res=2048, size=(1.0, 1.0), estimated=True, ratio_min=.45, ratio_max=1.9, tint=(.040, .028, .019)),  # la muestra es muy oscura: se sube a sRGB ~(56,47,39)
+    "corteza":           dict(name="Corteza de arbusto", src="Bark012", res=2048, size=(.5, .5), estimated=True, tint=(.075, .060, .045), ratio_min=.45, ratio_max=1.7),
+    "follaje_sombra":    dict(name="Ramaje interior en sombra", src="Bark012", res=2048, size=(.5, .5), estimated=True, tint=(.026, .034, .016), ratio_min=.7, ratio_max=1.4, rough_mean=.85),
+    "terracota":         dict(name="Teja cerámica de terracota", src="Clay005", res=2048, size=(.6, .6), estimated=True, tint=(.36, .095, .042), ratio_min=.75, ratio_max=1.35, rough_mean=.62, normal_strength=.7),  # sRGB ~(161,87,58), teja cocida
+    "herreria_negra":    dict(name="Herrería pintada negro satinado", src="Metal034", res=2048, size=(1.0, 1.0), estimated=True, tint=(.028, .029, .031), metallic=0.0, rough_mean=.40, wear=(.22, .06), ratio_max=1.4),  # sRGB ~46
+    "plastico_beige":    dict(name="Polietileno tricapa beige", src="Plastic010", res=2048, size=(.5, .5), estimated=True, tint=(.52, .45, .32), ratio_min=.8, ratio_max=1.2, rough_mean=.45),  # sRGB ~(191,179,154)
+    "chapa_prepintada":  dict(name="Chapa prepintada blanca", src="Metal034", res=2048, size=(1.0, 1.0), estimated=True, tint=(.68, .68, .66), metallic=0.0, rough_mean=.35, wear=(.20, 0.0), ratio_min=.85, ratio_max=1.15),  # sRGB ~216
     "espejo":            dict(name="Espejo de plata", src="Metal009", res=2048, size=(1.0, 1.0), estimated=True, tint=(.80, .80, .80), ratio_min=.97, ratio_max=1.03, metallic=1.0, rough_mean=.02, rough_flat=True, normal_strength=0.0),  # sRGB ~231 (metal)
     # Plantas fotoescaneadas de Poly Haven: usan sus propias UV (keep_uv) y mapas arm (R oclusión, G rugosidad, B metal).
     "planta_gazania":    dict(name="Gazania (Poly Haven)", polyhaven="flower_gazania", res=2048, size=(1, 1), double_sided=True),
@@ -215,12 +225,18 @@ def process(slug):
     color = _read(_source(entry, "Color"), res)
     h, w = color.shape[:2]
     rgb = color[..., :3]
+    ones = np.ones((h, w), dtype=np.float32)
+    # Atlas de hojas: la opacidad va al alfa del color base y las estadísticas se miden solo sobre la hoja.
+    opacity = _read(_source(entry, "Opacity"), res)[..., 0] if entry.get("alpha_clip") else ones
+    solid = opacity > .5
     if "tint" in entry:
         lin = _srgb_to_linear(rgb)
         lum = lin @ np.array([.2126, .7152, .0722], dtype=np.float32)
-        ratio = np.clip(lum / max(float(lum.mean(dtype=np.float64)), 1e-4), entry.get("ratio_min", 0), entry.get("ratio_max", 2.2))[..., None]
+        ratio = np.clip(lum / max(float(lum[solid].mean(dtype=np.float64)), 1e-4), entry.get("ratio_min", 0), entry.get("ratio_max", 2.2))[..., None]
         rgb = _linear_to_srgb(np.array(entry["tint"], dtype=np.float32) * ratio)
-    ones = np.ones((h, w), dtype=np.float32)
+    if entry.get("alpha_clip"):
+        rgb = rgb.copy()
+        rgb[~solid] = rgb[solid].mean(0)  # fondo con el color medio de la hoja: sin halos oscuros en los mipmaps
     arm = "polyhaven" in entry
     rough = _read(_source(entry, "Roughness"), res)[..., 1 if arm else 0]
     if "rough_mean" in entry:
@@ -247,7 +263,7 @@ def process(slug):
     smooth = 1 - rough
     gray = lambda m: np.dstack([m, m, m, ones])
     maps = {
-        "BaseColor": np.dstack([rgb, ones]),
+        "BaseColor": np.dstack([rgb, opacity]),
         "Normal": np.dstack([normal[..., :3], ones]),
         "Roughness": gray(rough),
         "Metallic": gray(metal),
@@ -259,7 +275,7 @@ def process(slug):
     }
     for key, data in maps.items():
         _write(out / f"{slug}_{key}.png", data)
-    srgb8 = np.round(rgb.astype(np.float64) * 255)
+    srgb8 = np.round(rgb[solid].astype(np.float64) * 255)
     luminance = srgb8 @ np.array([.2126, .7152, .0722])
     return {
         "slug": slug, "nombre": entry["name"], "origen": entry.get("src") or "Poly Haven " + entry["polyhaven"], "resolucion": [w, h],
@@ -268,7 +284,7 @@ def process(slug):
         "color_medio_srgb": [round(float(v)) for v in srgb8.reshape(-1, 3).mean(0)],
         "pct_pixeles_fuera_30_240": round(float(((luminance < 30) | (luminance > 240)).mean() * 100), 2),
         "rugosidad_media": round(float(rough.mean(dtype=np.float64)), 3), "metalicidad_media": round(float(metal.mean(dtype=np.float64)), 3),
-        "oclusion_de_origen": ao_src is not None, "recoloreado": "tint" in entry,
+        "oclusion_de_origen": ao_src is not None, "recoloreado": "tint" in entry, "recorte_alfa": bool(entry.get("alpha_clip")),
         "intensidad_normal": entry.get("normal_strength", 1.0), "desgaste": list(entry.get("wear", ())),
         "archivos": {k: f"textures/{slug}/{slug}_{k}.png" for k in MAPS},
     }
@@ -321,7 +337,11 @@ def get(slug):
         node.location = (-500, x)
         links.new(uv.outputs["UV"], node.inputs["Vector"])
         return node
-    links.new(tex("BaseColor", True, 300).outputs["Color"], shader.inputs["Base Color"])
+    base = tex("BaseColor", True, 300)
+    links.new(base.outputs["Color"], shader.inputs["Base Color"])
+    if entry.get("alpha_clip"):
+        links.new(base.outputs["Alpha"], shader.inputs["Alpha"])
+        mat.surface_render_method = "DITHERED"
     links.new(tex("Roughness", False, 0).outputs["Color"], shader.inputs["Roughness"])
     links.new(tex("Metallic", False, -300).outputs["Color"], shader.inputs["Metallic"])
     normal = nodes.new("ShaderNodeNormalMap")
@@ -444,6 +464,25 @@ def _prepare_shading(obj):
         mod.keep_sharp = True
 
 
+def _thin_foliage(mesh, level):
+    """LOD de follaje: cada hoja es un cuadrilátero suelto. El decimado las deformaría; en cambio se conserva
+    una fracción estable de hojas (50 % en LOD1, 22 % en LOD2) y se agrandan para mantener la cobertura."""
+    keep, grow = {1: (.50, 1.32), 2: (.22, 1.85)}[level]
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    drop = []
+    for face in bm.faces:
+        if (zlib.crc32(face.index.to_bytes(4, "little")) % 1000) / 1000 >= keep:
+            drop.append(face)
+            continue
+        center = face.calc_center_median()
+        for v in face.verts:
+            v.co = center + (v.co - center) * grow
+    bmesh.ops.delete(bm, geom=drop, context="FACES")
+    bm.to_mesh(mesh)
+    bm.free()
+
+
 def _lod_copy(obj, level):
     copy = obj.copy()
     copy.data = obj.data.copy()
@@ -453,6 +492,9 @@ def _lod_copy(obj, level):
     copy.matrix_parent_inverse = obj.matrix_parent_inverse.copy()
     copy.name = obj.name.rsplit("_LOD0", 1)[0] + f"_LOD{level}"
     bevels = [m for m in copy.modifiers if m.type == "BEVEL"]
+    if obj.get("foliage"):
+        _thin_foliage(copy.data, level)
+        return copy
     if bevels:
         for m in bevels:
             if level == 1:

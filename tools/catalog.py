@@ -159,6 +159,7 @@ def build(asset):
     import furniture
     import building
     import building_services
+    import neighborhood
     number = int(asset["id"].split("-")[1])
     entryway = import_module(ENTRYWAY_BUILDERS[number]) if number in ENTRYWAY_BUILDERS else None
     if entryway:
@@ -181,6 +182,9 @@ def build(asset):
         interior.build(number)
     elif number in (176,177,273,297,298,477):
         urban.build(number)
+    elif number in neighborhood.BUILDERS:
+        neighborhood.build(number)
+        asset["description"] = neighborhood.DESCRIPTIONS[number]
     elif number in building_services.BUILDERS:
         building_services.build(number)
         asset["description"] = building_services.DESCRIPTIONS[number]
@@ -309,4 +313,11 @@ def main():
         selection = selection | set(ENTRYWAY_BUILDERS)
     for asset in manifest["assets"]:
         if int(asset["id"].split("-")[1]) in selection and (args.force or asset["status"] == "pendiente"):
-            b
+            build(asset)
+            save(manifest)
+
+if __name__ == "__main__":
+    main()
+
+
+

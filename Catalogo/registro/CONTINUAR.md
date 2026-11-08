@@ -19,12 +19,12 @@ Este es el punto de entrada para una persona o un LLM que retoma el proyecto. El
 2. Anotá en `REGISTRO.md` el alcance del lote, sus IDs y el objetivo de calidad. Reutilizá el generador de la familia si existe y coordiná el trabajo si otra sesión ya toca esos IDs. Conservá el manifiesto y los archivos de Unity como recursos compartidos. Las pruebas sobre un mismo ID escriben en la misma carpeta.
 3. Completá las etapas del [flujo de assets](FLUJO-DE-ASSETS.md). Si una etapa falla, dejá el ID, el problema y la siguiente acción. Registrá los resultados de URP y HDRP por separado.
 
-## Próximas tareas al corte del 8 de noviembre de 2026 (paso 30)
+## Próximas tareas al corte del 8 de noviembre de 2026 (paso 31)
 
-PR-H2 (paso 25), PR-K1 (paso 26), la importación URP completa (paso 27), PR-K2 (paso 29) y PR-K3 (paso 30) están hechos: la categoría Parque está completa. Los pasos 28 y 29 atendieron las observaciones de la revisión humana; las fichas corregidas quedan en **Corregido · revisar de nuevo** (ver el [inventario verificado](INVENTARIO-VERIFICADO.md)).
+PR-H2 (paso 25), PR-K1 (paso 26), la importación URP completa (paso 27), PR-K2 (paso 29) y PR-K3 (paso 30) están hechos: la categoría Parque está completa. Los pasos 28, 29 y 31 atendieron todas las observaciones de la revisión humana; las fichas corregidas quedan en **Corregido · revisar de nuevo** (ver el [inventario verificado](INVENTARIO-VERIFICADO.md)).
 
 - **Revisión humana.** Revisá en el catálogo local (filtro "Corregidos para revisar") las fichas corregidas y marcá "Sin observaciones" o "Requiere revisión". Cuando la producción atiende una observación, usá `tools/record_corrections.py`: `catalog.save` conserva la revisión humana del disco y no la cambia.
-- **Observaciones abiertas:** 122 tragaluz, 384 rejilla pluvial urbana y 385 boca de tormenta (ver los comentarios en el catálogo).
+- **Observaciones abiertas:** ninguna al corte del paso 31. Hay 13 fichas en "corregido" esperando la revisión del usuario.
 - **Próximo lote de producción:** PR-L (comercio y mobiliario urbano agregados; ver [PRODUCCION.md](PRODUCCION.md)). PR-I (edificios completos) y PR-J (vehículos) requieren generadores nuevos.
 - **Después de cada lote:** importá en HDRP y URP (`Preparar.ps1` si cambió `unity/Shared`) y actualizá el estado con `tools/record_engine_status.py`. Agregá a `CityCatalogPhysics.cs` la masa de los objetos sueltos y la colisión por malla de las piezas transitables. Actualizá el inventario con `tools/inventory_report.py`.
 - **Validación jugable U2** en ambos proyectos con un conjunto representativo. Sin U2 no hay aprobados.

@@ -79,6 +79,12 @@ Los rangos de los lotes pendientes son una propuesta de agrupación por familia.
 - Que las medidas reales del manifiesto coincidan con el objeto (`dimensions`).
 - Que en Unity los materiales con recorte alfa (hojas) se vean bien en URP y HDRP.
 
+## Estado al cierre del paso 31 (2026-11-08)
+
+- **Revisión humana:** se atendieron las tres observaciones abiertas (122, 384 y 385). Quedan 11 sin observaciones y 13 corregidas para volver a revisar; ninguna observación abierta.
+- **Unity:** HDRP 412 y URP 411 prefabs, 0 con problemas. Exportados, calidad y pendientes sin cambios desde el paso 30.
+- **Siguiente:** PR-L.
+
 ## Estado al cierre del paso 30 (2026-11-08)
 
 - **Exportados:** 382 de los 540 IDs del inventario, más las 30 variantes (412 en total). La categoría **Parque** está completa (401–480).

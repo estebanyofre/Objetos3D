@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalog
 
-DATE, STEP = "2026-11-08", 29
+DATE, STEP = "2026-11-08", 31
 FIXES = {
     "city-022": "Las grapas de amure se soldaron al dorso del marco y entran al muro.",
     "city-094": "La plataforma quedó estacionada al pie de la escalera (antes la atravesaba); el riel baja en horizontal y las barras de seguridad pivotan desde el carro.",
@@ -34,6 +34,10 @@ FIXES = {
     "city-544": "Manijas hacia las bisagras en las dos hojas; el visor 3D anima las dos hojas juntas.",
     "city-545": "Manijas hacia las bisagras en las dos hojas; el visor 3D anima las dos hojas juntas.",
     "city-548": "La palanca de la manija apunta hacia las bisagras (estaba girada 180°).",
+    # Paso 31.
+    "city-122": "El zócalo de hormigón es un brocal hueco de 10 cm alrededor del vano; el marco de aluminio también es un aro.",
+    "city-384": "La calzada tiene el hueco del marco y debajo hay una cámara de hormigón: la rejilla ya no queda superpuesta al asfalto.",
+    "city-385": "La boca del cordón está abierta hacia una cámara hueca bajo la vereda (antes era un bloque negro superpuesto); la rejilla de la cuneta va en su vano, 2 mm bajo el borde, sin caras coplanares que titilen.",
 }
 
 

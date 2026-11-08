@@ -1,8 +1,8 @@
-# Inventario verificado al 8 de noviembre de 2026 (paso 30)
+# Inventario verificado al 8 de noviembre de 2026 (paso 31)
 
 Este corte cruza el [manifiesto](../manifest.json), los archivos locales de cada objeto y los prefabs de los dos proyectos de Unity. Se genera con `python -I tools/inventory_report.py`. [ESTADO.md](../ESTADO.md) enumera los objetos construidos por nombre, con su dictamen y sus observaciones. Para fichas pendientes y revisiones humanas, usá el [catálogo](../index.html) o el manifiesto.
 
-El corte anterior, de la mañana del mismo día, contaba 345 construidos y 178 prefabs URP. Desde entonces se hicieron los pasos 25 a 30: PR-H2, PR-K1, la importación URP completa, dos vueltas de revisión humana, PR-K2 y PR-K3. Con PR-K3 la categoría Parque quedó completa.
+El corte anterior, de la mañana del mismo día, contaba 345 construidos y 178 prefabs URP. Desde entonces se hicieron los pasos 25 a 30: PR-H2, PR-K1, la importación URP completa, dos vueltas de revisión humana, PR-K2, PR-K3 y una tercera vuelta de revisión humana (paso 31). Con PR-K3 la categoría Parque quedó completa.
 
 ## Cobertura por categoría
 
@@ -29,9 +29,9 @@ Los IDs de la tabla usan el prefijo `city-`. **Construido** significa que hay .b
 
 - **Blender y calidad.** 354 **Pasa**, 21 **No demostrado** (piloto), 36 **Sin revisar** (002–007 y 541–570) y 1 **No pasa** (`city-193`, el jacarandá de 3,86 millones de triángulos).
 - **Medidas.** Desde el paso 26, `catalog.build` y `verify_fbx` miden sobre los vértices reales (`tools/measure_dimensions.py`). Antes, los objetos girados inflaban las medidas; se corrigieron 27.
-- **HDRP.** [Validación del paso 30](evidencias/paso-30-parque-juegos/validacion-HDRP.json): 412 prefabs, 0 con problemas.
-- **URP.** [Validación del paso 30](evidencias/paso-30-parque-juegos/validacion-URP.json): 411 prefabs, 0 con problemas. El 193 no se importa en URP. La importación completa y sus 363 capturas están en el [paso 27](evidencias/paso-27-urp/).
-- **Estado por asset.** Los campos `urp` y `hdrp` del manifiesto los actualiza `tools/record_engine_status.py` con la validación más reciente: 411 y 412 "importado y validado (U1, paso 30)".
+- **HDRP.** [Validación del paso 31](evidencias/paso-31-revision-humana/validacion-HDRP.json): 412 prefabs, 0 con problemas.
+- **URP.** [Validación del paso 31](evidencias/paso-31-revision-humana/validacion-URP.json): 411 prefabs, 0 con problemas. El 193 no se importa en URP. La importación completa y sus 363 capturas están en el [paso 27](evidencias/paso-27-urp/).
+- **Estado por asset.** Los campos `urp` y `hdrp` del manifiesto los actualiza `tools/record_engine_status.py` con la validación más reciente: 411 y 412 "importado y validado (U1, paso 31)".
 - **Física.** `CityCatalogPhysics.cs` asigna masa a los objetos sueltos y colisión por malla a los que tienen arcos, rampas o pasos. En el paso 28 se agregaron 14 objetos sueltos y 6 piezas transitables de los lotes H y K; en el paso 30, 7 herramientas y luminarias sueltas y 5 juegos y piezas transitables del parque.
 - **Visor web.** Los 40 assets interactivos tienen una sola animación con todas sus piezas móviles (`export_web.py` con `ACTIVE_ACTIONS`). Antes, las puertas dobles abrían solo una hoja en el visor.
 - **Aprobaciones.** 0 aprobaciones manuales de AAA y de Realismo. Para cerrar un objeto, comprobá U1 y el recorrido U2 en ambos pipelines.
@@ -53,7 +53,7 @@ La revisión humana es del usuario: `catalog.save` conserva siempre la versión 
 | city-094 | Plataforma salvaescaleras | corregido |
 | city-098 | Gabinete de hidrante | corregido |
 | city-110 | Transformador seco | corregido |
-| city-122 | Tragaluz | requiere revisión |
+| city-122 | Tragaluz | corregido |
 | city-139 | Compactadora de basura | corregido |
 | city-140 | Carrito de limpieza | corregido |
 | city-141 | Máquina lustradora de pisos | sin observaciones |
@@ -61,8 +61,8 @@ La revisión humana es del usuario: `catalog.save` conserva siempre la versión 
 | city-173 | Medidor de gas domiciliario | corregido |
 | city-204 | Horno de barro | sin observaciones |
 | city-231 | Garita de vigilancia | sin observaciones |
-| city-384 | Rejilla pluvial urbana | requiere revisión |
-| city-385 | Boca de tormenta | requiere revisión |
+| city-384 | Rejilla pluvial urbana | corregido |
+| city-385 | Boca de tormenta | corregido |
 | city-422 | Torre de avistamiento | sin observaciones |
 | city-423 | Telescopio público | sin observaciones |
 | city-429 | Macizo de flores | corregido |

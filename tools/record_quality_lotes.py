@@ -213,6 +213,14 @@ REVISED.update({
     441: "Revisión humana (paso 29): las cañas atravesaban la pared y los ladrillos flotaban; ahora quedan dentro del compartimiento y apoyados en el estante.",
 })
 REVISED_FOLDER = {169: "paso-29-parque-agua-fauna", 173: "paso-29-parque-agua-fauna", 429: "paso-29-parque-agua-fauna", 441: "paso-29-parque-agua-fauna"}
+# Tercera vuelta (paso 31): evidencia en paso-31-revision-humana/despues.
+REVISED.update({
+    122: "Revisión humana (paso 31): el zócalo de hormigón era macizo; ahora es un brocal hueco alrededor del vano.",
+    384: "Revisión humana (paso 31): la rejilla estaba superpuesta al asfalto; ahora va en el hueco del marco sobre una cámara de hormigón.",
+    385: "Revisión humana (paso 31): la boca era un bloque negro superpuesto y la rejilla quedaba coplanar con la cuneta (titilaba); ahora la boca abre a una cámara hueca y la rejilla va en su vano.",
+})
+REVISED_FOLDER.update({122: "paso-31-revision-humana", 384: "paso-31-revision-humana", 385: "paso-31-revision-humana"})
+REVISED_SUBFOLDER = {122: "despues", 384: "despues", 385: "despues"}
 NOTES.update({
     35: "Equipo de audio portátil de estética retro con calcomanía; reconocible y con detalle fotográfico. Paso 29: la rejilla de los parlantes usa la opacidad real de Poly Haven (speakers_opacity).",
     107: "Paso 29: la rejilla usa su difuso real (02_diff) y la opacidad de Poly Haven; el glTF enlazaba la opacidad como color.",
@@ -253,7 +261,7 @@ def main():
             date = info.get("date", DATE)
             if number in REVISED:
                 after = "registro/evidencias/" + REVISED_FOLDER.get(number, "paso-28-revision-humana")
-                renders = "revision-humana" if number in REVISED_FOLDER else "despues"
+                renders = REVISED_SUBFOLDER.get(number, "revision-humana" if number in REVISED_FOLDER else "despues")
                 files = [f"{after}/{renders}/{asset['id']}-general.png", f"{after}/{renders}/{asset['id']}-cerca.png",
                          f"{after}/sala-HDRP/{asset['id']}.png", f"{after}/sala-URP/{asset['id']}.png"]
                 note = " ".join(n for n in (note, REVISED[number]) if n)

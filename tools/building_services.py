@@ -260,8 +260,11 @@ def roof_drain():
 
 def ridge_skylight():
     alu = M("acero_cepillado")
-    box("Zócalo", (0, 0, .10), (1.30, .90, .20), M("hormigon"), bevel=.004)
-    box("Marco base", (0, 0, .215), (1.24, .84, .03), alu, bevel=.003)
+    # Zócalo hueco: brocal de hormigón de 10 cm alrededor del vano del techo (revisión humana, paso 30).
+    curb = box("Zócalo", (0, 0, .10), (1.30, .90, .20), M("hormigon"), bevel=.004)
+    cut(curb, cutter_box((0, 0, .10), (1.10, .70, .40)))
+    frame = box("Marco base", (0, 0, .215), (1.24, .84, .03), alu, bevel=.003)
+    cut(frame, cutter_box((0, 0, .215), (1.12, .72, .10)))
     for s in (-1, 1):
         g = box("Vidrio", (0, s * .21, .36), (1.18, .48, .012), M("vidrio_gris"), bevel=.002)
         g.rotation_euler = (math.radians(-s * 32), 0, 0)  # cada faldón baja hacia su lado

@@ -12,6 +12,7 @@ import bmesh
 
 import pbr
 from geo import box, cylinder, rod, ring, screw_heads, sphere
+from household import CUTTERS, cutter_box, cut, finish
 
 PAINT_H = .003
 DESCRIPTIONS = {
@@ -413,8 +414,16 @@ def grate(w=.60, d=.40, z=0.0, frame=True):
 
 
 def gutter_grate():
-    asphalt(1.2, 1.0)
-    grate()
+    """Rejilla en su vano: la calzada tiene el hueco del marco y debajo hay una cámara de hormigón (revisión humana, paso 30)."""
+    w, d = .60, .40
+    road = asphalt(1.2, 1.0)
+    cut(road, cutter_box((0, 0, -.15), (w + .08, d + .08, .50)))
+    concrete = pbr.get("hormigon")
+    for y in (-d / 2 - .02, d / 2 + .02):
+        box("Pared de cámara", (0, y, -.26), (w + .08, .04, .40), concrete, .002)
+    for x in (-w / 2 - .02, w / 2 + .02):
+        box("Pared de cámara", (x, 0, -.26), (.04, d, .40), concrete, .002)
+    grate(w, d)
 
 
 def storm_drain():
@@ -423,13 +432,29 @@ def storm_drain():
     for x in (-.75, .75):  # cordón a ambos lados de la abertura de 1,00 m
         prism("Cordón", [(-u, z) for u, z in curb_profile()][::-1], .5, concrete, .004, origin=(x, 0, 0))
     box("Dintel de la abertura", (0, -.075, .135), (1.0, .15, .03), concrete, .004)
-    box("Garganta (sombra)", (0, -.05, .06), (1.0, .10, .12), pbr.get("caucho"), .001)
-    box("Losa de vereda sobre la cámara", (0, -.60, .075), (2.0, .90, .15), concrete, .006)
-    box("Tapa de inspección", (0, -.60, .152), (.6, .6, .006), iron, .002)
-    box("Cuneta", (0, .225, -.05), (2.0, .45, .10), concrete, .004)
-    for x in (-.25, .25):
-        for i in range(10):
-            box("Barra de rejilla", (x - .2 + i * .045, .225, -.005), (.022, .36, .01), iron, .002)
+    # Garganta abierta: el agua entra por la abertura del cordón a una cámara hueca bajo la vereda (revisión humana, paso 30).
+    box("Umbral de la garganta", (0, -.075, -.20), (1.0, .15, .40), concrete, .002)
+    box("Fondo de cámara", (0, -.60, -.41), (1.20, .90, .02), concrete, .002)
+    box("Pared trasera de cámara", (0, -1.0, -.185), (1.20, .10, .43), concrete, .002)
+    for s in (-1, 1):
+        box("Pared lateral de cámara", (s * .55, -.55, -.185), (.10, .80, .43), concrete, .002)
+        box("Relleno bajo la vereda", (s * .80, -.60, -.11), (.40, .90, .28), concrete, .002)
+    box("Losa de vereda sobre la cámara", (0, -.60, .09), (2.0, .90, .12), concrete, .006)
+    box("Tapa de inspección", (0, -.60, .153), (.6, .6, .008), iron, .002)
+    # Cuneta con el vano de la rejilla y su pozo; la rejilla queda 2 mm por debajo del borde (sin caras coplanares).
+    gutter = box("Cuneta", (0, .225, -.05), (2.0, .45, .10), concrete, .004)
+    cut(gutter, cutter_box((0, .225, -.05), (.92, .37, .30)))
+    for y in (.0375, .4125):
+        box("Pared del pozo", (0, y, -.20), (1.0, .045, .20), concrete, .002)
+    for x in (-.4825, .4825):
+        box("Pared del pozo", (x, .225, -.20), (.045, .33, .20), concrete, .002)
+    box("Fondo del pozo", (0, .225, -.31), (1.0, .42, .02), concrete, .002)
+    for y in (.055, .395):
+        box("Marco de rejilla", (0, y, -.022), (.92, .03, .036), iron, .002)
+    for x in (-.445, .445):
+        box("Marco de rejilla", (x, .225, -.022), (.03, .31, .036), iron, .002)
+    for i in range(21):
+        box("Barra de rejilla", (-.40 + i * .04, .225, -.016), (.022, .31, .024), iron, .002)
 
 
 def manhole():
@@ -499,6 +524,8 @@ BUILDERS = {321: calzada, 322: bus_lane, 323: bike_lane, 324: turn_lane, 325: me
 
 
 def build(number):
+    CUTTERS.clear()
     BUILDERS[number]()
+    finish()
     for obj in [o for o in bpy.context.scene.objects if o.type == "MESH" and not o.data.polygons]:
         bpy.data.objects.remove(obj)

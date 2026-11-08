@@ -5,6 +5,7 @@ Genera Catalogo/labels/<id>.png (1024 × 256) para cada asset exportado. Se usa 
 """
 import json
 import sys
+import time
 from pathlib import Path
 
 import bpy
@@ -60,7 +61,14 @@ def main():
         text(name, -0.64, 0.30, (0.95, 0.95, 0.95), font)
         text(measure, -0.90, 0.17, (0.75, 0.78, 0.80), regular)
         scene.render.filepath = str(OUT / f"{asset['id']}.png")
-        bpy.ops.render.render(write_still=True)
+        for attempt in range(5):  # en Windows otro proceso (visor, antivirus) puede tener el PNG abierto un instante
+            try:
+                bpy.ops.render.render(write_still=True)
+                break
+            except RuntimeError:
+                if attempt == 4:
+                    raise
+                time.sleep(.5 * (attempt + 1))
         count += 1
     print("CARTELES", count)
 

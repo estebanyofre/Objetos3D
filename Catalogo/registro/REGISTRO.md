@@ -29,6 +29,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 28 | 2026-11-08 | Revisión humana: 17 fichas atendidas, estado "corregido", física y documentación de traspaso | HDRP 364 y URP 363 sin problemas; 16 fichas para volver a revisar |
 | 29 | 2026-11-08 | Lote PR-K2: arte, jardín, agua, fauna y casetas (21 IDs) y segunda vuelta de revisión humana | 21 Pasa; HDRP 385 y URP 384 sin problemas; alfa real de Poly Haven |
 | 30 | 2026-11-08 | Lote PR-K3: herramientas, riego, iluminación, gimnasio y juegos (27 IDs); Parque completo | 27 Pasa; HDRP 412 y URP 411 sin problemas |
+| 31 | 2026-11-08 | Revisión humana: huecos reales en el tragaluz, la rejilla pluvial y la boca de tormenta | 3 fichas en "corregido"; HDRP 412 y URP 411 sin problemas |
 
 ---
 
@@ -929,3 +930,18 @@ El [veredicto vigente](evidencias/paso-13-auditoria/DICTAMEN-AAA.md) registra la
   - La tirolesa no tiene animación de recorrido.
 - **Total del catálogo:** 412 exportados (382 del inventario). Calidad: 354 Pasa, 1 No pasa, 21 No demostrado y 36 sin revisar. **Pendientes del inventario: 158.**
 - **Revisión humana:** sin cambios. Siguen abiertas 122 (tragaluz), 384 (rejilla pluvial) y 385 (boca de tormenta).
+
+## Paso 31. Tercera vuelta de revisión humana: tragaluz, rejilla pluvial y boca de tormenta — 2026-11-08
+
+- **Alcance:** las tres observaciones que quedaron abiertas en el paso 29. En los tres casos había piezas macizas superpuestas donde debía haber un hueco ([antes](evidencias/paso-31-revision-humana/hoja-antes-cerca-1.png), [después de cerca](evidencias/paso-31-revision-humana/hoja-despues-cerca-1.png) y [general](evidencias/paso-31-revision-humana/hoja-despues-general-1.png)).
+  - **122 tragaluz** ("la parte de cemento tendría que estar hueca"): el zócalo era un bloque macizo. Ahora es un brocal de 10 cm alrededor del vano y el marco base es un aro (`tools/building_services.py`).
+  - **384 rejilla pluvial** ("está superpuesta al cemento, debería tener un hueco"): la rejilla estaba apoyada sobre el asfalto macizo. Ahora la calzada tiene el hueco del marco y debajo hay una cámara de hormigón con fondo.
+  - **385 boca de tormenta** ("parece superpuesta y hace un efecto raro al mover la cámara"): la garganta era un bloque negro, y las barras de la rejilla compartían plano con la cuneta, lo que producía el titileo. Ahora la boca del cordón abre a una cámara hueca bajo la vereda. La rejilla va en un vano con marco y pozo, 2 mm bajo el borde.
+- **Código:**
+  - `tools/roads.py` ahora usa los cortes de `household` (`cutter_box`, `cut`, `finish`).
+  - `render_review.py` tiene vistas de cerca desde la calzada para 384 y 385.
+  - `labels.py` reintenta la escritura de cada PNG: en Windows otro proceso puede tener el archivo abierto un instante, y dos corridas fallaron así.
+- **Verificación:** [validacion-blender.json](evidencias/paso-31-revision-humana/validacion-blender.json), 3 sin problemas. Perfiles, `web.glb` y etiquetas.
+- **Unity:** HDRP 412 y URP 411 prefabs, 0 con problemas. Capturas en `sala-HDRP` y `sala-URP` de la carpeta del paso.
+- **Revisión humana:** `record_corrections.py` (paso 31) pasó las tres fichas a **corregido**. Quedan 13 fichas para volver a revisar y ninguna observación abierta.
+- **Commits:** desde el paso 30, un `.gitignore` local (no commiteado) ignora `Catalogo/registro` y `Catalogo/labels`. Por pedido del usuario, la evidencia de los pasos 30 y 31 queda solo en disco; los documentos ya versionados se siguen commiteando.

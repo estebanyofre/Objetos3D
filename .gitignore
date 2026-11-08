@@ -21,3 +21,14 @@ __pycache__/
 *.pyc
 
 **/*.log
+# Binarios regenerables del catálogo (decisión del usuario, 2026-11-07: versionar solo código y registro).
+# Se regeneran con tools/catalog.py, tools/process_materials.py, tools/export_web.py y la importación de Unity;
+# las descargas se reconstruyen con tools/download_textures.py y tools/polyhaven_assets.py (SHA-256 en las evidencias).
+Catalogo/assets/**/*.blend
+Catalogo/assets/**/*.fbx
+Catalogo/assets/**/*.glb
+Catalogo/textures/
+descargas/*
+!descargas/ph-api/
+unity/*/Assets/City/Generated/
+unity/*/Assets/City/Generated.meta

@@ -153,6 +153,16 @@ CLOSE = {
     "city-445": ((.4, -.9, 1.2), (0, 0, .68)), "city-446": ((1.4, -4.0, 1.65), (0, -1.5, 1.4)),
     "city-447": ((.9, -2.4, 1.65), (0, 0, 1.0)), "city-448": ((.6, -1.0, 1.1), (0, 0, .6)),
     "city-449": ((.9, -1.2, 1.1), (0, 0, .5)),
+    # Paso 32 (PR-L1) y paso 33 (PR-L2).
+    "city-013": ((.25, -.55, .40), (0, -.08, .24)), "city-498": ((.45, -.75, .65), (0, 0, .2)),
+    "city-500": ((.35, -.65, .55), (0, 0, .25)), "city-509": ((.45, -.75, .60), (0, 0, .25)),
+    "city-525": ((.35, -.90, 1.40), (0, -.1, 1.15)), "city-497": ((.6, -1.4, 1.3), (0, 0, .9)),
+    "city-496": ((.45, -1.3, 1.5), (0, 0, 1.1)), "city-503": ((.5, -1.2, 1.4), (0, 0, .95)),
+    "city-535": ((.45, -.9, .80), (0, 0, .45)), "city-529": ((.4, -1.1, 1.3), (0, 0, .9)),
+    # Piezas de fachada colgadas (el piso de referencia queda a su altura): cámara por encima de su base.
+    "city-357": ((1.0, -1.7, 2.95), (0, -.45, 2.6)), "city-359": ((1.6, -3.6, 3.7), (0, -.75, 2.85)),
+    "city-360": ((2.2, -4.8, 3.4), (0, -1.2, 2.5)), "city-362": ((1.2, -3.2, 1.9), (0, 0, 1.5)),
+    "city-366": ((1.4, -2.2, 4.4), (.5, 0, 3.6)), "city-368": ((1.2, -3.0, 3.2), (0, -1.2, 3.0)),
     # Paso 31: revisión humana, vistas desde la calzada hacia la boca y la rejilla.
     "city-384": ((.35, -.75, .55), (0, 0, -.08)), "city-385": ((.45, 1.05, .45), (0, -.05, .02)),
     # Paso 30 (PR-K3).
@@ -182,6 +192,10 @@ def setup(scene):
     scene.cycles.samples = 64
     scene.cycles.adaptive_threshold = .02
     scene.cycles.use_denoising = True
+    # Vidrio en cantidad (botellas, vitrinas): sin límite de rebotes un render tardaba ~7 min (paso 32).
+    scene.cycles.max_bounces, scene.cycles.transmission_bounces, scene.cycles.glossy_bounces = 6, 6, 3
+    scene.cycles.transparent_max_bounces = 8
+    scene.cycles.caustics_reflective = scene.cycles.caustics_refractive = False
     scene.view_settings.view_transform = "AgX"
     scene.render.resolution_x, scene.render.resolution_y = 1600, 1000
     world = bpy.data.worlds.new("Cielo de revisión")

@@ -84,6 +84,26 @@ namespace CityCatalog.Editor
             ["city-455"] = 4.5f,  // Sopladora de hojas
             ["city-461"] = .8f,   // Reflector de jardín en estaca
             ["city-462"] = .6f,   // Luminaria solar de sendero
+            // Pasos 32 a 37 (PR-L, PR-J y PR-I).
+            ["city-498"] = 4.5f,   // Pila de tres canastos de compras
+            ["city-500"] = 9f,     // Balanza de mostrador
+            ["city-505"] = 14f,    // Perchero circular con prendas
+            ["city-507"] = 32f,    // Carrito de bandejas
+            ["city-509"] = 22f,    // Cortadora de fiambre
+            ["city-365"] = 8f,     // Exhibidor de cartón con cajas
+            ["city-540"] = 24f,    // Dos tramos de valla plegable
+            ["city-292"] = 85f,    // Mezcladora de cemento portátil
+            ["city-294"] = 75f,    // Baño químico vacío
+            ["city-222"] = 9f,     // Bicicleta infantil
+            ["city-223"] = 3.5f,   // Monopatín infantil
+            ["city-224"] = 6f,     // Triciclo infantil
+            ["city-225"] = 135f,   // Motocicleta de 150 cc
+            ["city-228"] = 260f,   // Remolque de carga vacío
+            ["city-371"] = 20f,    // Patinete eléctrico
+            ["city-372"] = 120f,   // Moto de delivery con caja
+            ["city-374"] = 45f,    // Bicicleta de carga
+            ["city-375"] = 70f,    // Triciclo de reparto
+            ["city-376"] = 220f,   // Motocicleta policial
         };
 
         // Conserva pendientes, arcos y pasos libres en las piezas cuya caja taparía el paso.
@@ -93,6 +113,10 @@ namespace CityCatalog.Editor
             "city-399", "city-400", "city-406", "city-486", "city-490", "city-491", "city-494",
             "city-200", "city-401", "city-407", "city-419", "city-420", "city-422", "city-436", "city-446",
             "city-457", "city-475", "city-478", "city-479", "city-480",
+            "city-537", "city-538", "city-382", "city-317", "city-318", "city-319", "city-320", "city-291",
+            "city-300", "city-304", "city-274", "city-165", "city-161", "city-241", "city-244", "city-249",
+            "city-250", "city-251", "city-252", "city-253", "city-255", "city-258", "city-264", "city-267",
+            "city-269",
         };
 
         internal static float MassKg(Entry entry) => Masses.TryGetValue(entry.id, out float mass) ? mass : 0f;

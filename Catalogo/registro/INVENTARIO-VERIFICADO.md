@@ -1,47 +1,47 @@
-# Inventario verificado al 8 de noviembre de 2026 (paso 31)
+# Inventario verificado al 8 de noviembre de 2026 (paso 39)
 
 Este corte cruza el [manifiesto](../manifest.json), los archivos locales de cada objeto y los prefabs de los dos proyectos de Unity. Se genera con `python -I tools/inventory_report.py`. [ESTADO.md](../ESTADO.md) enumera los objetos construidos por nombre, con su dictamen y sus observaciones. Para fichas pendientes y revisiones humanas, usá el [catálogo](../index.html) o el manifiesto.
 
-El corte anterior, de la mañana del mismo día, contaba 345 construidos y 178 prefabs URP. Desde entonces se hicieron los pasos 25 a 30: PR-H2, PR-K1, la importación URP completa, dos vueltas de revisión humana, PR-K2, PR-K3 y una tercera vuelta de revisión humana (paso 31). Con PR-K3 la categoría Parque quedó completa.
+El inventario está completo: las 570 fichas están construidas, con GLB y prefabs en HDRP y URP. Los pasos 32 a 39 produjeron los últimos 158 IDs (lotes PR-L1 a PR-L4, PR-J y PR-I) y rehicieron el jacarandá (193) en forma procedural.
 
 ## Cobertura por categoría
 
 | Categoría | Fichas | Construidos | Con GLB | Pendientes | Prefab HDRP | Prefab URP | IDs construidos |
 |---|---:|---:|---:|---:|---:|---:|---|
 | Arquitectura modular | 15 | 15 | 15 | 0 | 15 | 15 | 481–495 |
-| Avenida | 80 | 40 | 40 | 40 | 40 | 40 | 321–339, 345–354, 361, 383–390, 399–400 |
-| Barrio | 80 | 68 | 68 | 12 | 68 | 67 | 166–221, 229–240 |
-| Casa | 80 | 79 | 79 | 1 | 79 | 79 | 001–012, 014–080 |
-| Ciudad | 80 | 5 | 5 | 75 | 5 | 5 | 273, 297–298, 306–307 |
-| Comercio | 15 | 1 | 1 | 14 | 1 | 1 | 502 |
+| Avenida | 80 | 80 | 80 | 0 | 80 | 80 | 321–400 |
+| Barrio | 80 | 80 | 80 | 0 | 80 | 80 | 161–240 |
+| Casa | 80 | 80 | 80 | 0 | 80 | 80 | 001–080 |
+| Ciudad | 80 | 80 | 80 | 0 | 80 | 80 | 241–320 |
+| Comercio | 15 | 15 | 15 | 0 | 15 | 15 | 496–510 |
 | Edificio | 80 | 80 | 80 | 0 | 80 | 80 | 081–160 |
-| Interiores públicos | 15 | 14 | 14 | 1 | 14 | 14 | 511–524 |
-| Mobiliario urbano | 15 | 0 | 0 | 15 | 0 | 0 | ninguno |
+| Interiores públicos | 15 | 15 | 15 | 0 | 15 | 15 | 511–525 |
+| Mobiliario urbano | 15 | 15 | 15 | 0 | 15 | 15 | 526–540 |
 | Parque | 80 | 80 | 80 | 0 | 80 | 80 | 401–480 |
 | Puertas | 10 | 10 | 10 | 0 | 10 | 10 | 541–550 |
 | Ventanales | 10 | 10 | 10 | 0 | 10 | 10 | 561–570 |
 | Ventanas | 10 | 10 | 10 | 0 | 10 | 10 | 551–560 |
-| **Total** | **570** | **412** | **412** | **158** | **412** | **411** | |
+| **Total** | **570** | **570** | **570** | **0** | **570** | **570** | |
 
 Los IDs de la tabla usan el prefijo `city-`. **Construido** significa que hay .blend, FBX y miniatura registrados y no vacíos. **Con GLB** añade la vista web registrada (y su copia en `modelos-locales/`). **Prefab** indica presencia del archivo generado en `unity/<pipeline>/Assets/City/Generated/Prefabs/`. Las comprobaciones en motor y la aprobación se registran aparte.
 
 ## Qué está validado
 
-- **Blender y calidad.** 354 **Pasa**, 21 **No demostrado** (piloto), 36 **Sin revisar** (002–007 y 541–570) y 1 **No pasa** (`city-193`, el jacarandá de 3,86 millones de triángulos).
-- **Medidas.** Desde el paso 26, `catalog.build` y `verify_fbx` miden sobre los vértices reales (`tools/measure_dimensions.py`). Antes, los objetos girados inflaban las medidas; se corrigieron 27.
-- **HDRP.** [Validación del paso 31](evidencias/paso-31-revision-humana/validacion-HDRP.json): 412 prefabs, 0 con problemas.
-- **URP.** [Validación del paso 31](evidencias/paso-31-revision-humana/validacion-URP.json): 411 prefabs, 0 con problemas. El 193 no se importa en URP. La importación completa y sus 363 capturas están en el [paso 27](evidencias/paso-27-urp/).
-- **Estado por asset.** Los campos `urp` y `hdrp` del manifiesto los actualiza `tools/record_engine_status.py` con la validación más reciente: 411 y 412 "importado y validado (U1, paso 31)".
-- **Física.** `CityCatalogPhysics.cs` asigna masa a los objetos sueltos y colisión por malla a los que tienen arcos, rampas o pasos. En el paso 28 se agregaron 14 objetos sueltos y 6 piezas transitables de los lotes H y K; en el paso 30, 7 herramientas y luminarias sueltas y 5 juegos y piezas transitables del parque.
-- **Visor web.** Los 40 assets interactivos tienen una sola animación con todas sus piezas móviles (`export_web.py` con `ACTIVE_ACTIONS`). Antes, las puertas dobles abrían solo una hoja en el visor.
+- **Blender y calidad.** 513 **Pasa**, 21 **No demostrado** (piloto) y 36 **Sin revisar** (002–007 y 541–570). Ninguna ficha queda en **No pasa**: city-193 se rehízo en el paso 38.
+- **Medidas.** `catalog.build` y `verify_fbx` miden sobre los vértices reales (`tools/measure_dimensions.py`).
+- **HDRP.** [Validación del paso 39](evidencias/paso-39-unity/validacion-HDRP.json): 570 prefabs, 0 con problemas.
+- **URP.** [Validación del paso 39](evidencias/paso-39-unity/validacion-URP.json): 570 prefabs, 0 con problemas.
+- **Estado por asset.** `tools/record_engine_status.py` actualiza los campos `urp` y `hdrp` del manifiesto con la validación más reciente: 570 y 570 "importado y validado (U1, paso 39)".
+- **Física.** `CityCatalogPhysics.cs` asigna masa a los objetos sueltos y colisión por malla a los que tienen arcos, rampas o pasos. En los pasos 32 a 37 se agregaron 19 masas y 25 piezas con colisión por malla.
+- **Archivos .blend.** Desde el paso 32 guardan las texturas por ruta relativa a `Catalogo/textures`, sin empaquetarlas. Los de lotes anteriores siguen empaquetados.
 - **Aprobaciones.** 0 aprobaciones manuales de AAA y de Realismo. Para cerrar un objeto, comprobá U1 y el recorrido U2 en ambos pipelines.
 
 ## Brechas por ID
 
 - **Construidos sin GLB (0).** ninguno.
 - **Construidos sin prefab HDRP (0).** ninguno.
-- **Construidos sin prefab URP (1).** 193.
-- **FBX de previsualización en fichas pendientes (0).** ninguno.
+- **Construidos sin prefab URP (0).** ninguno.
+- **FBX en fichas pendientes (0).** ninguno.
 
 ## Revisión humana
 

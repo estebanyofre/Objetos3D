@@ -90,7 +90,7 @@ namespace CityCatalog.Editor
                 var lod = prefab.GetComponentsInChildren<LODGroup>(true);
                 int[] perLevel = lod.Length > 0 ? lod[0].GetLODs().Select(l => l.renderers.Count(r => r != null)).ToArray() : new int[0];
                 var materials = renderers.SelectMany(r => r.sharedMaterials).Where(m => m != null).Distinct().ToArray();
-                var plain = new[] { "vidrio", "difusor", "led_", "cafe", "agua", "malla", "brasas" }; // materiales físicos sin textura por diseño (pbr.PLAIN)
+                var plain = new[] { "vidrio", "difusor", "led_", "lente_", "cafe", "agua", "malla", "brasas" }; // materiales físicos sin textura por diseño (pbr.PLAIN)
                 var missing = materials.Where(m => !plain.Any(p => m.name.ToLowerInvariant().StartsWith(p)))
                     .Where(m => texProps.Any(p => m.HasProperty(p) && m.GetTexture(p) == null)).Select(m => m.name).ToArray();
                 int colliders = prefab.GetComponentsInChildren<Collider>(true).Length;

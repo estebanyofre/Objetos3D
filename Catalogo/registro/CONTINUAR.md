@@ -10,6 +10,7 @@ Este es el punto de entrada para una persona o un LLM que retoma el proyecto. El
 | Elegir una familia o encontrar el generador de un lote previo | [Plan de producción](PRODUCCION.md) |
 | Modelar, exportar, dar de alta o corregir un objeto | [Flujo de assets](FLUJO-DE-ASSETS.md) y [criterios AAA](CRITERIOS-AAA.md) |
 | Importar, validar o capturar en motor | [Guía de Unity](../../unity/README.md) |
+| Diseñar una casa en 2D y generar el recorrido jugable | [Constructor de casas](CONSTRUCTOR-DE-CASAS.md) |
 | Revisar evidencia o registrar lo que se hizo | [Registro de trabajo](REGISTRO.md) y [evidencias](evidencias/) |
 | Revisar alcance y convenciones de colaboración | [Pedido original](../../prompt.md) y [AGENTS.md](../../AGENTS.md) |
 
@@ -19,16 +20,23 @@ Este es el punto de entrada para una persona o un LLM que retoma el proyecto. El
 2. Anotá en `REGISTRO.md` el alcance del lote, sus IDs y el objetivo de calidad. Reutilizá el generador de la familia si existe y coordiná el trabajo si otra sesión ya toca esos IDs. Conservá el manifiesto y los archivos de Unity como recursos compartidos. Las pruebas sobre un mismo ID escriben en la misma carpeta.
 3. Completá las etapas del [flujo de assets](FLUJO-DE-ASSETS.md). Si una etapa falla, dejá el ID, el problema y la siguiente acción. Registrá los resultados de URP y HDRP por separado.
 
-## Próximas tareas al corte del 8 de noviembre de 2026 (paso 31)
+## Próximas tareas al corte del 8 de noviembre de 2026 (paso 39)
 
-PR-H2 (paso 25), PR-K1 (paso 26), la importación URP completa (paso 27), PR-K2 (paso 29) y PR-K3 (paso 30) están hechos: la categoría Parque está completa. Los pasos 28, 29 y 31 atendieron todas las observaciones de la revisión humana; las fichas corregidas quedan en **Corregido · revisar de nuevo** (ver el [inventario verificado](INVENTARIO-VERIFICADO.md)).
+El inventario está completo: 570 de 570 fichas construidas, con GLB y prefabs en HDRP y URP. Los pasos 32 a 39 produjeron los últimos 158 IDs y rehicieron el jacarandá (193). Ver el [inventario verificado](INVENTARIO-VERIFICADO.md) y el REGISTRO.
 
-- **Revisión humana.** Revisá en el catálogo local (filtro "Corregidos para revisar") las fichas corregidas y marcá "Sin observaciones" o "Requiere revisión". Cuando la producción atiende una observación, usá `tools/record_corrections.py`: `catalog.save` conserva la revisión humana del disco y no la cambia.
-- **Observaciones abiertas:** ninguna al corte del paso 31. Hay 13 fichas en "corregido" esperando la revisión del usuario.
-- **Próximo lote de producción:** PR-L (comercio y mobiliario urbano agregados; ver [PRODUCCION.md](PRODUCCION.md)). PR-I (edificios completos) y PR-J (vehículos) requieren generadores nuevos.
-- **Después de cada lote:** importá en HDRP y URP (`Preparar.ps1` si cambió `unity/Shared`) y actualizá el estado con `tools/record_engine_status.py`. Agregá a `CityCatalogPhysics.cs` la masa de los objetos sueltos y la colisión por malla de las piezas transitables. Actualizá el inventario con `tools/inventory_report.py`.
+- **Revisión humana.**
+  - Las 159 fichas nuevas están en "pendiente" y hay 13 en "corregido".
+  - Cuando la producción atiende una observación, usá `tools/record_corrections.py` (ajustá `DATE`, `STEP` y `FIXES`).
 - **Validación jugable U2** en ambos proyectos con un conjunto representativo. Sin U2 no hay aprobados.
-- **city-193** (jacarandá): rehacer por debajo de 150.000 triángulos con `leaf_cloud()` y `branches()` de `tools/neighborhood.py`.
+- **Disco:**
+  - `catalog.py` guarda los `.blend` con texturas por ruta relativa.
+  - Los `.blend` de los lotes anteriores siguen empaquetados (≈50 GB). Reconstruirlos con `catalog.py --id … --force` libera espacio.
+  - Antes de lotes grandes, revisá el espacio libre en D:.
+- **Mejoras posibles:** interiores de edificios, interiores de vehículos y luces reales en guirnaldas y faroles.
+- **Generadores por familia:**
+  - `commerce.py`, `street.py`, `avenue.py`, `cityworks.py`.
+  - `vehicles.py`, `buildings.py`, `trees.py`.
+  - `park.py`, `neighborhood.py`, `building*.py`, `furniture.py`, `household.py`.
 
 ## Qué dejar al cerrar una sesión
 

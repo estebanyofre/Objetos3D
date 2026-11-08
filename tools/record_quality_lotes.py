@@ -1,4 +1,4 @@
-"""Registra la revisión de calidad de los lotes PH-1 (paso 15), PR-A (paso 16), PR-B (paso 17), PR-C (paso 19), PR-D/E (paso 20), PR-F (paso 21), PR-G1 (paso 22), PR-G2 (paso 23), PR-H1 (paso 24), PR-H2 (paso 25), PR-K1 (paso 26), PR-K2 (paso 29) y PR-K3 (paso 30).
+"""Registra la revisión de calidad de los lotes PH-1 (paso 15), PR-A (paso 16), PR-B (paso 17), PR-C (paso 19), PR-D/E (paso 20), PR-F (paso 21), PR-G1 (paso 22), PR-G2 (paso 23), PR-H1 (paso 24), PR-H2 (paso 25), PR-K1 (paso 26), PR-K2 (paso 29), PR-K3 (paso 30), PR-L1 a PR-L4 (pasos 32 a 35), PR-J (paso 36), PR-I (paso 37) y el jacarandá rehecho (paso 38).
 
 Uso: blender -b --factory-startup --python tools/record_quality_lotes.py -- <evidencia.json>  (importa los generadores, que usan bpy)
 Criterios: Catalogo/registro/CRITERIOS-AAA.md. La revisión es propia, visual en Blender (miniatura, hoja de lote
@@ -21,11 +21,19 @@ import building
 import building_services
 import neighborhood
 import park
+import commerce
+import street
+import avenue
+import cityworks
+import vehicles
+import buildings
+import trees
 
 DATE = "2026-11-07"
+REVIEW = "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP y URP; modelado procedural con texturas fotoescaneadas; falta U2"
 PASS, FAIL = "AAA en Blender", "Por debajo de AAA"
 BATCHES = {
-    "PH-1": dict(ids=sorted(polyhaven_assets.MAPPING), folder="paso-15-polyhaven",
+    "PH-1": dict(ids=sorted(n for n in polyhaven_assets.MAPPING if n not in trees.BUILDERS), folder="paso-15-polyhaven",
                  review="visual en Blender (hoja de lote y vista cercana a 1,65 m) de un fotoescaneo CC0 de Poly Haven; falta U2"),
     "PR-A": dict(ids=sorted(modular.BUILDERS), folder="paso-16-modular",
                  review="visual en Blender (hoja de lote y vista cercana a 1,65 m), modelado procedural con texturas fotoescaneadas; falta U2"),
@@ -51,6 +59,13 @@ BATCHES = {
                   review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP y URP; modelado procedural con texturas fotoescaneadas; falta U2"),
     "PR-K3": dict(ids=sorted(n for n in park.BUILDERS if n >= 450), folder="paso-30-parque-juegos", sala="paso-30-parque-juegos", date="2026-11-08",
                   review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP y URP; modelado procedural con texturas fotoescaneadas; falta U2"),
+    "PR-L1": dict(ids=sorted(commerce.BUILDERS), folder="paso-32-comercio", sala="paso-39-unity", date="2026-11-08", review=REVIEW),
+    "PR-L2": dict(ids=sorted(street.BUILDERS), folder="paso-33-mobiliario-urbano", sala="paso-39-unity", date="2026-11-08", review=REVIEW),
+    "PR-L3": dict(ids=sorted(avenue.BUILDERS), folder="paso-34-avenida", sala="paso-39-unity", date="2026-11-08", review=REVIEW),
+    "PR-L4": dict(ids=sorted(cityworks.BUILDERS), folder="paso-35-ciudad", sala="paso-39-unity", date="2026-11-08", review=REVIEW),
+    "PR-J": dict(ids=sorted(vehicles.BUILDERS), folder="paso-36-vehiculos", sala="paso-39-unity", date="2026-11-08", review=REVIEW),
+    "PR-I": dict(ids=sorted(buildings.BUILDERS), folder="paso-37-edificios", sala="paso-39-unity", date="2026-11-08", review=REVIEW),
+    "PR-T": dict(ids=sorted(trees.BUILDERS), folder="paso-38-jacaranda", sala="paso-39-unity", date="2026-11-08", review=REVIEW),
 }
 HOUSE_NOTE = "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales."
 PH_NOTE = "Fotoescaneo CC0 a escala real con mapas fotográficos {res}; conversión al estándar del proyecto y LOD0/1/2."
@@ -226,10 +241,8 @@ NOTES.update({
     107: "Paso 29: la rejilla usa su difuso real (02_diff) y la opacidad de Poly Haven; el glTF enlazaba la opacidad como color.",
 })
 # Fallas detectadas después de la revisión visual (paso 18).
-FAILS = {
-    193: "No pasa: LOD0 de 3,86 millones de triángulos (hojas como geometría), fuera de cualquier presupuesto de juego; colgó la importación de Unity. "
-         "Rehacer: reducir a ≤150.000 triángulos (tarjetas de hojas con alfa) o elegir otro árbol.",
-}
+FAILS = {}
+# Paso 38: city-193 (jacarandá de 3,86 M triángulos de Poly Haven) se rehízo procedural en tools/trees.py.
 SIGN_NOTE = "Lámina impresa propia sobre chapa con canto real, poste galvanizado de 60 mm con abrazaderas y bulones; ≥1024 px/m."
 
 
@@ -249,7 +262,7 @@ def main():
                 note = SIGN_NOTE
             elif batch == "PR-C":
                 note = ROAD_NOTE if number in ROAD_MODULES else ""
-            elif batch in ("PR-D/E", "PR-F", "PR-G1", "PR-G2", "PR-H1", "PR-H2", "PR-K1", "PR-K2", "PR-K3"):
+            elif batch in ("PR-D/E", "PR-F", "PR-G1", "PR-G2", "PR-H1", "PR-H2", "PR-K1", "PR-K2", "PR-K3", "PR-L1", "PR-L2", "PR-L3", "PR-L4", "PR-J", "PR-I", "PR-T"):
                 note = HOUSE_NOTE
             else:
                 note = ""

@@ -47,12 +47,12 @@ Los cortes fechados de este archivo documentan el estado histórico de cada lote
 | **PR-G2** Servicios, envolvente y equipamiento de edificio | 104, 105, 109, 110, 112–114, 116–134, 136, 137, 139–145, 148, 149, 160 (38) | Procedural (`tools/building_services.py`) | **Exportado y revisado (paso 23)** |
 | **PR-H1** Cercos, servicios domiciliarios, techos y plantas | 166–168, 170–174, 178, 180, 181, 184–188, 190–192, 194–196 (22) | Procedural (`tools/neighborhood.py`) con hojas en atlas LeafSet y recorte alfa | **Exportado y revisado (paso 24)**. 180 y 195 (descartados de PH-1) se hicieron aquí |
 | **PR-H2** Patio, pileta, mascotas, residuos y seguridad | 200–204, 206–221, 229, 231–234, 237 (27) | Procedural (`tools/neighborhood.py`) | **Exportado y revisado (paso 25)**. 233 (descartado de PH-1) se hizo aquí |
-| PR-I Edificios completos | 161–165, 241–269, 417, 446 | Generador de edificios por módulos de fachada 4K | Pendiente; requiere generador nuevo |
-| PR-J Vehículos | 222–228, 275–288, 313, 314, 371–379 | Modelado dedicado | Pendiente; de alto riesgo para AAA procedural |
+| **PR-I** Edificios completos | 161–165, 241–269 (34) | Procedural (`tools/buildings.py`) | **Exportado y revisado (paso 37)** |
+| **PR-J** Vehículos | 222–228, 275–288, 299, 313, 314, 371–379 (33) | Procedural (`tools/vehicles.py`) | **Exportado y revisado (paso 36)** |
 | **PR-K1** Parque: portal, senderos, puentes, servicios y miradores | 401, 404, 405, 407–410, 412–423 (19) | Procedural (`tools/park.py`) | **Exportado y revisado (paso 26)**. 410 (descartado de PH-1) se hizo aquí |
 | **PR-K2** Parque: arte, jardín, agua, fauna y casetas | 426–436, 440–449 (21) | Procedural (`tools/park.py`) | **Exportado y revisado (paso 29)** |
 | **PR-K3** Parque: herramientas, riego, iluminación, gimnasio y juegos | 451–455, 457–473, 475, 476, 478–480 (27) | Procedural (`tools/park.py`) | **Exportado y revisado (paso 30)**. 461 (descartado de PH-1) se hizo procedural |
-| PR-L Comercio y mobiliario urbano agregados | 270–272, 274, 289–296, 299–305, 308–312, 315–320, 340–344, 355–360, 362–370, 380–382, 391–398, 496–501, 503–510, 525–540 | Procedural | Pendiente |
+| **PR-L** Comercio, mobiliario urbano, avenida y ciudad | 013, 270–274, 289–320, 340–398, 496–540 (91) | Procedural (`commerce.py`, `street.py`, `avenue.py`, `cityworks.py`) | **Exportado y revisado (pasos 32 a 35)** |
 
 Los rangos de los lotes pendientes son una propuesta de agrupación por familia. Antes de producir un lote, verificar que sus IDs sigan pendientes en `manifest.json`. Algunos rangos incluyen IDs que ya resolvió PH-1; la lista exacta de pendientes está en la sección "Pendientes" de `ESTADO.md`.
 
@@ -78,6 +78,17 @@ Los rangos de los lotes pendientes son una propuesta de agrupación por familia.
 - Que cada modelo de Poly Haven corresponda al objeto pedido y a una ciudad contemporánea neutra. Algunos tienen estética vintage o rótulos en coreano; cada caso queda anotado en su dictamen.
 - Que las medidas reales del manifiesto coincidan con el objeto (`dimensions`).
 - Que en Unity los materiales con recorte alfa (hojas) se vean bien en URP y HDRP.
+
+## Estado al cierre del paso 39 (2026-11-08)
+
+- **Inventario completo:** 570 de 570 fichas construidas; 0 pendientes. city-193 se rehízo procedural (paso 38).
+- **Calidad:** 513 Pasa, 0 No pasa, 21 No demostrado y 36 sin revisar. **Aprobados: 0** (falta U2).
+- **Unity:** HDRP 570 y URP 570 prefabs (0 y 0 con problemas).
+- **Disco:** `catalog.py` ya no empaqueta texturas en los `.blend` (ver REGISTRO, pasos 32 a 39).
+- **Siguiente:**
+  1. Revisión humana de las 159 fichas nuevas y de las 13 corregidas.
+  2. Recorrido jugable U2.
+  3. Reconstruir los `.blend` empaquetados de los lotes anteriores para liberar disco.
 
 ## Estado al cierre del paso 31 (2026-11-08)
 

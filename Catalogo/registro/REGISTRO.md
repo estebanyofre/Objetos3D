@@ -30,6 +30,14 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 29 | 2026-11-08 | Lote PR-K2: arte, jardín, agua, fauna y casetas (21 IDs) y segunda vuelta de revisión humana | 21 Pasa; HDRP 385 y URP 384 sin problemas; alfa real de Poly Haven |
 | 30 | 2026-11-08 | Lote PR-K3: herramientas, riego, iluminación, gimnasio y juegos (27 IDs); Parque completo | 27 Pasa; HDRP 412 y URP 411 sin problemas |
 | 31 | 2026-11-08 | Revisión humana: huecos reales en el tragaluz, la rejilla pluvial y la boca de tormenta | 3 fichas en "corregido"; HDRP 412 y URP 411 sin problemas |
+| 32 | 2026-11-08 | Lote PR-L1: comercio e interiores (16 IDs, incluye 013) | Blender sin problemas |
+| 33 | 2026-11-08 | Lote PR-L2: mobiliario urbano (15 IDs) | Blender sin problemas |
+| 34 | 2026-11-08 | Lote PR-L3: avenida (31 IDs) | Blender sin problemas |
+| 35 | 2026-11-08 | Lote PR-L4: ciudad, obra, monumentos, ferrocarril y obras civiles (29 IDs) | Blender sin problemas |
+| 36 | 2026-11-08 | Lote PR-J: vehículos (33 IDs, incluye el food truck 299) | Blender sin problemas |
+| 37 | 2026-11-08 | Lote PR-I: edificios completos (34 IDs) | Blender sin problemas |
+| 38 | 2026-11-08 | city-193 rehecho procedural (jacarandá de ≈70 000 triángulos) | Blender sin problemas |
+| 39 | 2026-11-08 | Importación en Unity de los 159 IDs nuevos; inventario completo | HDRP 570 y URP 570 prefabs, 0 con problemas |
 
 ---
 
@@ -945,3 +953,87 @@ El [veredicto vigente](evidencias/paso-13-auditoria/DICTAMEN-AAA.md) registra la
 - **Unity:** HDRP 412 y URP 411 prefabs, 0 con problemas. Capturas en `sala-HDRP` y `sala-URP` de la carpeta del paso.
 - **Revisión humana:** `record_corrections.py` (paso 31) pasó las tres fichas a **corregido**. Quedan 13 fichas para volver a revisar y ninguna observación abierta.
 - **Commits:** desde el paso 30, un `.gitignore` local (no commiteado) ignora `Catalogo/registro` y `Catalogo/labels`. Por pedido del usuario, la evidencia de los pasos 30 y 31 queda solo en disco; los documentos ya versionados se siguen commiteando.
+
+## Constructor de casas jugables — 2026-11-08
+
+- **Plano:** editor de Unity con propuesta reproducible, grilla de 4 m, edición de aberturas y reapertura del JSON con muebles ajustados. El segundo piso muestra el apoyo inferior y reserva el hueco y los desembarcos.
+- **Ensamble:** reutiliza los módulos `city-481` a `city-485`, las aberturas `city-001` y `city-017` y el mobiliario residencial. La escalera de 3,25 m deriva de `city-486` y la animación de `city-167` se incorpora al prefab de cada casa. Se probaron una casa de revoque con cubierta plana y otra de ladrillo visto con planta alta retirada y cubierta a dos aguas.
+- **Entrega:** cada generación guarda un prefab y una escena FPS propios. Las pruebas de editor verificaron mallas persistidas, materiales, casos inválidos, colisiones del portón y paso por aberturas. En Play Mode, el CharacterController del jugador atravesó las aberturas de ambas casas y subió y bajó la escalera. El portón se detuvo ante el jugador en ambos pipelines. [Informe URP](evidencias/constructor-de-casas/URP/URP.md) y [reporte HDRP](evidencias/constructor-de-casas/HDRP/HDRP.md).
+- **Guía:** [Constructor de casas](CONSTRUCTOR-DE-CASAS.md). Los informes locales, planos y capturas quedan en [evidencias del constructor](evidencias/constructor-de-casas/).
+- **Reapertura del plano:** el constructor podía mostrar un borrador vacío con un recorrido existente abierto. Cada nueva entrega guarda `Plano.json` y el botón **Editar plano del recorrido abierto** lo carga. Se adjuntaron los planos de ambos ejemplos en URP y HDRP. Se probó mover un dormitorio desde la ventana URP y se verificó en HDRP que las dos casas generadas conservan el plano completo.
+- **Entrada principal:** se habilitó en muros exteriores de planta baja con acceso libre, incluidos los laterales. El modo Aberturas marca las ubicaciones posibles y **Completar aberturas** cubre la entrada y conexiones faltantes. Se reprodujo la restricción anterior en Unity y se comprobó en HDRP la entrada lateral, su reemplazo, el aviso único si falta y la generación de las dos casas de prueba.
+
+## Pasos 32 a 39. Producción de los 158 IDs pendientes y del jacarandá; inventario completo — 2026-11-08
+
+Pedido del usuario: "terminar de generar los modelos". Se produjeron todos los IDs pendientes en seis lotes y se rehízo city-193, el único que no pasaba.
+
+### Lotes y generadores nuevos
+
+| Paso | Lote | IDs | Generador | Evidencia |
+|---|---|---|---|---|
+| 32 | PR-L1 comercio e interiores | 013, 496–501, 503–510, 525 | `tools/commerce.py` | [paso-32-comercio](evidencias/paso-32-comercio/) |
+| 33 | PR-L2 mobiliario urbano | 526–540 | `tools/street.py` | [paso-33-mobiliario-urbano](evidencias/paso-33-mobiliario-urbano/) |
+| 34 | PR-L3 avenida | 340–344, 355–360, 362–370, 380–382, 391–398 | `tools/avenue.py` | [paso-34-avenida](evidencias/paso-34-avenida/) |
+| 35 | PR-L4 ciudad | 270–272, 274, 289–296, 300–305, 308–312, 315–320 | `tools/cityworks.py` | [paso-35-ciudad](evidencias/paso-35-ciudad/) |
+| 36 | PR-J vehículos | 222–228, 275–288, 299, 313, 314, 371–379 | `tools/vehicles.py` | [paso-36-vehiculos](evidencias/paso-36-vehiculos/) |
+| 37 | PR-I edificios | 161–165, 241–269 | `tools/buildings.py` | [paso-37-edificios](evidencias/paso-37-edificios/) |
+| 38 | Jacarandá | 193 | `tools/trees.py` | [paso-38-jacaranda](evidencias/paso-38-jacaranda/) |
+
+- **Despacho:** `catalog.py` importa los siete módulos antes de `park`. El 193 lo construye ahora `trees.py`, ya no Poly Haven.
+- **Materiales nuevos** (`pbr.py`, [materiales del paso 32](evidencias/paso-32-comercio/materiales.json) y [del paso 38](evidencias/paso-38-jacaranda/materiales.json)):
+  - `fruta_roja`, `fruta_naranja`, `fruta_amarilla` y `fruta_verde`.
+  - `pan`, `carton`, `plastico_rojo` y `fiambre`.
+  - `flor_jacaranda`: atlas LeafSet022 teñido de lila, con recorte alfa.
+  - Todos tienen 0 % de píxeles fuera de 30–240 sRGB.
+  - Colores emisivos `led_rojo`, `led_blanco` y `lente_apagada` (semáforos y pantallas).
+- **Piezas comunes nuevas:**
+  - Cabezal de semáforo, pantallas de texto y gabinetes de vereda.
+  - Celosía reticulada (torre grúa).
+  - Carrocería por estaciones (`_hull`), ruedas con llanta y rayos, ruedas de bicicleta.
+  - Cabina de camión, chasis, bogies.
+  - Fachadas con ventanas por piso (`_facade_windows` y `_place_side`), parapetos y azotea.
+- **Todo es genérico:** leyendas inventadas, sin marcas, operadores, instituciones ni escudos reales.
+
+### Revisión visual y correcciones
+
+- Cada lote tiene su hoja de prueba (miniaturas), hojas generales y hojas de primer plano.
+- Correcciones antes de construir:
+  - Productos de góndola orientados hacia el pasillo.
+  - Canastos que encastran sin atravesarse.
+  - Patas y manijas del armario refrigerado.
+  - Perchas radiales.
+  - Laterales escalonados del exhibidor de frutas.
+  - Persianas laterales del puesto de diarios (quedaban separadas del cuerpo).
+  - Texto invertido del cartel luminoso.
+  - Pluma de la grúa móvil (tramos sueltos).
+  - Faldones de la casa y techos curvos de terminal, polideportivo y natatorio (quedaban verticales).
+- En los primeros planos de las piezas de fachada colgadas (cartel luminoso, marquesina, toldo), el piso de referencia del render quedaba por encima de la cámara. Se agregaron cámaras propias en `render_review.py`.
+- `render_review.py` limita los rebotes de luz (6, 3 especulares) y apaga las cáusticas: con muchas botellas de vidrio un render tardaba unos 7 minutos.
+
+### Disco lleno y `.blend` sin texturas empaquetadas
+
+- A mitad del trabajo el disco D: quedó en 0 bytes. `catalog.py` empaquetaba las texturas en cada `model.blend`, y un edificio llegaba a 300–500 MB con un FBX de 3 MB.
+- Ahora `catalog.py` guarda las texturas por ruta relativa a `Catalogo/textures` (`make_paths_relative`). El FBX y el GLB no cambian. El aplique 013 pasó de 13,6 MB a 0,6 MB.
+- Los `.blend` de previsualización que llenaron el disco se movieron (no se borraron) a la carpeta temporal del sistema en C:. Se pueden borrar.
+- Los `.blend` de los lotes anteriores siguen empaquetados (unos 50 GB en total). Reconstruirlos liberaría la mayor parte.
+- No se dañó ningún archivo: el manifiesto quedó válido y el único lote cortado (PR-L2) se reconstruyó entero.
+
+### Verificación
+
+- **Blender:** las validaciones de cada lote (`validacion-blender.json` en cada carpeta) dan 0 problemas en los 159 IDs. También hay perfiles de materiales, `web.glb` y carteles (570).
+- **Unity** ([validación HDRP](evidencias/paso-39-unity/validacion-HDRP.json), [validación URP](evidencias/paso-39-unity/validacion-URP.json)): HDRP 570 prefabs (0 con problemas) y URP 570 (0 con problemas). Las capturas de sala están en `paso-39-unity/sala-HDRP` y `sala-URP`.
+- **Física:** masa para 19 objetos sueltos y vehículos livianos. Colisión por malla para 25 piezas transitables o con arcadas (rampas, puentes, túnel, marquesinas y edificios con pórticos).
+- **Dictamen:** `record_quality_lotes.py` agrega PR-L1 a PR-L4, PR-J, PR-I y PR-T.
+  - El 193 deja de figurar en `FAILS`.
+  - Calidad del catálogo: 513 Pasa, 0 No pasa, 21 No demostrado y 36 sin revisar.
+
+### Estado al cierre
+
+- **Inventario completo:** 570 de 570 fichas construidas, con GLB y prefab en ambos pipelines; 0 pendientes.
+- **Aprobados:** 0. Falta el recorrido jugable U2.
+- **Revisión humana:** 13 fichas en "corregido" esperan la revisión del usuario. Las 159 fichas nuevas están en "pendiente".
+- **Límites conocidos:**
+  - Los edificios son envolventes exteriores sin interior.
+  - Los vehículos son carrocerías genéricas sin interior detallado.
+  - La guirnalda (464) no emite luz en el motor.
+  - Las tribunas del estadio son una sola pieza torneada.

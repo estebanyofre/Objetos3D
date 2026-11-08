@@ -115,6 +115,17 @@ LIBRARY = {
     "arena":             dict(name="Arena de arenero", src="Ground054", res=2048, size=(1.5, 1.5), estimated=True, ratio_min=.6, ratio_max=1.5),
     "pintura_verde":     dict(name="Pintura en polvo verde (equipamiento de plaza)", src="Metal034", res=2048, size=(1.0, 1.0), estimated=True, tint=(.040, .220, .055), metallic=0.0, rough_mean=.40, wear=(.25, .10), ratio_min=.8, ratio_max=1.3),
     "pintura_amarilla":  dict(name="Pintura en polvo amarilla (equipamiento de plaza)", src="Metal034", res=2048, size=(1.0, 1.0), estimated=True, tint=(.78, .50, .02), metallic=0.0, rough_mean=.40, wear=(.25, .10), ratio_min=.8, ratio_max=1.25),
+    # Paso 32 (lote PR-L1): frutas, pan, cartón y envases del comercio.
+    "fruta_roja":        dict(name="Cáscara de manzana roja", src="Plastic010", res=2048, size=(.12, .12), estimated=True, tint=(.36, .03, .025), ratio_min=.7, ratio_max=1.4, rough_mean=.35, normal_strength=.25),
+    "fruta_naranja":     dict(name="Cáscara de naranja", src="Porcelain003", res=2048, size=(.10, .10), estimated=True, tint=(.78, .30, .03), ratio_min=.75, ratio_max=1.3, metallic=0.0, rough_mean=.45, normal_strength=.6),
+    "fruta_amarilla":    dict(name="Cáscara de limón", src="Porcelain003", res=2048, size=(.10, .10), estimated=True, tint=(.80, .62, .06), ratio_min=.75, ratio_max=1.3, metallic=0.0, rough_mean=.45, normal_strength=.6),
+    "fruta_verde":       dict(name="Cáscara de manzana verde", src="Plastic010", res=2048, size=(.12, .12), estimated=True, tint=(.30, .50, .08), ratio_min=.7, ratio_max=1.4, rough_mean=.35, normal_strength=.25),
+    "pan":               dict(name="Corteza de pan horneado", src="Clay005", res=2048, size=(.25, .25), estimated=True, tint=(.55, .28, .09), ratio_min=.6, ratio_max=1.6, rough_mean=.70),
+    "carton":            dict(name="Cartón corrugado", src="Fabric034", res=2048, size=(.30, .30), estimated=True, tint=(.50, .36, .20), ratio_min=.8, ratio_max=1.25, rough_mean=.85, normal_strength=.2),
+    "plastico_rojo":     dict(name="Polipropileno rojo", src="Plastic010", res=2048, size=(.5, .5), estimated=True, tint=(.45, .03, .03), ratio_min=.8, ratio_max=1.25, rough_mean=.45),
+    "fiambre":           dict(name="Fiambre cocido", src="Clay005", res=2048, size=(.15, .15), estimated=True, tint=(.62, .30, .27), ratio_min=.7, ratio_max=1.4, rough_mean=.40),
+    # Paso 38: jacarandá procedural (reemplaza el fotoescaneo de 3,86 M triángulos).
+    "flor_jacaranda":    dict(name="Racimo de flores de jacarandá", src="LeafSet022", res=2048, size=(1, 1), alpha_clip=True, double_sided=True, tint=(.30, .17, .58), ratio_min=.5, ratio_max=1.6, rough_mean=.60, normal_strength=.4),
     "espejo":            dict(name="Espejo de plata", src="Metal009", res=2048, size=(1.0, 1.0), estimated=True, tint=(.80, .80, .80), ratio_min=.97, ratio_max=1.03, metallic=1.0, rough_mean=.02, rough_flat=True, normal_strength=0.0),  # sRGB ~231 (metal)
     # Plantas fotoescaneadas de Poly Haven: usan sus propias UV (keep_uv) y mapas arm (R oclusión, G rugosidad, B metal).
     "planta_gazania":    dict(name="Gazania (Poly Haven)", polyhaven="flower_gazania", res=2048, size=(1, 1), double_sided=True),
@@ -142,6 +153,9 @@ PLAIN = {
     "led_verde":   dict(name="LED verde", color=(.10, 1.0, .25), roughness=.3, emission=8.0),
     "led_ambar":   dict(name="LED ámbar", color=(1.0, .55, .05), roughness=.3, emission=8.0),
     "led_azul":    dict(name="LED azul", color=(.15, .45, 1.0), roughness=.3, emission=8.0),
+    "led_rojo":    dict(name="LED rojo", color=(1.0, .06, .03), roughness=.3, emission=8.0),
+    "led_blanco":  dict(name="LED blanco", color=(1.0, .97, .92), roughness=.3, emission=8.0),
+    "lente_apagada": dict(name="Lente de semáforo apagada", color=(.05, .05, .05), roughness=.15),
     "malla":       dict(name="Malla mosquitero de fibra de vidrio", color=(.10, .10, .11), roughness=.7, transmission=.9, alpha=.35),
     "brasas":      dict(name="Brasas", color=(1.0, .32, .06), roughness=.8, emission=4.0),
     "cafe":        dict(name="Café", color=(.035, .016, .008), roughness=.04),

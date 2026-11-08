@@ -161,6 +161,13 @@ def build(asset):
     import building_services
     import neighborhood
     import park
+    import trees
+    import buildings
+    import vehicles
+    import cityworks
+    import avenue
+    import street
+    import commerce
     number = int(asset["id"].split("-")[1])
     entryway = import_module(ENTRYWAY_BUILDERS[number]) if number in ENTRYWAY_BUILDERS else None
     if entryway:
@@ -183,6 +190,27 @@ def build(asset):
         interior.build(number)
     elif number in (176,177,273,297,298,477):
         urban.build(number)
+    elif number in commerce.BUILDERS:
+        commerce.build(number)
+        asset["description"] = commerce.DESCRIPTIONS[number]
+    elif number in street.BUILDERS:
+        street.build(number)
+        asset["description"] = street.DESCRIPTIONS[number]
+    elif number in avenue.BUILDERS:
+        avenue.build(number)
+        asset["description"] = avenue.DESCRIPTIONS[number]
+    elif number in cityworks.BUILDERS:
+        cityworks.build(number)
+        asset["description"] = cityworks.DESCRIPTIONS[number]
+    elif number in vehicles.BUILDERS:
+        vehicles.build(number)
+        asset["description"] = vehicles.DESCRIPTIONS[number]
+    elif number in buildings.BUILDERS:
+        buildings.build(number)
+        asset["description"] = buildings.DESCRIPTIONS[number]
+    elif number in trees.BUILDERS:
+        trees.build(number)
+        asset["description"] = trees.DESCRIPTIONS[number]
     elif number in park.BUILDERS:
         park.build(number)
         asset["description"] = park.DESCRIPTIONS[number]
@@ -230,7 +258,9 @@ def build(asset):
     extent = max(maximum-minimum)
     materials = sorted({slot.material.name for obj in meshes for slot in obj.material_slots if slot.material})
     bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.file.pack_all()
+    # Texturas por ruta relativa a Catalogo/textures (paso 32): empaquetadas, los .blend de edificios pesaban
+    # 300–500 MB y llenaron el disco. Las texturas procesadas ya están en disco; el FBX y el GLB no cambian.
+    bpy.ops.file.make_paths_relative()
     # Un "model.blend@" viejo (guardado interrumpido u otro proceso) impide guardar: se borra y se reintenta una vez.
     stale = out/"model.blend@"
     for attempt in range(2):

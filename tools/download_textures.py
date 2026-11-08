@@ -31,6 +31,8 @@ SELECTION = {
     "LeafSet022": "2K", "LeafSet024": "2K", "Ground048": "2K", "Bark012": "2K", "Clay005": "2K",
     # Paso 25: lote PR-H2 (venecitas de pileta).
     "Tiles067": "2K",
+    # Paso 26: lote PR-K1 (césped, grava de sendero y soga).
+    "Grass004": "2K", "Gravel041": "2K", "Rope001": "2K",
 }
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
 

@@ -24,6 +24,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 23 | 2026-11-07 | Lote PR-G2: servicios, envolvente, estructura y equipamiento (38 IDs) | 38 Pasa; HDRP 296 prefabs sin problemas |
 | 24 | 2026-11-08 | Lote PR-H1: cercos, portones, servicios domiciliarios, techos y plantas (22 IDs) | 22 Pasa; HDRP 318 prefabs sin problemas; hojas con recorte alfa y LOD de follaje |
 | 25 | 2026-11-08 | Lote PR-H2: patio, pileta, mascotas, residuos y seguridad (27 IDs) | 27 Pasa; HDRP 345 prefabs sin problemas; PR-H completo |
+| 26 | 2026-11-08 | Lote PR-K1: portal, senderos, puentes, servicios y miradores del parque (19 IDs) | 19 Pasa; HDRP 364 prefabs sin problemas; medidas reales en todo el catálogo |
 
 ---
 
@@ -756,3 +757,30 @@ El [veredicto vigente](evidencias/paso-13-auditoria/DICTAMEN-AAA.md) registra la
 - **Total del catálogo:** 345 exportados (315 del inventario).
   - Calidad: 287 Pasa, 1 No pasa (193), 21 No demostrado (piloto) y 36 sin revisar (de otra sesión).
   - **Pendientes del inventario: 225.**
+
+## Paso 26. Lote PR-K1: portal, senderos, puentes, servicios y miradores del parque (19 IDs) y medidas reales — 2026-11-08
+
+- **Alcance:** PR-K (parque) tiene 67 IDs pendientes y se dividió en tres. K1 son estos 19: 401, 404, 405, 407–410, 412–423. Quedan K2 (426–436 y 440–449: arte, jardín, agua, fauna y casetas) y K3 (451–455, 457–473, 475, 476 y 478–480: herramientas, riego, iluminación, gimnasio y juegos). 410 (banco, descartado de Poly Haven en el paso 15) se hizo aquí. 417 y 446 también figuran en PR-I; se modelan como módulos chicos dentro del parque.
+- **Texturas nuevas** (ambientCG 2K CC0, [texturas.json](evidencias/paso-26-parque-senderos/texturas.json)): Grass004 (césped), Gravel041 (grava) y Rope001 (soga).
+- **Materiales nuevos** ([materiales.json](evidencias/paso-26-parque-senderos/materiales.json)): `cesped`, `grava`, `soga` y `plastico_marron`.
+- **Generador:** `tools/park.py`, que reutiliza las primitivas del barrio (`sweep`, `fabric`, `torus`, `leaf_cloud`, `branches`). Piezas:
+  - Portal con faroles, arco con volutas y portones abiertos; senderos de grava (con piedras sueltas) y de madera; puente en arco; escalera de durmientes con taludes; baranda de soga; banco de fundición.
+  - Parrillero, papelera de listones, contenedor de orgánicos de 240 L, fuente de agua potable con bebedero para perros, surtidor de botellas, módulo de baños con rampa y cambiador de bebés.
+  - Pérgola botánica con enredadera (unas 17.000 hojas), mirador con atril, observatorio de aves con mirillas, torre de avistamiento de 6,8 m con tres tramos y telescopio público.
+- **Revisión** ([hoja-prueba-1](evidencias/paso-26-parque-senderos/hoja-prueba-1.png), [generales](evidencias/paso-26-parque-senderos/hoja-general-1.png) y [de cerca](evidencias/paso-26-parque-senderos/hoja-cerca-1.png), hojas 1 a 4). Correcciones:
+  - 401: las letras de bronce sobre la chapa oscura casi no se leían, y el arco inferior cruzaba el cartel. Las letras pasaron a blanco y el cartel se adelantó 3,5 cm.
+  - 417: el pictograma de persona parecía una "i"; ahora tiene brazos y piernas.
+  - 419: la enredadera quedaba rala; se duplicaron las hojas y se agrandaron un poco.
+- **Medidas reales (corrección del pipeline).** La torre (422) figuraba con 6,5 × 6,5 × 7,7 m y mide 3,39 × 3,53 × 6,80 m. El motivo: `catalog.build` y `verify_fbx` medían con la caja local de cada objeto llevada al mundo, y si el objeto está girado esa caja se agranda.
+  - Ahora ambos miden sobre los vértices evaluados, con `world_bounds()` del nuevo `tools/measure_dimensions.py`.
+  - La misma herramienta recalculó las medidas de los 364 exportados sin reconstruirlos ([medidas-corregidas-catalogo.json](evidencias/paso-26-parque-senderos/medidas-corregidas-catalogo.json)). Cambiaron 27, 13 de ellos en 2,5 cm o más. Ejemplos: perchero (008) de 0,90 a 0,45 m de ancho, tanque elevado (186) de 2,90 a 1,21 m de profundidad, puerta giratoria (081) de 2,74 a 2,10 m.
+  - Los 13 se verificaron con la medida nueva ([validacion-medidas-corregidas.json](evidencias/paso-26-parque-senderos/validacion-medidas-corregidas.json)), sin diferencias. Las etiquetas se regeneraron.
+- **Verificación:** [validacion-blender.json](evidencias/paso-26-parque-senderos/validacion-blender.json), 19 sin problemas. Perfiles, `web.glb` y etiquetas de las 19. La pieza más pesada es la pérgola botánica: 49.296 triángulos en LOD0.
+- **Unity HDRP** ([unity-HDRP.log](evidencias/paso-26-parque-senderos/unity-HDRP.log)): **364 prefabs, 0 con problemas**, y 19 capturas ([hoja-sala-HDRP.png](evidencias/paso-26-parque-senderos/hoja-sala-HDRP.png)). Las etiquetas de esa sala se generaron antes de corregir las medidas: 404 y 422 todavía muestran las medidas viejas. Se actualizan en la próxima importación.
+- **Dictamen** ([dictamen-lotes.json](evidencias/paso-26-parque-senderos/dictamen-lotes.json)): 19 **Pasa**. Observaciones:
+  - Leyendas genéricas en el portal.
+  - Los baños se modelaron solo por fuera.
+  - El panel del mirador usa el atlas de cartelería.
+- **Total del catálogo:** 364 exportados (334 del inventario).
+  - Calidad: 306 Pasa, 1 No pasa (193), 21 No demostrado (piloto) y 36 sin revisar (de otra sesión).
+  - **Pendientes del inventario: 206.**

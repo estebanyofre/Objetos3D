@@ -1,4 +1,4 @@
-"""Registra la revisión de calidad de los lotes PH-1 (paso 15), PR-A (paso 16), PR-B (paso 17), PR-C (paso 19), PR-D/E (paso 20), PR-F (paso 21), PR-G1 (paso 22), PR-G2 (paso 23), PR-H1 (paso 24) y PR-H2 (paso 25).
+"""Registra la revisión de calidad de los lotes PH-1 (paso 15), PR-A (paso 16), PR-B (paso 17), PR-C (paso 19), PR-D/E (paso 20), PR-F (paso 21), PR-G1 (paso 22), PR-G2 (paso 23), PR-H1 (paso 24), PR-H2 (paso 25) y PR-K1 (paso 26).
 
 Uso: blender -b --factory-startup --python tools/record_quality_lotes.py -- <evidencia.json>  (importa los generadores, que usan bpy)
 Criterios: Catalogo/registro/CRITERIOS-AAA.md. La revisión es propia, visual en Blender (miniatura, hoja de lote
@@ -20,6 +20,7 @@ import furniture
 import building
 import building_services
 import neighborhood
+import park
 
 DATE = "2026-11-07"
 PASS, FAIL = "AAA en Blender", "Por debajo de AAA"
@@ -43,6 +44,8 @@ BATCHES = {
     "PR-H1": dict(ids=sorted(n for n in neighborhood.BUILDERS if n < 200), folder="paso-24-barrio-cercos", sala="paso-24-barrio-cercos", date="2026-11-08",
                   review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas y hojas en atlas con recorte alfa; falta U2"),
     "PR-H2": dict(ids=sorted(n for n in neighborhood.BUILDERS if n >= 200), folder="paso-25-barrio-patio", sala="paso-25-barrio-patio", date="2026-11-08",
+                  review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2"),
+    "PR-K1": dict(ids=sorted(park.BUILDERS), folder="paso-26-parque-senderos", sala="paso-26-parque-senderos", date="2026-11-08",
                   review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2"),
 }
 HOUSE_NOTE = "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales."
@@ -156,6 +159,13 @@ NOTES.update({
     231: "Leyenda genérica SEGURIDAD, sin marcas.",
     233: "Teléfono público genérico, sin marca de operador.",
 })
+NOTES.update({
+    401: "Leyenda genérica PARQUE MUNICIPAL.",
+    410: "Reemplaza el banco de Poly Haven descartado en el paso 15 (era de interior).",
+    417: "Exterior del módulo con puertas cerradas; el interior no está modelado.",
+    419: "Enredadera procedural con hojas en atlas LeafSet024 y recorte alfa.",
+    420: "El panel interpretativo usa una lámina del atlas de cartelería informativa.",
+})
 # Fallas detectadas después de la revisión visual (paso 18).
 FAILS = {
     193: "No pasa: LOD0 de 3,86 millones de triángulos (hojas como geometría), fuera de cualquier presupuesto de juego; colgó la importación de Unity. "
@@ -180,7 +190,7 @@ def main():
                 note = SIGN_NOTE
             elif batch == "PR-C":
                 note = ROAD_NOTE if number in ROAD_MODULES else ""
-            elif batch in ("PR-D/E", "PR-F", "PR-G1", "PR-G2", "PR-H1", "PR-H2"):
+            elif batch in ("PR-D/E", "PR-F", "PR-G1", "PR-G2", "PR-H1", "PR-H2", "PR-K1"):
                 note = HOUSE_NOTE
             else:
                 note = ""

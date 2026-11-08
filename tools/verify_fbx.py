@@ -19,8 +19,11 @@ assert len(assets) >= 540 and len(assets) == len({a["id"] for a in assets})
 
 
 def dimensions(meshes):
-    points = [mesh.matrix_world @ Vector(corner) for mesh in meshes for corner in mesh.bound_box]
-    return [max(point[i] for point in points)-min(point[i] for point in points) for i in range(3)]
+    # Vértices reales en mundo (misma medida que catalog.build desde el paso 26).
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from measure_dimensions import world_bounds
+    lo, hi = world_bounds(meshes, bpy.context.evaluated_depsgraph_get())
+    return [float(v) for v in hi - lo]
 
 
 def changed(a, b):

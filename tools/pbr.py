@@ -100,6 +100,11 @@ LIBRARY = {
     "ceniza":            dict(name="Ceniza de parrilla", src="Concrete034", res=2048, size=(.6, .6), estimated=True, tint=(.11, .105, .10), ratio_min=.6, ratio_max=1.6, rough_mean=.95, normal_strength=.5),
     "bolsa_residuos":    dict(name="Bolsa de residuos de polietileno negro", src="Plastic010", res=2048, size=(.3, .3), estimated=True, tint=(.024, .024, .026), ratio_max=1.3, rough_mean=.62, normal_strength=.4),
     "alimento":          dict(name="Alimento balanceado", src="Clay005", res=2048, size=(.2, .2), estimated=True, tint=(.24, .12, .05), ratio_min=.6, ratio_max=1.5, rough_mean=.75),
+    # Paso 26 (lote PR-K1): césped, grava de sendero, soga y plástico marrón de orgánicos.
+    "cesped":            dict(name="Césped", src="Grass004", res=2048, size=(1.0, 1.0), estimated=True, ratio_min=.5, ratio_max=1.7, rough_mean=.85),
+    "grava":             dict(name="Grava gris de sendero", src="Gravel041", res=2048, size=(1.0, 1.0), estimated=True, ratio_min=.45, ratio_max=1.6),
+    "soga":              dict(name="Soga de cáñamo", src="Rope001", res=2048, size=(.12, .12), estimated=True, metallic=0.0, rough_mean=.8),
+    "plastico_marron":   dict(name="Polietileno marrón de contenedor", src="Plastic010", res=2048, size=(.5, .5), estimated=True, tint=(.13, .065, .03), ratio_min=.8, ratio_max=1.25, rough_mean=.50),
     "espejo":            dict(name="Espejo de plata", src="Metal009", res=2048, size=(1.0, 1.0), estimated=True, tint=(.80, .80, .80), ratio_min=.97, ratio_max=1.03, metallic=1.0, rough_mean=.02, rough_flat=True, normal_strength=0.0),  # sRGB ~231 (metal)
     # Plantas fotoescaneadas de Poly Haven: usan sus propias UV (keep_uv) y mapas arm (R oclusión, G rugosidad, B metal).
     "planta_gazania":    dict(name="Gazania (Poly Haven)", polyhaven="flower_gazania", res=2048, size=(1, 1), double_sided=True),

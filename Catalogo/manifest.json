@@ -1004,9 +1004,9 @@
       "interactive": false,
       "status": "exportado",
       "dimensions": [
-        0.899,
-        0.899,
-        2.09
+        0.451,
+        0.451,
+        1.785
       ],
       "materials": [
         "Aluminio lacado grafito",
@@ -1160,9 +1160,9 @@
       "interactive": false,
       "status": "exportado",
       "dimensions": [
-        0.284,
+        0.271,
         0.25,
-        0.849
+        0.841
       ],
       "materials": [
         "Acero inoxidable cepillado",
@@ -1879,7 +1879,7 @@
       "status": "exportado",
       "dimensions": [
         0.08,
-        0.018,
+        0.014,
         0.125
       ],
       "materials": [
@@ -7769,7 +7769,7 @@
       "interactive": false,
       "status": "exportado",
       "dimensions": [
-        0.114,
+        0.112,
         0.242,
         0.341
       ],
@@ -8302,7 +8302,7 @@
       "status": "exportado",
       "dimensions": [
         0.19,
-        0.278,
+        0.268,
         0.26
       ],
       "materials": [
@@ -10722,8 +10722,8 @@
       "status": "exportado",
       "dimensions": [
         0.635,
-        0.628,
-        1.107
+        0.62,
+        1.078
       ],
       "materials": [
         "Acero galvanizado",
@@ -13072,8 +13072,8 @@
       "interactive": false,
       "status": "exportado",
       "dimensions": [
-        2.744,
-        2.744,
+        2.104,
+        2.104,
         2.6
       ],
       "materials": [
@@ -13187,7 +13187,7 @@
       "dimensions": [
         1.1,
         1.4,
-        1.018
+        1.019
       ],
       "materials": [
         "Acero inoxidable satinado de electrodoméstico",
@@ -15450,8 +15450,8 @@
       "status": "exportado",
       "dimensions": [
         1.25,
-        2.977,
-        1.701
+        2.81,
+        1.478
       ],
       "materials": [
         "Acero galvanizado",
@@ -17498,7 +17498,7 @@
       "status": "exportado",
       "dimensions": [
         0.4,
-        0.206,
+        0.029,
         0.25
       ],
       "materials": [
@@ -17654,7 +17654,7 @@
       "status": "exportado",
       "dimensions": [
         0.6,
-        0.42,
+        0.304,
         0.6
       ],
       "materials": [
@@ -23207,7 +23207,7 @@
       "dimensions": [
         1.53,
         1.143,
-        2.484
+        1.92
       ],
       "materials": [
         "Chapa pintada negra texturada (equipos)",
@@ -26330,7 +26330,7 @@
       "status": "exportado",
       "dimensions": [
         0.482,
-        0.252,
+        0.251,
         0.044
       ],
       "materials": [
@@ -32503,7 +32503,7 @@
       "dimensions": [
         0.608,
         1.066,
-        0.786
+        0.766
       ],
       "materials": [
         "Acero galvanizado",
@@ -32722,8 +32722,8 @@
       "status": "exportado",
       "dimensions": [
         1.407,
-        2.902,
-        3.877
+        1.213,
+        3.46
       ],
       "materials": [
         "Acero galvanizado",
@@ -33162,8 +33162,8 @@
       "status": "exportado",
       "dimensions": [
         2.1,
-        2.072,
-        1.237
+        2.041,
+        1.22
       ],
       "materials": [
         "Hormigón claro",
@@ -33411,7 +33411,7 @@
       "status": "exportado",
       "dimensions": [
         1.204,
-        0.377,
+        0.343,
         2.84
       ],
       "materials": [
@@ -35857,7 +35857,7 @@
       "status": "exportado",
       "dimensions": [
         1.7,
-        1.122,
+        0.91,
         3.08
       ],
       "materials": [
@@ -36948,7 +36948,7 @@
       "dimensions": [
         3.358,
         0.96,
-        2.317
+        1.308
       ],
       "materials": [
         "Acero galvanizado",
@@ -37290,9 +37290,9 @@
       "interactive": false,
       "status": "exportado",
       "dimensions": [
-        3.915,
-        4.056,
-        3.874
+        3.887,
+        3.374,
+        3.6
       ],
       "materials": [
         "Acero galvanizado",
@@ -37667,7 +37667,7 @@
       "status": "exportado",
       "dimensions": [
         1.08,
-        0.923,
+        0.918,
         0.97
       ],
       "materials": [
@@ -52861,21 +52861,36 @@
       "id": "city-401",
       "name": "Portal de ingreso al parque",
       "category": "Parque",
-      "description": "",
+      "description": "Portal de ingreso al parque con dos pilares de ladrillo con faroles, arco de herrería con volutas, cartel y portones abiertos.",
       "sourceId": 401,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        5.52,
+        2.303,
+        3.72
+      ],
+      "materials": [
+        "Chapa prepintada blanca",
+        "Difusor de policarbonato",
+        "Herrería pintada negro satinado",
+        "Hormigón claro",
+        "Ladrillo visto rojo",
+        "Vidrio float incoloro"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-401/model.blend",
+      "fbx": "assets/city-401/model.fbx",
+      "thumbnail": "assets/city-401/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -52883,7 +52898,194 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales. Leyenda genérica PARQUE MUNICIPAL.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-401-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-401-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-401.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Chapa prepintada blanca",
+          "slug": "chapa_prepintada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/chapa_prepintada/chapa_prepintada_BaseColor.png",
+            "normal": "textures/chapa_prepintada/chapa_prepintada_Normal.png",
+            "roughness": "textures/chapa_prepintada/chapa_prepintada_Roughness.png",
+            "metallic": "textures/chapa_prepintada/chapa_prepintada_Metallic.png",
+            "aO": "textures/chapa_prepintada/chapa_prepintada_AO.png",
+            "maskMap": "textures/chapa_prepintada/chapa_prepintada_MaskMap.png",
+            "metallicSmoothness": "textures/chapa_prepintada/chapa_prepintada_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Difusor de policarbonato",
+          "slug": "difusor",
+          "color": [
+            1.0,
+            0.86,
+            0.62,
+            1.0
+          ],
+          "roughness": 0.35,
+          "metallic": 0.0,
+          "textured": false,
+          "transparent": false,
+          "emission": [
+            1.0,
+            0.86,
+            0.62
+          ],
+          "emissionStrength": 6.0
+        },
+        {
+          "name": "Herrería pintada negro satinado",
+          "slug": "herreria_negra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/herreria_negra/herreria_negra_BaseColor.png",
+            "normal": "textures/herreria_negra/herreria_negra_Normal.png",
+            "roughness": "textures/herreria_negra/herreria_negra_Roughness.png",
+            "metallic": "textures/herreria_negra/herreria_negra_Metallic.png",
+            "aO": "textures/herreria_negra/herreria_negra_AO.png",
+            "maskMap": "textures/herreria_negra/herreria_negra_MaskMap.png",
+            "metallicSmoothness": "textures/herreria_negra/herreria_negra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Hormigón claro",
+          "slug": "hormigon",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/hormigon/hormigon_BaseColor.png",
+            "normal": "textures/hormigon/hormigon_Normal.png",
+            "roughness": "textures/hormigon/hormigon_Roughness.png",
+            "metallic": "textures/hormigon/hormigon_Metallic.png",
+            "aO": "textures/hormigon/hormigon_AO.png",
+            "maskMap": "textures/hormigon/hormigon_MaskMap.png",
+            "metallicSmoothness": "textures/hormigon/hormigon_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            2048
+          ]
+        },
+        {
+          "name": "Ladrillo visto rojo",
+          "slug": "ladrillo_visto",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/ladrillo_visto/ladrillo_visto_BaseColor.png",
+            "normal": "textures/ladrillo_visto/ladrillo_visto_Normal.png",
+            "roughness": "textures/ladrillo_visto/ladrillo_visto_Roughness.png",
+            "metallic": "textures/ladrillo_visto/ladrillo_visto_Metallic.png",
+            "aO": "textures/ladrillo_visto/ladrillo_visto_AO.png",
+            "maskMap": "textures/ladrillo_visto/ladrillo_visto_MaskMap.png",
+            "metallicSmoothness": "textures/ladrillo_visto/ladrillo_visto_MetallicSmoothness.png"
+          },
+          "texelDensity": 3277,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Vidrio float incoloro",
+          "slug": "vidrio",
+          "color": [
+            0.92,
+            0.95,
+            0.95,
+            0.18
+          ],
+          "roughness": 0.03,
+          "metallic": 0.0,
+          "textured": false,
+          "transparent": true,
+          "emission": [
+            0,
+            0,
+            0
+          ],
+          "emissionStrength": 0.0
+        }
+      ],
+      "triangleCount": 20624,
+      "triangleCountByLod": {
+        "LOD0": 20624,
+        "LOD1": 10754,
+        "LOD2": 5551
+      },
+      "web": "assets/city-401/web.glb"
     },
     {
       "id": "city-402",
@@ -53086,7 +53288,7 @@
       "dimensions": [
         1.12,
         0.76,
-        1.168
+        1.167
       ],
       "materials": [
         "Láminas de cartelería informativa",
@@ -53201,21 +53403,33 @@
       "id": "city-404",
       "name": "Sendero de grava",
       "category": "Parque",
-      "description": "",
+      "description": "Módulo de sendero de grava de 3,00 × 1,50 m con bombeo, piedras sueltas, bordes de chapa y franjas de césped.",
       "sourceId": 404,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        3.006,
+        2.3,
+        0.13
+      ],
+      "materials": [
+        "Aluminio lacado grafito",
+        "Césped",
+        "Grava gris de sendero"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-404/model.blend",
+      "fbx": "assets/city-404/model.fbx",
+      "thumbnail": "assets/city-404/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53223,27 +53437,155 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-404-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-404-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-404.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Aluminio lacado grafito",
+          "slug": "acero_grafito",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_grafito/acero_grafito_BaseColor.png",
+            "normal": "textures/acero_grafito/acero_grafito_Normal.png",
+            "roughness": "textures/acero_grafito/acero_grafito_Roughness.png",
+            "metallic": "textures/acero_grafito/acero_grafito_Metallic.png",
+            "aO": "textures/acero_grafito/acero_grafito_AO.png",
+            "maskMap": "textures/acero_grafito/acero_grafito_MaskMap.png",
+            "metallicSmoothness": "textures/acero_grafito/acero_grafito_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Césped",
+          "slug": "cesped",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/cesped/cesped_BaseColor.png",
+            "normal": "textures/cesped/cesped_Normal.png",
+            "roughness": "textures/cesped/cesped_Roughness.png",
+            "metallic": "textures/cesped/cesped_Metallic.png",
+            "aO": "textures/cesped/cesped_AO.png",
+            "maskMap": "textures/cesped/cesped_MaskMap.png",
+            "metallicSmoothness": "textures/cesped/cesped_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Grava gris de sendero",
+          "slug": "grava",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/grava/grava_BaseColor.png",
+            "normal": "textures/grava/grava_Normal.png",
+            "roughness": "textures/grava/grava_Roughness.png",
+            "metallic": "textures/grava/grava_Metallic.png",
+            "aO": "textures/grava/grava_AO.png",
+            "maskMap": "textures/grava/grava_MaskMap.png",
+            "metallicSmoothness": "textures/grava/grava_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 15680,
+      "triangleCountByLod": {
+        "LOD0": 15680,
+        "LOD1": 7338,
+        "LOD2": 3110
+      },
+      "web": "assets/city-404/web.glb"
     },
     {
       "id": "city-405",
       "name": "Sendero de madera",
       "category": "Parque",
-      "description": "",
+      "description": "Módulo de sendero de madera de 3,00 × 1,20 m con tablas sobre largueros, cantoneras y franjas de césped.",
       "sourceId": 405,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        3.0,
+        2.08,
+        0.132
+      ],
+      "materials": [
+        "Acero galvanizado",
+        "Césped",
+        "Madera exterior tratada"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-405/model.blend",
+      "fbx": "assets/city-405/model.fbx",
+      "thumbnail": "assets/city-405/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53251,7 +53593,123 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-405-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-405-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-405.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero galvanizado",
+          "slug": "acero_galvanizado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_galvanizado/acero_galvanizado_BaseColor.png",
+            "normal": "textures/acero_galvanizado/acero_galvanizado_Normal.png",
+            "roughness": "textures/acero_galvanizado/acero_galvanizado_Roughness.png",
+            "metallic": "textures/acero_galvanizado/acero_galvanizado_Metallic.png",
+            "aO": "textures/acero_galvanizado/acero_galvanizado_AO.png",
+            "maskMap": "textures/acero_galvanizado/acero_galvanizado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_galvanizado/acero_galvanizado_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Césped",
+          "slug": "cesped",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/cesped/cesped_BaseColor.png",
+            "normal": "textures/cesped/cesped_Normal.png",
+            "roughness": "textures/cesped/cesped_Roughness.png",
+            "metallic": "textures/cesped/cesped_Metallic.png",
+            "aO": "textures/cesped/cesped_AO.png",
+            "maskMap": "textures/cesped/cesped_MaskMap.png",
+            "metallicSmoothness": "textures/cesped/cesped_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Madera exterior tratada",
+          "slug": "madera_exterior",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/madera_exterior/madera_exterior_BaseColor.png",
+            "normal": "textures/madera_exterior/madera_exterior_Normal.png",
+            "roughness": "textures/madera_exterior/madera_exterior_Roughness.png",
+            "metallic": "textures/madera_exterior/madera_exterior_Metallic.png",
+            "aO": "textures/madera_exterior/madera_exterior_AO.png",
+            "maskMap": "textures/madera_exterior/madera_exterior_MaskMap.png",
+            "metallicSmoothness": "textures/madera_exterior/madera_exterior_MetallicSmoothness.png"
+          },
+          "texelDensity": 2560,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 7476,
+      "triangleCountByLod": {
+        "LOD0": 7476,
+        "LOD1": 3384,
+        "LOD2": 1438
+      },
+      "web": "assets/city-405/web.glb"
     },
     {
       "id": "city-406",
@@ -53382,21 +53840,32 @@
       "id": "city-407",
       "name": "Puente de jardín",
       "category": "Parque",
-      "description": "",
+      "description": "Puente de jardín en arco de 3,20 m con largueros curvos, tablas, barandas con pasamanos curvo y estribos.",
       "sourceId": 407,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        3.8,
+        1.3,
+        1.5
+      ],
+      "materials": [
+        "Hormigón claro",
+        "Madera exterior tratada"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-407/model.blend",
+      "fbx": "assets/city-407/model.fbx",
+      "thumbnail": "assets/city-407/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53404,27 +53873,126 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-407-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-407-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-407.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Hormigón claro",
+          "slug": "hormigon",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/hormigon/hormigon_BaseColor.png",
+            "normal": "textures/hormigon/hormigon_Normal.png",
+            "roughness": "textures/hormigon/hormigon_Roughness.png",
+            "metallic": "textures/hormigon/hormigon_Metallic.png",
+            "aO": "textures/hormigon/hormigon_AO.png",
+            "maskMap": "textures/hormigon/hormigon_MaskMap.png",
+            "metallicSmoothness": "textures/hormigon/hormigon_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            2048
+          ]
+        },
+        {
+          "name": "Madera exterior tratada",
+          "slug": "madera_exterior",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/madera_exterior/madera_exterior_BaseColor.png",
+            "normal": "textures/madera_exterior/madera_exterior_Normal.png",
+            "roughness": "textures/madera_exterior/madera_exterior_Roughness.png",
+            "metallic": "textures/madera_exterior/madera_exterior_Metallic.png",
+            "aO": "textures/madera_exterior/madera_exterior_AO.png",
+            "maskMap": "textures/madera_exterior/madera_exterior_MaskMap.png",
+            "metallicSmoothness": "textures/madera_exterior/madera_exterior_MetallicSmoothness.png"
+          },
+          "texelDensity": 2560,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 8912,
+      "triangleCountByLod": {
+        "LOD0": 8912,
+        "LOD1": 5616,
+        "LOD2": 3864
+      },
+      "web": "assets/city-407/web.glb"
     },
     {
       "id": "city-408",
       "name": "Escalera paisajística",
       "category": "Parque",
-      "description": "",
+      "description": "Escalera paisajística de cinco escalones de durmientes con huellas de grava, estacas y taludes de césped.",
       "sourceId": 408,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        2.6,
+        2.612,
+        0.82
+      ],
+      "materials": [
+        "Aluminio lacado grafito",
+        "Césped",
+        "Grava gris de sendero",
+        "Madera exterior tratada",
+        "Tierra negra de jardín"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-408/model.blend",
+      "fbx": "assets/city-408/model.fbx",
+      "thumbnail": "assets/city-408/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53432,27 +54000,217 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-408-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-408-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-408.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Aluminio lacado grafito",
+          "slug": "acero_grafito",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_grafito/acero_grafito_BaseColor.png",
+            "normal": "textures/acero_grafito/acero_grafito_Normal.png",
+            "roughness": "textures/acero_grafito/acero_grafito_Roughness.png",
+            "metallic": "textures/acero_grafito/acero_grafito_Metallic.png",
+            "aO": "textures/acero_grafito/acero_grafito_AO.png",
+            "maskMap": "textures/acero_grafito/acero_grafito_MaskMap.png",
+            "metallicSmoothness": "textures/acero_grafito/acero_grafito_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Césped",
+          "slug": "cesped",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/cesped/cesped_BaseColor.png",
+            "normal": "textures/cesped/cesped_Normal.png",
+            "roughness": "textures/cesped/cesped_Roughness.png",
+            "metallic": "textures/cesped/cesped_Metallic.png",
+            "aO": "textures/cesped/cesped_AO.png",
+            "maskMap": "textures/cesped/cesped_MaskMap.png",
+            "metallicSmoothness": "textures/cesped/cesped_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Grava gris de sendero",
+          "slug": "grava",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/grava/grava_BaseColor.png",
+            "normal": "textures/grava/grava_Normal.png",
+            "roughness": "textures/grava/grava_Roughness.png",
+            "metallic": "textures/grava/grava_Metallic.png",
+            "aO": "textures/grava/grava_AO.png",
+            "maskMap": "textures/grava/grava_MaskMap.png",
+            "metallicSmoothness": "textures/grava/grava_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Madera exterior tratada",
+          "slug": "madera_exterior",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/madera_exterior/madera_exterior_BaseColor.png",
+            "normal": "textures/madera_exterior/madera_exterior_Normal.png",
+            "roughness": "textures/madera_exterior/madera_exterior_Roughness.png",
+            "metallic": "textures/madera_exterior/madera_exterior_Metallic.png",
+            "aO": "textures/madera_exterior/madera_exterior_AO.png",
+            "maskMap": "textures/madera_exterior/madera_exterior_MaskMap.png",
+            "metallicSmoothness": "textures/madera_exterior/madera_exterior_MetallicSmoothness.png"
+          },
+          "texelDensity": 2560,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Tierra negra de jardín",
+          "slug": "tierra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/tierra/tierra_BaseColor.png",
+            "normal": "textures/tierra/tierra_Normal.png",
+            "roughness": "textures/tierra/tierra_Roughness.png",
+            "metallic": "textures/tierra/tierra_Metallic.png",
+            "aO": "textures/tierra/tierra_AO.png",
+            "maskMap": "textures/tierra/tierra_MaskMap.png",
+            "metallicSmoothness": "textures/tierra/tierra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 4388,
+      "triangleCountByLod": {
+        "LOD0": 4388,
+        "LOD1": 1524,
+        "LOD2": 532
+      },
+      "web": "assets/city-408/web.glb"
     },
     {
       "id": "city-409",
       "name": "Baranda de soga",
       "category": "Parque",
-      "description": "",
+      "description": "Baranda de soga de 4 m con tres postes de madera redondos, cáncamos y soga de cáñamo en catenaria.",
       "sourceId": 409,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        4.12,
+        0.156,
+        0.91
+      ],
+      "materials": [
+        "Acero galvanizado",
+        "Madera exterior tratada",
+        "Soga de cáñamo"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-409/model.blend",
+      "fbx": "assets/city-409/model.fbx",
+      "thumbnail": "assets/city-409/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53460,27 +54218,156 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-409-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-409-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-409.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero galvanizado",
+          "slug": "acero_galvanizado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_galvanizado/acero_galvanizado_BaseColor.png",
+            "normal": "textures/acero_galvanizado/acero_galvanizado_Normal.png",
+            "roughness": "textures/acero_galvanizado/acero_galvanizado_Roughness.png",
+            "metallic": "textures/acero_galvanizado/acero_galvanizado_Metallic.png",
+            "aO": "textures/acero_galvanizado/acero_galvanizado_AO.png",
+            "maskMap": "textures/acero_galvanizado/acero_galvanizado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_galvanizado/acero_galvanizado_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Madera exterior tratada",
+          "slug": "madera_exterior",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/madera_exterior/madera_exterior_BaseColor.png",
+            "normal": "textures/madera_exterior/madera_exterior_Normal.png",
+            "roughness": "textures/madera_exterior/madera_exterior_Roughness.png",
+            "metallic": "textures/madera_exterior/madera_exterior_Metallic.png",
+            "aO": "textures/madera_exterior/madera_exterior_AO.png",
+            "maskMap": "textures/madera_exterior/madera_exterior_MaskMap.png",
+            "metallicSmoothness": "textures/madera_exterior/madera_exterior_MetallicSmoothness.png"
+          },
+          "texelDensity": 2560,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Soga de cáñamo",
+          "slug": "soga",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/soga/soga_BaseColor.png",
+            "normal": "textures/soga/soga_Normal.png",
+            "roughness": "textures/soga/soga_Roughness.png",
+            "metallic": "textures/soga/soga_Metallic.png",
+            "aO": "textures/soga/soga_AO.png",
+            "maskMap": "textures/soga/soga_MaskMap.png",
+            "metallicSmoothness": "textures/soga/soga_MetallicSmoothness.png"
+          },
+          "texelDensity": 17067,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            1024
+          ]
+        }
+      ],
+      "triangleCount": 3040,
+      "triangleCountByLod": {
+        "LOD0": 3040,
+        "LOD1": 2288,
+        "LOD2": 1866
+      },
+      "web": "assets/city-409/web.glb"
     },
     {
       "id": "city-410",
       "name": "Banco de parque",
       "category": "Parque",
-      "description": "",
+      "description": "Banco de parque de 1,80 m con laterales de fundición, asiento y respaldo de listones de madera y bulones.",
       "sourceId": 410,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        1.8,
+        0.58,
+        0.86
+      ],
+      "materials": [
+        "Acero galvanizado",
+        "Caucho negro",
+        "Herrería pintada negro satinado",
+        "Roble claro satinado"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-410/model.blend",
+      "fbx": "assets/city-410/model.fbx",
+      "thumbnail": "assets/city-410/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53488,7 +54375,154 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales. Reemplaza el banco de Poly Haven descartado en el paso 15 (era de interior).",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-410-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-410-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-410.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero galvanizado",
+          "slug": "acero_galvanizado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_galvanizado/acero_galvanizado_BaseColor.png",
+            "normal": "textures/acero_galvanizado/acero_galvanizado_Normal.png",
+            "roughness": "textures/acero_galvanizado/acero_galvanizado_Roughness.png",
+            "metallic": "textures/acero_galvanizado/acero_galvanizado_Metallic.png",
+            "aO": "textures/acero_galvanizado/acero_galvanizado_AO.png",
+            "maskMap": "textures/acero_galvanizado/acero_galvanizado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_galvanizado/acero_galvanizado_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Caucho negro",
+          "slug": "caucho",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/caucho/caucho_BaseColor.png",
+            "normal": "textures/caucho/caucho_Normal.png",
+            "roughness": "textures/caucho/caucho_Roughness.png",
+            "metallic": "textures/caucho/caucho_Metallic.png",
+            "aO": "textures/caucho/caucho_AO.png",
+            "maskMap": "textures/caucho/caucho_MaskMap.png",
+            "metallicSmoothness": "textures/caucho/caucho_MetallicSmoothness.png"
+          },
+          "texelDensity": 2731,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Herrería pintada negro satinado",
+          "slug": "herreria_negra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/herreria_negra/herreria_negra_BaseColor.png",
+            "normal": "textures/herreria_negra/herreria_negra_Normal.png",
+            "roughness": "textures/herreria_negra/herreria_negra_Roughness.png",
+            "metallic": "textures/herreria_negra/herreria_negra_Metallic.png",
+            "aO": "textures/herreria_negra/herreria_negra_AO.png",
+            "maskMap": "textures/herreria_negra/herreria_negra_MaskMap.png",
+            "metallicSmoothness": "textures/herreria_negra/herreria_negra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Roble claro satinado",
+          "slug": "roble_claro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/roble_claro/roble_claro_BaseColor.png",
+            "normal": "textures/roble_claro/roble_claro_Normal.png",
+            "roughness": "textures/roble_claro/roble_claro_Roughness.png",
+            "metallic": "textures/roble_claro/roble_claro_Metallic.png",
+            "aO": "textures/roble_claro/roble_claro_AO.png",
+            "maskMap": "textures/roble_claro/roble_claro_MaskMap.png",
+            "metallicSmoothness": "textures/roble_claro/roble_claro_MetallicSmoothness.png"
+          },
+          "texelDensity": 2560,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            1024
+          ]
+        }
+      ],
+      "triangleCount": 5456,
+      "triangleCountByLod": {
+        "LOD0": 5456,
+        "LOD1": 2868,
+        "LOD2": 1662
+      },
+      "web": "assets/city-410/web.glb"
     },
     {
       "id": "city-411",
@@ -53619,21 +54653,35 @@
       "id": "city-412",
       "name": "Parrillero público",
       "category": "Parque",
-      "description": "",
+      "description": "Parrillero público de parque: caja de fuego de acero sobre poste, parrilla, brasas y losa de hormigón.",
       "sourceId": 412,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        1.1,
+        1.1,
+        1.05
+      ],
+      "materials": [
+        "Acero galvanizado",
+        "Brasas",
+        "Ceniza de parrilla",
+        "Chapa pintada negra texturada (equipos)",
+        "Hormigón claro"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-412/model.blend",
+      "fbx": "assets/city-412/model.fbx",
+      "thumbnail": "assets/city-412/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53641,27 +54689,206 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-412-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-412-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-412.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero galvanizado",
+          "slug": "acero_galvanizado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_galvanizado/acero_galvanizado_BaseColor.png",
+            "normal": "textures/acero_galvanizado/acero_galvanizado_Normal.png",
+            "roughness": "textures/acero_galvanizado/acero_galvanizado_Roughness.png",
+            "metallic": "textures/acero_galvanizado/acero_galvanizado_Metallic.png",
+            "aO": "textures/acero_galvanizado/acero_galvanizado_AO.png",
+            "maskMap": "textures/acero_galvanizado/acero_galvanizado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_galvanizado/acero_galvanizado_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Brasas",
+          "slug": "brasas",
+          "color": [
+            1.0,
+            0.32,
+            0.06,
+            1.0
+          ],
+          "roughness": 0.8,
+          "metallic": 0.0,
+          "textured": false,
+          "transparent": false,
+          "emission": [
+            1.0,
+            0.32,
+            0.06
+          ],
+          "emissionStrength": 4.0
+        },
+        {
+          "name": "Ceniza de parrilla",
+          "slug": "ceniza",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/ceniza/ceniza_BaseColor.png",
+            "normal": "textures/ceniza/ceniza_Normal.png",
+            "roughness": "textures/ceniza/ceniza_Roughness.png",
+            "metallic": "textures/ceniza/ceniza_Metallic.png",
+            "aO": "textures/ceniza/ceniza_AO.png",
+            "maskMap": "textures/ceniza/ceniza_MaskMap.png",
+            "metallicSmoothness": "textures/ceniza/ceniza_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            1024
+          ]
+        },
+        {
+          "name": "Chapa pintada negra texturada (equipos)",
+          "slug": "pintura_equipo",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/pintura_equipo/pintura_equipo_BaseColor.png",
+            "normal": "textures/pintura_equipo/pintura_equipo_Normal.png",
+            "roughness": "textures/pintura_equipo/pintura_equipo_Roughness.png",
+            "metallic": "textures/pintura_equipo/pintura_equipo_Metallic.png",
+            "aO": "textures/pintura_equipo/pintura_equipo_AO.png",
+            "maskMap": "textures/pintura_equipo/pintura_equipo_MaskMap.png",
+            "metallicSmoothness": "textures/pintura_equipo/pintura_equipo_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Hormigón claro",
+          "slug": "hormigon",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/hormigon/hormigon_BaseColor.png",
+            "normal": "textures/hormigon/hormigon_Normal.png",
+            "roughness": "textures/hormigon/hormigon_Roughness.png",
+            "metallic": "textures/hormigon/hormigon_Metallic.png",
+            "aO": "textures/hormigon/hormigon_AO.png",
+            "maskMap": "textures/hormigon/hormigon_MaskMap.png",
+            "metallicSmoothness": "textures/hormigon/hormigon_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 9128,
+      "triangleCountByLod": {
+        "LOD0": 9128,
+        "LOD1": 4264,
+        "LOD2": 1884
+      },
+      "web": "assets/city-412/web.glb"
     },
     {
       "id": "city-413",
       "name": "Papelera de parque",
       "category": "Parque",
-      "description": "",
+      "description": "Papelera de parque de listones de madera con aros de acero, techito, bolsa y poste.",
       "sourceId": 413,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        0.5,
+        0.63,
+        1.05
+      ],
+      "materials": [
+        "Bolsa de residuos de polietileno negro",
+        "Herrería pintada negro satinado",
+        "Madera exterior tratada"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-413/model.blend",
+      "fbx": "assets/city-413/model.fbx",
+      "thumbnail": "assets/city-413/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53669,27 +54896,156 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-413-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-413-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-413.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Bolsa de residuos de polietileno negro",
+          "slug": "bolsa_residuos",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/bolsa_residuos/bolsa_residuos_BaseColor.png",
+            "normal": "textures/bolsa_residuos/bolsa_residuos_Normal.png",
+            "roughness": "textures/bolsa_residuos/bolsa_residuos_Roughness.png",
+            "metallic": "textures/bolsa_residuos/bolsa_residuos_Metallic.png",
+            "aO": "textures/bolsa_residuos/bolsa_residuos_AO.png",
+            "maskMap": "textures/bolsa_residuos/bolsa_residuos_MaskMap.png",
+            "metallicSmoothness": "textures/bolsa_residuos/bolsa_residuos_MetallicSmoothness.png"
+          },
+          "texelDensity": 6827,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Herrería pintada negro satinado",
+          "slug": "herreria_negra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/herreria_negra/herreria_negra_BaseColor.png",
+            "normal": "textures/herreria_negra/herreria_negra_Normal.png",
+            "roughness": "textures/herreria_negra/herreria_negra_Roughness.png",
+            "metallic": "textures/herreria_negra/herreria_negra_Metallic.png",
+            "aO": "textures/herreria_negra/herreria_negra_AO.png",
+            "maskMap": "textures/herreria_negra/herreria_negra_MaskMap.png",
+            "metallicSmoothness": "textures/herreria_negra/herreria_negra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Madera exterior tratada",
+          "slug": "madera_exterior",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/madera_exterior/madera_exterior_BaseColor.png",
+            "normal": "textures/madera_exterior/madera_exterior_Normal.png",
+            "roughness": "textures/madera_exterior/madera_exterior_Roughness.png",
+            "metallic": "textures/madera_exterior/madera_exterior_Metallic.png",
+            "aO": "textures/madera_exterior/madera_exterior_AO.png",
+            "maskMap": "textures/madera_exterior/madera_exterior_MaskMap.png",
+            "metallicSmoothness": "textures/madera_exterior/madera_exterior_MetallicSmoothness.png"
+          },
+          "texelDensity": 2560,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 6632,
+      "triangleCountByLod": {
+        "LOD0": 6632,
+        "LOD1": 3628,
+        "LOD2": 2036
+      },
+      "web": "assets/city-413/web.glb"
     },
     {
       "id": "city-414",
       "name": "Contenedor de residuos orgánicos",
       "category": "Parque",
-      "description": "",
+      "description": "Contenedor de residuos orgánicos de 240 L marrón con tapa, ruedas, manija y leyenda.",
       "sourceId": 414,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        0.7,
+        0.924,
+        1.04
+      ],
+      "materials": [
+        "Acero galvanizado",
+        "Caucho negro",
+        "Plástico blanco liso (ABS)",
+        "Polietileno marrón de contenedor"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-414/model.blend",
+      "fbx": "assets/city-414/model.fbx",
+      "thumbnail": "assets/city-414/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53697,27 +55053,188 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-414-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-414-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-414.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero galvanizado",
+          "slug": "acero_galvanizado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_galvanizado/acero_galvanizado_BaseColor.png",
+            "normal": "textures/acero_galvanizado/acero_galvanizado_Normal.png",
+            "roughness": "textures/acero_galvanizado/acero_galvanizado_Roughness.png",
+            "metallic": "textures/acero_galvanizado/acero_galvanizado_Metallic.png",
+            "aO": "textures/acero_galvanizado/acero_galvanizado_AO.png",
+            "maskMap": "textures/acero_galvanizado/acero_galvanizado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_galvanizado/acero_galvanizado_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Caucho negro",
+          "slug": "caucho",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/caucho/caucho_BaseColor.png",
+            "normal": "textures/caucho/caucho_Normal.png",
+            "roughness": "textures/caucho/caucho_Roughness.png",
+            "metallic": "textures/caucho/caucho_Metallic.png",
+            "aO": "textures/caucho/caucho_AO.png",
+            "maskMap": "textures/caucho/caucho_MaskMap.png",
+            "metallicSmoothness": "textures/caucho/caucho_MetallicSmoothness.png"
+          },
+          "texelDensity": 2731,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico blanco liso (ABS)",
+          "slug": "plastico_blanco_liso",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_blanco_liso/plastico_blanco_liso_BaseColor.png",
+            "normal": "textures/plastico_blanco_liso/plastico_blanco_liso_Normal.png",
+            "roughness": "textures/plastico_blanco_liso/plastico_blanco_liso_Roughness.png",
+            "metallic": "textures/plastico_blanco_liso/plastico_blanco_liso_Metallic.png",
+            "aO": "textures/plastico_blanco_liso/plastico_blanco_liso_AO.png",
+            "maskMap": "textures/plastico_blanco_liso/plastico_blanco_liso_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_blanco_liso/plastico_blanco_liso_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Polietileno marrón de contenedor",
+          "slug": "plastico_marron",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_marron/plastico_marron_BaseColor.png",
+            "normal": "textures/plastico_marron/plastico_marron_Normal.png",
+            "roughness": "textures/plastico_marron/plastico_marron_Roughness.png",
+            "metallic": "textures/plastico_marron/plastico_marron_Metallic.png",
+            "aO": "textures/plastico_marron/plastico_marron_AO.png",
+            "maskMap": "textures/plastico_marron/plastico_marron_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_marron/plastico_marron_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 21496,
+      "triangleCountByLod": {
+        "LOD0": 21496,
+        "LOD1": 10698,
+        "LOD2": 4819
+      },
+      "web": "assets/city-414/web.glb"
     },
     {
       "id": "city-415",
       "name": "Fuente de agua potable",
       "category": "Parque",
-      "description": "",
+      "description": "Fuente de agua potable de acero inoxidable con pileta, pico, pulsador, bebedero para perros y rejilla.",
       "sourceId": 415,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        0.9,
+        0.9,
+        0.977
+      ],
+      "materials": [
+        "Acero inoxidable satinado de electrodoméstico",
+        "Cromo pulido",
+        "Hierro fundido oxidado",
+        "Hormigón claro",
+        "Plástico negro satinado"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-415/model.blend",
+      "fbx": "assets/city-415/model.fbx",
+      "thumbnail": "assets/city-415/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53725,27 +55242,221 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-415-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-415-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-415.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero inoxidable satinado de electrodoméstico",
+          "slug": "inox_electro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/inox_electro/inox_electro_BaseColor.png",
+            "normal": "textures/inox_electro/inox_electro_Normal.png",
+            "roughness": "textures/inox_electro/inox_electro_Roughness.png",
+            "metallic": "textures/inox_electro/inox_electro_Metallic.png",
+            "aO": "textures/inox_electro/inox_electro_AO.png",
+            "maskMap": "textures/inox_electro/inox_electro_MaskMap.png",
+            "metallicSmoothness": "textures/inox_electro/inox_electro_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Cromo pulido",
+          "slug": "cromo",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/cromo/cromo_BaseColor.png",
+            "normal": "textures/cromo/cromo_Normal.png",
+            "roughness": "textures/cromo/cromo_Roughness.png",
+            "metallic": "textures/cromo/cromo_Metallic.png",
+            "aO": "textures/cromo/cromo_AO.png",
+            "maskMap": "textures/cromo/cromo_MaskMap.png",
+            "metallicSmoothness": "textures/cromo/cromo_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Hierro fundido oxidado",
+          "slug": "fundicion",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/fundicion/fundicion_BaseColor.png",
+            "normal": "textures/fundicion/fundicion_Normal.png",
+            "roughness": "textures/fundicion/fundicion_Roughness.png",
+            "metallic": "textures/fundicion/fundicion_Metallic.png",
+            "aO": "textures/fundicion/fundicion_AO.png",
+            "maskMap": "textures/fundicion/fundicion_MaskMap.png",
+            "metallicSmoothness": "textures/fundicion/fundicion_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Hormigón claro",
+          "slug": "hormigon",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/hormigon/hormigon_BaseColor.png",
+            "normal": "textures/hormigon/hormigon_Normal.png",
+            "roughness": "textures/hormigon/hormigon_Roughness.png",
+            "metallic": "textures/hormigon/hormigon_Metallic.png",
+            "aO": "textures/hormigon/hormigon_AO.png",
+            "maskMap": "textures/hormigon/hormigon_MaskMap.png",
+            "metallicSmoothness": "textures/hormigon/hormigon_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico negro satinado",
+          "slug": "plastico_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_negro/plastico_negro_BaseColor.png",
+            "normal": "textures/plastico_negro/plastico_negro_Normal.png",
+            "roughness": "textures/plastico_negro/plastico_negro_Roughness.png",
+            "metallic": "textures/plastico_negro/plastico_negro_Metallic.png",
+            "aO": "textures/plastico_negro/plastico_negro_AO.png",
+            "maskMap": "textures/plastico_negro/plastico_negro_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_negro/plastico_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 7376,
+      "triangleCountByLod": {
+        "LOD0": 7376,
+        "LOD1": 4688,
+        "LOD2": 3230
+      },
+      "web": "assets/city-415/web.glb"
     },
     {
       "id": "city-416",
       "name": "Surtidor para rellenar botellas",
       "category": "Parque",
-      "description": "",
+      "description": "Surtidor para rellenar botellas en columna de acero con nicho, pico, sensor, bandeja y contador.",
       "sourceId": 416,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        0.5,
+        0.4,
+        1.22
+      ],
+      "materials": [
+        "Acero galvanizado",
+        "Acero inoxidable satinado de electrodoméstico",
+        "Aluminio lacado grafito",
+        "Cromo pulido",
+        "LED verde",
+        "Plástico blanco liso (ABS)",
+        "Vidrio templado negro"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-416/model.blend",
+      "fbx": "assets/city-416/model.fbx",
+      "thumbnail": "assets/city-416/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53753,27 +55464,274 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-416-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-416-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-416.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero galvanizado",
+          "slug": "acero_galvanizado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_galvanizado/acero_galvanizado_BaseColor.png",
+            "normal": "textures/acero_galvanizado/acero_galvanizado_Normal.png",
+            "roughness": "textures/acero_galvanizado/acero_galvanizado_Roughness.png",
+            "metallic": "textures/acero_galvanizado/acero_galvanizado_Metallic.png",
+            "aO": "textures/acero_galvanizado/acero_galvanizado_AO.png",
+            "maskMap": "textures/acero_galvanizado/acero_galvanizado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_galvanizado/acero_galvanizado_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Acero inoxidable satinado de electrodoméstico",
+          "slug": "inox_electro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/inox_electro/inox_electro_BaseColor.png",
+            "normal": "textures/inox_electro/inox_electro_Normal.png",
+            "roughness": "textures/inox_electro/inox_electro_Roughness.png",
+            "metallic": "textures/inox_electro/inox_electro_Metallic.png",
+            "aO": "textures/inox_electro/inox_electro_AO.png",
+            "maskMap": "textures/inox_electro/inox_electro_MaskMap.png",
+            "metallicSmoothness": "textures/inox_electro/inox_electro_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Aluminio lacado grafito",
+          "slug": "acero_grafito",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_grafito/acero_grafito_BaseColor.png",
+            "normal": "textures/acero_grafito/acero_grafito_Normal.png",
+            "roughness": "textures/acero_grafito/acero_grafito_Roughness.png",
+            "metallic": "textures/acero_grafito/acero_grafito_Metallic.png",
+            "aO": "textures/acero_grafito/acero_grafito_AO.png",
+            "maskMap": "textures/acero_grafito/acero_grafito_MaskMap.png",
+            "metallicSmoothness": "textures/acero_grafito/acero_grafito_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Cromo pulido",
+          "slug": "cromo",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/cromo/cromo_BaseColor.png",
+            "normal": "textures/cromo/cromo_Normal.png",
+            "roughness": "textures/cromo/cromo_Roughness.png",
+            "metallic": "textures/cromo/cromo_Metallic.png",
+            "aO": "textures/cromo/cromo_AO.png",
+            "maskMap": "textures/cromo/cromo_MaskMap.png",
+            "metallicSmoothness": "textures/cromo/cromo_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "LED verde",
+          "slug": "led_verde",
+          "color": [
+            0.1,
+            1.0,
+            0.25,
+            1.0
+          ],
+          "roughness": 0.3,
+          "metallic": 0.0,
+          "textured": false,
+          "transparent": false,
+          "emission": [
+            0.1,
+            1.0,
+            0.25
+          ],
+          "emissionStrength": 8.0
+        },
+        {
+          "name": "Plástico blanco liso (ABS)",
+          "slug": "plastico_blanco_liso",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_blanco_liso/plastico_blanco_liso_BaseColor.png",
+            "normal": "textures/plastico_blanco_liso/plastico_blanco_liso_Normal.png",
+            "roughness": "textures/plastico_blanco_liso/plastico_blanco_liso_Roughness.png",
+            "metallic": "textures/plastico_blanco_liso/plastico_blanco_liso_Metallic.png",
+            "aO": "textures/plastico_blanco_liso/plastico_blanco_liso_AO.png",
+            "maskMap": "textures/plastico_blanco_liso/plastico_blanco_liso_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_blanco_liso/plastico_blanco_liso_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Vidrio templado negro",
+          "slug": "vidrio_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/vidrio_negro/vidrio_negro_BaseColor.png",
+            "normal": "textures/vidrio_negro/vidrio_negro_Normal.png",
+            "roughness": "textures/vidrio_negro/vidrio_negro_Roughness.png",
+            "metallic": "textures/vidrio_negro/vidrio_negro_Metallic.png",
+            "aO": "textures/vidrio_negro/vidrio_negro_AO.png",
+            "maskMap": "textures/vidrio_negro/vidrio_negro_MaskMap.png",
+            "metallicSmoothness": "textures/vidrio_negro/vidrio_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 17420,
+      "triangleCountByLod": {
+        "LOD0": 17420,
+        "LOD1": 8788,
+        "LOD2": 4097
+      },
+      "web": "assets/city-416/web.glb"
     },
     {
       "id": "city-417",
       "name": "Módulo de baños públicos",
       "category": "Parque",
-      "description": "",
+      "description": "Módulo de baños públicos de 2,60 × 2,00 m con dos puertas, cartelería, rejillas, luz, losa y rampa con baranda.",
       "sourceId": 417,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        3.0,
+        3.869,
+        2.82
+      ],
+      "materials": [
+        "Acero inoxidable cepillado",
+        "Aluminio lacado grafito",
+        "Chapa prepintada blanca",
+        "Difusor de policarbonato",
+        "Esmalte azul",
+        "Esmalte rojo de equipo contra incendio",
+        "Hormigón claro",
+        "Plástico blanco liso (ABS)",
+        "Plástico negro satinado"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-417/model.blend",
+      "fbx": "assets/city-417/model.fbx",
+      "thumbnail": "assets/city-417/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53781,27 +55739,333 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales. Exterior del módulo con puertas cerradas; el interior no está modelado.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-417-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-417-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-417.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero inoxidable cepillado",
+          "slug": "acero_cepillado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_cepillado/acero_cepillado_BaseColor.png",
+            "normal": "textures/acero_cepillado/acero_cepillado_Normal.png",
+            "roughness": "textures/acero_cepillado/acero_cepillado_Roughness.png",
+            "metallic": "textures/acero_cepillado/acero_cepillado_Metallic.png",
+            "aO": "textures/acero_cepillado/acero_cepillado_AO.png",
+            "maskMap": "textures/acero_cepillado/acero_cepillado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_cepillado/acero_cepillado_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Aluminio lacado grafito",
+          "slug": "acero_grafito",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_grafito/acero_grafito_BaseColor.png",
+            "normal": "textures/acero_grafito/acero_grafito_Normal.png",
+            "roughness": "textures/acero_grafito/acero_grafito_Roughness.png",
+            "metallic": "textures/acero_grafito/acero_grafito_Metallic.png",
+            "aO": "textures/acero_grafito/acero_grafito_AO.png",
+            "maskMap": "textures/acero_grafito/acero_grafito_MaskMap.png",
+            "metallicSmoothness": "textures/acero_grafito/acero_grafito_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Chapa prepintada blanca",
+          "slug": "chapa_prepintada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/chapa_prepintada/chapa_prepintada_BaseColor.png",
+            "normal": "textures/chapa_prepintada/chapa_prepintada_Normal.png",
+            "roughness": "textures/chapa_prepintada/chapa_prepintada_Roughness.png",
+            "metallic": "textures/chapa_prepintada/chapa_prepintada_Metallic.png",
+            "aO": "textures/chapa_prepintada/chapa_prepintada_AO.png",
+            "maskMap": "textures/chapa_prepintada/chapa_prepintada_MaskMap.png",
+            "metallicSmoothness": "textures/chapa_prepintada/chapa_prepintada_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Difusor de policarbonato",
+          "slug": "difusor",
+          "color": [
+            1.0,
+            0.86,
+            0.62,
+            1.0
+          ],
+          "roughness": 0.35,
+          "metallic": 0.0,
+          "textured": false,
+          "transparent": false,
+          "emission": [
+            1.0,
+            0.86,
+            0.62
+          ],
+          "emissionStrength": 6.0
+        },
+        {
+          "name": "Esmalte azul",
+          "slug": "esmalte_azul",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/esmalte_azul/esmalte_azul_BaseColor.png",
+            "normal": "textures/esmalte_azul/esmalte_azul_Normal.png",
+            "roughness": "textures/esmalte_azul/esmalte_azul_Roughness.png",
+            "metallic": "textures/esmalte_azul/esmalte_azul_Metallic.png",
+            "aO": "textures/esmalte_azul/esmalte_azul_AO.png",
+            "maskMap": "textures/esmalte_azul/esmalte_azul_MaskMap.png",
+            "metallicSmoothness": "textures/esmalte_azul/esmalte_azul_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Esmalte rojo de equipo contra incendio",
+          "slug": "esmalte_rojo_liso",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/esmalte_rojo_liso/esmalte_rojo_liso_BaseColor.png",
+            "normal": "textures/esmalte_rojo_liso/esmalte_rojo_liso_Normal.png",
+            "roughness": "textures/esmalte_rojo_liso/esmalte_rojo_liso_Roughness.png",
+            "metallic": "textures/esmalte_rojo_liso/esmalte_rojo_liso_Metallic.png",
+            "aO": "textures/esmalte_rojo_liso/esmalte_rojo_liso_AO.png",
+            "maskMap": "textures/esmalte_rojo_liso/esmalte_rojo_liso_MaskMap.png",
+            "metallicSmoothness": "textures/esmalte_rojo_liso/esmalte_rojo_liso_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Hormigón claro",
+          "slug": "hormigon",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/hormigon/hormigon_BaseColor.png",
+            "normal": "textures/hormigon/hormigon_Normal.png",
+            "roughness": "textures/hormigon/hormigon_Roughness.png",
+            "metallic": "textures/hormigon/hormigon_Metallic.png",
+            "aO": "textures/hormigon/hormigon_AO.png",
+            "maskMap": "textures/hormigon/hormigon_MaskMap.png",
+            "metallicSmoothness": "textures/hormigon/hormigon_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico blanco liso (ABS)",
+          "slug": "plastico_blanco_liso",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_blanco_liso/plastico_blanco_liso_BaseColor.png",
+            "normal": "textures/plastico_blanco_liso/plastico_blanco_liso_Normal.png",
+            "roughness": "textures/plastico_blanco_liso/plastico_blanco_liso_Roughness.png",
+            "metallic": "textures/plastico_blanco_liso/plastico_blanco_liso_Metallic.png",
+            "aO": "textures/plastico_blanco_liso/plastico_blanco_liso_AO.png",
+            "maskMap": "textures/plastico_blanco_liso/plastico_blanco_liso_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_blanco_liso/plastico_blanco_liso_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico negro satinado",
+          "slug": "plastico_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_negro/plastico_negro_BaseColor.png",
+            "normal": "textures/plastico_negro/plastico_negro_Normal.png",
+            "roughness": "textures/plastico_negro/plastico_negro_Roughness.png",
+            "metallic": "textures/plastico_negro/plastico_negro_Metallic.png",
+            "aO": "textures/plastico_negro/plastico_negro_AO.png",
+            "maskMap": "textures/plastico_negro/plastico_negro_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_negro/plastico_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 18204,
+      "triangleCountByLod": {
+        "LOD0": 18204,
+        "LOD1": 9292,
+        "LOD2": 5008
+      },
+      "web": "assets/city-417/web.glb"
     },
     {
       "id": "city-418",
       "name": "Cambiador de bebés público",
       "category": "Parque",
-      "description": "",
+      "description": "Cambiador de bebés público rebatible abierto, con cinturón, ganchos y pictograma, sobre muestra de pared azulejada.",
       "sourceId": 418,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        1.0,
+        0.69,
+        1.5
+      ],
+      "materials": [
+        "Aluminio lacado grafito",
+        "Azulejo blanco de 25 cm",
+        "Esmalte azul",
+        "Plástico blanco liso (ABS)",
+        "Plástico negro satinado",
+        "Vinilo sanitario turquesa"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-418/model.blend",
+      "fbx": "assets/city-418/model.fbx",
+      "thumbnail": "assets/city-418/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53809,27 +56073,250 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-418-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-418-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-418.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Aluminio lacado grafito",
+          "slug": "acero_grafito",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_grafito/acero_grafito_BaseColor.png",
+            "normal": "textures/acero_grafito/acero_grafito_Normal.png",
+            "roughness": "textures/acero_grafito/acero_grafito_Roughness.png",
+            "metallic": "textures/acero_grafito/acero_grafito_Metallic.png",
+            "aO": "textures/acero_grafito/acero_grafito_AO.png",
+            "maskMap": "textures/acero_grafito/acero_grafito_MaskMap.png",
+            "metallicSmoothness": "textures/acero_grafito/acero_grafito_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Azulejo blanco de 25 cm",
+          "slug": "azulejo_blanco",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/azulejo_blanco/azulejo_blanco_BaseColor.png",
+            "normal": "textures/azulejo_blanco/azulejo_blanco_Normal.png",
+            "roughness": "textures/azulejo_blanco/azulejo_blanco_Roughness.png",
+            "metallic": "textures/azulejo_blanco/azulejo_blanco_Metallic.png",
+            "aO": "textures/azulejo_blanco/azulejo_blanco_AO.png",
+            "maskMap": "textures/azulejo_blanco/azulejo_blanco_MaskMap.png",
+            "metallicSmoothness": "textures/azulejo_blanco/azulejo_blanco_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Esmalte azul",
+          "slug": "esmalte_azul",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/esmalte_azul/esmalte_azul_BaseColor.png",
+            "normal": "textures/esmalte_azul/esmalte_azul_Normal.png",
+            "roughness": "textures/esmalte_azul/esmalte_azul_Roughness.png",
+            "metallic": "textures/esmalte_azul/esmalte_azul_Metallic.png",
+            "aO": "textures/esmalte_azul/esmalte_azul_AO.png",
+            "maskMap": "textures/esmalte_azul/esmalte_azul_MaskMap.png",
+            "metallicSmoothness": "textures/esmalte_azul/esmalte_azul_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico blanco liso (ABS)",
+          "slug": "plastico_blanco_liso",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_blanco_liso/plastico_blanco_liso_BaseColor.png",
+            "normal": "textures/plastico_blanco_liso/plastico_blanco_liso_Normal.png",
+            "roughness": "textures/plastico_blanco_liso/plastico_blanco_liso_Roughness.png",
+            "metallic": "textures/plastico_blanco_liso/plastico_blanco_liso_Metallic.png",
+            "aO": "textures/plastico_blanco_liso/plastico_blanco_liso_AO.png",
+            "maskMap": "textures/plastico_blanco_liso/plastico_blanco_liso_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_blanco_liso/plastico_blanco_liso_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico negro satinado",
+          "slug": "plastico_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_negro/plastico_negro_BaseColor.png",
+            "normal": "textures/plastico_negro/plastico_negro_Normal.png",
+            "roughness": "textures/plastico_negro/plastico_negro_Roughness.png",
+            "metallic": "textures/plastico_negro/plastico_negro_Metallic.png",
+            "aO": "textures/plastico_negro/plastico_negro_AO.png",
+            "maskMap": "textures/plastico_negro/plastico_negro_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_negro/plastico_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Vinilo sanitario turquesa",
+          "slug": "vinilo_turquesa",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/vinilo_turquesa/vinilo_turquesa_BaseColor.png",
+            "normal": "textures/vinilo_turquesa/vinilo_turquesa_Normal.png",
+            "roughness": "textures/vinilo_turquesa/vinilo_turquesa_Roughness.png",
+            "metallic": "textures/vinilo_turquesa/vinilo_turquesa_Metallic.png",
+            "aO": "textures/vinilo_turquesa/vinilo_turquesa_AO.png",
+            "maskMap": "textures/vinilo_turquesa/vinilo_turquesa_MaskMap.png",
+            "metallicSmoothness": "textures/vinilo_turquesa/vinilo_turquesa_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 8646,
+      "triangleCountByLod": {
+        "LOD0": 8646,
+        "LOD1": 4636,
+        "LOD2": 2640
+      },
+      "web": "assets/city-418/web.glb"
     },
     {
       "id": "city-419",
       "name": "Pérgola botánica",
       "category": "Parque",
-      "description": "",
+      "description": "Pérgola botánica de cuatro arcos de acero con listones y una enredadera de hojas sobre canteros.",
       "sourceId": 419,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        2.604,
+        3.226,
+        2.914
+      ],
+      "materials": [
+        "Corteza de arbusto",
+        "Herrería pintada negro satinado",
+        "Hoja de pitosporo",
+        "Ladrillo visto rojo",
+        "Tierra negra de jardín"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-419/model.blend",
+      "fbx": "assets/city-419/model.fbx",
+      "thumbnail": "assets/city-419/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53837,27 +56324,218 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales. Enredadera procedural con hojas en atlas LeafSet024 y recorte alfa.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-419-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-419-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-419.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza de arbusto",
+          "slug": "corteza",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza/corteza_BaseColor.png",
+            "normal": "textures/corteza/corteza_Normal.png",
+            "roughness": "textures/corteza/corteza_Roughness.png",
+            "metallic": "textures/corteza/corteza_Metallic.png",
+            "aO": "textures/corteza/corteza_AO.png",
+            "maskMap": "textures/corteza/corteza_MaskMap.png",
+            "metallicSmoothness": "textures/corteza/corteza_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Herrería pintada negro satinado",
+          "slug": "herreria_negra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/herreria_negra/herreria_negra_BaseColor.png",
+            "normal": "textures/herreria_negra/herreria_negra_Normal.png",
+            "roughness": "textures/herreria_negra/herreria_negra_Roughness.png",
+            "metallic": "textures/herreria_negra/herreria_negra_Metallic.png",
+            "aO": "textures/herreria_negra/herreria_negra_AO.png",
+            "maskMap": "textures/herreria_negra/herreria_negra_MaskMap.png",
+            "metallicSmoothness": "textures/herreria_negra/herreria_negra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Hoja de pitosporo",
+          "slug": "hoja_pitosporo",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/hoja_pitosporo/hoja_pitosporo_BaseColor.png",
+            "normal": "textures/hoja_pitosporo/hoja_pitosporo_Normal.png",
+            "roughness": "textures/hoja_pitosporo/hoja_pitosporo_Roughness.png",
+            "metallic": "textures/hoja_pitosporo/hoja_pitosporo_Metallic.png",
+            "aO": "textures/hoja_pitosporo/hoja_pitosporo_AO.png",
+            "maskMap": "textures/hoja_pitosporo/hoja_pitosporo_MaskMap.png",
+            "metallicSmoothness": "textures/hoja_pitosporo/hoja_pitosporo_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Ladrillo visto rojo",
+          "slug": "ladrillo_visto",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/ladrillo_visto/ladrillo_visto_BaseColor.png",
+            "normal": "textures/ladrillo_visto/ladrillo_visto_Normal.png",
+            "roughness": "textures/ladrillo_visto/ladrillo_visto_Roughness.png",
+            "metallic": "textures/ladrillo_visto/ladrillo_visto_Metallic.png",
+            "aO": "textures/ladrillo_visto/ladrillo_visto_AO.png",
+            "maskMap": "textures/ladrillo_visto/ladrillo_visto_MaskMap.png",
+            "metallicSmoothness": "textures/ladrillo_visto/ladrillo_visto_MetallicSmoothness.png"
+          },
+          "texelDensity": 3277,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Tierra negra de jardín",
+          "slug": "tierra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/tierra/tierra_BaseColor.png",
+            "normal": "textures/tierra/tierra_Normal.png",
+            "roughness": "textures/tierra/tierra_Roughness.png",
+            "metallic": "textures/tierra/tierra_Metallic.png",
+            "aO": "textures/tierra/tierra_AO.png",
+            "maskMap": "textures/tierra/tierra_MaskMap.png",
+            "metallicSmoothness": "textures/tierra/tierra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 49296,
+      "triangleCountByLod": {
+        "LOD0": 49296,
+        "LOD1": 24282,
+        "LOD2": 10858
+      },
+      "web": "assets/city-419/web.glb"
     },
     {
       "id": "city-420",
       "name": "Mirador paisajístico",
       "category": "Parque",
-      "description": "",
+      "description": "Mirador paisajístico de madera elevado 0,90 m con barandas, escalera, banco y atril con panel interpretativo.",
       "sourceId": 420,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        4.535,
+        2.6,
+        2.139
+      ],
+      "materials": [
+        "Hormigón claro",
+        "Láminas de cartelería informativa",
+        "Madera exterior tratada",
+        "Plástico negro satinado"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-420/model.blend",
+      "fbx": "assets/city-420/model.fbx",
+      "thumbnail": "assets/city-420/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53865,27 +56543,186 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales. El panel interpretativo usa una lámina del atlas de cartelería informativa.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-420-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-420-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-420.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Hormigón claro",
+          "slug": "hormigon",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/hormigon/hormigon_BaseColor.png",
+            "normal": "textures/hormigon/hormigon_Normal.png",
+            "roughness": "textures/hormigon/hormigon_Roughness.png",
+            "metallic": "textures/hormigon/hormigon_Metallic.png",
+            "aO": "textures/hormigon/hormigon_AO.png",
+            "maskMap": "textures/hormigon/hormigon_MaskMap.png",
+            "metallicSmoothness": "textures/hormigon/hormigon_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            2048
+          ]
+        },
+        {
+          "name": "Láminas de cartelería informativa",
+          "slug": "senales_info",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/senales_info/senales_info_BaseColor.png",
+            "normal": "textures/senales_info/senales_info_Normal.png",
+            "roughness": "textures/senales_info/senales_info_Roughness.png",
+            "metallic": "textures/senales_info/senales_info_Metallic.png",
+            "aO": "textures/senales_info/senales_info_AO.png",
+            "maskMap": "textures/senales_info/senales_info_MaskMap.png",
+            "metallicSmoothness": "textures/senales_info/senales_info_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Madera exterior tratada",
+          "slug": "madera_exterior",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/madera_exterior/madera_exterior_BaseColor.png",
+            "normal": "textures/madera_exterior/madera_exterior_Normal.png",
+            "roughness": "textures/madera_exterior/madera_exterior_Roughness.png",
+            "metallic": "textures/madera_exterior/madera_exterior_Metallic.png",
+            "aO": "textures/madera_exterior/madera_exterior_AO.png",
+            "maskMap": "textures/madera_exterior/madera_exterior_MaskMap.png",
+            "metallicSmoothness": "textures/madera_exterior/madera_exterior_MetallicSmoothness.png"
+          },
+          "texelDensity": 2560,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico negro satinado",
+          "slug": "plastico_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_negro/plastico_negro_BaseColor.png",
+            "normal": "textures/plastico_negro/plastico_negro_Normal.png",
+            "roughness": "textures/plastico_negro/plastico_negro_Roughness.png",
+            "metallic": "textures/plastico_negro/plastico_negro_Metallic.png",
+            "aO": "textures/plastico_negro/plastico_negro_AO.png",
+            "maskMap": "textures/plastico_negro/plastico_negro_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_negro/plastico_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 19412,
+      "triangleCountByLod": {
+        "LOD0": 19412,
+        "LOD1": 8412,
+        "LOD2": 3515
+      },
+      "web": "assets/city-420/web.glb"
     },
     {
       "id": "city-421",
       "name": "Plataforma de observación de aves",
       "category": "Parque",
-      "description": "",
+      "description": "Plataforma de observación de aves: pantalla de tablas con mirillas, repisa, alero, laterales y banco.",
       "sourceId": 421,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        3.3,
+        1.024,
+        2.372
+      ],
+      "materials": [
+        "Chapa prepintada blanca",
+        "Lona acrílica verde inglés",
+        "Madera exterior tratada"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-421/model.blend",
+      "fbx": "assets/city-421/model.fbx",
+      "thumbnail": "assets/city-421/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53893,27 +56730,155 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-421-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-421-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-421.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Chapa prepintada blanca",
+          "slug": "chapa_prepintada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/chapa_prepintada/chapa_prepintada_BaseColor.png",
+            "normal": "textures/chapa_prepintada/chapa_prepintada_Normal.png",
+            "roughness": "textures/chapa_prepintada/chapa_prepintada_Roughness.png",
+            "metallic": "textures/chapa_prepintada/chapa_prepintada_Metallic.png",
+            "aO": "textures/chapa_prepintada/chapa_prepintada_AO.png",
+            "maskMap": "textures/chapa_prepintada/chapa_prepintada_MaskMap.png",
+            "metallicSmoothness": "textures/chapa_prepintada/chapa_prepintada_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Lona acrílica verde inglés",
+          "slug": "lona_verde",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/lona_verde/lona_verde_BaseColor.png",
+            "normal": "textures/lona_verde/lona_verde_Normal.png",
+            "roughness": "textures/lona_verde/lona_verde_Roughness.png",
+            "metallic": "textures/lona_verde/lona_verde_Metallic.png",
+            "aO": "textures/lona_verde/lona_verde_AO.png",
+            "maskMap": "textures/lona_verde/lona_verde_MaskMap.png",
+            "metallicSmoothness": "textures/lona_verde/lona_verde_MetallicSmoothness.png"
+          },
+          "texelDensity": 5120,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Madera exterior tratada",
+          "slug": "madera_exterior",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/madera_exterior/madera_exterior_BaseColor.png",
+            "normal": "textures/madera_exterior/madera_exterior_Normal.png",
+            "roughness": "textures/madera_exterior/madera_exterior_Roughness.png",
+            "metallic": "textures/madera_exterior/madera_exterior_Metallic.png",
+            "aO": "textures/madera_exterior/madera_exterior_AO.png",
+            "maskMap": "textures/madera_exterior/madera_exterior_MaskMap.png",
+            "metallicSmoothness": "textures/madera_exterior/madera_exterior_MetallicSmoothness.png"
+          },
+          "texelDensity": 2560,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 13348,
+      "triangleCountByLod": {
+        "LOD0": 13348,
+        "LOD1": 6224,
+        "LOD2": 2671
+      },
+      "web": "assets/city-421/web.glb"
     },
     {
       "id": "city-422",
       "name": "Torre de avistamiento",
       "category": "Parque",
-      "description": "",
+      "description": "Torre de avistamiento de madera de 6,6 m con tres tramos de escalera, descansos, plataforma con baranda y techo.",
       "sourceId": 422,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        3.394,
+        3.533,
+        6.8
+      ],
+      "materials": [
+        "Asfalto con uso",
+        "Hormigón claro",
+        "Madera exterior tratada"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-422/model.blend",
+      "fbx": "assets/city-422/model.fbx",
+      "thumbnail": "assets/city-422/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53921,27 +56886,159 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-422-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-422-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-422.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Asfalto con uso",
+          "slug": "asfalto",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/asfalto/asfalto_BaseColor.png",
+            "normal": "textures/asfalto/asfalto_Normal.png",
+            "roughness": "textures/asfalto/asfalto_Roughness.png",
+            "metallic": "textures/asfalto/asfalto_Metallic.png",
+            "aO": "textures/asfalto/asfalto_AO.png",
+            "maskMap": "textures/asfalto/asfalto_MaskMap.png",
+            "metallicSmoothness": "textures/asfalto/asfalto_MetallicSmoothness.png"
+          },
+          "texelDensity": 1638,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Hormigón claro",
+          "slug": "hormigon",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/hormigon/hormigon_BaseColor.png",
+            "normal": "textures/hormigon/hormigon_Normal.png",
+            "roughness": "textures/hormigon/hormigon_Roughness.png",
+            "metallic": "textures/hormigon/hormigon_Metallic.png",
+            "aO": "textures/hormigon/hormigon_AO.png",
+            "maskMap": "textures/hormigon/hormigon_MaskMap.png",
+            "metallicSmoothness": "textures/hormigon/hormigon_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            2048
+          ]
+        },
+        {
+          "name": "Madera exterior tratada",
+          "slug": "madera_exterior",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/madera_exterior/madera_exterior_BaseColor.png",
+            "normal": "textures/madera_exterior/madera_exterior_Normal.png",
+            "roughness": "textures/madera_exterior/madera_exterior_Roughness.png",
+            "metallic": "textures/madera_exterior/madera_exterior_Metallic.png",
+            "aO": "textures/madera_exterior/madera_exterior_AO.png",
+            "maskMap": "textures/madera_exterior/madera_exterior_MaskMap.png",
+            "metallicSmoothness": "textures/madera_exterior/madera_exterior_MetallicSmoothness.png"
+          },
+          "texelDensity": 2560,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 18216,
+      "triangleCountByLod": {
+        "LOD0": 18216,
+        "LOD1": 7364,
+        "LOD2": 3132
+      },
+      "web": "assets/city-422/web.glb"
     },
     {
       "id": "city-423",
       "name": "Telescopio público",
       "category": "Parque",
-      "description": "",
+      "description": "Telescopio público binocular sobre pedestal con horquilla, oculares, visera, manijas y monedero.",
       "sourceId": 423,
-      "type": "pendiente de clasificación",
+      "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
-      "status": "pendiente",
-      "dimensions": [],
-      "materials": [],
-      "lod": [],
+      "status": "exportado",
+      "dimensions": [
+        0.72,
+        0.411,
+        1.37
+      ],
+      "materials": [
+        "Acero galvanizado",
+        "Acero inoxidable cepillado",
+        "Acero inoxidable satinado de electrodoméstico",
+        "Aluminio lacado grafito",
+        "Caucho negro",
+        "Plástico negro satinado",
+        "Vidrio float incoloro"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
       "animations": [],
-      "blend": "",
-      "fbx": "",
-      "thumbnail": "",
-      "urp": "pendiente",
-      "hdrp": "pendiente",
+      "blend": "assets/city-423/model.blend",
+      "fbx": "assets/city-423/model.fbx",
+      "thumbnail": "assets/city-423/thumbnail.png",
+      "urp": "pendiente de reimportar",
+      "hdrp": "pendiente de reimportar",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53949,7 +57046,236 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "quality": {
+        "level": "AAA en Blender",
+        "reviewed": true,
+        "review": "visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2",
+        "date": "2026-11-08",
+        "result": "Pasa",
+        "notes": "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales.",
+        "batch": "PR-K1",
+        "evidence": [
+          "registro/evidencias/paso-26-parque-senderos/revision/city-423-general.png",
+          "registro/evidencias/paso-26-parque-senderos/revision/city-423-cerca.png",
+          "registro/evidencias/paso-26-parque-senderos/sala-HDRP/city-423.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero galvanizado",
+          "slug": "acero_galvanizado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_galvanizado/acero_galvanizado_BaseColor.png",
+            "normal": "textures/acero_galvanizado/acero_galvanizado_Normal.png",
+            "roughness": "textures/acero_galvanizado/acero_galvanizado_Roughness.png",
+            "metallic": "textures/acero_galvanizado/acero_galvanizado_Metallic.png",
+            "aO": "textures/acero_galvanizado/acero_galvanizado_AO.png",
+            "maskMap": "textures/acero_galvanizado/acero_galvanizado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_galvanizado/acero_galvanizado_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Acero inoxidable cepillado",
+          "slug": "acero_cepillado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_cepillado/acero_cepillado_BaseColor.png",
+            "normal": "textures/acero_cepillado/acero_cepillado_Normal.png",
+            "roughness": "textures/acero_cepillado/acero_cepillado_Roughness.png",
+            "metallic": "textures/acero_cepillado/acero_cepillado_Metallic.png",
+            "aO": "textures/acero_cepillado/acero_cepillado_AO.png",
+            "maskMap": "textures/acero_cepillado/acero_cepillado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_cepillado/acero_cepillado_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Acero inoxidable satinado de electrodoméstico",
+          "slug": "inox_electro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/inox_electro/inox_electro_BaseColor.png",
+            "normal": "textures/inox_electro/inox_electro_Normal.png",
+            "roughness": "textures/inox_electro/inox_electro_Roughness.png",
+            "metallic": "textures/inox_electro/inox_electro_Metallic.png",
+            "aO": "textures/inox_electro/inox_electro_AO.png",
+            "maskMap": "textures/inox_electro/inox_electro_MaskMap.png",
+            "metallicSmoothness": "textures/inox_electro/inox_electro_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Aluminio lacado grafito",
+          "slug": "acero_grafito",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_grafito/acero_grafito_BaseColor.png",
+            "normal": "textures/acero_grafito/acero_grafito_Normal.png",
+            "roughness": "textures/acero_grafito/acero_grafito_Roughness.png",
+            "metallic": "textures/acero_grafito/acero_grafito_Metallic.png",
+            "aO": "textures/acero_grafito/acero_grafito_AO.png",
+            "maskMap": "textures/acero_grafito/acero_grafito_MaskMap.png",
+            "metallicSmoothness": "textures/acero_grafito/acero_grafito_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Caucho negro",
+          "slug": "caucho",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/caucho/caucho_BaseColor.png",
+            "normal": "textures/caucho/caucho_Normal.png",
+            "roughness": "textures/caucho/caucho_Roughness.png",
+            "metallic": "textures/caucho/caucho_Metallic.png",
+            "aO": "textures/caucho/caucho_AO.png",
+            "maskMap": "textures/caucho/caucho_MaskMap.png",
+            "metallicSmoothness": "textures/caucho/caucho_MetallicSmoothness.png"
+          },
+          "texelDensity": 2731,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico negro satinado",
+          "slug": "plastico_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_negro/plastico_negro_BaseColor.png",
+            "normal": "textures/plastico_negro/plastico_negro_Normal.png",
+            "roughness": "textures/plastico_negro/plastico_negro_Roughness.png",
+            "metallic": "textures/plastico_negro/plastico_negro_Metallic.png",
+            "aO": "textures/plastico_negro/plastico_negro_AO.png",
+            "maskMap": "textures/plastico_negro/plastico_negro_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_negro/plastico_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Vidrio float incoloro",
+          "slug": "vidrio",
+          "color": [
+            0.92,
+            0.95,
+            0.95,
+            0.18
+          ],
+          "roughness": 0.03,
+          "metallic": 0.0,
+          "textured": false,
+          "transparent": true,
+          "emission": [
+            0,
+            0,
+            0
+          ],
+          "emissionStrength": 0.0
+        }
+      ],
+      "triangleCount": 7656,
+      "triangleCountByLod": {
+        "LOD0": 7656,
+        "LOD1": 4492,
+        "LOD2": 2906
+      },
+      "web": "assets/city-423/web.glb"
     },
     {
       "id": "city-424",
@@ -60044,9 +63370,9 @@
       "interactive": false,
       "status": "exportado",
       "dimensions": [
-        1.854,
+        1.846,
         0.64,
-        1.083
+        1.078
       ],
       "materials": [
         "Acero inoxidable cepillado",
@@ -61830,7 +65156,7 @@
       "dimensions": [
         0.65,
         0.53,
-        1.448
+        1.446
       ],
       "materials": [
         "Chapa pintada negra texturada (equipos)",
@@ -62022,8 +65348,8 @@
         "realism": "pendiente"
       },
       "humanReview": {
-        "status": "pendiente",
-        "comment": ""
+        "status": "requiere_revision",
+        "comment": "El microfono esta mirando para el otro lado. la madera de arriba esta totalmente despegada del pie"
       }
     },
     {
@@ -63604,7 +66930,7 @@
       "status": "exportado",
       "dimensions": [
         2.32,
-        0.213,
+        0.212,
         2.31
       ],
       "materials": [
@@ -64124,7 +67450,7 @@
       "status": "exportado",
       "dimensions": [
         1.88,
-        0.142,
+        0.143,
         2.24
       ],
       "materials": [
@@ -65176,7 +68502,7 @@
       "status": "exportado",
       "dimensions": [
         0.9,
-        0.122,
+        0.121,
         1.45
       ],
       "materials": [

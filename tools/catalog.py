@@ -160,6 +160,7 @@ def build(asset):
     import building
     import building_services
     import neighborhood
+    import park
     number = int(asset["id"].split("-")[1])
     entryway = import_module(ENTRYWAY_BUILDERS[number]) if number in ENTRYWAY_BUILDERS else None
     if entryway:
@@ -182,6 +183,9 @@ def build(asset):
         interior.build(number)
     elif number in (176,177,273,297,298,477):
         urban.build(number)
+    elif number in park.BUILDERS:
+        park.build(number)
+        asset["description"] = park.DESCRIPTIONS[number]
     elif number in neighborhood.BUILDERS:
         neighborhood.build(number)
         asset["description"] = neighborhood.DESCRIPTIONS[number]
@@ -218,9 +222,10 @@ def build(asset):
     bpy.context.view_layer.update()
     meshes = [obj for obj in scene.objects if obj.type=="MESH"]
     depsgraph = bpy.context.evaluated_depsgraph_get()
-    points = [obj.matrix_world @ Vector(corner) for obj in meshes for corner in obj.evaluated_get(depsgraph).bound_box]
-    minimum = Vector(tuple(min(p[i] for p in points) for i in range(3)))
-    maximum = Vector(tuple(max(p[i] for p in points) for i in range(3)))
+    # Vértices reales en mundo: la caja local de un objeto girado agrandaba las medidas (paso 26).
+    from measure_dimensions import world_bounds
+    lo, hi = world_bounds(meshes, depsgraph)
+    minimum, maximum = Vector(lo.tolist()), Vector(hi.tolist())
     center = (minimum+maximum)/2
     extent = max(maximum-minimum)
     materials = sorted({slot.material.name for obj in meshes for slot in obj.material_slots if slot.material})

@@ -72,6 +72,10 @@ namespace CityCatalog.Editor
             ["city-220"] = 8f,    // Compostera vacía
             ["city-229"] = 15f,   // Carrito de supermercado
             ["city-414"] = 13f,   // Contenedor de orgánicos de 240 L vacío
+            // Paso 29 (PR-K2).
+            ["city-444"] = 4f,    // Bebedero para aves con trípode y agua
+            ["city-448"] = 12f,   // Tolva de fertilizante cargada a medias
+            ["city-449"] = 18f,   // Carretilla vacía
         };
 
         // Conserva pendientes, arcos y pasos libres en las piezas cuya caja taparía el paso.
@@ -79,7 +83,7 @@ namespace CityCatalog.Editor
         {
             "city-090", "city-093", "city-235", "city-236", "city-240", "city-328",
             "city-399", "city-400", "city-406", "city-486", "city-490", "city-491", "city-494",
-            "city-200", "city-401", "city-407", "city-419", "city-420", "city-422",
+            "city-200", "city-401", "city-407", "city-419", "city-420", "city-422", "city-436", "city-446",
         };
 
         internal static float MassKg(Entry entry) => Masses.TryGetValue(entry.id, out float mass) ? mass : 0f;

@@ -33,6 +33,8 @@ SELECTION = {
     "Tiles067": "2K",
     # Paso 26: lote PR-K1 (césped, grava de sendero y soga).
     "Grass004": "2K", "Gravel041": "2K", "Rope001": "2K",
+    # Paso 29: lote PR-K2 (sillares de piedra, roca y caña de bambú).
+    "Bricks100": "2K", "Rock060": "2K", "Bamboo001B": "2K",
 }
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
 

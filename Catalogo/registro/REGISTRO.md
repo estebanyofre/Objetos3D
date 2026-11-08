@@ -27,6 +27,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 26 | 2026-11-08 | Lote PR-K1: portal, senderos, puentes, servicios y miradores del parque (19 IDs) | 19 Pasa; HDRP 364 prefabs sin problemas; medidas reales en todo el catálogo |
 | 27 | 2026-11-08 | Unity URP: importación y validación U1 de todo el catálogo | URP 363 prefabs sin problemas; estado de motor en el manifiesto |
 | 28 | 2026-11-08 | Revisión humana: 17 fichas atendidas, estado "corregido", física y documentación de traspaso | HDRP 364 y URP 363 sin problemas; 16 fichas para volver a revisar |
+| 29 | 2026-11-08 | Lote PR-K2: arte, jardín, agua, fauna y casetas (21 IDs) y segunda vuelta de revisión humana | 21 Pasa; HDRP 385 y URP 384 sin problemas; alfa real de Poly Haven |
 
 ---
 
@@ -845,3 +846,50 @@ El [veredicto vigente](evidencias/paso-13-auditoria/DICTAMEN-AAA.md) registra la
   - [FLUJO-DE-ASSETS.md](FLUJO-DE-ASSETS.md): estado "corregido", `record_engine_status.py` e `inventory_report.py`.
   - `.gitignore` deja fuera la vista local regenerable (`catalogo-local.js` y `modelos-locales/`), como pide `AGENTS.md`.
 - **Pendiente:** el usuario vuelve a revisar las 16 fichas "corregido". Después sigue PR-K2.
+
+## Paso 29. Lote PR-K2: arte, jardín, agua, fauna y casetas del parque (21 IDs) y segunda vuelta de revisión humana — 2026-11-08
+
+- **Alcance:** 426–436 y 440–449. Queda PR-K3: 451–455, 457–473, 475, 476 y 478–480.
+- **Texturas nuevas** (ambientCG 2K CC0, [texturas.json](evidencias/paso-29-parque-agua-fauna/texturas.json)): Bricks100 (sillares), Rock060 (roca) y Bamboo001B (caña).
+- **Materiales nuevos** ([materiales.json](evidencias/paso-29-parque-agua-fauna/materiales.json)):
+  - `sillar_piedra` (muestra 2:1 de 2,0 × 1,0 m, UV en hiladas), `roca` y `bambu`.
+  - `petalo_rojo` y `petalo_blanco`. Al rojo se le puso un piso de luminancia porque tenía un 4 % de píxeles bajo 30 sRGB.
+- **Generador:** se agregó a `tools/park.py`.
+  - `rock()`: roca con ruido suave y base aplanada.
+  - `water()`: lámina de agua.
+  - `blob()`: contorno orgánico.
+  - `_rose_bush()`: rosal con tallos, hojas en atlas y flores de pétalos modelados.
+  - `_lily()`: nenúfar con hojas de alturas escalonadas y flor.
+  - Se reutilizan `shrub()`, `leaf_cloud()`, `fabric()` y las plantas de Poly Haven del puesto de flores.
+- **Revisión** ([prueba](evidencias/paso-29-parque-agua-fauna/hoja-prueba-1.png), [generales](evidencias/paso-29-parque-agua-fauna/hoja-general-1.png) y [de cerca](evidencias/paso-29-parque-agua-fauna/hoja-cerca-1.png)). Correcciones:
+  - 441, 443 y 447: faldones del techo girados con el signo invertido (formaban una V).
+  - 441: la malla del frente lo tapaba de negro.
+  - 434: la lámina de agua eran paneles planos que flotaban delante de las rocas; ahora baja pegada a su cara. Se quitó la espuma de esferas.
+  - 432: las hojas superpuestas a la misma altura se veían negras.
+  - 449: el aro del borde no calzaba con la batea.
+  - 428: el jardín vertical era ralo; ahora tiene unas 8000 hojas.
+  - 433: los chorros quedaban demasiado finos.
+- **Física:** masa para el bebedero, la tolva y la carretilla, y colisión por malla para el puente y la caseta. Se sincronizó con `Preparar.ps1`.
+- **Segunda vuelta de revisión humana.**
+  - El usuario marcó "Sin observaciones" en 9 de las 16 fichas corregidas en el paso 28: las 4 puertas, el atril, el horno, la torre, el telescopio y el torno.
+  - Observó 4 fichas nuevas, todas corregidas ([antes y después](evidencias/paso-29-parque-agua-fauna/hoja-revision-humana-cerca-1.png)):
+    - **169 alambrado:** la malla se veía negra. El glTF de Poly Haven marca alfa sobre un JPG sin canal alfa y publica la opacidad aparte. `polyhaven_assets.py` ahora usa el mapa real (`separate_map()` lo descarga si falta; se registra el SHA-256 en el log de construcción).
+    - El mismo defecto afectaba a la rejilla de **035** (equipo de audio) y a **107** (aire acondicionado). En 107 el glTF usaba además la opacidad como color; ahora toma `02_diff`. Las hojas de 193 tienen el mismo problema, pero esa ficha ya está rechazada.
+    - **173 medidor de gas:** la puerta giraba hacia adentro del muro. Ahora está cerrada en reposo y tiene animación de apertura de 105° hacia afuera (la ficha pasa a interactiva).
+    - **429 macizo:** los ladrillos de borde mostraban la textura de pared, con varios ladrillos dentro de cada pieza. Ahora son ladrillos macizos de terracota.
+    - **441 hotel de insectos:** las cañas atravesaban la pared y los ladrillos flotaban.
+  - Las 4 quedaron en "corregido" (`record_corrections.py`).
+- **Verificación:** [validacion-blender.json](evidencias/paso-29-parque-agua-fauna/validacion-blender.json), 27 sin problemas, incluida la animación del medidor de gas. Perfiles, `web.glb` y etiquetas.
+- **Unity:** HDRP y URP con el lote completo y luego con las 6 piezas corregidas ([hoja HDRP](evidencias/paso-29-parque-agua-fauna/hoja-sala-HDRP.png), [hoja URP](evidencias/paso-29-parque-agua-fauna/hoja-sala-URP.png)). Resultado: **HDRP 385 y URP 384 prefabs, 0 con problemas.** El estado U1 del paso 29 está en el manifiesto.
+- **Mapas descargados de Poly Haven** ([polyhaven-mapas-separados.json](evidencias/paso-29-parque-agua-fauna/polyhaven-mapas-separados.json), SHA-256): `boombox_speakers_opacity_2k`, `exterior_aircon_unit_02_diff_2k` y `modular_chainlink_fence_wire_alpha_4k`.
+- **Dictamen** ([dictamen-lotes.json](evidencias/paso-29-parque-agua-fauna/dictamen-lotes.json)): 21 **Pasa**. Observaciones:
+  - Obra de la escultura inventada.
+  - La lámina de agua de la cascada es estática.
+  - La colmena no tiene abejas.
+- **Total del catálogo:** 385 exportados (355 del inventario). Calidad: 327 Pasa, 1 No pasa, 21 No demostrado y 36 sin revisar. **Pendientes del inventario: 185.**
+- **Revisión humana al cierre:**
+  - 11 fichas sin observaciones y 10 corregidas para volver a revisar.
+  - Mientras se cerraba el paso entraron tres observaciones nuevas, que quedan para el paso siguiente:
+    - 122 tragaluz: el zócalo de hormigón debería estar hueco.
+    - 384 rejilla pluvial: la rejilla está superpuesta al hormigón sin hueco.
+    - 385 boca de tormenta: la boca parece superpuesta y titila al mover la cámara.

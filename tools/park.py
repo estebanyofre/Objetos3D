@@ -1,4 +1,5 @@
 """Lote PR-K (parque). Paso 26: PR-K1, portal, senderos, puentes, bancos, servicios y miradores (19 IDs).
+Paso 29: PR-K2, arte, jardín, agua, fauna y casetas (21 IDs).
 
 Metros, Z arriba, frente hacia −Y, apoyado en z = 0. Reutiliza las primitivas de household.py, furniture.py y
 neighborhood.py (barrido con ingletes, telas, toros, hojas en atlas y arbusto parametrizado).
@@ -8,14 +9,14 @@ import random
 
 import bpy
 import bmesh
-from mathutils import Vector, Matrix
+from mathutils import Vector, Matrix, noise
 
 import pbr
 from geo import box, cylinder, rod, tube_path, sphere
 from household import AXES, CUTTERS, _mesh_obj, lathe, loft, prism_x, poly, cutter_box, cutter, cut, merge, finish, handle_bar, slots
 from furniture import text_mesh, frame_rect
 from neighborhood import (sweep, rect_section, extrude_y, torus, fabric, joined_cutter, leaf_cloud, branches, moved,
-                          _soil, PITOSPORO)
+                          _soil, shrub, PITOSPORO, LIGUSTRINA)
 
 M = pbr.get
 
@@ -39,6 +40,28 @@ DESCRIPTIONS = {
     421: "Plataforma de observación de aves: pantalla de tablas con mirillas, repisa, alero, laterales y banco.",
     422: "Torre de avistamiento de madera de 6,6 m con tres tramos de escalera, descansos, plataforma con baranda y techo.",
     423: "Telescopio público binocular sobre pedestal con horquilla, oculares, visera, manijas y monedero.",
+    # PR-K2 (paso 29).
+    426: "Escultura abstracta de dos cintas de acero inoxidable sobre basamento de hormigón, con placa de bronce.",
+    427: "Reloj solar con cuadrante de bronce, líneas y números horarios, gnomon a la latitud de Buenos Aires y pedestal de travertino.",
+    428: "Jardín vertical de 2 × 2 m con bolsillos de fieltro, unas 4400 hojas, riego por goteo y canaleta, sobre muestra de muro.",
+    429: "Macizo de flores circular de 2 m con borde de ladrillos inclinados, tierra, flores fotoescaneadas y un pitosporo central.",
+    430: "Rosaleda de 3 × 1,2 m con borde de madera, cuatro rosales con flores, plaquitas con variedades y cartel.",
+    431: "Estanque ornamental de 2,9 × 1,8 m con borde de rocas, agua, nenúfares con flor y juncos.",
+    432: "Nenúfar con hojas flotantes y flor blanca rosada sobre un espejo de agua.",
+    433: "Fuente de chorros de piso de 3 × 3 m en granito con nueve boquillas, chorros de agua y rejilla perimetral.",
+    434: "Cascada artificial de rocas de 1,6 m con lámina de agua, pileta, espuma y rocas de borde.",
+    435: "Tramo de arroyo artificial de 4 m con lecho de grava, agua, márgenes de césped, rocas y piedras de paso.",
+    436: "Puente de piedra de arco rebajado de 3 m de luz con dovelas, pretiles con albardilla y calzada de grava.",
+    440: "Nido artificial de madera con orificio, percha y techo inclinado, sobre poste.",
+    441: "Hotel de insectos con cañas de bambú, troncos perforados, piñas, ladrillos huecos, paja, ramitas y malla.",
+    442: "Colmena didáctica Langstroth con cámaras de cría, alza, techo de chapa, base y cartel de advertencia.",
+    443: "Comedero para aves colgante con depósito transparente de semillas, bandeja y techo, en poste con brazo.",
+    444: "Bebedero para aves de terracota con agua y piedra, sobre trípode de hierro.",
+    445: "Piletón de baño para pájaros de hormigón con pedestal y agua.",
+    446: "Caseta de guardaparques de madera de 3 × 2,5 m con puerta, ventanas, galería con banco, techo a dos aguas y cartel.",
+    447: "Cobertizo de chapa nervada de 2 × 1,5 m con puertas corredizas, techo a dos aguas y rejillas.",
+    448: "Tolva de fertilizante de empuje con disco esparcidor, ruedas, manija y palanca de caudal.",
+    449: "Carretilla de jardín con batea esmaltada, rueda neumática, varales de madera y patas.",
 }
 
 
@@ -612,11 +635,650 @@ def public_telescope():
     text_mesh("Leyenda", "MIRÁ GRATIS", (0, -.102, .90), .015, M("plastico_negro"), depth=.001)
 
 
+# --------------------------------------------------------------------------- PR-K2: arte, jardín, agua, fauna y casetas (paso 29)
+
+def rock(name, center, size, seed, flat=.35, mat=None):
+    """Roca: icoesfera deformada con ruido suave y base aplanada para apoyarla."""
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=1.0)
+    off = Vector((seed * 13.17, seed * 7.71, seed * 3.37))
+    for v in bm.verts:
+        n = v.co.normalized()
+        d = 1 + .26 * noise.noise(n * 1.3 + off) + .09 * noise.noise(n * 3.4 + off)
+        p = n * d
+        p = Vector((p.x * size[0], p.y * size[1], max(p.z * size[2], -size[2] * flat)))
+        v.co = p + Vector(center)
+    return _mesh_obj(name, bm, mat or M("roca"))
+
+
+def water(name, outline, z, mat=None):
+    """Lámina de agua plana (3 cm) con el contorno dado en XY."""
+    n = len(outline)
+    verts = [(x, y, z - .03) for x, y in outline] + [(x, y, z) for x, y in outline]
+    faces = [list(range(n))[::-1], list(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+    return poly(name, verts, faces, mat or M("agua"), bevel=0)
+
+
+def blob(cx, cy, rx, ry, n=48, wob=(.12, .06), seed=0):
+    """Contorno orgánico (riñón) en XY."""
+    rng = random.Random(seed)
+    p1, p2 = rng.uniform(0, 6), rng.uniform(0, 6)
+    pts = []
+    for k in range(n):
+        t = k * math.tau / n
+        r = 1 + wob[0] * math.cos(2 * t + p1) + wob[1] * math.sin(3 * t + p2)
+        pts.append((cx + rx * r * math.cos(t), cy + ry * r * math.sin(t)))
+    return pts
+
+
+def abstract_sculpture():
+    box("Basamento", (0, 0, .20), (1.30, .80, .40), M("hormigon"), bevel=.01)
+    inox = M("inox_electro")
+    def ribbon(phase, height, width):
+        pts = []
+        for k in range(41):
+            t = k / 40
+            pts.append((-.42 + .84 * t + .30 * math.sin(math.tau * t + phase), .22 * math.sin(math.pi * t) * math.cos(math.tau * t + phase),
+                        .40 + height * math.sin(math.pi * t) ** .8))
+        return pts
+    sweep("Cinta mayor", ribbon(0, 2.1, .32), rect_section(.30, .022, .006), inox, up=(0, 1, 0))
+    sweep("Cinta menor", [(y, -x, z) for x, y, z in ribbon(1.6, 1.3, .24)], rect_section(.22, .022, .006), inox, up=(1, 0, 0))
+    box("Placa", (0, -.402, .22), (.36, .006, .12), M("bronce"), bevel=.002)
+    text_mesh("Título", "FORMA Y VIENTO", (0, -.406, .24), .025, M("fundicion"), depth=.002)
+    text_mesh("Autor", "Acero inoxidable · 2026", (0, -.406, .20), .014, M("fundicion"), depth=.0015)
+
+
+def sundial():
+    trav = M("travertino")
+    lathe("Pedestal", [(0, 0), (.32, 0), (.32, .08), (.24, .12), (.16, .16), (.13, .22), (.12, .80), (.15, .86), (.22, .90), (.22, .95), (0, .95)], trav, segments=48)
+    lathe("Cuadrante", [(0, .95), (.26, .95), (.26, .965), (.255, .97), (0, .97)], M("bronce"), segments=72)
+    marks = []
+    for h in range(13):
+        a = math.radians(-90 + h * 15)
+        d = Vector((math.cos(a), math.sin(a), 0))
+        m = box("Línea horaria", tuple(d * .17 + Vector((0, 0, .971))), (.12, .006, .002), M("fundicion"), bevel=0)
+        m.rotation_euler.z = a
+        marks.append(m)
+        numeral = ["VI", "VII", "VIII", "IX", "X", "XI", "XII", "I", "II", "III", "IV", "V", "VI"][h]
+        t = text_mesh("Número", numeral, tuple(d * .235 + Vector((0, 0, .9715))), .022, M("fundicion"), rotation=(0, 0, a - math.pi / 2), depth=.001)
+        marks.append(t)
+    merge("Marcas horarias", marks)
+    lat = math.radians(34.6)
+    gnomon = extrude_y("Gnomon", [(-.0, 0), (.19, 0), (0, .19 * math.tan(lat))], -.004, .004, M("bronce"), bevel=.0015)
+    gnomon.rotation_euler.z = math.pi / 2
+    gnomon.location = (0, -.02, .97)
+    box("Placa", (0, -.127, .55), (.20, .006, .06), M("bronce"), bevel=.002)
+    text_mesh("Leyenda", "HORA SOLAR\nLAT. 34° 36' S", (0, -.131, .55), .016, M("fundicion"), depth=.0015)
+
+
+def vertical_garden():
+    box("Muro", (0, .15, 1.30), (2.40, .20, 2.60), M("revoque"), bevel=.006)
+    frame_rect("Bastidor", -1.0, 1.0, .40, 2.40, .03, .04, M("acero_grafito"), depth=.04)
+    box("Fieltro", (0, .045, 1.40), (1.96, .01, 1.96), M("fieltro_gris"), bevel=0)
+    rows = 7
+    for r in range(rows):
+        z = .48 + r * .28
+        box("Bolsillo", (0, .02, z), (1.94, .05, .14), M("fieltro_gris"), bevel=.01)
+    rng = random.Random(428)
+    lig, pit = [], []
+    for r in range(rows):
+        for c in range(9):
+            cx, cz = -.88 + c * .22 + rng.uniform(-.03, .03), .55 + r * .28
+            target = lig if (r + c) % 3 else pit
+            for _ in range(130):
+                p = Vector((cx + rng.gauss(0, .08), -.02 - abs(rng.gauss(0, .07)), cz + rng.gauss(0, .08) + .04))
+                out = Vector((p.x - cx, -1.2, p.z - cz)).normalized()
+                d = (out * .5 + Vector((rng.gauss(0, .5), rng.gauss(0, .3), rng.gauss(0, .5) + .3))).normalized()
+                nrm = (out + Vector((rng.gauss(0, .4), 0, rng.gauss(0, .4) + .3))).normalized()
+                nrm = (nrm - d * nrm.dot(d)).normalized()
+                rects = LIGUSTRINA if target is lig else PITOSPORO
+                target.append((p, d, nrm, rng.uniform(.04, .065), rng.randrange(len(rects))))
+    leaf_cloud("Hojas de ligustrina", lig, LIGUSTRINA, M("hoja_ligustrina"))
+    leaf_cloud("Hojas de pitosporo", pit, PITOSPORO, M("hoja_pitosporo"))
+    rod("Riego por goteo", (-1.0, -.01, 2.36), (1.0, -.01, 2.36), .008, M("plastico_negro"), 10)
+    gutter = [(-.05, 0), (.05, 0), (.06, .06), (.055, .06), (.045, .006), (-.045, .006), (-.055, .06), (-.06, .06)]
+    g = prism_x("Canaleta", gutter, 2.0, M("acero_grafito"), bevel=.001)
+    g.location = (0, -.02, .32)
+    rod("Desagüe", (1.0, -.02, .35), (1.10, -.02, .35), .015, M("plastico_negro"), 12)
+
+
+def flower_bed():
+    import urban
+    R = 1.0
+    bricks = []
+    for k in range(40):
+        t = k * math.tau / 40
+        # Ladrillo macizo de una pieza: la textura de pared (Bricks051) mostraba varios ladrillos dentro de cada uno.
+        b = box("Ladrillo de borde", (R * math.cos(t), R * math.sin(t), .09), (.06, .16, .18), M("terracota"), bevel=.006)
+        b.rotation_euler = (0, math.radians(-25), t)
+        bricks.append(b)
+    merge("Borde de ladrillos", bricks)
+    _soil("Tierra", R - .04, R - .04, 0.0, .10)
+    plants = [("planta_gazania", "flower_gazania", "flower_gazania_c"), ("planta_ursinia", "flower_ursinia", "flower_ursinia_c"),
+              ("planta_vinca", "periwinkle_plant", "periwinkle_plant_04"), ("planta_gazania", "flower_gazania", "flower_gazania_d"),
+              ("planta_ursinia", "flower_ursinia", "flower_ursinia_d"), ("planta_vinca", "periwinkle_plant", "periwinkle_plant_03")]
+    rng = random.Random(429)
+    k = 0
+    for ring_r, count in ((.80, 14), (.55, 10)):
+        for i in range(count):
+            t = i * math.tau / count + ring_r
+            slug, asset, part = plants[(i + (0 if ring_r > .7 else 1)) % len(plants)]
+            z = .02 + .10 * (1 - (ring_r / R) ** 2)
+            urban._plant(slug, asset, part, (ring_r * math.cos(t), ring_r * math.sin(t), z), rng.uniform(0, math.tau))
+            k += 1
+    shrub(429, ground=.09, scale=.42, outer=2600, tip_leaves=25, mains=6)
+
+
+def _rose_bush(cx, cy, seed, ground=.06):
+    rng = random.Random(seed)
+    segs, tips = [], []
+    for k in range(7):
+        a = rng.uniform(0, math.tau)
+        lean = rng.uniform(.10, .30)
+        h = rng.uniform(.45, .80)
+        p0 = Vector((cx + rng.uniform(-.03, .03), cy + rng.uniform(-.03, .03), ground))
+        p1 = p0 + Vector((math.cos(a) * lean * .5, math.sin(a) * lean * .5, h * .55))
+        p2 = p0 + Vector((math.cos(a) * lean, math.sin(a) * lean, h))
+        segs += [(p0, p1, .009, .007), (p1, p2, .007, .004)]
+        tips.append((p1, p2))
+    branches("Tallos de rosal", segs, M("corteza"), sides=5)
+    leaves, flowers = [], []
+    for p1, p2 in tips:
+        for _ in range(55):
+            p = p1.lerp(p2, rng.uniform(-.2, 1.0)) + Vector((rng.gauss(0, .05), rng.gauss(0, .05), rng.gauss(0, .03)))
+            out = (p - Vector((cx, cy, p.z - .1))).normalized()
+            d = (out * .6 + Vector((rng.gauss(0, .5), rng.gauss(0, .5), rng.gauss(0, .3) + .2))).normalized()
+            nrm = (Vector((0, 0, 1)) + out * .5 + Vector((rng.gauss(0, .3), rng.gauss(0, .3), 0))).normalized()
+            nrm = (nrm - d * nrm.dot(d)).normalized()
+            leaves.append((p, d, nrm, rng.uniform(.035, .05), rng.randrange(len(PITOSPORO))))
+        # Flor abierta en la punta: tres coronas de pétalos ahuecados.
+        petals = []
+        for ring_i, (r, tilt, count) in enumerate(((.012, 25, 5), (.022, 45, 6), (.032, 65, 7))):
+            for j in range(count):
+                t = j * math.tau / count + ring_i * .5
+                pe = sphere("Pétalo", (0, 0, 0), 1, M("petalo_rojo"), segments=10)
+                pe.scale = (.020 + ring_i * .006, .004, .016 + ring_i * .004)
+                pe.rotation_euler = (math.radians(tilt), 0, t + math.pi / 2)
+                pe.location = (r * math.cos(t), r * math.sin(t), .012 + ring_i * .004)
+                petals.append(pe)
+        bloom = merge("Rosa", petals)
+        bpy.context.view_layer.update()
+        bloom.location = bloom.location + p2
+        bloom.rotation_euler.z = rng.uniform(0, math.tau)
+        flowers.append(bloom)
+    leaf_cloud("Hojas de rosal", leaves, PITOSPORO, M("hoja_pitosporo"))
+    return flowers
+
+
+def rose_garden():
+    wood = M("madera_exterior")
+    L, W = 3.0, 1.2
+    for s in (-1, 1):
+        box("Borde", (0, s * (W / 2 + .02), .08), (L + .08, .04, .16), wood, bevel=.004)
+        box("Borde", (s * (L / 2 + .02), 0, .08), (.04, W, .16), wood, bevel=.004)
+    _soil("Tierra", L / 2, W / 2, 0.0, .08)
+    flowers = []
+    for k, x in enumerate((-1.1, -.35, .4, 1.15)):
+        flowers += _rose_bush(x, (-.15 if k % 2 else .15), 430 + k)
+    merge("Rosas", flowers)
+    merge("Estacas", [rod("Estaca", (x, -.45, 0), (x, -.45, .30), .006, M("acero_galvanizado"), 8) for x in (-1.1, -.35, .4, 1.15)])
+    labels = []
+    for x, name in zip((-1.1, -.35, .4, 1.15), ("Rosa 'Mme. Meilland'", "Rosa 'Iceberg'", "Rosa 'Papa Meilland'", "Rosa 'Ingrid Bergman'")):
+        pl = box("Plaquita", (x, -.47, .30), (.10, .004, .05), M("acero_cepillado"), bevel=.001)
+        pl.rotation_euler.x = math.radians(-30)
+        labels.append(pl)
+    merge("Plaquitas", labels)
+    box("Poste del cartel", (L / 2 + .25, -.30, .45), (.06, .06, .90), wood, bevel=.004)
+    box("Cartel", (L / 2 + .25, -.335, .82), (.50, .02, .18), wood, bevel=.004)
+    text_mesh("Leyenda", "ROSALEDA", (L / 2 + .25, -.347, .82), .06, M("plastico_blanco_liso"), depth=.002)
+
+
+def _lily(cx, cy, z, seed, pads=7, flower=True):
+    rng = random.Random(seed)
+    leaves = []
+    for k in range(pads):
+        a = rng.uniform(0, math.tau)
+        r = rng.uniform(.05, .32)
+        base = Vector((cx + r * math.cos(a), cy + r * math.sin(a), z + .004))
+        d = Vector((math.cos(a + rng.uniform(-.6, .6)), math.sin(a + rng.uniform(-.6, .6)), 0)).normalized()
+        base.z += k * .0015  # alturas escalonadas: las hojas superpuestas no se pisan
+        leaves.append((base - d * .11, d, Vector((0, 0, 1)), rng.uniform(.20, .28), rng.randrange(len(PITOSPORO))))
+    cloud = leaf_cloud("Hojas de nenúfar", leaves, PITOSPORO, M("hoja_pitosporo"))
+    if flower:
+        petals = []
+        for ring_i, (tilt, count, size) in enumerate(((30, 8, .045), (55, 8, .040), (75, 6, .030))):
+            for j in range(count):
+                t = j * math.tau / count + ring_i * .4
+                pe = sphere("Pétalo", (0, 0, 0), 1, M("petalo_blanco"), segments=10)
+                pe.scale = (size, .010, size * .35)
+                pe.rotation_euler = (0, math.radians(-tilt), t)
+                pe.location = (math.cos(t) * size * .8, math.sin(t) * size * .8, .02)
+                petals.append(pe)
+        cyl = cylinder("Estambres", (0, 0, .025), .014, .012, M("esmalte_amarillo"), 16, bevel=.004)
+        petals.append(cyl)
+        fl = merge("Flor de nenúfar", petals)
+        bpy.context.view_layer.update()
+        fl.location = fl.location + Vector((cx + .03, cy - .02, z))
+    return cloud
+
+
+def water_lily():
+    water("Agua", blob(0, 0, .55, .50, 40, (.05, .03), 432), .05)
+    _soil("Fondo", .55, .50, 0.0, .02)
+    _lily(0, 0, .05, 432, pads=9)
+
+
+def ornamental_pond():
+    outline = blob(0, 0, 1.45, .90, 64, (.14, .07), 431)
+    rng = random.Random(431)
+    rocks = []
+    for k, (x, y) in enumerate(outline[::2]):
+        n = Vector((x, y, 0)).normalized()
+        c = Vector((x, y, 0)) + n * .08
+        s = rng.uniform(.13, .22)
+        rocks.append(rock("Roca", (c.x, c.y, s * .3), (s, s * rng.uniform(.7, 1.1), s * rng.uniform(.6, .9)), 431 + k))
+    merge("Rocas de borde", rocks)
+    inner = blob(0, 0, 1.40, .86, 64, (.14, .07), 431)
+    poly("Fondo", [(x, y, .005) for x, y in inner] + [(x, y, .02) for x, y in inner],
+         [list(range(64))[::-1], list(range(64, 128))] + [(i, (i + 1) % 64, 64 + (i + 1) % 64, 64 + i) for i in range(64)], M("tierra"), bevel=0)
+    water("Agua", inner, .14)
+    _lily(-.45, .15, .14, 4311, pads=7)
+    _lily(.55, -.20, .14, 4312, pads=5, flower=False)
+    reeds = []
+    for k in range(18):
+        x, y = .95 + rng.uniform(-.15, .15), .45 + rng.uniform(-.12, .12)
+        h = rng.uniform(.7, 1.1)
+        reeds.append(rod("Junco", (x, y, .02), (x + rng.uniform(-.05, .05), y + rng.uniform(-.05, .05), h), .005, M("lona_verde"), 6))
+        if k % 3 == 0:
+            reeds.append(cylinder("Espiga", (x, y, h - .06), .012, .10, M("corteza"), 10, bevel=.004))
+    merge("Juncos", reeds)
+
+
+def splash_pad():
+    S = 3.0
+    slab = box("Solado de granito", (0, 0, .05), (S, S, .10), M("granito"), bevel=.006)
+    jets = []
+    for i in range(3):
+        for j in range(3):
+            x, y = -.8 + i * .8, -.8 + j * .8
+            lathe("Boquilla", [(.02, 0), (.045, 0), (.045, .004), (.02, .006)], M("inox_electro"), (x, y, .10), segments=24, closed=True)
+            cylinder("Orificio", (x, y, .101), .02, .002, M("plastico_negro"), 16, bevel=0)
+            h = .6 + .5 * ((i + j) % 3) / 2
+            jets.append(lathe("Chorro", [(0, 0), (.016, 0), (.024, h * .5), (.034, h * .9), (.05, h), (.03, h + .03), (0, h + .04)], M("agua"), (x, y, .10), segments=20))
+            for k in range(8):
+                t = k * math.tau / 8
+                jets.append(sphere("Gota", (x + .07 * math.cos(t), y + .07 * math.sin(t), .10 + h - .06), .012, M("agua"), segments=8))
+    merge("Chorros", jets)
+    for s in (-1, 1):
+        g = box("Rejilla perimetral", (0, s * (S / 2 - .10), .1005), (S - .2, .10, .002), M("fundicion"), bevel=0)
+        g2 = box("Rejilla perimetral", (s * (S / 2 - .10), 0, .1005), (.10, S - .2, .002), M("fundicion"), bevel=0)
+    merge("Ranuras", [box("Ranura", (x, s * (S / 2 - .10), .1012), (.012, .08, .001), M("plastico_negro"), bevel=0) for s in (-1, 1) for x in [-1.35 + k * .05 for k in range(55)]]
+          + [box("Ranura", (s * (S / 2 - .10), y, .1012), (.08, .012, .001), M("plastico_negro"), bevel=0) for s in (-1, 1) for y in [-1.30 + k * .05 for k in range(53)]])
+    text_mesh("Aviso", "AGUA NO POTABLE", (0, -S / 2 + .25, .102), .06, M("plastico_negro"), rotation=(0, 0, 0), depth=.001)
+
+
+def cascade():
+    rng = random.Random(434)
+    rocks = []
+    layout = [((0, .35, .35), (.70, .45, .40)), ((-.45, .30, .30), (.40, .40, .35)), ((.48, .32, .30), (.42, .40, .35)),
+              ((0, .45, .95), (.55, .38, .32)), ((-.40, .40, .80), (.32, .32, .30)), ((.42, .42, .85), (.34, .34, .32)),
+              ((-.05, .50, 1.40), (.40, .32, .25)), ((.35, .45, 1.30), (.25, .25, .22)), ((-.70, .25, .20), (.30, .28, .22)), ((.75, .25, .22), (.30, .28, .22))]
+    for k, (c, s) in enumerate(layout):
+        rocks.append(rock("Roca", c, s, 434 + k))
+    merge("Rocas", rocks)
+    # La lámina baja pegada a la cara de las rocas (de la piedra de arriba a la pileta), un poco más angosta abajo.
+    profile = [(1.52, .14), (1.30, .10), (1.05, .04), (.85, .00), (.62, -.06), (.40, -.14), (.22, -.22), (.15, -.30)]
+    def sheet(u, v):
+        f = u * (len(profile) - 1)
+        i = min(int(f), len(profile) - 2)
+        t = f - i
+        z = profile[i][0] + (profile[i + 1][0] - profile[i][0]) * t
+        y = profile[i][1] + (profile[i + 1][1] - profile[i][1]) * t
+        w = .17 - .04 * u
+        return Vector((-w + 2 * w * v + .01 * math.sin(u * 12), y - .012 * math.sin(v * math.pi), z))
+    fabric("Lámina de agua", 32, 8, sheet, M("agua"), .006, soft=False)
+    outline = blob(0, -.45, .85, .40, 40, (.08, .04), 434)
+    water("Agua del pileta", outline, .14)
+    poly("Fondo", [(x, y, .005) for x, y in outline] + [(x, y, .02) for x, y in outline],
+         [list(range(40))[::-1], list(range(40, 80))] + [(i, (i + 1) % 40, 40 + (i + 1) % 40, 40 + i) for i in range(40)], M("tierra"), bevel=0)
+    edge = []
+    for k, (x, y) in enumerate(blob(0, -.45, .92, .47, 40, (.08, .04), 434)[::2]):
+        if y > -.2:
+            continue
+        s = rng.uniform(.10, .16)
+        edge.append(rock("Roca de borde", (x, y, s * .3), (s, s, s * .7), 4340 + k))
+    merge("Rocas de borde", edge)
+
+
+def stream():
+    L = 4.0
+    rng = random.Random(435)
+    def center(t):
+        return Vector((-L / 2 + L * t, .25 * math.sin(t * math.tau * .8), 0))
+    bed, wat, banks = [], [], []
+    bm = bmesh.new()
+    rows = []
+    for i in range(41):
+        t = i / 40
+        c = center(t)
+        z = .10 - .06 * t
+        row = [bm.verts.new(c + Vector((0, (j / 6 - .5) * .70, z - .08 * (1 - ((j / 6 - .5) * 2) ** 2)))) for j in range(7)]
+        rows.append(row)
+    for a, b in zip(rows, rows[1:]):
+        for j in range(6):
+            bm.faces.new((a[j], b[j], b[j + 1], a[j + 1]))
+    lecho = _mesh_obj("Lecho de grava", bm, M("grava"))
+    lecho.modifiers.new("Espesor", "SOLIDIFY").thickness = .03
+    wpts_l = [center(i / 40) + Vector((0, -.28, .10 - .06 * i / 40 + .005)) for i in range(41)]
+    wpts_r = [center(i / 40) + Vector((0, .28, .10 - .06 * i / 40 + .005)) for i in range(41)]
+    bm = bmesh.new()
+    vl, vr = [bm.verts.new(p) for p in wpts_l], [bm.verts.new(p) for p in wpts_r]
+    for k in range(40):
+        bm.faces.new((vl[k], vl[k + 1], vr[k + 1], vr[k]))
+    wsurf = _mesh_obj("Agua", bm, M("agua"))
+    wsurf.modifiers.new("Espesor", "SOLIDIFY").thickness = .02
+    for s in (-1, 1):
+        bm = bmesh.new()
+        inner = [bm.verts.new(center(i / 40) + Vector((0, s * .35, .10 - .06 * i / 40 + .02))) for i in range(41)]
+        outer = [bm.verts.new(center(i / 40) + Vector((0, s * .85, .16 - .06 * i / 40))) for i in range(41)]
+        for k in range(40):
+            f = (inner[k], inner[k + 1], outer[k + 1], outer[k]) if s > 0 else (inner[k], outer[k], outer[k + 1], inner[k + 1])
+            bm.faces.new(f)
+        bank = _mesh_obj("Margen de césped", bm, M("cesped"))
+        mod = bank.modifiers.new("Espesor", "SOLIDIFY")
+        mod.thickness, mod.offset = .14, -1
+    rocks = []
+    for k in range(16):
+        t = rng.uniform(.03, .97)
+        s_side = rng.choice((-1, 1))
+        c = center(t) + Vector((0, s_side * rng.uniform(.30, .40), .08))
+        sz = rng.uniform(.07, .14)
+        rocks.append(rock("Roca", tuple(c), (sz, sz * .8, sz * .6), 435 + k))
+    for k, t in enumerate((.35, .45, .55)):
+        c = center(t) + Vector((0, (k - 1) * .08, .10))
+        rocks.append(rock("Piedra de paso", tuple(c), (.16, .14, .06), 4350 + k, flat=.6))
+    merge("Rocas", rocks)
+
+
+def stone_bridge():
+    stone = M("sillar_piedra")
+    span, rise, W, deck = 3.0, .75, 1.6, 1.20
+    R = (span ** 2 / 4 + rise ** 2) / (2 * rise)
+    zc = rise - R
+    a0 = math.asin((span / 2) / R)
+    intr = [(R * math.sin(a), zc + R * math.cos(a)) for a in [a0 - 2 * a0 * k / 24 for k in range(25)]]
+    arch = list(reversed(intr))[1:-1]  # sin los arranques, que ya están en el contorno
+    outline = [(-span / 2 - 1.0, 0), (-span / 2, 0)] + arch + [(span / 2, 0), (span / 2 + 1.0, 0), (span / 2 + 1.0, deck), (-span / 2 - 1.0, deck)]
+    extrude_y("Cuerpo del puente", outline, -W / 2, W / 2, stone, bevel=.01)
+    vous = []
+    for k in range(17):
+        a = -a0 + 2 * a0 * (k + .5) / 17
+        for s in (-1, 1):
+            c = Vector(((R + .18) * math.sin(a), s * (W / 2 + .012), zc + (R + .18) * math.cos(a)))
+            v = box("Dovela", tuple(c), (2 * a0 * R / 17 - .012, .03, .36), stone, bevel=.008)
+            v.rotation_euler.y = a
+            vous.append(v)
+    merge("Dovelas", vous)
+    for s in (-1, 1):
+        box("Pretil", (0, s * (W / 2 - .12), deck + .30), (span + 2.0, .24, .60), stone, bevel=.01)
+        box("Albardilla", (0, s * (W / 2 - .12), deck + .63), (span + 2.06, .30, .06), M("travertino"), bevel=.01)
+    box("Calzada de grava", (0, 0, deck + .01), (span + 2.0, W - .48, .02), M("grava"), bevel=0)
+
+
+def nest_box():
+    wood = M("madera_exterior")
+    box("Poste", (0, .10, .95), (.08, .08, 1.90), wood, bevel=.004)
+    box("Ménsula", (0, .045, 1.55), (.06, .03, .30), wood, bevel=.003)
+    body = box("Caja", (0, -.05, 1.55), (.18, .16, .26), wood, bevel=.004)
+    cut(body, cutter(lathe("Cortador", [(0, 0), (.016, 0), (.016, .1), (0, .1)], None, (0, -.18, 1.60), "+y", 24)))
+    roof = box("Techo", (0, -.07, 1.70), (.24, .24, .02), wood, bevel=.004)
+    roof.rotation_euler.x = math.radians(-15)
+    rod("Percha", (0, -.13, 1.55), (0, -.19, 1.55), .005, wood, 10)
+    for x in (-.091, .091):
+        cylinder("Clavo", (x, -.10, 1.64), .003, .004, M("acero_galvanizado"), 8, AXES["+x"], bevel=0)
+
+
+def insect_hotel():
+    wood = M("madera_exterior")
+    W, D, H, z0 = .90, .25, 1.0, .50
+    for x in (-W / 2 + .03, W / 2 - .03):
+        box("Pata", (x, .08, (z0 + .02) / 2), (.06, .06, z0 + .02), wood, bevel=.004)
+    frame = box("Caja", (0, 0, z0 + H / 2), (W, D, H), wood, bevel=.004)
+    cut(frame, cutter_box((0, -.03, z0 + H / 2), (W - .06, D, H - .06)))
+    for z in (z0 + .33, z0 + .66):
+        box("Estante", (0, 0, z), (W - .06, D - .02, .025), wood, bevel=.002)
+    box("Divisor", (0, 0, z0 + H / 2), (.025, D - .02, H - .06), wood, bevel=.002)
+    for s in (-1, 1):
+        r = box("Techo", (s * .25, -.02, z0 + H + .14), (.58, D + .12, .025), wood, bevel=.004)
+        r.rotation_euler.y = s * math.radians(30)
+    rng = random.Random(441)
+    tubes = []
+    for i in range(8):
+        for j in range(5):
+            x, z = -.392 + i * .042, z0 + .052 + j * .054
+            tubes.append(cylinder("Caña", (x, -.01, z), .019, .22, M("bambu"), 12, AXES["+y"], bevel=0))
+            tubes.append(cylinder("Hueco", (x, -.121, z), .012, .002, M("plastico_negro"), 10, AXES["+y"], bevel=0))
+    merge("Cañas", tubes)
+    logs = []
+    for i in range(3):
+        for j in range(2):
+            x, z = .08 + i * .12, z0 + .08 + j * .13
+            logs.append(cylinder("Tronco", (x, -.01, z), .055, .22, M("corteza"), 20, AXES["+y"], bevel=.004))
+            logs.append(cylinder("Cara", (x, -.121, z), .05, .002, M("madera_exterior"), 20, AXES["+y"], bevel=0))
+            for _ in range(5):
+                a, r = rng.uniform(0, math.tau), rng.uniform(0, .035)
+                logs.append(cylinder("Agujero", (x + r * math.cos(a), -.1225, z + r * math.sin(a)), .004, .002, M("plastico_negro"), 8, AXES["+y"], bevel=0))
+    merge("Troncos perforados", logs)
+    cones = []
+    for i in range(6):
+        for j in range(2):
+            c = sphere("Piña", (-.36 + i * .058, -.02, z0 + .33 + .0125 + .042 + j * .085), .03, M("corteza"), segments=10)
+            c.scale = (1, 1, 1.4)
+            cones.append(c)
+    merge("Piñas", cones)
+    bricks = []
+    for i in range(2):
+        zb = z0 + .33 + .0125 + .05  # apoyado sobre el estante
+        b = box("Ladrillo hueco", (.12 + i * .17, -.01, zb), (.16, .20, .10), M("terracota"), bevel=.004)
+        cut(b, joined_cutter([cutter_box((.12 + i * .17 + dx, -.01, zb + dz), (.03, .3, .025)) for dx in (-.04, 0, .04) for dz in (-.025, .025)]))
+        bricks.append(b)
+    merge("Paja", [box("Paja", (rng.uniform(-.40, -.05), -.01, z0 + .75 + rng.uniform(-.06, .06)), (.20, .20, .006), M("lona_cruda"), bevel=.002) for _ in range(40)])
+    merge("Ramitas", [rod("Ramita", (rng.uniform(.06, .40), -.11, z0 + .72 + rng.uniform(-.07, .07)), (rng.uniform(.06, .40), .10, z0 + .72 + rng.uniform(-.07, .07)), .008, M("corteza"), 5) for _ in range(30)])
+
+
+def beehive():
+    wood = M("laca_blanca")
+    for y in (-.20, .20):
+        box("Larguero", (0, y, .25), (.70, .06, .06), M("madera_exterior"), bevel=.003)
+        for x in (-.28, .28):
+            box("Bloque", (x, y, .11), (.20, .12, .22), M("hormigon"), bevel=.004)
+    box("Piso", (0, 0, .30), (.42, .55, .04), M("madera_exterior"), bevel=.003)
+    box("Piquera", (0, -.282, .29), (.30, .015, .02), M("madera_exterior"), bevel=.002)
+    zs = [.32, .56, .80]
+    for k, (z, h) in enumerate(((.32, .24), (.56, .24), (.80, .16))):
+        b = box("Alza" if k == 2 else "Cámara de cría", (0, 0, z + h / 2), (.40, .50, h), wood if k < 2 else M("esmalte_amarillo"), bevel=.004)
+        for s in (-1, 1):
+            cut(b, cutter_box((s * .20, 0, z + h * .65), (.04, .14, .04)))
+    box("Entretapa", (0, 0, .975), (.40, .50, .015), M("madera_exterior"), bevel=.002)
+    box("Techo", (0, 0, 1.00), (.46, .56, .04), M("acero_galvanizado"), bevel=.004)
+    box("Poste del cartel", (.55, -.30, .55), (.05, .05, 1.10), M("madera_exterior"), bevel=.003)
+    sign = box("Cartel", (.55, -.33, 1.0), (.40, .02, .26), M("chapa_prepintada"), bevel=.003)
+    text_mesh("Leyenda", "COLMENA DIDÁCTICA\nNO TOCAR · ABEJAS", (.55, -.342, 1.0), .03, M("plastico_negro"), depth=.002)
+    box("Franja", (.55, -.342, 1.11), (.40, .002, .03), M("esmalte_amarillo"), bevel=0)
+
+
+def bird_feeder():
+    iron = M("herreria_negra")
+    box("Placa", (0, 0, .006), (.16, .16, .012), iron, bevel=.002)
+    rod("Poste", (0, 0, 0), (0, 0, 1.80), .02, iron, 16)
+    tube_path("Brazo", [(0, 0, 1.75), (0, 0, 1.80), (.06, 0, 1.84), (.30, 0, 1.84), (.33, 0, 1.80)], .008, iron, vertices=10, bend=.04)
+    hang = Vector((.33, 0, 1.40))
+    rod("Alambre", (.33, 0, 1.80), (.33, 0, 1.62), .002, M("acero_galvanizado"), 6)
+    torus("Argolla", (.33, 0, 1.61), .012, .002, M("acero_galvanizado"), "+y", 16, 6)
+    box("Bandeja", (.33, 0, 1.40), (.26, .20, .02), M("madera_exterior"), bevel=.003)
+    for s in (-1, 1):
+        box("Reborde", (.33, s * .095, 1.42), (.26, .01, .02), M("madera_exterior"), bevel=.002)
+    box("Depósito", (.33, 0, 1.48), (.16, .12, .14), M("vidrio"), bevel=.004)
+    box("Semillas", (.33, 0, 1.45), (.15, .11, .08), M("alimento"), bevel=.01)
+    for s in (-1, 1):
+        r = box("Techo", (.33 + s * .055, 0, 1.585), (.13, .18, .012), M("madera_exterior"), bevel=.003)
+        r.rotation_euler.y = s * math.radians(30)
+    rng = random.Random(443)
+    merge("Semillas sueltas", [cylinder("Semilla", (.33 + rng.uniform(-.11, .11), rng.uniform(-.08, .08), 1.413), .004, .003, M("alimento"), 6, bevel=0) for _ in range(40)])
+
+
+def bird_waterer():
+    iron = M("herreria_negra")
+    for k in range(3):
+        t = k * math.tau / 3
+        tube_path("Pata", [(.18 * math.cos(t), .18 * math.sin(t), 0), (.10 * math.cos(t), .10 * math.sin(t), .35), (.13 * math.cos(t), .13 * math.sin(t), .66)], .008, iron, vertices=8, bend=.08)
+    torus("Aro", (0, 0, .66), .13, .007, iron, "+z", 40, 6)
+    lathe("Plato", [(0, .64), (.10, .64), (.155, .69), (.16, .70), (.15, .70), (.095, .655), (0, .655)], M("terracota"), segments=48)
+    lathe("Agua", [(0, .655), (.13, .655), (.14, .685), (0, .685)], M("agua"), segments=40)
+    rock("Piedra", (.04, .02, .675), (.035, .03, .02), 444)
+
+
+def bird_bath():
+    conc = M("hormigon")
+    lathe("Base", [(0, 0), (.22, 0), (.22, .05), (.16, .09), (.10, .12), (0, .12)], conc, segments=48)
+    lathe("Columna", [(0, .12), (.07, .12), (.06, .40), (.08, .55), (.10, .60), (0, .60)], conc, segments=40)
+    lathe("Pileta", [(0, .60), (.10, .60), (.26, .66), (.30, .70), (.30, .72), (.28, .72), (.24, .685), (.10, .64), (0, .635)], conc, segments=64)
+    lathe("Agua", [(0, .636), (.22, .636), (.245, .68), (0, .68)], M("agua"), segments=48)
+
+
+def ranger_station():
+    wood = M("madera_exterior")
+    W, D, H = 3.0, 2.5, 2.40
+    box("Platea", (0, 0, .08), (W + .80, D + .20, .16), M("hormigon"), bevel=.006)
+    planks = []
+    for k in range(16):
+        z = .16 + .075 + k * .15
+        for s in (-1, 1):
+            planks.append(box("Tabla", (0, s * D / 2, z), (W, .05, .155), wood, bevel=.006))
+            planks.append(box("Tabla", (s * W / 2, 0, z), (.05, D, .155), wood, bevel=.006))
+    walls = merge("Paredes", planks)
+    cut(walls, joined_cutter([cutter_box((-.60, -D / 2, .16 + 1.05), (.90, .3, 2.10)), cutter_box((.70, -D / 2, 1.50), (.90, .3, .80)),
+                              cutter_box((W / 2, .30, 1.50), (.3, .80, .80))]))
+    trim = M("chapa_prepintada")
+    frame_rect("Marco de puerta", -1.05, -.15, .16, 2.26, -D / 2 - .02, .05, trim, depth=.05)
+    box("Puerta", (-.60, -D / 2 + .005, 1.21), (.86, .04, 2.06), M("esmalte_azul"), bevel=.006)
+    handle_bar("Manija", (-.25, -D / 2 - .02, 1.10), (-.25, -D / 2 - .02, 1.25), .04, .01, M("acero_cepillado"))
+    for (x, y, w, axis) in ((.70, -D / 2, .90, "y"), (W / 2, .30, .80, "x")):
+        if axis == "y":
+            frame_rect("Marco de ventana", x - w / 2, x + w / 2, 1.10, 1.90, y - .02, .05, trim, depth=.05)
+            box("Vidrio", (x, y, 1.50), (w - .10, .01, .70), M("vidrio"), bevel=0)
+            box("Travesaño", (x, y - .02, 1.50), (w - .10, .03, .03), trim, bevel=.002)
+        else:
+            for dy in (-1, 1):
+                box("Marco de ventana", (x + .02, y + dy * (w / 2 - .025), 1.50), (.05, .05, .80), trim, bevel=.003)
+            for dz in (-1, 1):
+                box("Marco de ventana", (x + .02, y, 1.50 + dz * .375), (.05, w, .05), trim, bevel=.003)
+            box("Vidrio", (x, y, 1.50), (.01, w - .10, .70), M("vidrio"), bevel=0)
+    # Techo a dos aguas con alero sobre la galería del frente.
+    pitch = math.radians(25)
+    eave = .16 + H
+    ridge = eave + (D / 2) * math.tan(pitch)
+    for s, over in ((-1, 1.20), (1, .30)):
+        length = (D / 2 + over) / math.cos(pitch)
+        yc = s * (D / 2 + over) / 2
+        zc = ridge - (D / 2 + over) / 2 * math.tan(pitch) + .03
+        r = box("Faldón", (0, yc, zc), (W + .50, length, .04), M("asfalto"), bevel=.006)
+        r.rotation_euler.x = -s * pitch
+    for s in (-1, 1):
+        g = extrude_y("Hastial", [(-D / 2, eave), (D / 2, eave), (0, ridge)], -.025, .025, wood, bevel=.004)
+        g.rotation_euler.z = math.pi / 2
+        g.location.x = s * W / 2
+    for x in (-1.30, 1.30):
+        box("Poste de galería", (x, -D / 2 - 1.05, .16 + (H - .30) / 2), (.12, .12, H - .30 + .10), wood, bevel=.004)
+    box("Viga de galería", (0, -D / 2 - 1.05, H - .05), (W + .10, .12, .16), wood, bevel=.004)
+    box("Piso de galería", (0, -D / 2 - .55, .17), (W + .30, 1.10, .04), wood, bevel=.004)
+    box("Cartel", (0, -D / 2 - 1.12, H - .05), (1.40, .03, .22), M("lona_verde"), bevel=.004)
+    text_mesh("Leyenda", "GUARDAPARQUES", (0, -D / 2 - 1.137, H - .05), .12, M("plastico_blanco_liso"), depth=.003)
+    box("Banco", (1.0, -D / 2 - .30, .60), (1.0, .35, .05), wood, bevel=.004)
+    for x in (.62, 1.38):
+        box("Pata de banco", (x, -D / 2 - .30, .38), (.06, .30, .42), wood, bevel=.003)
+
+
+def tool_shed():
+    """Cobertizo de chapa prepintada nervada con dos puertas corredizas, techo a dos aguas y rejillas."""
+    sheet = M("chapa_prepintada")
+    W, D, H = 2.0, 1.5, 1.80
+    box("Bastidor de piso", (0, 0, .03), (W, D, .06), M("acero_galvanizado"), bevel=.004)
+    ribs = []
+    def wall(name, cx, cy, length, along_x, outward):
+        box(name, (cx, cy, .06 + H / 2), (length, .012, H) if along_x else (.012, length, H), sheet, bevel=.002)
+        n = int(length / .10)
+        for k in range(n):
+            t = -length / 2 + (k + .5) * length / n
+            pos = (cx + t, cy + outward * .010, .06 + H / 2) if along_x else (cx + outward * .010, cy + t, .06 + H / 2)
+            ribs.append(box("Nervio", pos, (.03, .012, H) if along_x else (.012, .03, H), sheet, bevel=.004))
+    wall("Fondo", 0, D / 2, W, True, 1)
+    wall("Lateral", -W / 2, 0, D, False, -1)
+    wall("Lateral", W / 2, 0, D, False, 1)
+    wall("Puerta corrediza", -W / 4 + .01, -D / 2 - .012, W / 2 - .02, True, -1)
+    wall("Puerta corrediza", W / 4 - .01, -D / 2 - .034, W / 2 - .02, True, -1)
+    merge("Nervios", ribs)
+    for s in (-1, 1):
+        handle_bar("Manija", (s * .12, -D / 2 - .05, .95), (s * .12, -D / 2 - .05, 1.10), .03, .01, M("plastico_negro"))
+    box("Riel superior", (0, -D / 2 - .025, H + .08), (W + .05, .05, .05), sheet, bevel=.004)
+    pitch = math.radians(12)
+    ridge = H + .06 + (W / 2) * math.tan(pitch)
+    for s in (-1, 1):
+        r = box("Techo", (s * W / 4, 0, (H + .06 + ridge) / 2 + .02), ((W / 2 + .10) / math.cos(pitch), D + .14, .02), sheet, bevel=.004)
+        r.rotation_euler.y = s * pitch
+    for s in (-1, 1):
+        extrude_y("Hastial", [(-W / 2, H + .06), (W / 2, H + .06), (0, ridge)], s * D / 2 - .006, s * D / 2 + .006, sheet, bevel=.002)
+    box("Cumbrera", (0, 0, ridge + .03), (.12, D + .16, .03), sheet, bevel=.004)
+    merge("Rejillas", [box("Rejilla", (s * (W / 2 + .02), .40, 1.55), (.012, .25, .10), M("acero_grafito"), bevel=.002) for s in (-1, 1)])
+
+
+def fertilizer_spreader():
+    steel, green = M("acero_cepillado"), M("plastico_verde")
+    lathe("Tolva", [(.08, .42), (.10, .42), (.26, .72), (.25, .73), (.09, .44), (.08, .44)], green, segments=48, closed=True)
+    lathe("Fondo de tolva", [(0, .40), (.10, .40), (.10, .43), (0, .43)], green, segments=32)
+    lathe("Fertilizante", [(0, .60), (.205, .60), (.23, .66), (0, .67)], M("grava"), segments=40)
+    lathe("Disco esparcidor", [(0, .30), (.14, .30), (.14, .31), (0, .31)], M("plastico_negro"), segments=40)
+    merge("Paletas", [box("Paleta", (.07 * math.cos(t), .07 * math.sin(t), .32), (.12, .006, .02), M("plastico_negro"), bevel=.001) for t in [k * math.tau / 4 for k in range(4)]])
+    rod("Eje del disco", (0, 0, .30), (0, 0, .42), .008, steel, 8)
+    for s in (-1, 1):
+        tube_path("Bastidor", [(s * .14, .10, .45), (s * .16, .05, .25), (s * .24, .0, .16)], .012, steel, vertices=10, bend=.05)
+        cylinder("Rueda", (s * .28, 0, .16), .16, .05, M("caucho"), 40, AXES["+x"], bevel=.008)
+        lathe("Llanta", [(0, 0), (.09, 0), (.09, .055), (0, .055)], M("plastico_negro"), (s * .255, 0, .16), "+x" if s > 0 else "-x", 24)
+    rod("Eje", (-.30, 0, .16), (.30, 0, .16), .012, steel, 12)
+    for s in (-1, 1):
+        tube_path("Manija", [(s * .14, .12, .45), (s * .15, .45, .80), (s * .16, .65, 1.00)], .012, steel, vertices=10, bend=.05)
+    rod("Empuñadura", (-.18, .67, 1.01), (.18, .67, 1.01), .016, M("caucho"), 16)
+    box("Palanca de caudal", (.10, .60, .96), (.02, .06, .08), M("esmalte_rojo_liso"), bevel=.004)
+    tube_path("Cable de comando", [(.10, .60, .94), (.15, .40, .75), (.12, .15, .50), (.08, .05, .44)], .003, M("plastico_negro"), vertices=6, bend=.05)
+
+
+def wheelbarrow():
+    tray_m, wood = M("esmalte_azul"), M("madera_exterior")
+    tray = loft("Batea", [(0, .12, .50, .22, .28, 3), (0, .08, .62, .30, .36, 3), (0, .05, .78, .34, .40, 3)], tray_m, cap_top=False, count=48)
+    mod = tray.modifiers.new("Espesor", "SOLIDIFY")
+    mod.thickness = .003
+    for s in (-1, 1):
+        rod("Varal", (s * .22, -.55, .52), (s * .26, .85, .60), .022, wood, 10)
+        lathe("Puño", [(0, 0), (.026, 0), (.026, .14), (0, .14)], M("caucho"), (s * .26, .85, .60), "+y", 16)
+        tube_path("Pata", [(s * .23, .35, .55), (s * .25, .38, .30), (s * .26, .40, .02)], .011, M("acero_galvanizado"), vertices=8, bend=.04)
+        box("Regatón", (s * .26, .40, .012), (.05, .06, .025), M("caucho"), bevel=.006)
+        tube_path("Horquilla", [(s * .21, -.40, .50), (s * .08, -.60, .26)], .011, M("acero_galvanizado"), vertices=8, bend=.02)
+    cylinder("Rueda", (0, -.62, .20), .20, .08, M("caucho"), 48, AXES["+x"], bevel=.02)
+    lathe("Llanta", [(0, 0), (.11, 0), (.11, .062), (0, .062)], M("esmalte_rojo_liso"), (-.031, -.62, .20), "+x", 32)
+    rod("Eje", (-.09, -.62, .20), (.09, -.62, .20), .012, M("acero_galvanizado"), 12)
+    rod("Travesaño", (-.24, .30, .52), (.24, .30, .52), .012, M("acero_galvanizado"), 10)
+
+
 BUILDERS = {
     401: park_gate, 404: gravel_path, 405: boardwalk, 407: garden_bridge, 408: landscape_steps, 409: rope_barrier,
     410: park_bench, 412: public_grill, 413: park_bin, 414: organic_bin, 415: drinking_fountain, 416: bottle_filler,
     417: toilet_block, 418: baby_changer, 419: botanic_pergola, 420: viewpoint, 421: bird_hide, 422: watch_tower,
     423: public_telescope,
+    # PR-K2 (paso 29).
+    426: abstract_sculpture, 427: sundial, 428: vertical_garden, 429: flower_bed, 430: rose_garden, 431: ornamental_pond,
+    432: water_lily, 433: splash_pad, 434: cascade, 435: stream, 436: stone_bridge, 440: nest_box, 441: insect_hotel,
+    442: beehive, 443: bird_feeder, 444: bird_waterer, 445: bird_bath, 446: ranger_station, 447: tool_shed,
+    448: fertilizer_spreader, 449: wheelbarrow,
 }
 
 

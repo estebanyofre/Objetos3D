@@ -19,12 +19,13 @@ Este es el punto de entrada para una persona o un LLM que retoma el proyecto. El
 2. Anotá en `REGISTRO.md` el alcance del lote, sus IDs y el objetivo de calidad. Reutilizá el generador de la familia si existe y coordiná el trabajo si otra sesión ya toca esos IDs. Conservá el manifiesto y los archivos de Unity como recursos compartidos. Las pruebas sobre un mismo ID escriben en la misma carpeta.
 3. Completá las etapas del [flujo de assets](FLUJO-DE-ASSETS.md). Si una etapa falla, dejá el ID, el problema y la siguiente acción. Registrá los resultados de URP y HDRP por separado.
 
-## Próximas tareas al corte del 8 de noviembre de 2026 (paso 28)
+## Próximas tareas al corte del 8 de noviembre de 2026 (paso 29)
 
-PR-H2 (paso 25), PR-K1 (paso 26) y la importación URP completa (paso 27) están hechos. El paso 28 atendió las observaciones de la revisión humana: hay 16 fichas en **Corregido · revisar de nuevo**.
+PR-H2 (paso 25), PR-K1 (paso 26), la importación URP completa (paso 27) y PR-K2 (paso 29) están hechos. Los pasos 28 y 29 atendieron las observaciones de la revisión humana; las fichas corregidas quedan en **Corregido · revisar de nuevo** (ver el [inventario verificado](INVENTARIO-VERIFICADO.md)).
 
-- **Revisión humana.** Revisá en el catálogo local (filtro "Corregidos para revisar") las 16 fichas corregidas y marcá "Sin observaciones" o "Requiere revisión". Cuando la producción atiende una observación, usá `tools/record_corrections.py`: `catalog.save` conserva la revisión humana del disco y no la cambia.
-- **PR-K2 y PR-K3 (parque).** 426–436 y 440–449 (arte, jardín, agua, fauna y casetas), y 451–455, 457–473, 475, 476 y 478–480 (herramientas, riego, iluminación, gimnasio y juegos). Usá `tools/park.py`.
+- **Revisión humana.** Revisá en el catálogo local (filtro "Corregidos para revisar") las fichas corregidas y marcá "Sin observaciones" o "Requiere revisión". Cuando la producción atiende una observación, usá `tools/record_corrections.py`: `catalog.save` conserva la revisión humana del disco y no la cambia.
+- **Observaciones abiertas:** 122 tragaluz, 384 rejilla pluvial urbana y 385 boca de tormenta (ver los comentarios en el catálogo).
+- **PR-K3 (parque).** 451–455, 457–473, 475, 476 y 478–480 (herramientas, riego, iluminación, gimnasio y juegos). Usá `tools/park.py`.
 - **Después de cada lote:** importá en HDRP y URP (`Preparar.ps1` si cambió `unity/Shared`) y actualizá el estado con `tools/record_engine_status.py`. Agregá a `CityCatalogPhysics.cs` la masa de los objetos sueltos y la colisión por malla de las piezas transitables. Actualizá el inventario con `tools/inventory_report.py`.
 - **Validación jugable U2** en ambos proyectos con un conjunto representativo. Sin U2 no hay aprobados.
 - **city-193** (jacarandá): rehacer por debajo de 150.000 triángulos con `leaf_cloud()` y `branches()` de `tools/neighborhood.py`.

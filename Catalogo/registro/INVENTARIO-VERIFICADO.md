@@ -1,8 +1,8 @@
-# Inventario verificado al 8 de noviembre de 2026 (paso 28)
+# Inventario verificado al 8 de noviembre de 2026 (paso 29)
 
 Este corte cruza el [manifiesto](../manifest.json), los archivos locales de cada objeto y los prefabs de los dos proyectos de Unity. Se genera con `python -I tools/inventory_report.py`. [ESTADO.md](../ESTADO.md) enumera los objetos construidos por nombre, con su dictamen y sus observaciones. Para fichas pendientes y revisiones humanas, usá el [catálogo](../index.html) o el manifiesto.
 
-El corte anterior, de la mañana del mismo día, contaba 345 construidos y 178 prefabs URP. Desde entonces se hicieron los pasos 25 a 28: PR-H2, PR-K1, la importación URP completa y la revisión humana.
+El corte anterior, de la mañana del mismo día, contaba 345 construidos y 178 prefabs URP. Desde entonces se hicieron los pasos 25 a 29: PR-H2, PR-K1, la importación URP completa, dos vueltas de revisión humana y PR-K2.
 
 ## Cobertura por categoría
 
@@ -17,21 +17,21 @@ El corte anterior, de la mañana del mismo día, contaba 345 construidos y 178 p
 | Edificio | 80 | 80 | 80 | 0 | 80 | 80 | 081–160 |
 | Interiores públicos | 15 | 14 | 14 | 1 | 14 | 14 | 511–524 |
 | Mobiliario urbano | 15 | 0 | 0 | 15 | 0 | 0 | ninguno |
-| Parque | 80 | 32 | 32 | 48 | 32 | 32 | 401–425, 437–439, 450, 456, 474, 477 |
+| Parque | 80 | 53 | 53 | 27 | 53 | 53 | 401–450, 456, 474, 477 |
 | Puertas | 10 | 10 | 10 | 0 | 10 | 10 | 541–550 |
 | Ventanales | 10 | 10 | 10 | 0 | 10 | 10 | 561–570 |
 | Ventanas | 10 | 10 | 10 | 0 | 10 | 10 | 551–560 |
-| **Total** | **570** | **364** | **364** | **206** | **364** | **363** | |
+| **Total** | **570** | **385** | **385** | **185** | **385** | **384** | |
 
 Los IDs de la tabla usan el prefijo `city-`. **Construido** significa que hay .blend, FBX y miniatura registrados y no vacíos. **Con GLB** añade la vista web registrada (y su copia en `modelos-locales/`). **Prefab** indica presencia del archivo generado en `unity/<pipeline>/Assets/City/Generated/Prefabs/`. Las comprobaciones en motor y la aprobación se registran aparte.
 
 ## Qué está validado
 
-- **Blender y calidad.** 306 **Pasa**, 21 **No demostrado** (piloto), 36 **Sin revisar** (002–007 y 541–570) y 1 **No pasa** (`city-193`, el jacarandá de 3,86 millones de triángulos).
+- **Blender y calidad.** 327 **Pasa**, 21 **No demostrado** (piloto), 36 **Sin revisar** (002–007 y 541–570) y 1 **No pasa** (`city-193`, el jacarandá de 3,86 millones de triángulos).
 - **Medidas.** Desde el paso 26, `catalog.build` y `verify_fbx` miden sobre los vértices reales (`tools/measure_dimensions.py`). Antes, los objetos girados inflaban las medidas; se corrigieron 27.
-- **HDRP.** [Validación del paso 28](evidencias/paso-28-revision-humana/validacion-HDRP.json): 364 prefabs, 0 con problemas.
-- **URP.** [Validación del paso 28](evidencias/paso-28-revision-humana/validacion-URP.json): 363 prefabs, 0 con problemas. El 193 no se importa en URP. La importación completa y sus 363 capturas están en el [paso 27](evidencias/paso-27-urp/).
-- **Estado por asset.** Los campos `urp` y `hdrp` del manifiesto los actualiza `tools/record_engine_status.py` con la validación más reciente: 363 y 364 "importado y validado (U1, paso 28)".
+- **HDRP.** [Validación del paso 29](evidencias/paso-29-parque-agua-fauna/validacion-HDRP.json): 385 prefabs, 0 con problemas.
+- **URP.** [Validación del paso 29](evidencias/paso-29-parque-agua-fauna/validacion-URP.json): 384 prefabs, 0 con problemas. El 193 no se importa en URP. La importación completa y sus 363 capturas están en el [paso 27](evidencias/paso-27-urp/).
+- **Estado por asset.** Los campos `urp` y `hdrp` del manifiesto los actualiza `tools/record_engine_status.py` con la validación más reciente: 384 y 385 "importado y validado (U1, paso 29)".
 - **Física.** `CityCatalogPhysics.cs` asigna masa a los objetos sueltos y colisión por malla a los que tienen arcos, rampas o pasos. En el paso 28 se agregaron 14 objetos sueltos y 6 piezas transitables de los lotes H y K.
 - **Visor web.** Los 40 assets interactivos tienen una sola animación con todas sus piezas móviles (`export_web.py` con `ACTIVE_ACTIONS`). Antes, las puertas dobles abrían solo una hoja en el visor.
 - **Aprobaciones.** 0 aprobaciones manuales de AAA y de Realismo. Para cerrar un objeto, comprobá U1 y el recorrido U2 en ambos pipelines.
@@ -53,19 +53,26 @@ La revisión humana es del usuario: `catalog.save` conserva siempre la versión 
 | city-094 | Plataforma salvaescaleras | corregido |
 | city-098 | Gabinete de hidrante | corregido |
 | city-110 | Transformador seco | corregido |
+| city-122 | Tragaluz | requiere revisión |
 | city-139 | Compactadora de basura | corregido |
 | city-140 | Carrito de limpieza | corregido |
-| city-141 | Máquina lustradora de pisos | corregido |
-| city-204 | Horno de barro | corregido |
-| city-231 | Garita de vigilancia | corregido |
-| city-422 | Torre de avistamiento | corregido |
-| city-423 | Telescopio público | corregido |
-| city-522 | Atril de sala de conferencias | corregido |
-| city-523 | Torno de acceso a biblioteca | sin observaciones (revisado después de la corrección) |
-| city-542 | Puerta moderna de nogal | corregido |
-| city-544 | Puerta doble francesa | corregido |
-| city-545 | Puerta doble de madera | corregido |
-| city-548 | Puerta de servicio metálica | corregido |
+| city-141 | Máquina lustradora de pisos | sin observaciones |
+| city-169 | Alambrado tejido | corregido |
+| city-173 | Medidor de gas domiciliario | corregido |
+| city-204 | Horno de barro | sin observaciones |
+| city-231 | Garita de vigilancia | sin observaciones |
+| city-384 | Rejilla pluvial urbana | requiere revisión |
+| city-385 | Boca de tormenta | requiere revisión |
+| city-422 | Torre de avistamiento | sin observaciones |
+| city-423 | Telescopio público | sin observaciones |
+| city-429 | Macizo de flores | corregido |
+| city-441 | Hotel de insectos | corregido |
+| city-522 | Atril de sala de conferencias | sin observaciones |
+| city-523 | Torno de acceso a biblioteca | sin observaciones |
+| city-542 | Puerta moderna de nogal | sin observaciones |
+| city-544 | Puerta doble francesa | sin observaciones |
+| city-545 | Puerta doble de madera | sin observaciones |
+| city-548 | Puerta de servicio metálica | sin observaciones |
 
 ## Cómo actualizar este corte
 

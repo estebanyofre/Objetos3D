@@ -135,7 +135,29 @@ def _image_of(node_input):
     return None, None
 
 
-def _convert_material(mat, slug, res_px):
+def separate_map(model, part, kinds, res_px):
+    """Mapa que Poly Haven publica aparte del glTF (alfa, opacidad o difuso de una pieza). Lo descarga a
+    descargas/polyhaven/<modelo>/textures si falta y devuelve su ruta; None si el modelo no lo ofrece."""
+    res = "4k" if res_px >= 4096 else "2k"
+    folder = DOWNLOADS / model / "textures"
+    files = None
+    for kind in kinds:
+        key = f"{part}_{kind}" if part else kind
+        local = folder / f"{model}_{key}_{res}.jpg"
+        if local.exists():
+            return local
+        if files is None:
+            files = json.loads(fetch(f"https://api.polyhaven.com/files/{model}"))
+        entry = files.get(key, {}).get(res, {}).get("jpg")
+        if entry:
+            data = fetch(entry["url"])
+            local.write_bytes(data)
+            print("MAPA SEPARADO", model, key, res, hashlib.sha256(data).hexdigest()[:12], flush=True)
+            return local
+    return None
+
+
+def _convert_material(mat, slug, res_px, model=None):
     """Pasa los mapas del glTF a Catalogo/textures/<slug>/ con los nombres y empaquetados del proyecto."""
     import numpy as np
     import pbr
@@ -155,6 +177,21 @@ def _convert_material(mat, slug, res_px):
     h, w = color.shape[:2]
     ones = np.ones((h, w), dtype=np.float32)
     rgb, alpha = color[..., :3], color[..., 3] if alpha_linked else ones
+    # El glTF de Poly Haven a veces marca alfa sobre un JPG (sin canal alfa) y publica la opacidad aparte; en
+    # otros casos enlaza el mapa de opacidad como color (exterior_aircon_unit_02). Se usa el mapa real.
+    if alpha_linked and model and float(alpha.min()) > .999 and transmission <= .3:
+        part = mat.name[len(model) + 1:] if mat.name.startswith(model + "_") else ""
+        name = Path(bpy_abspath(color_img.filepath)).name
+        if "opacity" in name or "alpha" in name:
+            alpha = rgb[..., 0].copy()
+            diff = separate_map(model, part, ("diff",), res_px)
+            rgb = pbr._read(diff, res_px)[..., :3] if diff else rgb
+        else:
+            opacity = separate_map(model, part, ("alpha", "opacity"), res_px) or separate_map(model, "", ("opacity",), res_px)
+            if opacity:
+                alpha = pbr._read(opacity, res_px)[..., 0]
+            else:
+                alpha_linked = False  # sin opacidad disponible: opaco, no un recorte que no recorta
     if transmission > .3:
         alpha = ones * .25  # vidrio: opacidad en Unity (en Blender se usa transmisión física)
     if arm_img is not None:
@@ -248,7 +285,7 @@ def build(number):
             if mat.name not in converted:
                 name = "".join(c if c.isalnum() else "_" for c in mat.name.lower()).strip("_")
                 slug = "ph_" + (name if model.lower() in name else f"{model.lower()}_{name}")
-                meta = _convert_material(mat, slug, res_px)
+                meta = _convert_material(mat, slug, res_px, model)
                 if meta is None:
                     converted[mat.name] = mat
                     continue

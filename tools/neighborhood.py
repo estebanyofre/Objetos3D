@@ -394,17 +394,26 @@ def gas_meter():
     cut(wall, cutter_box((0, .09, .50), (.56, .22, .62)))
     box("Fondo del nicho", (0, .195, .50), (.56, .01, .62), M("acero_galvanizado"), bevel=0)
     frame_rect("Marco del nicho", -.29, .29, .18, .82, .0, .025, M("acero_galvanizado"), depth=.03)
-    # Puerta abierta 105° sobre bisagras a la derecha (se calan las rejillas antes de girarla).
-    door = box("Puerta", (0, 0, 0), (.56, .012, .62), M("acero_galvanizado"), bevel=.002)
-    slots(door, [(0, 0, z) for z in (-.24, -.20, -.16, .16, .20, .24)], (.30, .03, .012))
-    pbr._bake_modifiers(door)
-    sign = box("Cartel", (0, -.007, -.04), (.16, .002, .05), M("esmalte_amarillo"), bevel=0)
-    label = text_mesh("Leyenda", "GAS", (0, -.0085, -.04), .03, M("plastico_negro"), depth=.001)
+    # Puerta con bisagras a la derecha: cerrada en reposo y animada (abre 105° hacia afuera y vuelve). En la
+    # revisión humana se marcó que giraba hacia adentro del muro; ahora abre hacia quien la mira (−Y).
+    from geo import pivot, keyframes
     hinge = Vector((.285, -.016, .50))
-    turn = Matrix.Translation(hinge) @ Matrix.Rotation(math.radians(-105), 4, "Z") @ Matrix.Translation((-.28, 0, 0))
+    cx = hinge.x - .28
+    door = box("Puerta", (cx, hinge.y, .50), (.56, .012, .62), M("acero_galvanizado"), bevel=.002)
+    slots(door, [(cx, hinge.y, z) for z in (.26, .30, .34, .66, .70, .74)], (.30, .03, .012))
+    pbr._bake_modifiers(door)
+    sign = box("Cartel", (cx, hinge.y - .007, .46), (.16, .002, .05), M("esmalte_amarillo"), bevel=0)
+    label = text_mesh("Leyenda", "GAS", (cx, hinge.y - .0085, .46), .03, M("plastico_negro"), depth=.001)
+    latch = box("Manija", (cx - .24, hinge.y - .016, .50), (.02, .02, .07), M("acero_galvanizado"), bevel=.004)
+    root = pivot("Puerta móvil", tuple(hinge))
     bpy.context.view_layer.update()
-    for o in (door, sign, label):
-        o.matrix_world = turn @ o.matrix_world
+    for o in (door, sign, label, latch):
+        world = o.matrix_world.copy()
+        o.parent = root
+        o.matrix_parent_inverse = root.matrix_world.inverted()
+        o.matrix_world = world
+    keyframes(root, "rotation_euler", [(1, (0, 0, 0)), (30, (0, 0, math.radians(105))), (60, (0, 0, 0))], "AbrirCerrar")
+    bpy.context.scene.frame_set(1)
     for z in (.30, .70):
         cylinder("Bisagra", (hinge.x, hinge.y, z), .007, .05, M("acero_galvanizado"), 12, bevel=.001)
     # Medidor de membrana G4.

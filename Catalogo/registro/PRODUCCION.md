@@ -50,7 +50,7 @@ Los cortes fechados de este archivo documentan el estado histórico de cada lote
 | PR-I Edificios completos | 161–165, 241–269, 417, 446 | Generador de edificios por módulos de fachada 4K | Pendiente; requiere generador nuevo |
 | PR-J Vehículos | 222–228, 275–288, 313, 314, 371–379 | Modelado dedicado | Pendiente; de alto riesgo para AAA procedural |
 | **PR-K1** Parque: portal, senderos, puentes, servicios y miradores | 401, 404, 405, 407–410, 412–423 (19) | Procedural (`tools/park.py`) | **Exportado y revisado (paso 26)**. 410 (descartado de PH-1) se hizo aquí |
-| PR-K2 Parque: arte, jardín, agua, fauna y casetas | 426–436, 440–449 (21) | Procedural; agregar a `tools/park.py` | Pendiente |
+| **PR-K2** Parque: arte, jardín, agua, fauna y casetas | 426–436, 440–449 (21) | Procedural (`tools/park.py`) | **Exportado y revisado (paso 29)** |
 | PR-K3 Parque: herramientas, riego, iluminación, gimnasio y juegos | 451–455, 457–473, 475, 476, 478–480 (27) | Procedural; agregar a `tools/park.py` | Pendiente. 461 (descartado de PH-1) va aquí |
 | PR-L Comercio y mobiliario urbano agregados | 270–272, 274, 289–296, 299–305, 308–312, 315–320, 340–344, 355–360, 362–370, 380–382, 391–398, 496–501, 503–510, 525–540 | Procedural | Pendiente |
 
@@ -78,6 +78,16 @@ Los rangos de los lotes pendientes son una propuesta de agrupación por familia.
 - Que cada modelo de Poly Haven corresponda al objeto pedido y a una ciudad contemporánea neutra. Algunos tienen estética vintage o rótulos en coreano; cada caso queda anotado en su dictamen.
 - Que las medidas reales del manifiesto coincidan con el objeto (`dimensions`).
 - Que en Unity los materiales con recorte alfa (hojas) se vean bien en URP y HDRP.
+
+## Estado al cierre del paso 29 (2026-11-08)
+
+- **Exportados:** 355 de los 540 IDs del inventario, más las 30 variantes (385 en total).
+- **Calidad:** 327 Pasa, 1 No pasa (193), 21 No demostrado y 36 sin revisar. **Aprobados: 0** (falta U2).
+- **Unity:** HDRP 385 y URP 384 prefabs, 0 con problemas.
+- **Revisión humana:** 11 sin observaciones, 10 corregidas para volver a revisar y 3 observaciones abiertas (122, 384 y 385).
+- **Poly Haven:** `polyhaven_assets.py` usa la opacidad real cuando el glTF marca alfa sobre un JPG sin canal alfa. Afectaba a 035, 107, 169 y 193.
+- **Pendientes:** 185 IDs: 013, 161, 162, 163, 164, 165, 222, 223, 224, 225, 226, 227, 228, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 299, 300, 301, 302, 303, 304, 305, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 340, 341, 342, 343, 344, 355, 356, 357, 358, 359, 360, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 391, 392, 393, 394, 395, 396, 397, 398, 451, 452, 453, 454, 455, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 475, 476, 478, 479, 480, 496, 497, 498, 499, 500, 501, 503, 504, 505, 506, 507, 508, 509, 510, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540.
+- **Siguiente:** las observaciones abiertas y después PR-K3.
 
 ## Estado al cierre del paso 28 (2026-11-08)
 

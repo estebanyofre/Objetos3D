@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import catalog
 
-DATE, STEP = "2026-11-08", 28
+DATE, STEP = "2026-11-08", 29
 FIXES = {
     "city-022": "Las grapas de amure se soldaron al dorso del marco y entran al muro.",
     "city-094": "La plataforma quedó estacionada al pie de la escalera (antes la atravesaba); el riel baja en horizontal y las barras de seguridad pivotan desde el carro.",
@@ -25,6 +25,10 @@ FIXES = {
     "city-231": "El alféizar era una losa a media altura; ahora es un marco perimetral sobre el antepecho.",
     "city-422": "Los pasamanos de los tres tramos tienen parantes que los apoyan en las zancas.",
     "city-423": "La horquilla se une a la rótula con un travesaño y sostiene el cuerpo con pernos; ya no flota.",
+    "city-169": "La malla usa la opacidad real de Poly Haven (wire_alpha): lo que se veía negro ahora es transparente.",
+    "city-173": "La puerta abre hacia afuera (giraba hacia adentro del muro), está cerrada en reposo y tiene animación de apertura y cierre.",
+    "city-429": "Ladrillos de borde macizos de terracota (la textura de pared ponía varios ladrillos en cada pieza).",
+    "city-441": "Las cañas quedan dentro del compartimiento y los ladrillos huecos apoyan en el estante.",
     "city-522": "La tapa apoya en el cuerpo y baja hacia el orador, con el tope de papel de ese lado; el micrófono sale del lado alto y apunta al orador.",
     "city-542": "La palanca de la manija apunta hacia las bisagras (estaba girada 180°).",
     "city-544": "Manijas hacia las bisagras en las dos hojas; el visor 3D anima las dos hojas juntas.",

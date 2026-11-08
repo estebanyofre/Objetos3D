@@ -1,4 +1,4 @@
-"""Registra la revisión de calidad de los lotes PH-1 (paso 15), PR-A (paso 16), PR-B (paso 17), PR-C (paso 19), PR-D/E (paso 20), PR-F (paso 21), PR-G1 (paso 22), PR-G2 (paso 23), PR-H1 (paso 24), PR-H2 (paso 25) y PR-K1 (paso 26).
+"""Registra la revisión de calidad de los lotes PH-1 (paso 15), PR-A (paso 16), PR-B (paso 17), PR-C (paso 19), PR-D/E (paso 20), PR-F (paso 21), PR-G1 (paso 22), PR-G2 (paso 23), PR-H1 (paso 24), PR-H2 (paso 25), PR-K1 (paso 26) y PR-K2 (paso 29).
 
 Uso: blender -b --factory-startup --python tools/record_quality_lotes.py -- <evidencia.json>  (importa los generadores, que usan bpy)
 Criterios: Catalogo/registro/CRITERIOS-AAA.md. La revisión es propia, visual en Blender (miniatura, hoja de lote
@@ -45,8 +45,10 @@ BATCHES = {
                   review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas y hojas en atlas con recorte alfa; falta U2"),
     "PR-H2": dict(ids=sorted(n for n in neighborhood.BUILDERS if n >= 200), folder="paso-25-barrio-patio", sala="paso-25-barrio-patio", date="2026-11-08",
                   review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2"),
-    "PR-K1": dict(ids=sorted(park.BUILDERS), folder="paso-26-parque-senderos", sala="paso-26-parque-senderos", date="2026-11-08",
+    "PR-K1": dict(ids=sorted(n for n in park.BUILDERS if n < 426), folder="paso-26-parque-senderos", sala="paso-26-parque-senderos", date="2026-11-08",
                   review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2"),
+    "PR-K2": dict(ids=sorted(n for n in park.BUILDERS if n >= 426), folder="paso-29-parque-agua-fauna", sala="paso-29-parque-agua-fauna", date="2026-11-08",
+                  review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP y URP; modelado procedural con texturas fotoescaneadas; falta U2"),
 }
 HOUSE_NOTE = "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales."
 PH_NOTE = "Fotoescaneo CC0 a escala real con mapas fotográficos {res}; conversión al estándar del proyecto y LOD0/1/2."
@@ -166,6 +168,16 @@ NOTES.update({
     419: "Enredadera procedural con hojas en atlas LeafSet024 y recorte alfa.",
     420: "El panel interpretativo usa una lámina del atlas de cartelería informativa.",
 })
+NOTES.update({
+    426: "Obra inventada (FORMA Y VIENTO), sin autor real.",
+    428: "Plantas procedurales con hojas en atlas LeafSet022 y LeafSet024 con recorte alfa.",
+    429: "Flores fotoescaneadas de Poly Haven y pitosporo procedural en el centro.",
+    430: "Rosales procedurales: tallos, hojas en atlas y flores de pétalos modelados; variedades de rosa reales en las plaquitas.",
+    431: "Agua como lámina transparente sobre fondo de tierra; rocas procedurales con textura Rock060.",
+    434: "La lámina de agua es estática (sin animación de flujo).",
+    436: "Arco rebajado de 3 m con dovelas en relieve y sillares Bricks100.",
+    442: "Sin abejas modeladas.",
+})
 # Corregidos por la revisión humana del catálogo (paso 28): la evidencia vigente son los renders "después".
 REVISED = {
     22: "Revisión humana (paso 28): las grapas de amure se soldaron al dorso del marco; antes quedaban separadas de la reja.",
@@ -182,6 +194,18 @@ REVISED = {
     422: "Revisión humana (paso 28): los pasamanos de la escalera flotaban; ahora tienen parantes apoyados en las zancas.",
     423: "Revisión humana (paso 28): la horquilla flotaba al costado de la rótula; ahora se une con un travesaño y sostiene el cuerpo con pernos.",
 }
+# Segunda vuelta de la revisión humana (paso 29): evidencia en paso-29-parque-agua-fauna/revision-humana.
+REVISED.update({
+    169: "Revisión humana (paso 29): la malla se veía negra; el glTF de Poly Haven marca alfa sobre un JPG sin canal alfa y publica la opacidad aparte (wire_alpha), que ahora se usa.",
+    173: "Revisión humana (paso 29): la puerta giraba hacia adentro del muro; ahora está cerrada en reposo y tiene animación de apertura de 105° hacia afuera.",
+    429: "Revisión humana (paso 29): los ladrillos de borde mostraban varios ladrillos de la textura de pared en cada pieza; ahora son ladrillos macizos de terracota.",
+    441: "Revisión humana (paso 29): las cañas atravesaban la pared y los ladrillos flotaban; ahora quedan dentro del compartimiento y apoyados en el estante.",
+})
+REVISED_FOLDER = {169: "paso-29-parque-agua-fauna", 173: "paso-29-parque-agua-fauna", 429: "paso-29-parque-agua-fauna", 441: "paso-29-parque-agua-fauna"}
+NOTES.update({
+    35: "Equipo de audio portátil de estética retro con calcomanía; reconocible y con detalle fotográfico. Paso 29: la rejilla de los parlantes usa la opacidad real de Poly Haven (speakers_opacity).",
+    107: "Paso 29: la rejilla usa su difuso real (02_diff) y la opacidad de Poly Haven; el glTF enlazaba la opacidad como color.",
+})
 # Fallas detectadas después de la revisión visual (paso 18).
 FAILS = {
     193: "No pasa: LOD0 de 3,86 millones de triángulos (hojas como geometría), fuera de cualquier presupuesto de juego; colgó la importación de Unity. "
@@ -206,18 +230,20 @@ def main():
                 note = SIGN_NOTE
             elif batch == "PR-C":
                 note = ROAD_NOTE if number in ROAD_MODULES else ""
-            elif batch in ("PR-D/E", "PR-F", "PR-G1", "PR-G2", "PR-H1", "PR-H2", "PR-K1"):
+            elif batch in ("PR-D/E", "PR-F", "PR-G1", "PR-G2", "PR-H1", "PR-H2", "PR-K1", "PR-K2"):
                 note = HOUSE_NOTE
             else:
                 note = ""
             note = " ".join(n for n in (note, NOTES.get(number, "")) if n)
             folder = f"registro/evidencias/{info['folder']}"
             files = [f"{folder}/revision/{asset['id']}-general.png", f"{folder}/revision/{asset['id']}-cerca.png",
-                     f"registro/evidencias/{info.get('sala', 'paso-18-sala')}/sala-HDRP/{asset['id']}.png"]
+                     f"registro/evidencias/{info.get('sala', 'paso-18-sala')}/sala-HDRP/{asset['id']}.png",
+                     f"registro/evidencias/{info.get('sala', 'paso-18-sala')}/sala-URP/{asset['id']}.png"]
             date = info.get("date", DATE)
             if number in REVISED:
-                after = "registro/evidencias/paso-28-revision-humana"
-                files = [f"{after}/despues/{asset['id']}-general.png", f"{after}/despues/{asset['id']}-cerca.png",
+                after = "registro/evidencias/" + REVISED_FOLDER.get(number, "paso-28-revision-humana")
+                renders = "revision-humana" if number in REVISED_FOLDER else "despues"
+                files = [f"{after}/{renders}/{asset['id']}-general.png", f"{after}/{renders}/{asset['id']}-cerca.png",
                          f"{after}/sala-HDRP/{asset['id']}.png", f"{after}/sala-URP/{asset['id']}.png"]
                 note = " ".join(n for n in (note, REVISED[number]) if n)
                 date = "2026-11-08"

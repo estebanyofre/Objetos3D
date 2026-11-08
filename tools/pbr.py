@@ -105,6 +105,12 @@ LIBRARY = {
     "grava":             dict(name="Grava gris de sendero", src="Gravel041", res=2048, size=(1.0, 1.0), estimated=True, ratio_min=.45, ratio_max=1.6),
     "soga":              dict(name="Soga de cáñamo", src="Rope001", res=2048, size=(.12, .12), estimated=True, metallic=0.0, rough_mean=.8),
     "plastico_marron":   dict(name="Polietileno marrón de contenedor", src="Plastic010", res=2048, size=(.5, .5), estimated=True, tint=(.13, .065, .03), ratio_min=.8, ratio_max=1.25, rough_mean=.50),
+    # Paso 29 (lote PR-K2): sillares de piedra, roca, caña de bambú y pétalos.
+    "sillar_piedra":     dict(name="Sillares de piedra arenisca", src="Bricks100", res=2048, size=(2.0, 1.0), estimated=True, upright=True, rough_mean=.75),
+    "roca":              dict(name="Roca gris", src="Rock060", res=2048, size=(1.5, 1.5), estimated=True, ratio_min=.5, ratio_max=1.7),
+    "bambu":             dict(name="Caña de bambú", src="Bamboo001B", res=2048, size=(.5, .5), estimated=True),
+    "petalo_rojo":       dict(name="Pétalo de rosa roja", src="Fabric066", res=2048, size=(.15, .15), estimated=True, tint=(.30, .012, .025), ratio_min=.75, ratio_max=1.4, rough_mean=.55, normal_strength=.3),
+    "petalo_blanco":     dict(name="Pétalo blanco rosado", src="Fabric066", res=2048, size=(.15, .15), estimated=True, tint=(.68, .52, .55), ratio_max=1.25, rough_mean=.55, normal_strength=.3),
     "espejo":            dict(name="Espejo de plata", src="Metal009", res=2048, size=(1.0, 1.0), estimated=True, tint=(.80, .80, .80), ratio_min=.97, ratio_max=1.03, metallic=1.0, rough_mean=.02, rough_flat=True, normal_strength=0.0),  # sRGB ~231 (metal)
     # Plantas fotoescaneadas de Poly Haven: usan sus propias UV (keep_uv) y mapas arm (R oclusión, G rugosidad, B metal).
     "planta_gazania":    dict(name="Gazania (Poly Haven)", polyhaven="flower_gazania", res=2048, size=(1, 1), double_sided=True),

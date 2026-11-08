@@ -32,6 +32,10 @@ El inventario está completo: 570 de 570 fichas construidas, con GLB y prefabs e
   - Desde el paso 40, todos los `.blend` guardan las texturas por ruta relativa (`Catalogo/textures` y `descargas/`). Los 570 suman 0,4 GB.
   - `tools/unpack_blends.py` vuelve a aplicarlo si algún `.blend` queda empaquetado.
   - Antes de lotes grandes, revisá el espacio libre en D:.
+- **Biblioteca exportable:**
+  - Para regenerar los paquetes UPM después de reimportar en Unity, corré `python tools/export_unity_package.py URP` y `… HDRP`. Se escriben en `dist/upm/`.
+  - Se instalan con *Add package from disk*.
+  - Antes de publicar una versión, ajustá `--version` y el CHANGELOG.
 - **Mejoras posibles:** interiores de edificios, interiores de vehículos y luces reales en guirnaldas y faroles.
 - **Generadores por familia:**
   - `commerce.py`, `street.py`, `avenue.py`, `cityworks.py`.

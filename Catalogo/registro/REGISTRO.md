@@ -39,6 +39,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 38 | 2026-11-08 | city-193 rehecho procedural (jacarandá de ≈70 000 triángulos) | Blender sin problemas |
 | 39 | 2026-11-08 | Importación en Unity de los 159 IDs nuevos; inventario completo | HDRP 570 y URP 570 prefabs, 0 con problemas |
 | 40 | 2026-11-08 | Texturas de los `.blend` por ruta relativa en todo el catálogo | 32,16 GB → 0,40 GB; D: de 16 a 45 GB libres |
+| 41 | 2026-11-08 | Catálogo exportable como paquete UPM de Unity (URP y HDRP) | Instalado en un proyecto URP vacío: 570 prefabs cargados, 0 scripts faltantes, 0 materiales faltantes, 0 shaders con error y 0 mallas faltantes |
 
 ---
 
@@ -1055,3 +1056,26 @@ Pedido del usuario: "terminar de generar los modelos". Se produjeron todos los I
   - Muestra posterior de seis familias: 029, 035, 107 (Poly Haven), 321, 481 y 541 ([hoja](evidencias/paso-40-blend/hoja-muestra-1.png)).
   - Las texturas resuelven y los renders no cambian.
 - **Consecuencia:** los `.blend` dependen ahora de `Catalogo/textures` y de `descargas/`. Para llevar un `.blend` suelto a otra máquina, empaquetalo antes (Archivo > Externo > Empaquetar recursos).
+
+## Paso 41. Biblioteca exportable: paquetes UPM de Unity — 2026-11-08
+
+- **Pedido del usuario:** que el catálogo se pueda exportar como librería. Eligió un paquete UPM de Unity.
+- **Herramienta:** `python tools/export_unity_package.py URP|HDRP [--out dist/upm] [--version 1.0.0]` genera `dist/upm/com.objetos3d.ciudad.urp` y `…hdrp`.
+  - `dist/` se ignora con su propio `.gitignore`.
+  - **`Content/`:** prefabs, modelos, materiales, texturas, controladores de animación, miniaturas y `manifest.json`. Se copian con sus `.meta`, así se conservan los GUID y las referencias de los prefabs.
+  - **`Runtime/`:** `CityInteraction` y `CityPlayer`, con sus `.meta` originales y el ensamblado `CityCatalog.Runtime`.
+  - **`Editor/`:** ventana **Ciudad > Biblioteca de objetos** y comprobación por CLI (`CityCatalog.Library.Editor.CityLibraryCheck.Run`, informe en `CITY_LIBRARY_REPORT`). La fuente está en `unity/Shared/Package/Editor`.
+  - **`Samples~/SalaExhibicion`:** la sala con sus carteles. En HDRP incluye además el volumen de cielo.
+  - `package.json` con dependencias del pipeline 17.6.0, README, CHANGELOG y avisos de terceros (CC0).
+- **Control de referencias:** el exportador falla si algún GUID usado por prefabs, materiales, controladores o escenas no está en el paquete, en el pipeline o en los recursos internos de Unity.
+  - URP: 3899 GUID propios y 0 externos.
+  - HDRP: 3752 GUID propios y 0 externos. Antes faltaba el volumen de cielo de la sala; ahora se copia.
+- **Tamaño:** URP 5,31 GB y HDRP 5,24 GB (texturas 4K).
+- **Prueba de instalación:**
+  - Se creó un proyecto URP vacío con `Unity -createProject`.
+  - Se agregó el paquete con `file:` en `Packages/manifest.json` y se corrió la comprobación.
+  - Resultado: **570 prefabs cargados, 0 scripts faltantes, 0 materiales faltantes, 0 shaders con error y 0 mallas faltantes**.
+- **Límites:**
+  - No instalar el paquete en `unity/URP` ni en `unity/HDRP`: comparten GUID con `Assets/City/Generated`.
+  - `CityPlayer` usa el Input Manager clásico. Con el Input System nuevo hay que activar *Active Input Handling: Both*.
+  - Para distribuirlo por git conviene Git LFS, por el tamaño.

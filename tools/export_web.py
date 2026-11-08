@@ -25,7 +25,9 @@ def export(asset, res):
         if image.size[0] > res:
             image.scale(res, max(1, int(res * image.size[1] / image.size[0])))
     target = CATALOG / "assets" / asset["id"] / "web.glb"
-    animation = {"export_animation_mode": "SCENE"} if asset.get("variant") and asset["interactive"] else {}
+    # Una sola animación con todas las piezas móviles: el visor reproduce la primera, y en Blender 5.2 el modo
+    # "SCENE" todavía separa una animación por objeto (en las puertas dobles solo se abría una hoja). Paso 28.
+    animation = {"export_animation_mode": "ACTIVE_ACTIONS"} if asset["interactive"] else {}
     bpy.ops.export_scene.gltf(filepath=str(target), export_format="GLB", export_image_format="WEBP",
                               export_image_quality=82, export_apply=True, export_animations=asset["interactive"],
                               export_cameras=False, export_lights=False, **animation)
@@ -52,4 +54,10 @@ def main():
     # Se relee el manifiesto para no pisar cambios hechos mientras tanto; solo se agrega el campo "web".
     fresh = json.loads(path.read_text(encoding="utf-8"))
     web = {a["id"]: a["web"] for a in manifest["assets"] if a.get("web")}
-    for asset in fresh["assets"
+    for asset in fresh["assets"]:
+        if asset["id"] in web:
+            asset["web"] = web[asset["id"]]
+    save(fresh)
+
+
+main()

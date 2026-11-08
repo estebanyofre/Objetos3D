@@ -1,10 +1,8 @@
 # Plan de producción de los 540 assets (documento de traspaso)
 
-Este archivo es el **punto de entrada para retomar o revisar el trabajo con otro modelo o persona**.
-Se actualiza al cerrar cada lote. El detalle con evidencia de cada paso está en [REGISTRO.md](REGISTRO.md)
-y el estado por asset en [../ESTADO.md](../ESTADO.md), que se genera desde `manifest.json`.
+Este archivo conserva el plan por familias y los hitos de producción. Para retomar el trabajo, empezá por [CONTINUAR.md](CONTINUAR.md) y contrastá el [inventario verificado](INVENTARIO-VERIFICADO.md) con el manifiesto. El detalle con evidencia de cada paso está en [REGISTRO.md](REGISTRO.md).
 
-Última actualización: 2026-11-07, pasos 15 a 23.
+Los cortes fechados de este archivo documentan el estado histórico de cada lote.
 
 ## Pedido vigente del usuario (2026-11-07)
 
@@ -80,6 +78,14 @@ Los rangos de los lotes pendientes son una propuesta de agrupación por familia.
 - Que cada modelo de Poly Haven corresponda al objeto pedido y a una ciudad contemporánea neutra. Algunos tienen estética vintage o rótulos en coreano; cada caso queda anotado en su dictamen.
 - Que las medidas reales del manifiesto coincidan con el objeto (`dimensions`).
 - Que en Unity los materiales con recorte alfa (hojas) se vean bien en URP y HDRP.
+
+## Estado al cierre del paso 28 (2026-11-08)
+
+- **Exportados:** 334 de los 540 IDs del inventario, más las 30 variantes 541–570 (364 en total). **Pendientes:** 206 (lista en el cierre del paso 26; no cambió).
+- **Unity:** HDRP 364 y URP 363 prefabs, 0 con problemas. El estado U1 de cada asset está en el manifiesto (`tools/record_engine_status.py`).
+- **Revisión humana:** se atendieron 17 observaciones del usuario. 16 fichas están en **corregido** (revisar de nuevo) y el torno 523 quedó "Sin observaciones". Ver REGISTRO, paso 28.
+- **Documentación de traspaso:** el punto de entrada es [CONTINUAR.md](CONTINUAR.md). La cobertura por ID está en [INVENTARIO-VERIFICADO.md](INVENTARIO-VERIFICADO.md), que se regenera con `tools/inventory_report.py`, y el procedimiento en [FLUJO-DE-ASSETS.md](FLUJO-DE-ASSETS.md).
+- **Siguiente:** que el usuario revise las fichas corregidas; después, PR-K2.
 
 ## Estado al cierre del paso 26 (2026-11-08)
 

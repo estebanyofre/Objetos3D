@@ -26,6 +26,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 25 | 2026-11-08 | Lote PR-H2: patio, pileta, mascotas, residuos y seguridad (27 IDs) | 27 Pasa; HDRP 345 prefabs sin problemas; PR-H completo |
 | 26 | 2026-11-08 | Lote PR-K1: portal, senderos, puentes, servicios y miradores del parque (19 IDs) | 19 Pasa; HDRP 364 prefabs sin problemas; medidas reales en todo el catálogo |
 | 27 | 2026-11-08 | Unity URP: importación y validación U1 de todo el catálogo | URP 363 prefabs sin problemas; estado de motor en el manifiesto |
+| 28 | 2026-11-08 | Revisión humana: 17 fichas atendidas, estado "corregido", física y documentación de traspaso | HDRP 364 y URP 363 sin problemas; 16 fichas para volver a revisar |
 
 ---
 
@@ -801,3 +802,46 @@ El [veredicto vigente](evidencias/paso-13-auditoria/DICTAMEN-AAA.md) registra la
   - Si un FBX se reconstruye después de una validación, su estado sigue pendiente.
   - Resultado: **URP 363 y HDRP 364 "importado y validado (U1)"**; city-193 queda sin importar en URP.
 - **Pendiente:** el recorrido jugable U2 en ambos pipelines, necesario para aprobar los assets. **Aprobados: 0.**
+
+## Paso 28. Revisión humana, estado "corregido" y documentación de traspaso — 2026-11-08
+
+- **Contexto:** el usuario pidió leer la documentación que armó la otra sesión (Codex/GPT), actualizar el catálogo y seguir con PR-K2. Se leyeron:
+  - `AGENTS.md`, [CONTINUAR.md](CONTINUAR.md), [FLUJO-DE-ASSETS.md](FLUJO-DE-ASSETS.md) e [INVENTARIO-VERIFICADO.md](INVENTARIO-VERIFICADO.md).
+  - [CRITERIOS-AAA.md](CRITERIOS-AAA.md) y los planes históricos.
+  - El catálogo local editable (`ver-catalogo.cmd` / `tools/serve_catalog.py`).
+- **Revisión humana atendida.** El usuario marcó 17 fichas como "Requiere revisión" (10 al empezar y 7 más mientras se trabajaba). Antes y después: [antes](evidencias/paso-28-revision-humana/antes-general-1.png), [después, general](evidencias/paso-28-revision-humana/despues-general-1.png) y [después, de cerca](evidencias/paso-28-revision-humana/despues-cerca-1.png).
+  - **022 reja:** las grapas de amure se soldaron al marco.
+  - **094 salvaescaleras:** la plataforma atravesaba la escalera; ahora está estacionada al pie, el riel baja en horizontal y las barras pivotan desde el carro.
+  - **098 gabinete de hidrante:** manguera chata continua en serpentina, conectada a una válvula angular con alimentación.
+  - **110 transformador seco:** parantes en el bastidor, barras de cobre sobre aisladores y cartel colgado del bastidor.
+  - **139 compactadora:** rediseñada como enfardadora vertical (cabezal de prensa, cilindro, puertas de carga y expulsión, tablero y grupo hidráulico).
+  - **140 carrito de limpieza:** la bolsa entra por un aro abierto.
+  - **141 lustradora:** sin el cable naranja.
+  - **204 horno de barro:** boca en arco con portal y la puerta colocada; chimenea con collarín y sombrerete.
+  - **231 garita:** el alféizar era una losa a media altura; pasó a ser un marco.
+  - **422 torre:** parantes en los pasamanos.
+  - **423 telescopio:** la horquilla se une a la rótula y sostiene el cuerpo con pernos.
+  - **522 atril:** tapa apoyada que baja hacia el orador y micrófono hacia el orador. La primera corrección dejó la pendiente al revés y el usuario lo volvió a observar.
+  - **523 torno:** molinete trípode al costado, con eje y brazos a 45°. El usuario lo revisó y lo marcó "Sin observaciones".
+  - **Puertas 542, 544, 545 y 548:** la palanca de las manijas apunta hacia las bisagras (en `door_variants.py` siempre apuntaba a −X).
+  - **Puertas dobles en el visor web:** los `web.glb` de 544, 545 y 550 tenían una animación por hoja y el visor reproducía solo la primera. En Blender 5.2 el modo `SCENE` del exportador glTF sigue separando por objeto; `export_web.py` usa ahora `ACTIVE_ACTIONS` para todo asset interactivo. Se reexportaron los 40 interactivos y cada uno tiene una sola animación (las dobles, con 2 canales).
+- **Estado "corregido"** (pedido del usuario: "con la misma variable pero en otro estado"). `humanReview.status` tiene un estado nuevo, "corregido", que se ve como "Corregido · revisar de nuevo".
+  - El comentario del usuario queda intacto. Lo corregido va en `humanReview.correction` (fecha, paso, resumen y estado anterior).
+  - Cambios: `serve_catalog.py` lo acepta; el catálogo lo muestra con su marca, el texto de la corrección, un filtro "Corregidos para revisar" y el contador. Se agregó un test que comprueba que el detalle se conserva al volver a revisar. 4 tests pasan.
+  - El estado lo escribe `tools/record_corrections.py` ([correcciones.json](evidencias/paso-28-revision-humana/correcciones.json)): **16 fichas en "corregido"**.
+  - Hallazgo: los dos primeros intentos no persistían porque `catalog.save` toma a propósito `humanReview` del disco (protege la revisión del usuario de los generadores). El script escribe ahora como el servidor del catálogo: reemplazo atómico si el archivo no cambió.
+- **Física** (`CityCatalogPhysics.cs`):
+  - Masa para 14 objetos sueltos de los lotes H y K: lustradora, enrollador, reposera, sombrilla, hamaca, cucha, comedero, bebedero, jaula, tendedero, contenedores de 1100 y 240 L, compostera y carrito.
+  - Colisión por malla para 6 piezas transitables: pileta, portal, puente, pérgola botánica, mirador y torre.
+  - Se sincronizó con `Preparar.ps1` y se reimportaron las 20 piezas en HDRP y URP ([fisica/](evidencias/paso-28-revision-humana/fisica/)). Se comprobó el Rigidbody del contenedor, la masa del carrito y los MeshCollider del puente.
+- **Verificación:**
+  - [validacion-blender.json](evidencias/paso-28-revision-humana/validacion-blender.json): 17 sin problemas.
+  - Unity ([hoja HDRP](evidencias/paso-28-revision-humana/hoja-sala-HDRP.png), [hoja URP](evidencias/paso-28-revision-humana/hoja-sala-URP.png)): **HDRP 364 y URP 363 prefabs, 0 con problemas.**
+  - `tools/record_engine_status.py` dejó el estado U1 del paso 28 en el manifiesto.
+  - El dictamen de las 13 piezas mías corregidas apunta a la evidencia del paso 28 (`REVISED` en `record_quality_lotes.py`). Las 4 puertas son variantes de la otra sesión y siguen "Sin revisar" en calidad.
+- **Documentación de traspaso:**
+  - [INVENTARIO-VERIFICADO.md](INVENTARIO-VERIFICADO.md): corte nuevo, generado con el nuevo `tools/inventory_report.py` (364 construidos, 364 GLB, 364 prefabs HDRP, 363 URP, 206 pendientes).
+  - [CONTINUAR.md](CONTINUAR.md): próximas tareas.
+  - [FLUJO-DE-ASSETS.md](FLUJO-DE-ASSETS.md): estado "corregido", `record_engine_status.py` e `inventory_report.py`.
+  - `.gitignore` deja fuera la vista local regenerable (`catalogo-local.js` y `modelos-locales/`), como pide `AGENTS.md`.
+- **Pendiente:** el usuario vuelve a revisar las 16 fichas "corregido". Después sigue PR-K2.

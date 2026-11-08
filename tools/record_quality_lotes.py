@@ -166,6 +166,22 @@ NOTES.update({
     419: "Enredadera procedural con hojas en atlas LeafSet024 y recorte alfa.",
     420: "El panel interpretativo usa una lámina del atlas de cartelería informativa.",
 })
+# Corregidos por la revisión humana del catálogo (paso 28): la evidencia vigente son los renders "después".
+REVISED = {
+    22: "Revisión humana (paso 28): las grapas de amure se soldaron al dorso del marco; antes quedaban separadas de la reja.",
+    139: "Revisión humana (paso 28): rediseñada como compactadora vertical (enfardadora) con cabezal de prensa, cilindro, puertas de carga y expulsión, tablero y grupo hidráulico; la versión anterior no se correspondía con un equipo real.",
+    140: "Revisión humana (paso 28): el balde de residuos atravesaba el bastidor; ahora la bolsa entra por un aro abierto con el borde doblado.",
+    141: "Revisión humana (paso 28): se quitó el cable naranja suelto que no conectaba con la máquina.",
+    522: "Revisión humana (paso 28): la tapa se apoya sobre el cuerpo y baja hacia el orador, con el tope de papel de ese lado; el micrófono sale del lado alto y apunta al orador.",
+    523: "Revisión humana (paso 28): molinete trípode al costado del gabinete, con eje a 45° y brazos en cono de 45°; el superior queda horizontal cruzando el paso.",
+    94: "Revisión humana (paso 28): la plataforma atravesaba la escalera y las barras flotaban; ahora está estacionada al pie, el riel baja en horizontal y las barras pivotan desde el carro.",
+    98: "Revisión humana (paso 28): manguera chata continua plegada en serpentina, conectada a una válvula angular con alimentación desde arriba; antes eran tramos sueltos.",
+    110: "Revisión humana (paso 28): bastidor con parantes, barras de cobre sobre aisladores y cartel colgado del bastidor; antes flotaban.",
+    204: "Revisión humana (paso 28): boca en arco con portal de barro y puerta colocada, y chimenea con collarín y sombrerete; antes la puerta flotaba y la boca quedaba rota.",
+    231: "Revisión humana (paso 28): el alféizar era una losa a media altura; ahora es un marco perimetral sobre el antepecho.",
+    422: "Revisión humana (paso 28): los pasamanos de la escalera flotaban; ahora tienen parantes apoyados en las zancas.",
+    423: "Revisión humana (paso 28): la horquilla flotaba al costado de la rótula; ahora se une con un travesaño y sostiene el cuerpo con pernos.",
+}
 # Fallas detectadas después de la revisión visual (paso 18).
 FAILS = {
     193: "No pasa: LOD0 de 3,86 millones de triángulos (hojas como geometría), fuera de cualquier presupuesto de juego; colgó la importación de Unity. "
@@ -198,9 +214,16 @@ def main():
             folder = f"registro/evidencias/{info['folder']}"
             files = [f"{folder}/revision/{asset['id']}-general.png", f"{folder}/revision/{asset['id']}-cerca.png",
                      f"registro/evidencias/{info.get('sala', 'paso-18-sala')}/sala-HDRP/{asset['id']}.png"]
+            date = info.get("date", DATE)
+            if number in REVISED:
+                after = "registro/evidencias/paso-28-revision-humana"
+                files = [f"{after}/despues/{asset['id']}-general.png", f"{after}/despues/{asset['id']}-cerca.png",
+                         f"{after}/sala-HDRP/{asset['id']}.png", f"{after}/sala-URP/{asset['id']}.png"]
+                note = " ".join(n for n in (note, REVISED[number]) if n)
+                date = "2026-11-08"
             files = [f for f in files if (catalog.CATALOG / f).exists()]
             ok = number not in FAILS
-            asset["quality"] = {"level": PASS if ok else FAIL, "reviewed": True, "review": info["review"], "date": info.get("date", DATE),
+            asset["quality"] = {"level": PASS if ok else FAIL, "reviewed": True, "review": info["review"], "date": date,
                                 "result": "Pasa" if ok else "No pasa", "notes": note if ok else FAILS[number] + " " + note,
                                 "batch": batch, "evidence": files}
             evidence.append({"id": asset["id"], "name": asset["name"], **asset["quality"]})

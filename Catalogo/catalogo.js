@@ -2,21 +2,24 @@
 
 const $ = (id) => document.getElementById(id);
 const isFile = location.protocol === 'file:';
+const editHome = 'http://127.0.0.1:8765/index.html';
 const approvalLabels = { pendiente: 'Pendiente', aprobado: 'Aprobado', rechazado: 'Rechazado' };
 const humanLabels = {
   pendiente: 'Pendiente de verificación',
   sin_observaciones: 'Sin observaciones',
   requiere_revision: 'Requiere revisión',
+  corregido: 'Corregido · revisar de nuevo',
 };
+const humanBadge = { requiere_revision: 'issue', sin_observaciones: 'ok', corregido: 'fix' };
 const cards = new Map();
 let inventory = [];
 let editable = false;
 let prefabs = {};
 let editing = null;
 let saving = false;
-let localModels = new Map();
+let requestedReview = new URLSearchParams(location.search).get('objeto');
 let viewerLibrary;
-let modelRequest = 0;
+let modelRequest;
 let modelBlobUrl;
 
 function node(tag, text, className) {
@@ -108,18 +111,26 @@ function makeCard(asset) {
     body.append(node('span', `${label}: ${approvalLabels[state] ?? 'Pendiente'}`,
       `badge ${state === 'aprobado' ? 'ok' : state === 'rechazado' ? 'issue' : ''}`));
   }
-  body.append(node('span', humanLabels[humanReview.status] ?? humanLabels.pendiente,
-    `badge ${humanReview.status === 'requiere_revision' ? 'issue' : humanReview.status === 'sin_observaciones' ? 'ok' : ''}`));
+  body.append(node('span', humanLabels[humanReview.status] ?? humanLabels.pendiente, `badge ${humanBadge[humanReview.status] ?? ''}`));
   if (humanReview.comment) body.append(node('p', humanReview.comment, 'comment'));
+  const correction = asset.humanReview?.correction;
+  if (humanReview.status === 'corregido' && correction?.summary) {
+    body.append(node('p', `Corrección (${correction.date ?? ''}, paso ${correction.step ?? '?'}): ${correction.summary}`, 'comment correction'));
+  }
+  const actions = node('div');
   if (editable) {
-    const edit = node('button', 'Editar revisión');
+    const edit = node('button', 'Editar revisión', 'primary review-action');
     edit.type = 'button';
     edit.setAttribute('aria-label', `Editar revisión de ${asset.name}`);
     edit.addEventListener('click', () => openEditor(asset));
-    const actions = node('div');
     actions.append(edit);
-    body.append(actions);
+  } else {
+    const edit = link('Editar revisión', `${editHome}?objeto=${encodeURIComponent(asset.id)}`);
+    edit.className = 'primary review-action';
+    edit.setAttribute('aria-label', `Editar revisión de ${asset.name} en el catálogo local`);
+    actions.append(edit);
   }
+  body.append(actions);
   body.append(technicalDetails(asset));
   const links = node('div', null, 'links');
   for (const [label, path] of [['Blender', asset.blend], ['FBX', asset.fbx], ['Vista abierta', asset.variant?.openThumbnail]]) {
@@ -150,7 +161,8 @@ function applyFilters() {
   $('results').textContent = `${visible} ${visible === 1 ? 'ficha encontrada' : 'fichas encontradas'}`;
   const available = inventory.filter((asset) => asset.fbx).length;
   const flagged = inventory.filter((asset) => revision(asset).humanReview.status === 'requiere_revision').length;
-  $('inventory').textContent = `${available} modelos con archivos · ${inventory.length - available} sin modelo · ${flagged} requieren revisión · ${inventory.length} fichas`;
+  const fixed = inventory.filter((asset) => revision(asset).humanReview.status === 'corregido').length;
+  $('inventory').textContent = `${available} modelos con archivos · ${inventory.length - available} sin modelo · ${flagged} requieren revisión · ${fixed} corregidos para revisar · ${inventory.length} fichas`;
 }
 
 function cacheCard(asset, card) {
@@ -179,17 +191,34 @@ function notice(message) {
   $('load-note').hidden = !message;
 }
 
+function localData(path) {
+  return new Promise((resolve, reject) => {
+    const script = node('script');
+    script.src = path;
+    script.onload = () => {
+      const data = script.catalogData;
+      script.remove();
+      if (data == null) reject(new Error('No se pudieron leer los datos del catálogo local.'));
+      else resolve(data);
+    };
+    script.onerror = () => {
+      script.remove();
+      reject(new Error('No se encontró el archivo local del catálogo. Probá abrir ver-catalogo.cmd.'));
+    };
+    document.head.append(script);
+  });
+}
+
 async function load() {
-  if (isFile) {
-    notice('Abrí ver-catalogo.cmd para cargar el catálogo automáticamente y guardar revisiones.');
-    $('inventory').textContent = 'Seleccioná la carpeta Catalogo o su manifiesto.';
-    $('file-picker').hidden = false;
-    $('refresh').hidden = true;
-    return;
-  }
   $('refresh').disabled = true;
   $('saved').textContent = '';
   try {
+    if (isFile) {
+      populate(await localData(`catalogo-local.js?v=${Date.now()}`));
+      notice('');
+      $('edit-local').hidden = false;
+      return;
+    }
     const [response, capabilities] = await Promise.all([
       fetch('manifest.json', { cache: 'no-store' }),
       fetch('api/catalogo', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null),
@@ -198,7 +227,18 @@ async function load() {
     editable = capabilities?.editable === true;
     prefabs = Object.fromEntries(Object.entries(capabilities?.prefabs ?? {}).map(([key, ids]) => [key, new Set(ids)]));
     populate(await response.json());
-    notice(editable ? '' : 'Solo lectura. Para guardar en manifest.json, abrí ver-catalogo.cmd.');
+    notice('');
+    $('edit-local').hidden = editable;
+    if (editable && requestedReview) {
+      const asset = inventory.find((entry) => entry.id === requestedReview);
+      requestedReview = null;
+      if (asset) {
+        $('query').value = asset.id;
+        $('stage').value = 'all';
+        applyFilters();
+        openEditor(asset);
+      }
+    }
   } catch (error) {
     notice(error.message);
     if (!inventory.length) $('inventory').textContent = 'Catálogo no disponible.';
@@ -222,25 +262,43 @@ function loadViewer() {
 }
 
 function clearModel() {
-  modelRequest++;
+  modelRequest?.abort();
+  modelRequest = undefined;
   $('model').removeAttribute('src');
   $('model').hidden = true;
   if (modelBlobUrl) URL.revokeObjectURL(modelBlobUrl);
   modelBlobUrl = undefined;
 }
 
-async function displayModel(source) {
+function localModel(path, signal) {
+  const id = path.split('/')[1];
+  let part = 0;
+  const compressed = new ReadableStream({
+    async pull(controller) {
+      const [last, encoded] = await localData(`modelos-locales/${id}/${part++}.js`);
+      if (signal.aborted) return;
+      const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(encoded) : Uint8Array.from(atob(encoded), (c) => c.charCodeAt(0));
+      controller.enqueue(bytes);
+      if (last) controller.close();
+    },
+  });
+  const stream = compressed.pipeThrough(new DecompressionStream('gzip'), { signal });
+  return new Response(stream, { headers: { 'Content-Type': 'model/gltf-binary' } }).blob();
+}
+
+async function displayModel(path) {
   clearModel();
-  const request = modelRequest;
+  modelRequest = new AbortController();
+  const { signal } = modelRequest;
   $('viewer-status').textContent = 'Cargando modelo 3D…';
   try {
-    await loadViewer();
-    if (request !== modelRequest || !$('viewer').open) return;
-    if (source instanceof File) modelBlobUrl = URL.createObjectURL(source);
+    const [, source] = await Promise.all([loadViewer(), isFile ? localModel(path, signal) : path]);
+    if (signal.aborted || !$('viewer').open) return;
+    if (source instanceof Blob) modelBlobUrl = URL.createObjectURL(source);
     $('model').hidden = false;
     $('model').setAttribute('src', modelBlobUrl ?? source);
   } catch (error) {
-    if (request === modelRequest) $('viewer-status').textContent = error.message;
+    if (!signal.aborted) $('viewer-status').textContent = error.message;
   }
 }
 
@@ -249,12 +307,8 @@ function showModel(asset) {
   $('viewer-title').textContent = `${asset.id} · ${asset.name}`;
   $('viewer-measurements').textContent = dimensions(asset) ? `Medidas reales: ${dimensions(asset)} m` : '';
   $('model').setAttribute('alt', `Modelo 3D de ${asset.name}`);
-  $('viewer-file').value = '';
-  $('viewer-file-picker').hidden = !isFile || localModels.has(path);
   $('viewer').showModal();
-  const source = isFile ? localModels.get(path) : path;
-  if (source) displayModel(source);
-  else $('viewer-status').textContent = `Seleccioná ${path} para verlo en 3D.`;
+  displayModel(path);
 }
 
 function openEditor(asset) {
@@ -309,31 +363,8 @@ for (const id of ['aaa', 'realism']) {
 }
 for (const [id, event] of [['query', 'input'], ['stage', 'change'], ['review-filter', 'change']]) $(id).addEventListener(event, applyFilters);
 $('refresh').addEventListener('click', load);
-$('manifest-file').addEventListener('change', async (event) => {
-  const file = event.target.files[0];
-  if (!file) return;
-  try { populate(JSON.parse(await file.text())); }
-  catch (error) { notice(`No se pudo abrir el manifiesto: ${error.message}`); }
-});
-$('catalog-folder').addEventListener('change', async (event) => {
-  const files = Array.from(event.target.files);
-  if (!files.length) return;
-  const relativePath = (file) => file.webkitRelativePath.split('/').slice(1).join('/');
-  const manifest = files.find((file) => relativePath(file) === 'manifest.json');
-  if (!manifest) { notice('Seleccioná la carpeta Catalogo, donde está manifest.json.'); return; }
-  try {
-    const data = JSON.parse(await manifest.text());
-    populate(data);
-    localModels = new Map(files.filter((file) => /\.glb$/i.test(file.name)).map((file) => [relativePath(file), file]));
-    notice('Catálogo local cargado. Para guardar revisiones, usá ver-catalogo.cmd.');
-  } catch (error) { notice(`No se pudo abrir el manifiesto: ${error.message}`); }
-});
 $('close-viewer').addEventListener('click', () => $('viewer').close());
 $('viewer').addEventListener('close', clearModel);
-$('viewer-file').addEventListener('change', (event) => {
-  const file = event.target.files[0];
-  if (file) displayModel(file);
-});
 $('model').addEventListener('load', () => { $('viewer-status').textContent = ''; });
 $('model').addEventListener('error', (event) => {
   $('viewer-status').textContent = event.detail?.type === 'webglcontextlost' ?

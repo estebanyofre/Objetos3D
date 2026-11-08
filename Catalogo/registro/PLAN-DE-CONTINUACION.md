@@ -1,5 +1,7 @@
 # Continuación de Objetos3D
 
+> Plan histórico del lote de aberturas. Para continuar desde el estado actual, usá [CONTINUAR.md](CONTINUAR.md).
+
 ## Punto de partida
 
 El catálogo tiene 570 fichas y 142 modelos exportados. El inventario original aporta 129 modelos y el lote de aberturas aporta 13. Están exportadas las puertas city-541 a city-550, las ventanas city-551 y city-555 y el ventanal city-563. Quedan por exportar ocho ventanas y nueve ventanales. Se conserva el visor 3D y la numeración existente.

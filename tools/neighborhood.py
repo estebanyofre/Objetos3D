@@ -1154,6 +1154,8 @@ def brick_grill():
 
 
 def mud_oven():
+    """Horno de barro: cúpula hueca sobre losa y base de ladrillo con leñero; boca en arco con portal de barro y
+    puerta de chapa colocada; chimenea con collarín y sombrerete."""
     brick = M("ladrillo_visto")
     base = box("Base", (0, 0, .425), (1.30, 1.30, .85), brick, bevel=.004)
     cut(base, cutter_box((0, -.35, .40), (.90, .70, .50)))
@@ -1163,19 +1165,26 @@ def mud_oven():
         return [(r * math.cos(math.radians(a)), .93 + h * math.sin(math.radians(a))) for a in range(a0, a1, step)]
     prof = [(.50, .93), (.62, .93)] + arc(.62, .58, 10, 90, 10) + [(0, 1.51), (0, 1.39)] + arc(.50, .46, 80, 0, -10)
     dome = lathe("Cúpula de barro", prof, M("barro"), segments=48, closed=True)
-    mouth = joined_cutter([cutter_box((0, -.55, 1.04), (.40, .40, .22)), lathe("c", [(0, 0), (.20, 0), (.20, .40), (0, .40)], None, (0, -.75, 1.15), "+y", 32)])
-    cut(dome, mouth)
-    rim = torus("Arco de la boca", (0, -.60, 1.15), .205, .025, M("barro"), "+y", 32, 8)
-    cut(rim, cutter_box((0, -.60, .95), (.6, .2, .4)))
-    for s in (-1, 1):
-        box("Jamba de la boca", (s * .205, -.60, .99), (.05, .05, .12), M("barro"), bevel=.01)
+    # Boca en arco: el corte y el portal comparten el mismo contorno (arco de medio punto de 0,40 m).
+    def arch(r, z0, n=16):
+        return [(r, z0)] + [(r * math.cos(math.pi * k / n), z0 + .12 + r * math.sin(math.pi * k / n)) for k in range(n + 1)] + [(-r, z0)]
+    inner = arch(.20, .935)
+    cut(dome, cutter(extrude_y("Cortador", list(reversed(inner)), -.80, -.30, M("barro"), bevel=0)))
+    outer = arch(.28, .935)
+    portal = extrude_y("Portal de la boca", list(reversed(outer)), -.68, -.50, M("barro"), bevel=.008)
+    cut(portal, cutter(extrude_y("Cortador", list(reversed(inner)), -.80, -.40, M("barro"), bevel=0)))
+    box("Umbral", (0, -.62, .94), (.48, .16, .02), M("ladrillo_viejo"), bevel=.003)
     box("Solera", (0, 0, .935), (.98, .98, .01), M("ladrillo_viejo"), bevel=.002)
-    lathe("Chimenea", [(.045, 0), (.06, 0), (.06, .22), (.045, .22)], M("terracota"), (0, -.30, 1.38), segments=24, closed=True)
-    # Puerta de chapa apoyada al costado de la boca.
-    outline = [(-.20, 0), (.20, 0), (.20, .12)] + [(.20 * math.cos(math.radians(a)), .12 + .20 * math.sin(math.radians(a))) for a in range(15, 166, 15)] + [(-.20, .12)]
-    door = extrude_y("Puerta", outline, -.003, .003, M("herreria_negra"), bevel=.001)
-    door.rotation_euler = (math.radians(-12), 0, math.radians(20))
-    door.location = (.45, -.74, .935)
+    door = extrude_y("Puerta", list(reversed(arch(.195, .951))), -.668, -.662, M("herreria_negra"), bevel=.001)
+    handle_bar("Manija de la puerta", (-.08, -.668, 1.07), (.08, -.668, 1.07), .035, .008, M("herreria_negra"))
+    # Chimenea de terracota asentada en la cúpula, con collarín de barro y sombrerete de chapa.
+    zc = .93 + .58 * math.sqrt(1 - (.26 / .62) ** 2)
+    lathe("Collarín", [(.10, zc - .06), (.13, zc - .06), (.08, zc + .06), (.06, zc + .06)], M("barro"), (0, -.26, 0), segments=32, closed=True)
+    lathe("Chimenea", [(.045, zc - .05), (.058, zc - .05), (.058, zc + .30), (.045, zc + .30)], M("terracota"), (0, -.26, 0), segments=24, closed=True)
+    lathe("Sombrerete", [(0, zc + .40), (.10, zc + .34), (.105, zc + .33), (.0, zc + .385)], M("acero_galvanizado"), (0, -.26, 0), segments=24, closed=True)
+    for k in range(3):
+        t = k * math.tau / 3
+        rod("Patita", (.05 * math.cos(t), -.26 + .05 * math.sin(t), zc + .29), (.07 * math.cos(t), -.26 + .07 * math.sin(t), zc + .345), .004, M("acero_galvanizado"), 6)
     merge("Leña", [rod("Leña", (-.38, -.62 + k * .11, .10 + (k % 2) * .08), (.38, -.62 + k * .11, .10 + (k % 2) * .08), .045, M("corteza"), 8) for k in range(5)])
 
 
@@ -1679,7 +1688,8 @@ def guard_booth():
     low = box("Antepecho", (0, 0, .10 + .45), (S, S, .90), M("revoque"), bevel=.006)
     cut(low, cutter_box((0, 0, .60), (S - .24, S - .24, 1.2)))
     cut(low, cutter_box((S / 2, .20, .60), (.4, .80, 1.2)))
-    box("Alféizar", (0, 0, 1.015), (S + .04, S + .04, .03), M("hormigon"), bevel=.004)
+    sill = box("Alféizar", (0, 0, 1.015), (S + .04, S + .04, .03), M("hormigon"), bevel=.004)
+    cut(sill, cutter_box((0, 0, 1.015), (S - .24, S - .24, .1)))  # marco perimetral sobre el antepecho, no una losa
     alu = M("acero_grafito")
     top = 2.35
     posts = []

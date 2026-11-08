@@ -1,6 +1,7 @@
 """Servidor local del catálogo. La única escritura admitida es la revisión de una ficha."""
 
 import argparse
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -9,6 +10,7 @@ import tempfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Lock, Timer
 from urllib.parse import urlsplit
+from urllib.request import urlopen
 import webbrowser
 
 from prepare_catalog import write_snapshot
@@ -16,9 +18,14 @@ from prepare_catalog import write_snapshot
 
 ROOT = Path(__file__).resolve().parent.parent
 APPROVALS = {"pendiente", "aprobado", "rechazado"}
-HUMAN_STATES = {"pendiente", "sin_observaciones", "requiere_revision"}
+# "corregido": la producción atendió una observación y la ficha espera una nueva verificación humana.
+HUMAN_STATES = {"pendiente", "sin_observaciones", "requiere_revision", "corregido"}
 REVIEW_PATH = re.compile(r"/api/revisiones/(city-\d{3,})")
 PREFAB_PATH = re.compile(r"/prefabs/(URP|HDRP)/(city-\d{3,}\.prefab)")
+
+
+def catalog_id(directory):
+    return sha256(os.path.normcase(str(directory.resolve())).encode("utf-8")).hexdigest()
 
 
 def review(asset):
@@ -70,6 +77,7 @@ class CatalogServer(ThreadingHTTPServer):
     def __init__(self, port, directory=ROOT / "Catalogo", unity=ROOT / "unity"):
         self.directory = Path(directory)
         self.unity = Path(unity)
+        self.catalog_id = catalog_id(self.directory)
         self.write_lock = Lock()
         super().__init__(("127.0.0.1", port), CatalogHandler)
 
@@ -90,12 +98,25 @@ class CatalogHandler(SimpleHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        self.wfile.write(body)
+        if self.command != "HEAD":
+            self.wfile.write(body)
+
+    def local_host(self):
+        host = self.headers.get("Host", "").lower()
+        port = self.server.server_port
+        return host if host in {f"127.0.0.1:{port}", f"localhost:{port}"} else None
+
+    def do_HEAD(self):
+        if not self.local_host():
+            return self.reply(403, {"error": "Este catálogo solo se sirve en localhost."})
+        super().do_HEAD()
 
     def do_GET(self):
+        if not self.local_host():
+            return self.reply(403, {"error": "Este catálogo solo se sirve en localhost."})
         path = urlsplit(self.path).path
         if path == "/api/catalogo":
-            return self.reply(200, {"editable": True, "prefabs": {
+            return self.reply(200, {"editable": True, "catalogId": self.server.catalog_id, "prefabs": {
                 pipeline: sorted(p.stem for p in self.server.prefabs(pipeline).glob("city-*.prefab"))
                 for pipeline in ("URP", "HDRP")
             }})
@@ -116,9 +137,8 @@ class CatalogHandler(SimpleHTTPRequestHandler):
         match = REVIEW_PATH.fullmatch(urlsplit(self.path).path)
         if not match:
             return self.reply(404, {"error": "Ruta de revisión no encontrada."})
-        host = self.headers.get("Host")
-        allowed_hosts = {f"127.0.0.1:{self.server.server_port}", f"localhost:{self.server.server_port}"}
-        if host not in allowed_hosts or self.headers.get("Origin") != f"http://{host}":
+        host = self.local_host()
+        if not host or self.headers.get("Origin") != f"http://{host}":
             return self.reply(403, {"error": "Abrí el catálogo desde su servidor local para guardar."})
         if self.headers.get_content_type() != "application/json":
             return self.reply(415, {"error": "La revisión debe enviarse en JSON."})
@@ -168,3 +188,26 @@ def main():
     except OSError:
         if not args.open_browser:
             raise
+        origin = f"http://127.0.0.1:{args.port}"
+        try:
+            with urlopen(f"{origin}/api/catalogo", timeout=1) as response:
+                running_catalog = json.load(response).get("catalogId")
+        except (OSError, ValueError, AttributeError):
+            running_catalog = None
+        if running_catalog == catalog_id(directory):
+            webbrowser.open(f"{origin}/index.html")
+            return
+        server = CatalogServer(0)
+    with server:
+        url = f"http://127.0.0.1:{server.server_port}/index.html"
+        print(f"Catálogo editable: {url}  (Ctrl+C para cerrar)", flush=True)
+        if args.open_browser:
+            Timer(0.2, webbrowser.open, args=(url,)).start()
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+if __name__ == "__main__":
+    main()

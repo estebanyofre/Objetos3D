@@ -34,8 +34,10 @@ class CatalogReviewTest(unittest.TestCase):
         self.next = {"approvals": {"aaa": "aprobado", "realism": "rechazado"},
                      "humanReview": {"status": "requiere_revision", "comment": "La veta se repite en el marco."}}
 
-    def request(self, path, payload=None, origin=None):
+    def request(self, path, payload=None, origin=None, host=None):
         headers = {"Origin": origin or self.base, "Content-Type": "application/json"}
+        if host:
+            headers["Host"] = host
         body = json.dumps(payload).encode() if payload is not None else None
         request = Request(self.base + path, body, headers, method="PATCH" if body else "GET")
         try:
@@ -52,9 +54,12 @@ class CatalogReviewTest(unittest.TestCase):
         expected["assets"][0].update(self.next)
         self.assertEqual(json.loads(self.path.read_text(encoding="utf-8")), expected)
         self.assertEqual(self.request("/manifest.json"), (200, expected))
+        snapshot = (self.directory / "catalogo-local.js").read_text(encoding="utf-8")
+        self.assertEqual(json.loads(snapshot.removeprefix("document.currentScript.catalogData = ").removesuffix(";\n")), expected)
 
     def test_comentario_obligatorio_origen_local_y_cambios_concurrentes(self):
         payload = {"previous": self.previous, "next": self.next}
+        self.assertEqual(self.request("/manifest.json", host="otro-host.local")[0], 403)
         self.assertEqual(self.request(self.route, payload, origin="https://otra-pagina.example")[0], 403)
         invalid = deepcopy(payload)
         invalid["next"]["humanReview"]["comment"] = "  "
@@ -62,6 +67,20 @@ class CatalogReviewTest(unittest.TestCase):
         self.assertEqual(self.request("/manifest.json")[1], self.initial)
         self.assertEqual(self.request(self.route, payload)[0], 200)
         self.assertEqual(self.request(self.route, payload)[0], 409)
+
+    def test_estado_corregido_conserva_el_detalle_de_la_correccion(self):
+        manifest = deepcopy(self.initial)
+        correction = {"date": "2026-11-08", "step": 28, "summary": "Manija hacia las bisagras.", "previousStatus": "requiere_revision"}
+        manifest["assets"][0]["humanReview"] = {"status": "corregido", "comment": "Manija girada.", "correction": correction}
+        self.path.write_text(json.dumps(manifest), encoding="utf-8")
+        previous = review(manifest["assets"][0])
+        self.assertEqual(previous["humanReview"]["status"], "corregido")
+        checked = deepcopy(previous)
+        checked["humanReview"] = {"status": "sin_observaciones", "comment": "Manija girada."}
+        self.assertEqual(self.request(self.route, {"previous": previous, "next": checked})[0], 200)
+        saved = json.loads(self.path.read_text(encoding="utf-8"))["assets"][0]["humanReview"]
+        self.assertEqual(saved["status"], "sin_observaciones")
+        self.assertEqual(saved["correction"], correction)
 
     def test_regenerar_inventario_preserva_revision_manual_y_html(self):
         self.assertEqual(self.request(self.route, {"previous": self.previous, "next": self.next})[0], 200)

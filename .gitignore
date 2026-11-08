@@ -32,3 +32,6 @@ descargas/*
 !descargas/ph-api/
 unity/*/Assets/City/Generated/
 unity/*/Assets/City/Generated.meta
+# Vista local del catálogo (la regenera tools/prepare_catalog.py o catalog.save).
+Catalogo/catalogo-local.js
+Catalogo/modelos-locales/

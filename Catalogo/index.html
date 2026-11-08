@@ -18,14 +18,10 @@
   </nav>
 </header>
 <p id="load-note" class="notice" hidden></p>
-<section id="file-picker" class="notice" hidden>
-  <label>Abrir la carpeta Catalogo para cargar las fichas y sus modelos 3D
-    <input id="catalog-folder" type="file" webkitdirectory>
-  </label>
-  <label>O cargar solo manifest.json
-    <input id="manifest-file" type="file" accept=".json,application/json">
-  </label>
-</section>
+<p id="edit-local" class="notice" hidden>
+  <a href="http://127.0.0.1:8765/index.html">Abrir catálogo editable</a> para indicar problemas y guardarlos en el manifiesto.
+  Si el servidor está cerrado, ejecutá <strong>ver-catalogo.cmd</strong>.
+</p>
 <section class="filters" aria-label="Filtros del catálogo">
   <label>Buscar
     <input id="query" type="search" placeholder="Nombre, ID o categoría">
@@ -41,6 +37,7 @@
     <select id="review-filter">
       <option value="all">Todas las revisiones</option>
       <option value="requiere_revision">Requiere revisión</option>
+      <option value="corregido">Corregidos para revisar</option>
       <option value="sin_observaciones">Sin observaciones</option>
       <option value="pendiente">Pendiente de verificación</option>
     </select>
@@ -55,9 +52,6 @@
   <header><strong id="viewer-title"></strong><button id="close-viewer" type="button">Cerrar</button></header>
   <small id="viewer-measurements"></small>
   <p id="viewer-status" role="status"></p>
-  <label id="viewer-file-picker" hidden>Seleccionar el archivo GLB del objeto
-    <input id="viewer-file" type="file" accept=".glb,model/gltf-binary">
-  </label>
   <model-viewer id="model" camera-controls touch-action="pan-y" shadow-intensity="1" exposure="1"
     environment-image="neutral" interaction-prompt="none" loading="eager" autoplay hidden></model-viewer>
 </dialog>
@@ -75,6 +69,7 @@
         <option value="pendiente">Pendiente de verificación</option>
         <option value="sin_observaciones">Verificado, sin observaciones</option>
         <option value="requiere_revision">Requiere revisión</option>
+        <option value="corregido">Corregido, revisar de nuevo</option>
       </select>
     </label>
     <label>Comentario de la revisión

@@ -79,14 +79,15 @@ def _leaf(root, cx, width, height, style, material, metal, glass, y=0):
             obj["city_leaf_structure"] = True
 
 
-def _handle(root, x, y, metal, sliding=False):
+def _handle(root, x, y, metal, sliding=False, toward=-1):
+    """Manija de palanca a ambos lados; toward es el sentido (±1 en X) hacia las bisagras, adonde apunta la palanca."""
     if sliding:
         box("Tirador embutido", (x, y - .025, 1.02), (.035, .006, .14), metal, .004, root)
     else:
         for face in (-1, 1):
             yy = y + face * .029
             cylinder("Roseta", (x, yy, 1.02), .026, .008, metal, 24, (math.pi / 2, 0, 0), parent=root)
-            tube_path("Manija", [(x, yy, 1.02), (x, yy + face * .05, 1.02), (x - .10, yy + face * .05, 1.02)], .009, metal, root)
+            tube_path("Manija", [(x, yy, 1.02), (x, yy + face * .05, 1.02), (x + toward * .10, yy + face * .05, 1.02)], .009, metal, root)
 
 
 def build(asset_id):
@@ -114,7 +115,7 @@ def build(asset_id):
                 yy = y + face * .025
                 tube_path("Tirador vertical", [(handle_x, yy, .88), (handle_x, yy + face * .05, .88), (handle_x, yy + face * .05, 1.18), (handle_x, yy, 1.18)], .010, metal, root)
         elif asset_id != 550:
-            _handle(root, handle_x, y, metal, sliding)
+            _handle(root, handle_x, y, metal, sliding, toward=side)
         if sliding:
             keyframes(root, "location", [(1, (0, 0, 0)), (30, (lw + .08, 0, 0)), (60, (0, 0, 0))], "AbrirCerrar")
         else:

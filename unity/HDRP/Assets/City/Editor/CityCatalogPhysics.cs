@@ -57,6 +57,21 @@ namespace CityCatalog.Editor
             ["city-517"] = 5f,    // Soporte de suero
             ["city-518"] = 17f,   // Archivador móvil vacío
             ["city-522"] = 15f,   // Atril
+            // Pasos 24 a 28 (PR-H, PR-K1 y revisión humana).
+            ["city-141"] = 30f,   // Lustradora de pisos
+            ["city-202"] = 25f,   // Enrollador de cobertor con el rollo
+            ["city-206"] = 7f,    // Reposera de aluminio
+            ["city-207"] = 12f,   // Sombrilla con base
+            ["city-208"] = 20f,   // Hamaca con soporte de caño
+            ["city-212"] = 15f,   // Cucha para perro
+            ["city-213"] = 0.8f,  // Comedero doble con alimento
+            ["city-214"] = 3f,    // Bebedero con agua
+            ["city-215"] = 2.5f,  // Jaula para aves
+            ["city-216"] = 3f,    // Tendedero plegable
+            ["city-219"] = 55f,   // Contenedor de 1100 L vacío
+            ["city-220"] = 8f,    // Compostera vacía
+            ["city-229"] = 15f,   // Carrito de supermercado
+            ["city-414"] = 13f,   // Contenedor de orgánicos de 240 L vacío
         };
 
         // Conserva pendientes, arcos y pasos libres en las piezas cuya caja taparía el paso.
@@ -64,6 +79,7 @@ namespace CityCatalog.Editor
         {
             "city-090", "city-093", "city-235", "city-236", "city-240", "city-328",
             "city-399", "city-400", "city-406", "city-486", "city-490", "city-491", "city-494",
+            "city-200", "city-401", "city-407", "city-419", "city-420", "city-422",
         };
 
         internal static float MassKg(Entry entry) => Masses.TryGetValue(entry.id, out float mass) ? mass : 0f;

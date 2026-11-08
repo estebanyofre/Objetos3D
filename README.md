@@ -1,5 +1,14 @@
 # Ciudad FPS
 
+## Documentación para continuar el proyecto
+
+- [Guía de traspaso](Catalogo/registro/CONTINUAR.md) para retomar una sesión y elegir la próxima tarea.
+- [Inventario verificado](Catalogo/registro/INVENTARIO-VERIFICADO.md) y [estado por objeto](Catalogo/ESTADO.md) para consultar qué está construido y qué falta por ID.
+- [Flujo de producción](Catalogo/registro/FLUJO-DE-ASSETS.md) para modelar, exportar y dar de alta un objeto en el catálogo.
+- [Criterios AAA](Catalogo/registro/CRITERIOS-AAA.md) para revisar realismo, escala, materiales PBR, LOD y calidad en primera persona.
+- [Guía de Unity](unity/README.md) para importar y validar prefabs en URP y HDRP.
+- [Plan por lotes](Catalogo/registro/PRODUCCION.md) y [registro de trabajo](Catalogo/registro/REGISTRO.md) para consultar avances y evidencias.
+
 El punto de entrada es `Catalogo/index.html`. El inventario conserva los IDs del listado original y suma 60 entradas. Los modelos que ya tienen archivos se pueden abrir desde su ficha. La lista para reanudar el trabajo está en `Catalogo/ESTADO.md`.
 
 ## Blender
@@ -28,12 +37,12 @@ Cada paso del trabajo, con su evidencia (logs, checksums, renders y estadística
 
 ## Ver el catálogo
 
-Ejecutar `ver-catalogo.cmd`. Abre el catálogo en un servidor local (puerto 8765 si está libre). La página carga las fichas de `Catalogo/manifest.json`. **Ver en 3D** abre el `web.glb` de la ficha y **Editar revisión** guarda en el manifiesto las decisiones de AAA y Realismo, el estado de verificación humana y el comentario. Si se marca **Requiere revisión**, el comentario es obligatorio. El filtro de revisión permite reunir los objetos que necesitan correcciones.
+Ejecutá `ver-catalogo.cmd` para abrir el catálogo editable en tu PC. **Editar revisión** abre el formulario de cada objeto. Elegí **Requiere revisión**, describí el problema y pulsá **Guardar en manifest.json**. En el mismo formulario podés registrar las decisiones de AAA y Realismo. El filtro de revisión permite reunir los objetos que necesitan correcciones.
 
-También podés abrir `Catalogo/index.html` directamente: las fichas se cargan solas y **Ver en 3D** abre el modelo indicado en el campo `web`. Esta vista de lectura usa los archivos locales generados a partir del manifiesto y carga cada modelo recién cuando lo abrís. Las exportaciones y el servidor los mantienen actualizados; después de una edición manual de `manifest.json`, ejecutá `python tools/prepare_catalog.py` para actualizar la vista local.
+También podés abrir `Catalogo/index.html` directamente. Las fichas se cargan solas y **Ver en 3D** abre el modelo indicado en el campo `web`. Desde esa vista, **Editar revisión** lleva a la ficha editable cuando el servidor local está iniciado. Las exportaciones y el servidor actualizan la vista de lectura. Después de una edición manual de `manifest.json`, ejecutá `python tools/prepare_catalog.py` para actualizarla.
 
 El dictamen técnico previo sigue en `quality`; las decisiones manuales se guardan en `approvals` y `humanReview`, y se conservan al exportar o regenerar el inventario. Para guardarlas desde el catálogo, usá `ver-catalogo.cmd`. El plan de producción está en [Catalogo/registro/PRODUCCION.md](Catalogo/registro/PRODUCCION.md).
 
 ## Unity
 
-Los proyectos de referencia y los pasos para ejecutar la importación están en [unity/README.md
+Los proyectos de referencia y los pasos para ejecutar la importación están en [unity/README.md](unity/README.md). El importador crea un material por cada material de la biblioteca, con sus mapas, y lo comparte entre assets. También crea un `LODGroup` con los tres niveles, colisiones simples solo en LOD0 y UV2 para lightmaps.

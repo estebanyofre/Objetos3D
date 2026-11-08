@@ -1,5 +1,7 @@
 # Validación Unity
 
+Para conocer la cobertura real y elegir el siguiente lote, consultá [CONTINUAR.md](../Catalogo/registro/CONTINUAR.md) y el [inventario verificado](../Catalogo/registro/INVENTARIO-VERIFICADO.md).
+
 Los proyectos URP y HDRP utilizan Unity 6000.6.7f1 y el mismo código fuente en `Shared`. Ejecutar `Preparar.ps1` después de modificar ese código para sincronizarlo en los proyectos. Abrir cada proyecto desde Unity Hub y ejecutar `Ciudad > Importar catálogo y crear escena`. El importador lee `Catalogo/manifest.json` y los modelos y miniaturas locales, genera prefabs, materiales específicos del pipeline y la escena `Assets/City/Generated/EscenaPiloto.unity`.
 
 La escena permite desplazarse con WASD, mirar con el ratón y accionar elementos con E. Escape libera el cursor. El buscador está disponible en `Ciudad > Buscar catálogo`.
@@ -29,3 +31,35 @@ La escena piloto es una casa de dos ambientes (dormitorio y comedor) armada con 
 - CLI sin reimportar: `-executeMethod CityCatalog.Editor.CityCatalogShowroom.ShowroomOnly` rearma la sala y captura. En HDRP la sala lleva un volumen con cielo degradado (sin cielo, el inoxidable y el cromo reflejan negro).
 
 Los informes se guardan en `Catalogo/registro/evidencias/<carpeta>`. La carpeta se elige con la variable de entorno `CITY_EVIDENCIA`.
+
+## Importar y validar un lote por CLI
+
+Ejecutá desde la raíz. Ajustá el ejecutable y los IDs. Elegí un nombre de evidencia propio del lote para conservar los informes previos.
+
+```powershell
+./unity/Preparar.ps1
+$unity = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Unity.exe'
+$env:CITY_ASSET_IDS = 'city-200,city-201'
+$env:CITY_EVIDENCIA = 'lote-en-revision'
+$evidencia = Join-Path (Resolve-Path 'Catalogo/registro/evidencias') $env:CITY_EVIDENCIA
+New-Item -ItemType Directory -Force $evidencia | Out-Null
+try {
+    foreach ($pipeline in 'URP', 'HDRP') {
+        $proyecto = (Resolve-Path "unity/$pipeline").Path
+        & $unity -batchmode -quit -projectPath $proyecto `
+            -executeMethod CityCatalog.Editor.CityCatalogTools.ImportPrefabs `
+            -logFile (Join-Path $evidencia "importar-$pipeline.log") | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "Falló la importación en $pipeline" }
+        & $unity -batchmode -quit -projectPath $proyecto `
+            -executeMethod CityCatalog.Editor.CityCatalogValidation.Validate `
+            -logFile (Join-Path $evidencia "validar-$pipeline.log") | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "Falló la validación en $pipeline" }
+    }
+} finally {
+    Remove-Item Env:CITY_ASSET_IDS, Env:CITY_EVIDENCIA -ErrorAction SilentlyContinue
+}
+```
+
+La validación técnica examina todos los prefabs presentes en cada proyecto. Verificá que el informe incluye los IDs del lote y revisá `conProblemas`, incluso si Unity termina con código 0. Para U2, abrí cada proyecto, entrá a Play Mode y registrá lo que probaste, incluido el comportamiento de las colisiones, las interacciones y los cambios de LOD. Usá [CRITERIOS-AAA.md](../Catalogo/registro/CRITERIOS-AAA.md) para decidir el cierre.
+
+Si se interrumpe una importación, registrá el último ID y verificá qué prefabs llegaron a guardarse. Revisá el espacio disponible, la licencia, los errores del log y si hay otro editor abierto antes de reintentar. Limitá el reintento a los IDs afectados. Para importar todo mientras haya previsualizaciones en disco, armá `CITY_ASSET_IDS` a partir de los FBX registrados en el manifiesto.

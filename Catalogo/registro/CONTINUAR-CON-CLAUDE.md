@@ -1,5 +1,7 @@
 # Continuación de Objetos3D
 
+> Punto de reanudación histórico del lote de aberturas. Para continuar desde el estado actual, usá [CONTINUAR.md](CONTINUAR.md).
+
 Continuá el proyecto Objetos3D desde el estado actual del workspace. Priorizá terminar las aberturas y después seguí produciendo los otros objetos pendientes del manifiesto en lotes.
 
 Aberturas: 10 puertas city-541 a city-550, 10 ventanas de distintos tamaños city-551 a city-560 y 10 ventanales grandes city-561 a city-570. Cada hoja móvil de puerta debe medir al menos 0,80 m de ancho real, medido sobre la malla de la hoja y sin contar marco ni herrajes. Verificá el ancho de cada hoja de las puertas dobles. Diseñá hojas separadas, pivotes o rieles correctos, ciclos de apertura y cierre, marcos con luz real y colisiones apropiadas.

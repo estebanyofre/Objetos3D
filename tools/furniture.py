@@ -252,8 +252,8 @@ def window_grille():
     for x in (-.50, .50):
         for z in (.20, 1.05):
             s = 1 if x > 0 else -1
-            tabs.append(box("Grapa", (x + s * .04, .03, z), (.08, .006, .03), iron, bevel=.002))
-            tabs.append(box("Grapa", (x + s * .078, .06, z), (.006, .06, .03), iron, bevel=.002))
+            tabs.append(box("Grapa", (x + s * .032, .007, z), (.096, .006, .03), iron, bevel=.002))
+            tabs.append(box("Grapa", (x + s * .077, .037, z), (.006, .066, .03), iron, bevel=.002))
     merge("Grapas de amure", tabs)
 
 
@@ -675,39 +675,50 @@ def book_return():
 
 
 def lectern():
+    """Atril: el público está del lado −Y (panel frontal) y el orador del lado +Y. La tapa baja hacia el orador, con
+    el tope de papel en ese borde, y el micrófono sale del lado alto y apunta al orador."""
     oak = M("roble_natural")
-    prism_x("Cuerpo", [(-.20, .08), (.20, .08), (.20, 1.02), (-.20, 1.10)], .55, oak, bevel=.004)
-    top = box("Tapa inclinada", (0, -.04, 1.13), (.62, .48, .03), oak, bevel=.004)
-    top.rotation_euler = (math.radians(-15), 0, 0)
-    box("Tope de papel", (0, -.27, 1.075), (.56, .015, .02), oak, bevel=.003).rotation_euler = (math.radians(-15), 0, 0)
+    slope = math.radians(15)
+    def on_top(y, h):
+        """Punto de la tapa a la profundidad y (alta en −Y), h sobre la superficie inclinada."""
+        z = 1.02 + (.20 - y) * math.tan(slope)
+        return (0, y + h * math.sin(slope), z + h * math.cos(slope))
+    prism_x("Cuerpo", [(-.20, .08), (.20, .08), (.20, 1.02), (-.20, 1.02 + .40 * math.tan(slope))], .55, oak, bevel=.004)
+    top = box("Tapa inclinada", on_top(-.04, .015), (.62, .50, .03), oak, bevel=.004)
+    top.rotation_euler = (-slope, 0, 0)
+    stop = box("Tope de papel", on_top(.19, .04), (.56, .015, .02), oak, bevel=.003)
+    stop.rotation_euler = (-slope, 0, 0)
     box("Zócalo", (0, 0, .04), (.65, .50, .08), M("pintura_equipo"), bevel=.004)
     box("Panel frontal", (0, -.203, .55), (.45, .006, .70), M("nogal"), bevel=.002)
-    tube_path("Cuello flexible", [(.22, .02, 1.17), (.22, -.02, 1.32), (.20, -.10, 1.40), (.16, -.16, 1.42)], .0045, M("plastico_negro"), vertices=12, bend=.08)
-    lathe("Base del micrófono", [(0, 0), (.02, 0), (.02, .03), (0, .03)], M("plastico_negro"), (.22, .02, 1.14))
-    capsule = lathe("Micrófono", [(0, 0), (.008, 0), (.011, .04), (.010, .05), (0, .052)], M("plastico_negro"), (.16, -.16, 1.42), "-y")
-    capsule.rotation_euler.x += math.radians(-20)
-    sphere("Anillo LED", (.16, -.16, 1.42), .0115, M("led_ambar"), segments=16).scale = (1, .2, 1)
+    bx, by = .22, -.14
+    bz = on_top(by, .03)[2]
+    lathe("Base del micrófono", [(0, 0), (.02, 0), (.02, .03), (0, .03)], M("plastico_negro"), (bx, by, bz - .03))
+    tube_path("Cuello flexible", [(bx, by, bz), (bx, by - .01, bz + .14), (bx - .02, by + .07, bz + .25), (bx - .05, by + .15, bz + .28)], .0045, M("plastico_negro"), vertices=12, bend=.08)
+    tip = Vector((bx - .05, by + .15, bz + .28))
+    capsule = lathe("Micrófono", [(0, 0), (.008, 0), (.011, .04), (.010, .05), (0, .052)], M("plastico_negro"), tuple(tip), "+y")
+    capsule.rotation_euler.x += math.radians(10)
+    sphere("Anillo LED", tuple(tip), .0115, M("led_ambar"), segments=16).scale = (1, .2, 1)
 
 
 def turnstile():
     inox = M("inox_electro")
     prism_x("Gabinete", [(-.40, 0), (.40, 0), (.40, .95), (.25, 1.02), (-.40, 1.02)], .28, inox, bevel=.006)
     box("Tapa superior", (0, -.075, 1.03), (.29, .67, .015), inox, bevel=.003)
-    # Rotor en el lateral del paso (−X), con el eje inclinado 45° hacia quien llega (−Y): un brazo queda horizontal cruzando el paso.
-    hub_center = Vector((-.40, -.10, .90))   # afuera del gabinete: los brazos bajos pasan junto a la cara lateral
-    axis = Vector((0, -1, 1)).normalized()
-    box("Ménsula del rotor", (-.26, -.10, .88), (.26, .10, .10), inox, bevel=.008)
-    hub = lathe("Cabezal", [(0, 0), (.07, 0), (.075, .04), (.06, .07), (0, .075)], inox, tuple(hub_center - axis * .03), "+z")
-    hub.rotation_euler = (math.radians(45), 0, 0)
+    # Molinete trípode en el costado del paso (−X): eje a 45° hacia el paso y hacia abajo; los brazos forman un
+    # cono de 45° alrededor del eje, así el brazo superior queda horizontal cruzando el paso (como los trípodes reales).
+    axis = Vector((-1, 0, -1)).normalized()
+    u, v = Vector((-1, 0, 1)).normalized(), Vector((0, 1, 0))
+    hub_center = Vector((-.155, -.10, .92))
+    hub = lathe("Cabezal", [(0, 0), (.075, 0), (.08, .04), (.065, .075), (0, .08)], inox, tuple(hub_center), "+z")
+    hub.rotation_euler = Vector((0, 0, 1)).rotation_difference(axis).to_euler()
+    lathe("Brida", [(0, 0), (.09, 0), (.09, .015), (0, .015)], inox, tuple(hub_center - axis * .012), "+z").rotation_euler = hub.rotation_euler.copy()
     arms = []
-    perp1 = Vector((-1, 0, 0))
-    perp2 = axis.cross(perp1).normalized()
+    start = hub_center + axis * .06
     for k in range(3):
         t = k * math.tau / 3
-        d = (perp1 * math.cos(t) + perp2 * math.sin(t)).normalized()
-        start = hub_center + axis * .03
-        arms.append(rod("Brazo", start, start + d * .48, .019, inox, 24))
-        arms.append(sphere("Remate", start + d * .48, .019, M("plastico_negro"), segments=16))
+        d = (axis * math.cos(math.radians(45)) + (u * math.cos(t) + v * math.sin(t)) * math.sin(math.radians(45))).normalized()
+        arms.append(rod("Brazo", start, start + d * .50, .019, inox, 24))
+        arms.append(sphere("Remate", start + d * .50, .019, M("plastico_negro"), segments=16))
     merge("Brazos", arms)
     box("Lector de tarjetas", (.14, -.075, 1.04), (.10, .14, .012), M("vidrio_negro"), bevel=.003)
     box("Indicador", (.14, -.40, .90), (.06, .004, .06), M("vidrio_negro"), bevel=.002)

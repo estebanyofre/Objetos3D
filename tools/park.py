@@ -563,7 +563,12 @@ def watch_tower():
             box("Peldaño", (x0 + (x1 - x0) * f, y, z0 + 1.5 * f), (.24, .62, .035), wood, bevel=.003)
         if k < 2:
             box("Descanso", (x1 + d * .10, 0, z0 + 1.5), (.30, S - .1, .05), wood, bevel=.003)
-        rod("Pasamanos", (x0, y - .36 * (1 if y < 0 else -1), z0 + .95), (x1, y - .36 * (1 if y < 0 else -1), z0 + 2.40), .025, wood, 8)
+        yh = y - .36 * (1 if y < 0 else -1)
+        rod("Pasamanos", (x0, yh, z0 + .95), (x1, yh, z0 + 2.40), .025, wood, 8)
+        # Parantes que llevan el pasamanos hasta la zanca (la revisión humana marcó el pasamanos flotando).
+        for f in (.12, .45, .78):
+            x = x0 + (x1 - x0) * f
+            rod("Parante del pasamanos", (x, yh, z0 + .05 + 1.45 * f), (x, yh, z0 + .97 + 1.45 * f), .022, wood, 6)
     # Plataforma con hueco para la escalera.
     boards = []
     for k in range(17):
@@ -586,8 +591,11 @@ def public_telescope():
     box("Placa", (0, 0, .01), (.40, .40, .02), M("acero_galvanizado"), bevel=.003)
     lathe("Pedestal", [(0, .02), (.12, .02), (.09, .10), (.06, .14), (.06, 1.02), (0, 1.02)], body, segments=40)
     lathe("Rótula", [(0, 0), (.09, 0), (.09, .05), (0, .06)], body, (0, 0, 1.02), segments=40)
+    # Horquilla unida a la rótula por un travesaño, con pernos que entran al cuerpo (antes las ramas flotaban).
+    box("Travesaño de la horquilla", (0, 0, 1.095), (.40, .10, .03), body, bevel=.008)
     for s in (-1, 1):
-        box("Horquilla", (s * .17, 0, 1.16), (.03, .10, .22), body, bevel=.008)
+        box("Horquilla", (s * .175, 0, 1.19), (.03, .10, .22), body, bevel=.008)
+        rod("Perno", (s * .19, 0, 1.25), (s * .15, 0, 1.25), .018, M("acero_cepillado"), 16)
     loft("Cuerpo", [(0, 0, -.11, .16, .12, 4), (0, 0, .11, .16, .12, 4)], body, count=48).rotation_euler.x = math.pi / 2
     head = bpy.context.scene.objects["Cuerpo"]
     head.location = (0, 0, 1.25)

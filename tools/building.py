@@ -325,32 +325,40 @@ def access_ramp():
 
 
 def stair_lift():
+    """Salvaescaleras de plataforma estacionado al pie de la escalera: el riel baja en horizontal hasta el descanso
+    inferior, la plataforma apoya en el piso y las barras de seguridad pivotan desde el carro."""
     conc = M("hormigon")
     rise, run = .18, .28
     for k in range(5):
         box("Peldaño", (0, k * run + run / 2, (k + 1) * rise / 2), (1.20, run, (k + 1) * rise), conc, bevel=.004)
     box("Descanso", (0, 5 * run + .50, 5 * rise / 2), (1.20, 1.0, 5 * rise), conc, bevel=.004)
     steel = M("acero_galvanizado")
-    angle = math.atan2(rise, run)
     rails = []
-    for z_off in (.25, .55):
-        p0 = Vector((.62, -.40, z_off))
-        p1 = Vector((.62, 5 * run + .60, 5 * rise + z_off))
-        rails.append(rod("Riel", p0, p1, .03, steel, 24))
-    for k in range(4):
-        y = -.2 + k * .5
-        z = max(0, y) * rise / run
-        rails.append(rod("Soporte de riel", (.62, y, z), (.62, y, z + .58), .025, steel))
+    for h in (.30, .60):
+        rails.append(tube_path("Riel", [(.68, -1.25, h), (.68, -.05, h), (.68, 5 * run + .60, 5 * rise + h)], .03, steel, vertices=24, bend=.25))
+    for y in (-1.10, -.45, .20, .80, 1.30):
+        z = max(0.0, min(5 * rise, (y + .05) * rise / run)) if y > -.05 else 0.0
+        floor = 0.0 if y < 0 else min(5 * rise, (int(y / run) + 1) * rise)
+        rails.append(rod("Soporte de riel", (.68, y, floor), (.68, y, z + .62), .025, steel, 16))
+        box("Placa de anclaje", (.68, y, floor + .006), (.10, .10, .012), steel, bevel=.002)
     merge("Rieles", rails)
-    box("Carro", (.55, .40, .65), (.12, .40, .50), M("esmalte_amarillo"), bevel=.02)
-    box("Plataforma", (.12, .40, .42), (.75, .85, .04), M("caucho"), bevel=.006)
-    box("Bastidor", (.12, .40, .395), (.78, .88, .02), M("pintura_equipo"), bevel=.004)
-    for y in (-.03, .83):
-        box("Aleta rebatible", (.12, y, .44), (.70, .015, .10), M("pintura_equipo"), bevel=.003).rotation_euler = (math.radians(-60 if y < 0 else 60), 0, 0)
-    for y in (.0, .80):
-        tube_path("Barra de seguridad", [(.50, y, .70), (.50, y, .98), (-.24, y, .98)], .016, M("esmalte_amarillo"), vertices=12, bend=.05)
-    box("Mando", (.56, .40, 1.0), (.08, .12, .05), M("plastico_negro"), bevel=.008)
-    cylinder("Botón de parada", (.56, .40, 1.03), .012, .008, M("esmalte_rojo_liso"), 24, bevel=.002)
+    y0 = -.62
+    box("Carro", (.56, y0, .45), (.12, .44, .62), M("esmalte_amarillo"), bevel=.02)
+    for h in (.30, .60):
+        box("Patín", (.645, y0, h), (.05, .30, .08), M("pintura_equipo"), bevel=.008)
+    box("Bastidor", (.10, y0, .065), (.80, .90, .05), M("pintura_equipo"), bevel=.004)
+    box("Plataforma", (.10, y0, .10), (.76, .86, .03), M("caucho"), bevel=.006)
+    box("Brazo de la plataforma", (.46, y0, .09), (.12, .40, .06), M("pintura_equipo"), bevel=.006)
+    for s in (-1, 1):
+        flap = box("Aleta rebatible", (.10, y0 + s * .45, .14), (.70, .015, .10), M("pintura_equipo"), bevel=.003)
+        flap.rotation_euler.x = math.radians(s * 75)
+        yb = y0 + s * .20
+        tube_path("Barra de seguridad", [(.50, yb, .74), (.50, yb, .92), (.40, y0 + s * .43, .95), (-.26, y0 + s * .43, .95)], .016, M("esmalte_amarillo"), vertices=12, bend=.06)
+        cylinder("Pivote", (.52, yb, .74), .025, .04, M("pintura_equipo"), 16, AXES["+x"], bevel=.004)
+    box("Mando", (.56, y0, .80), (.08, .12, .05), M("plastico_negro"), bevel=.008)
+    cylinder("Botón de parada", (.56, y0, .83), .012, .008, M("esmalte_rojo_liso"), 24, bevel=.002)
+    box("Llamador", (.70, -1.30, 1.0), (.08, .03, .12), M("plastico_negro"), bevel=.006)
+    rod("Poste del llamador", (.70, -1.30, 0), (.70, -1.30, .94), .02, steel, 12)
 
 
 # --------------------------------------------------------------------------- incendio y alarmas
@@ -384,20 +392,41 @@ def extinguisher():
 
 
 def hydrant_cabinet():
+    """Gabinete de hidrante con alimentación desde arriba, válvula angular con volante, unión y manguera chata continua
+    plegada en serpentina sobre un soporte, más la lanza en su gancho."""
     red = M("esmalte_rojo_liso")
     body = box("Gabinete", (0, .125, .45), (.80, .25, .90), red, bevel=.004)
     cut(body, cutter_box((0, .10, .45), (.74, .24, .84)))
     frame_rect("Marco de puerta", -.40, .40, 0, .90, -.006, .04, red, depth=.012)
     box("Vidrio", (0, -.004, .45), (.72, .004, .82), M("vidrio"), bevel=.001)
     text_mesh("Leyenda", "INCENDIO", (0, -.007, .78), .06, M("plastico_blanco_liso"))
-    lathe("Válvula", [(0, 0), (.03, 0), (.035, .05), (.03, .10), (0, .10)], M("bronce"), (-.25, .12, .20))
-    knob("Volante", (-.25, .12, .33), .05, .02, M("esmalte_rojo_liso"), "+z")
-    lathe("Unión", [(0, 0), (.035, 0), (.035, .05), (0, .05)], M("bronce"), (-.25, .12, .12), "-z")
-    folds = []
-    for k in range(8):
-        folds.append(box("Manguera plegada", (.08, .12, .12 + k * .085), (.50, .07, .03), M("lino_blanco"), bevel=.012))
-    merge("Manguera plegada", folds)
-    lathe("Lanza", [(0, 0), (.025, 0), (.015, .25), (0, .25)], M("bronce"), (.30, .12, .30))
+    # Alimentación, válvula angular y unión.
+    rod("Cañería de alimentación", (-.26, .16, .95), (-.26, .16, .66), .021, red, 20)
+    lathe("Cuerpo de válvula", [(0, 0), (.032, 0), (.04, .03), (.04, .08), (.032, .10), (0, .10)], M("bronce"), (-.26, .16, .56), segments=32)
+    rod("Vástago", (-.26, .16, .66), (-.26, .16, .70), .006, M("bronce"), 12)
+    knob("Volante", (-.26, .16, .70), .045, .018, red, "+z")
+    rod("Salida de válvula", (-.26, .16, .60), (-.18, .16, .60), .024, M("bronce"), 24)
+    lathe("Unión", [(0, 0), (.034, 0), (.034, .05), (.03, .055), (0, .055)], M("bronce"), (-.18, .16, .60), "+x", 6)
+    # Soporte de manguera y manguera chata continua plegada.
+    for x in (-.02, .30):
+        rod("Gancho del soporte", (x, .22, .52), (x, .08, .52), .008, M("cromo"), 12)
+        rod("Gancho del soporte", (x, .22, .12), (x, .08, .12), .008, M("cromo"), 12)
+    path = [(-.125, .16, .60), (-.08, .16, .59), (-.06, .16, .54), (-.06, .16, .50)]
+    z, k = .50, 0
+    while z > .17:
+        x0, x1 = (-.06, .34) if k % 2 == 0 else (.34, -.06)
+        path.append((x1, .16, z))
+        side = 1 if x1 > x0 else -1
+        for a in range(1, 8):
+            t = math.pi * a / 8
+            path.append((x1 + side * .025 * math.sin(t), .16, z - .025 * (1 - math.cos(t))))
+        z -= .05
+        path.append((x1, .16, z))
+        k += 1
+    from neighborhood import sweep
+    sweep("Manguera", path, [(-.035, -.007), (.035, -.007), (.035, .007), (-.035, .007)], M("lino_blanco"), up=(0, 1, 0))
+    lathe("Lanza", [(0, 0), (.025, 0), (.022, .05), (.015, .25), (.01, .26), (0, .26)], M("bronce"), (.34, .12, .62), "-z", 24)
+    rod("Gancho de la lanza", (.34, .22, .66), (.34, .14, .66), .006, M("cromo"), 10)
     handle_bar("Manija", (.35, -.012, .40), (.35, -.012, .50), .02, .006, M("cromo"))
 
 

@@ -128,12 +128,23 @@ def dry_transformer():
             box("Terminal", (x, -.27, z), (.06, .06, .04), M("bronce"), bevel=.004)
     box("Yugo inferior", (0, 0, .19), (1.30, .26, .10), M("acero_grafito"), bevel=.003)
     box("Yugo superior", (0, 0, 1.48), (1.30, .26, .10), M("acero_grafito"), bevel=.003)
-    for k in range(3):
-        z = 1.62 + k * .05
-        rod("Barra de cobre", (-.75, -.20, z), (.75, -.20, z), .012, M("bronce"), 12)
-        rod("Bajada de cobre", (-.50 + k * .50, -.20, 1.45), (-.50 + k * .50, -.20, z), .01, M("bronce"), 12)
-    box("Cartel", (.62, -.351, 1.0), (.18, .004, .12), M("esmalte_amarillo"), bevel=.001)
-    text_mesh("Leyenda", "PELIGRO\n13,2 kV", (.62, -.354, 1.0), .03, M("plastico_negro"))
+    for k, y in enumerate((-.20, -.10, 0)):
+        rod("Barra de cobre", (-.70, y, 1.707), (.70, y, 1.707), .012, M("bronce"), 12)
+        rod("Bajada de cobre", (-.50 + k * .50, -.20, 1.43), (-.50 + k * .50, -.20, 1.55), .01, M("bronce"), 12)
+        rod("Bajada de cobre", (-.50 + k * .50, -.20, 1.55), (-.50 + k * .50, y, 1.70), .01, M("bronce"), 12)
+    # Parantes del bastidor (el superior no tenía apoyo), travesaños con aisladores para las barras y cartel colgado.
+    for x in (-.72, .72):
+        for y in (-.30, .30):
+            box("Parante", (x, y, .84), (.07, .07, 1.36), frame, bevel=.004)
+    for x in (-.60, .60):
+        box("Travesaño", (x, 0, 1.60), (.06, .66, .05), frame, bevel=.003)
+        for y in (-.20, -.10, 0):
+            lathe("Aislador", [(0, 0), (.022, 0), (.026, .02), (.018, .03), (.024, .05), (.016, .07), (0, .07)], M("ceramica_sanitaria"), (x, y, 1.625), segments=20)
+    box("Chapa del cartel", (.40, -.345, 1.38), (.24, .006, .18), frame, bevel=.002)
+    for x in (.32, .48):
+        box("Colgante", (x, -.33, 1.49), (.02, .03, .06), frame, bevel=.002)
+    box("Cartel", (.40, -.349, 1.38), (.20, .002, .14), M("esmalte_amarillo"), bevel=0)
+    text_mesh("Leyenda", "PELIGRO\n13,2 kV", (.40, -.351, 1.38), .03, M("plastico_negro"))
 
 
 def battery_bank():
@@ -440,24 +451,53 @@ def parcel_locker():
 
 
 def compactor():
-    body_m = M("esmalte_azul")
-    box("Cuerpo", (0, .45, .70), (1.40, .90, 1.30), body_m, bevel=.008)
-    poly("Tolva", [(-.55, -.05, 1.35), (.55, -.05, 1.35), (.55, .55, 1.35), (-.55, .55, 1.35), (-.65, -.20, 1.70), (.65, -.20, 1.70), (.65, .65, 1.70), (-.65, .65, 1.70)],
-         [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], body_m, bevel=.004)
-    lid = box("Puerta de carga", (0, -.10, 1.75), (1.30, .02, .40), M("pintura_equipo"), bevel=.003)
-    lid.rotation_euler = (math.radians(-35), 0, 0)
-    rod("Cilindro hidráulico", (.72, .30, .25), (.72, .30, 1.10), .05, M("cromo"), 24)
-    lathe("Camisa", [(0, 0), (.06, 0), (.06, .55), (0, .55)], M("pintura_equipo"), (.72, .30, .20))
-    box("Tablero", (-.72, .20, 1.10), (.04, .30, .40), M("pintura_equipo"), bevel=.004)
-    for k, mat in enumerate(("led_verde", "esmalte_rojo_liso", "esmalte_amarillo")):
-        cylinder("Botón", (-.745, .12 + k * .08, 1.05), .015, .01, M(mat), 20, AXES["-x"], bevel=.002)
+    """Compactadora vertical de residuos (enfardadora) de sala de basura: gabinete de chapa con cabezal de prensa,
+    cilindro hidráulico arriba, puerta de carga con mirilla de malla, puerta de expulsión con trabas y tablero."""
+    blue, dark = M("esmalte_azul"), M("pintura_equipo")
+    W, D, H = 1.10, .80, 2.05
+    box("Base", (0, .40, .04), (W + .10, D + .10, .08), dark, bevel=.006)
+    for x in (-W / 2 + .03, W / 2 - .03):
+        for y in (.03, D - .03):
+            box("Parante", (x, y, H / 2 + .08), (.06, .06, H), dark, bevel=.004)
+    box("Lateral", (-W / 2 + .01, .40, H / 2 + .08), (.02, D - .06, H), blue, bevel=.003)
+    box("Lateral", (W / 2 - .01, .40, H / 2 + .08), (.02, D - .06, H), blue, bevel=.003)
+    box("Fondo", (0, D - .01, H / 2 + .08), (W - .06, .02, H), blue, bevel=.003)
+    box("Cabezal de prensa", (0, .40, H + .20), (W + .04, D + .04, .30), blue, bevel=.008)
+    lathe("Cilindro hidráulico", [(0, 0), (.09, 0), (.09, .50), (.07, .53), (0, .53)], dark, (0, .40, H + .35), segments=40)
+    rod("Vástago", (0, .40, H + .88), (0, .40, H + .95), .035, M("cromo"), 20)
+    box("Travesaño superior", (0, .40, H + .97), (W - .20, .12, .08), dark, bevel=.006)
+    for x in (-.40, .40):
+        box("Columna de guía", (x, .40, H + .60), (.08, .08, .70), dark, bevel=.004)
+    # Puerta de carga superior (cerrada) con mirilla de malla y puerta inferior de expulsión.
+    door = box("Puerta de carga", (0, -.01, 1.42), (W - .08, .03, .82), blue, bevel=.004)
+    slots(door, [(x, -.01, 1.52) for x in [-.33 + k * .066 for k in range(11)]], (.035, .06, .30))
+    box("Malla de la mirilla", (0, .005, 1.52), (.74, .004, .32), dark, bevel=0)
+    handle_bar("Manija de carga", (-.20, -.025, 1.08), (.20, -.025, 1.08), .05, .015, M("cromo"))
+    lower = box("Puerta de expulsión", (0, -.01, .55), (W - .08, .03, .88), blue, bevel=.004)
+    for z in (.30, .80):
+        box("Traba", (.38, -.04, z), (.12, .04, .05), dark, bevel=.008)
+        rod("Palanca de traba", (.42, -.06, z), (.42, -.06, z + .14), .012, dark, 12)
+    for x in (-.53, .53):
+        for z in (.30, .80, 1.20, 1.65):
+            cylinder("Bisagra", (x, -.02, z), .015, .10, dark, 16, bevel=.002)
     stripes = []
-    for k in range(7):
-        st = box("Franja de seguridad", (-.60 + k * .2, -.0035, .12), (.10, .004, .14), M("esmalte_amarillo"), bevel=0)
+    for k in range(10):
+        st = box("Franja de seguridad", (-.48 + k * .107, -.03, .985), (.05, .004, .10), M("esmalte_amarillo"), bevel=0)
         st.rotation_euler = (0, math.radians(45), 0)
         stripes.append(st)
     merge("Franjas", stripes)
-    box("Zócalo", (0, .45, .025), (1.44, .94, .05), M("pintura_equipo"), bevel=.004)
+    box("Banda negra", (0, -.029, .985), (W - .08, .003, .07), M("plastico_negro"), bevel=0)
+    # Tablero lateral y grupo hidráulico.
+    box("Tablero", (W / 2 + .06, .25, 1.30), (.10, .30, .40), dark, bevel=.006)
+    for k, mat in enumerate(("led_verde", "esmalte_rojo_liso")):
+        cylinder("Botón", (W / 2 + .112, .17 + k * .08, 1.38), .017, .012, M(mat), 20, AXES["+x"], bevel=.003)
+    lathe("Parada de emergencia", [(0, 0), (.03, 0), (.035, .02), (.03, .035), (0, .04)], M("esmalte_rojo_liso"), (W / 2 + .11, .25, 1.22), "+x", 24)
+    box("Cartel de peligro", (W / 2 + .112, .25, 1.48), (.002, .18, .07), M("esmalte_amarillo"), bevel=0)
+    text_mesh("Peligro", "PELIGRO", (W / 2 + .114, .25, 1.48), .03, M("plastico_negro"), rotation=(math.pi / 2, 0, math.pi / 2), depth=.001)
+    box("Grupo hidráulico", (W / 2 + .14, .45, .30), (.26, .45, .40), dark, bevel=.008)
+    lathe("Motor", [(0, 0), (.08, 0), (.08, .22), (0, .22)], blue, (W / 2 + .14, .45, .50), segments=32)
+    tube_path("Manguera", [(W / 2 + .14, .60, .55), (W / 2 + .14, .70, .90), (W / 2 + .02, .70, H + .30), (.10, .55, H + .45)], .014, M("caucho"), vertices=10, bend=.12)
+    text_mesh("Rótulo", "COMPACTADORA", (0, -.032, H - .02), .06, M("plastico_blanco_liso"), depth=.002)
 
 
 def cleaning_cart():
@@ -465,8 +505,10 @@ def cleaning_cart():
     box("Bandeja inferior", (0, 0, .12), (.90, .45, .04), grey, bevel=.01)
     box("Estante", (.20, 0, .75), (.45, .40, .03), grey, bevel=.01)
     merge("Parantes", [rod("Parante", (x, y, .14), (x, y, .74), .012, grey) for x in (-.02, .42) for y in (-.19, .19)])
-    box("Bastidor de bolsa", (.20, 0, .45), (.40, .38, .02), grey, bevel=.006)
-    loft("Bolsa de residuos", [(.20, 0, .15, .17, .16, 3), (.20, 0, .44, .19, .18, 3), (.20, 0, .48, .2, .19, 2.5)], M("plastico_negro"), cap_top=False, subsurf=1, count=40)
+    ring_frame = box("Bastidor de bolsa", (.20, 0, .45), (.40, .38, .02), grey, bevel=.006)
+    cut(ring_frame, cutter_box((.20, 0, .45), (.33, .31, .1)))
+    loft("Bolsa de residuos", [(.20, 0, .15, .15, .14, 3), (.20, 0, .40, .16, .15, 3), (.20, 0, .445, .165, .155, 2.5)], M("bolsa_residuos"), cap_top=False, subsurf=1, count=40)
+    loft("Borde de la bolsa", [(.20, 0, .462, .17, .16, 2.5), (.20, 0, .468, .19, .18, 2.5), (.20, 0, .44, .205, .195, 2.5)], M("bolsa_residuos"), cap_bottom=False, cap_top=False, count=40)
     lathe("Balde", [(0, .14), (.15, .14), (.17, .40), (.165, .40), (.145, .145), (0, .145)], M("esmalte_amarillo"), (-.25, 0, 0), segments=48)
     lathe("Agua", [(0, .16), (.155, .16), (.16, .30), (0, .30)], M("agua"), (-.25, 0, 0))
     box("Escurridor", (-.25, .05, .47), (.20, .18, .14), M("esmalte_amarillo"), bevel=.02)
@@ -491,7 +533,6 @@ def floor_polisher():
     tube_path("Mango", [(0, .10, .30), (0, .35, .70), (0, .55, 1.05)], .016, M("acero_cepillado"), vertices=12, bend=.1)
     box("Comando", (0, .57, 1.08), (.40, .06, .05), M("plastico_negro"), bevel=.012)
     merge("Empuñaduras", [rod("Empuñadura", (s * .20, .57, 1.08), (s * .30, .57, 1.08), .018, M("caucho")) for s in (-1, 1)])
-    tube_path("Cable", [(.05, .45, .85), (.18, .55, .60), (.30, .60, .20), (.40, .75, .01), (.70, .80, .01)], .005, M("plastico_naranja"), vertices=8, bend=.15)
 
 
 def gel_dispenser():

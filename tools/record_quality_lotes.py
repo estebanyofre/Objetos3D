@@ -1,0 +1,182 @@
+"""Registra la revisión de calidad de los lotes PH-1 (paso 15), PR-A (paso 16), PR-B (paso 17), PR-C (paso 19), PR-D/E (paso 20), PR-F (paso 21), PR-G1 (paso 22) y PR-G2 (paso 23).
+
+Uso: blender -b --factory-startup --python tools/record_quality_lotes.py -- <evidencia.json>  (importa los generadores, que usan bpy)
+Criterios: Catalogo/registro/CRITERIOS-AAA.md. La revisión es propia, visual en Blender (miniatura, hoja de lote
+y vista cercana a 1,65 m) más captura en motor (sala de exhibición, paso 18). "Pasa" no es "aprobado": la
+aprobación exige además el recorrido jugable U2 en URP y HDRP.
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalog
+import polyhaven_assets
+import modular
+import signs
+import roads
+import household
+import furniture
+import building
+import building_services
+
+DATE = "2026-11-07"
+PASS, FAIL = "AAA en Blender", "Por debajo de AAA"
+BATCHES = {
+    "PH-1": dict(ids=sorted(polyhaven_assets.MAPPING), folder="paso-15-polyhaven",
+                 review="visual en Blender (hoja de lote y vista cercana a 1,65 m) de un fotoescaneo CC0 de Poly Haven; falta U2"),
+    "PR-A": dict(ids=sorted(modular.BUILDERS), folder="paso-16-modular",
+                 review="visual en Blender (hoja de lote y vista cercana a 1,65 m), modelado procedural con texturas fotoescaneadas; falta U2"),
+    "PR-B": dict(ids=sorted(signs.SIGNS), folder="paso-17-senales",
+                 review="visual en Blender (hoja de lote y vistas cercanas de 4 señales representativas), láminas propias de 1024 px por celda; falta U2"),
+    "PR-C": dict(ids=sorted(roads.BUILDERS), folder="paso-19-vialidad",
+                 review="visual en Blender (hojas de lote), módulos de vialidad procedurales con asfalto y hormigón 4K; falta U2"),
+    "PR-D/E": dict(ids=sorted(household.BUILDERS), folder="paso-20-cocina-bano", sala="paso-20-cocina-bano",
+                   review="visual en Blender (hojas de lote, vista general y primer plano a 0,3–0,9 m) y captura en HDRP; modelado procedural con texturas fotoescaneadas y paneles impresos propios; falta U2"),
+    "PR-F": dict(ids=sorted(furniture.BUILDERS), folder="paso-21-mobiliario", sala="paso-21-mobiliario",
+                 review="visual en Blender (hojas de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2"),
+    "PR-G1": dict(ids=sorted(building.BUILDERS), folder="paso-22-edificio-acceso", sala="paso-22-edificio-acceso",
+                  review="visual en Blender (hoja de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2"),
+    "PR-G2": dict(ids=sorted(building_services.BUILDERS), folder="paso-23-edificio-servicios", sala="paso-23-edificio-servicios",
+                  review="visual en Blender (hojas de lote, vista general y primer plano) y captura en HDRP; modelado procedural con texturas fotoescaneadas; falta U2"),
+}
+HOUSE_NOTE = "Modelado procedural con materiales fotoescaneados 2K (ambientCG) y paneles impresos propios de 4096 px; sin marcas comerciales."
+PH_NOTE = "Fotoescaneo CC0 a escala real con mapas fotográficos {res}; conversión al estándar del proyecto y LOD0/1/2."
+# Observaciones de la revisión visual (las que no figuran usan la nota general del lote).
+NOTES = {
+    11: "Marco tallado de estética clásica: válido como pieza decorativa, no contemporánea.",
+    12: "Globo de vidrio opalino (opaco, conserva su textura); el vidrio transparente usa el material físico del proyecto.",
+    32: "Madera con desgaste marcado: biblioteca usada, no nueva.",
+    35: "Equipo de audio portátil de estética retro con calcomanía; reconocible y con detalle fotográfico.",
+    37: "Cuadro con lámina gris abstracta y vidrio físico.",
+    44: "Pintura blanca muy descascarada: vajillero rústico.",
+    65: "Pintura azul con desgaste: mesa de luz rústica.",
+    106: "Tramo recto de 1,80 m tomado del kit modular de conductos.",
+    115: "Tramo recto de 2 m del kit de cañerías: pieza modular simple por naturaleza.",
+    169: "Módulo doble de alambrado sin postes de inicio y fin (se encadenan).",
+    179: "Ensamble del kit de postes (preset 02) con crucetas y aisladores.",
+    183: "Ensamble del kit de postes (preset 01) con transformador.",
+    193: "Jacarandá maduro de 19,5 m de alto y 24 m de copa, 312.000 polígonos en LOD0: árbol protagonista, requiere presupuesto en escena.",
+    383: "La tapa lleva la palabra WATER en relieve (inglés).",
+    437: "Conjunto de seis rocas de 1–2 m: rocalla de 8 × 7 m.",
+    450: "Pala con óxido: herramienta usada.",
+    487: "Losa y columnas de hormigón 4K, nariz antideslizante y baranda con base de parante; encaja con la escalera 486.",
+    488: "Hormigón visto 4K con chaflanes y conos de encofrado.",
+    489: "Hormigón visto 4K con chaflanes y conos de encofrado en ambas caras.",
+    490: "Ladrillo visto 4K con hiladas horizontales continuas en jambas e intradós; se descartaron dovelas salientes porque repetían la textura dentro de cada pieza.",
+    491: "Ladrillo visto 4K con hiladas horizontales en ambos tramos (UV en modo hiladas); se descartó el esquinero saliente.",
+    492: "Perfilería de aluminio grafito, vidrio laminado físico y burletes perimetrales.",
+    493: "Granito pulido con canto redondeado y goterón inferior.",
+    494: "Pendiente de 8,33 %, guardarruedas y doble pasamanos de acero inoxidable con prolongaciones.",
+    495: "Zócalo de hormigón, babeta galvanizada, marco de aluminio y doble vidrio con pendiente.",
+    425: "Placa de bronce sobre granito con cara inclinada; las letras se ven grabadas (sin relieve geométrico).",
+    307: "Tótem de doble faz con mapa propio de 1280 px/m y vidrio protector.",
+}
+ROAD_MODULES = {321, 322, 323, 324, 329, 330, 331, 332, 235, 236}
+ROAD_NOTE = "Asfalto 4K de 2,5 m de muestra (1638 px/m) con demarcación modelada en pintura termoplástica de 3 mm."
+NOTES.update({
+    323: "Superficie verde en pintura con pictograma de bicicleta y separadores de hormigón.",
+    327: "Sesenta baldosas modeladas una a una con juntas de 4 mm y desniveles de ±1,5 mm.",
+    328: "Franja táctil de domos de 25 mm apoyada sobre la pendiente.",
+    333: "Pieza pequeña (10 cm): cuerpo de plástico y catadióptricos.",
+    335: "Bandas blancas como pintura, sin textura retrorreflectiva propia.",
+    337: "Doble onda generada por perfil; postes C simplificados como caja.",
+    385: "Solo la parte visible desde la calle; la cámara queda enterrada.",
+    387: "Bocas y tapas de bronce, gabinete esmaltado con marco de acero.",
+})
+NOTES.update({
+    14: "Dos teclas basculantes con testigo ámbar; placa de 80 × 125 mm.",
+    15: "Alojamientos con patas planas en V y tierra (IRAM 2073) recortados en la geometría.",
+    24: "Solo la unidad interior; la exterior es city-107 (fotoescaneo).",
+    33: "Pantalla apagada (vidrio negro).",
+    34: "Leyendas impresas sobre cada botón.",
+    47: "Parrillas de hierro fundido con dedos hacia cada quemador; visor del horno opaco.",
+    48: "Cavidad visible a través del vidrio con rejilla y resistencias.",
+    70: "Teclado latinoamericano con 84 leyendas impresas; pantalla del monitor apagada.",
+    79: "Tambor con paletas visible a través del vidrio abombado y burlete.",
+    80: "Secarropas de carga frontal (no centrífugo); comparte gabinete con el lavarropas 079.",
+    150: "Interfaz de pantalla inventada (Autoservicio) con opciones en español.",
+    151: "Equipado con dos patch panels, dos switches, router y 24 cables de parcheo; 91.000 triángulos en LOD0.",
+    152: "Puertos con jaula, muesca y contactos; leyendas genéricas SW-24G.",
+    154: "Numeración 1–24 alineada con cada conector.",
+    62: "Mármol 2K a 1700 px/m; frentes de roble.",
+    63: "Tapa de granito con voladizo de 0,30 m para banquetas.",
+    72: "Asiento y tapa cerrados; mochila con pulsador de doble descarga.",
+    73: "Bacha recortada en la cerámica; monocomando en el borde trasero.",
+    78: "Espejo de rugosidad uniforme (sin vetas de la muestra).",
+})
+NOTES.update({
+    19: "Pliegue ondulado irregular con crestas de ~2 cm de radio y sombreado suave; sin barral (es city-020).",
+    21: "Malla física semitransparente sin textura.",
+    26: "Hogar de ladrillo refractario con parrilla, leños y brasas emisivas.",
+    27: "Fuego visible tras el vidrio (leños y brasas emisivas).",
+    28: "Tapizado del sillón piloto (029) en versión de tres cuerpos.",
+    36: "Pelo de alfombra Carpet012 recalibrado al rango PBR; superficie plana.",
+    45: "Pantalla de lino con lámpara emisiva.",
+    146: "Asientos de plástico sin perforado.",
+    517: "Bolsa con solución y guía de suero.",
+    520: "Interior de fieltro acústico, mesa, banqueta y luz visibles por la puerta de vidrio.",
+    523: "Rotor trípode con un brazo horizontal cruzando el paso.",
+})
+NOTES.update({
+    81: "Tambor de vidrio curvo, cuatro hojas con perfiles y barras de empuje; techo macizo de 0,26 m.",
+    84: "Listado de pisos en relieve con nombres genéricos.",
+    85: "Botones con identificación de departamento y teclado en relieve.",
+    88: "Puertas abiertas para ver el interior; espejo de fondo y botonera con display.",
+    90: "Peldaños y descansos de chapa galvanizada; descansos con ranuras.",
+    97: "Etiqueta ABC 5 kg en relieve; esmalte rojo con desgaste leve.",
+    99: "Manguera arrollada representada como vueltas concéntricas.",
+})
+NOTES.update({
+    110: "Parte activa sin envolvente: bobinas, núcleo y barras de cobre a la vista.",
+    123: "Vidrio de revolución continuo con costillas y anillos; sin paños facetados.",
+    127: "Travertino 2K en placas trabadas con hiladas horizontales (UV en modo hiladas).",
+    130: "Alvéolos recortados de punta a punta.",
+    148: "Productos genéricos sin marcas: latas y paquetes de color liso.",
+    160: "Nombre y número inventados (TORRE NORTE 1250).",
+})
+# Fallas detectadas después de la revisión visual (paso 18).
+FAILS = {
+    193: "No pasa: LOD0 de 3,86 millones de triángulos (hojas como geometría), fuera de cualquier presupuesto de juego; colgó la importación de Unity. "
+         "Rehacer: reducir a ≤150.000 triángulos (tarjetas de hojas con alfa) o elegir otro árbol.",
+}
+SIGN_NOTE = "Lámina impresa propia sobre chapa con canto real, poste galvanizado de 60 mm con abrazaderas y bulones; ≥1024 px/m."
+
+
+def main():
+    path = catalog.CATALOG / "manifest.json"
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    by_id = {a["id"]: a for a in manifest["assets"]}
+    evidence = []
+    for batch, info in BATCHES.items():
+        for number in info["ids"]:
+            asset = by_id[f"city-{number:03}"]
+            if asset["status"] == "pendiente":
+                continue
+            if batch == "PH-1":
+                note = PH_NOTE.format(res=polyhaven_assets.MAPPING[number][1].upper())
+            elif batch == "PR-B":
+                note = SIGN_NOTE
+            elif batch == "PR-C":
+                note = ROAD_NOTE if number in ROAD_MODULES else ""
+            elif batch in ("PR-D/E", "PR-F", "PR-G1", "PR-G2"):
+                note = HOUSE_NOTE
+            else:
+                note = ""
+            note = " ".join(n for n in (note, NOTES.get(number, "")) if n)
+            folder = f"registro/evidencias/{info['folder']}"
+            files = [f"{folder}/revision/{asset['id']}-general.png", f"{folder}/revision/{asset['id']}-cerca.png",
+                     f"registro/evidencias/{info.get('sala', 'paso-18-sala')}/sala-HDRP/{asset['id']}.png"]
+            files = [f for f in files if (catalog.CATALOG / f).exists()]
+            ok = number not in FAILS
+            asset["quality"] = {"level": PASS if ok else FAIL, "reviewed": True, "review": info["review"], "date": DATE,
+                                "result": "Pasa" if ok else "No pasa", "notes": note if ok else FAILS[number] + " " + note,
+                                "batch": batch, "evidence": files}
+            evidence.append({"id": asset["id"], "name": asset["name"], **asset["quality"]})
+    catalog.save(manifest)
+    Path(sys.argv[sys.argv.index("--") + 1] if "--" in sys.argv else sys.argv[1]).write_text(json.dumps(evidence, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(len(evidence), "registrados")
+
+
+if __name__ == "__main__":
+    main()

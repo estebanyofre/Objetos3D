@@ -1,0 +1,82 @@
+import argparse
+import json
+from pathlib import Path
+import sys
+
+import bpy
+from mathutils import Vector
+
+root = Path(__file__).resolve().parent.parent / "Catalogo"
+parser = argparse.ArgumentParser()
+parser.add_argument("--id", type=int, action="append")
+parser.add_argument("--output", type=Path, default=root/"validacion-blender.json")
+args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else [])
+selected = {f"city-{number:03}" for number in args.id or []}
+output = args.output.resolve()
+manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+assets = manifest["assets"]
+assert len(assets) >= 540 and len(assets) == len({a["id"] for a in assets})
+
+
+def dimensions(meshes):
+    points = [mesh.matrix_world @ Vector(corner) for mesh in meshes for corner in mesh.bound_box]
+    return [max(point[i] for point in points)-min(point[i] for point in points) for i in range(3)]
+
+
+def changed(a, b):
+    return any(abs(a[r][c]-b[r][c]) > 1e-4 for r in range(4) for c in range(4))
+
+
+report = []
+for asset in assets:
+    if not asset["fbx"] or (selected and asset["id"] not in selected):
+        continue
+    for field in ("blend","fbx","thumbnail"):
+        assert (root / asset[field]).stat().st_size > 0, (asset["id"],field)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.scene.render.fps = 30
+    bpy.ops.import_scene.fbx(filepath=str(root / asset["fbx"]))
+    scene = bpy.context.scene
+    actions = [action.frame_range for action in bpy.data.actions]
+    first = round(min((span[0] for span in actions), default=1))
+    last = round(max((span[1] for span in actions), default=1))
+    scene.frame_set(first)
+    meshes = [o for o in scene.objects if o.type=="MESH"]
+    assert meshes, asset["id"]
+    size = [round(value,3) for value in dimensions(meshes)]
+    assert max(abs(a-b) for a,b in zip(size,asset["dimensions"])) < .025, (asset["id"],size,asset["dimensions"])
+    row = {"id":asset["id"],"meshes":len(meshes),"sizeMeters":size,"animatedNodes":0}
+    expected = asset.get("variant", {}).get("leafWidths", [])
+    leaves = sorted((o for o in scene.objects if o.get("city_leaf")), key=lambda obj: obj.name)
+    if expected:
+        assert len(leaves) == len(expected), (asset["id"], "faltan hojas marcadas en FBX")
+        widths = []
+        for leaf, design in zip(leaves, expected):
+            parts = [o for o in leaf.children_recursive if o.type=="MESH"
+                     and o.name.endswith("_LOD0") and o.get("city_leaf_structure")]
+            assert parts, (asset["id"], leaf.name, "faltan mallas estructurales")
+            width = dimensions(parts)[0]
+            assert width >= .8 - 1e-5 and abs(width-design) < .002, (asset["id"], leaf.name, width)
+            widths.append(round(width, 4))
+        row["measuredLeafWidthsMeters"] = widths
+    moving = []
+    if asset["interactive"]:
+        assert last > first, (asset["id"], "sin ciclo de animación")
+        initial = {o.name:o.matrix_world.copy() for o in scene.objects}
+        scene.frame_set(round((first + last)/2))
+        moving = [o.name for o in scene.objects if changed(o.matrix_world, initial[o.name])]
+        if not moving:
+            scene.frame_set(round(first + (last-first)/4))
+            moving = [o.name for o in scene.objects if changed(o.matrix_world, initial[o.name])]
+        assert moving, asset["id"]
+        assert all(leaf.name in moving for leaf in leaves), (asset["id"], "alguna hoja no se mueve")
+        if asset.get("variant"):
+            scene.frame_set(last)
+            assert all(not changed(o.matrix_world, initial[o.name]) for o in scene.objects), (asset["id"], "no vuelve al cierre")
+            row["cycleFrames"] = [first, last]
+    row["animatedNodes"] = len(moving)
+    report.append(row)
+if selected:
+    assert selected == {row["id"] for row in report}, "Faltan exportaciones del lote solicitado"
+output.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
+print(f"Validación FBX en Blender: {len(report)} assets")

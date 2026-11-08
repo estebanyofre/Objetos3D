@@ -1,0 +1,188 @@
+"""Renders de revisión de calidad por asset (evidencia).
+
+Uso: blender -b --factory-startup --python tools/render_review.py -- <salida_dir> <id> [<id> ...]
+Para cada asset abre Catalogo/assets/<id>/model.blend y genera:
+  <id>-general.png  vista en perspectiva 3/4 (lente 35 mm)
+  <id>-cerca.png    primer plano en primera persona: cámara a 1,65 m de altura (o a la altura del objeto)
+                    y a 0,9 m del punto más interesante (frente del objeto), lente 35 mm.
+  Para sillón y cama también guarda vistas cercanas de costuras y fundas.
+Solo se renderiza LOD0. Iluminación: cielo físico de Blender con sol a 40°.
+"""
+import math
+import sys
+from pathlib import Path
+
+import bpy
+from mathutils import Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pbr
+
+ROOT = Path(__file__).resolve().parent.parent / "Catalogo"
+# Punto de interés del primer plano (coordenadas de mundo, m): lo que un jugador mira de cerca.
+FOCUS = {
+    "city-001": (.38, -.03, 1.0), "city-017": (0, -.05, .62), "city-029": (0, -.35, .5), "city-041": (.7, -.4, .7),
+    "city-042": (0, -.2, .47), "city-064": (.7, -1.0, .5), "city-066": (0, -.32, 1.1), "city-067": (0, -.26, .6),
+    "city-176": (0, -.06, 2.62), "city-177": (0, -.1, .4), "city-273": (0, .2, .55), "city-297": (0, -.7, 1.2),
+    "city-298": (0, -.2, 1.25), "city-474": (-.56, 0, .5), "city-477": (.6, -.3, .6), "city-481": (.5, -2, 0),
+    "city-482": (0, -.13, .5), "city-483": (0, -2, .25), "city-484": (.8, -.13, .5), "city-485": (0, -.13, .9),
+    "city-486": (0, -1.5, 1.0),
+    # Paso 16: arquitectura modular.
+    "city-487": (.5, -.62, 1.44), "city-488": (0, -.15, 1.4), "city-489": (.3, -.125, .3), "city-490": (0, -.13, 2.35),
+    "city-491": (.0, .0, 1.5), "city-492": (0, -.05, 1.05), "city-493": (.3, -.17, .03), "city-494": (.6, -1.0, .6),
+    "city-495": (.45, -.6, .35),
+    # Paso 17: señalética (centro de la cara impresa).
+    "city-353": (0, -.05, 2.5), "city-352": (0, -.05, 2.52), "city-346": (0, -.05, 2.47), "city-347": (0, -.05, 2.47),
+    "city-348": (0, -.05, 2.47), "city-349": (0, -.05, 2.52), "city-350": (0, -.05, 2.47), "city-351": (0, -.05, 2.47),
+    "city-238": (0, -.05, 2.4), "city-239": (0, -.05, 2.4), "city-354": (0, -.05, 2.55), "city-345": (0, -.02, 3.05),
+    "city-095": (0, -.005, 2.2), "city-135": (0, -.005, 1.6), "city-175": (0, -.005, 1.8), "city-230": (0, -.05, 2.8),
+    "city-306": (0, -.05, 2.9), "city-307": (0, -.05, 1.4), "city-402": (0, -.01, 1.4), "city-403": (0, -.1, .95),
+    "city-424": (0, -.01, .58), "city-425": (0, -.2, .62),
+    # Paso 20: cocina, baño y electrodomésticos grandes.
+    "city-033": (0, 0, .45), "city-046": (0, 0, 1.0), "city-047": (0, .2, .82), "city-051": (-.15, 0, .1),
+    "city-053": (0, 0, .78), "city-062": (0, .2, .88), "city-063": (0, .2, .88), "city-072": (0, -.1, .42),
+    "city-073": (0, -.06, .32), "city-074": (0, 0, .42), "city-075": (-.5, 0, .35), "city-076": (0, .3, 1.1),
+    "city-077": (.5, 0, 1.0), "city-079": (0, 0, .6), "city-080": (0, 0, .6), "city-150": (0, -.1, 1.25),
+    # Paso 21: mobiliario interior.
+    "city-008": (0, 0, 1.55), "city-010": (0, -.1, .72), "city-019": (0, 0, 1.4), "city-021": (.3, 0, .7),
+    "city-022": (.2, 0, .8), "city-026": (0, .1, .7), "city-027": (0, 0, .5), "city-028": (0, -.1, .45),
+    "city-045": (0, 0, 1.35), "city-069": (0, 0, .5), "city-146": (0, 0, .5), "city-158": (0, 0, .75),
+    "city-159": (0, 0, .6), "city-511": (0, 0, .7), "city-512": (.5, .4, .95), "city-513": (0, 0, 1.2),
+    "city-514": (0, -.2, .7), "city-515": (.2, 0, .7), "city-516": (0, 0, 1.0), "city-517": (.1, 0, 1.8),
+    "city-520": (0, .4, 1.1), "city-521": (0, 0, .9), "city-522": (0, -.1, 1.15), "city-523": (-.4, -.1, .9),
+    "city-524": (0, 0, 1.2),
+    # Paso 22: acceso, circulación e incendio.
+    "city-081": (0, -.6, 1.2), "city-082": (0, -.5, .8), "city-083": (0, 0, 1.0), "city-084": (0, 0, 1.2),
+    "city-088": (0, .6, 1.2), "city-090": (0, 1.0, .9), "city-091": (0, 0, .7), "city-092": (0, 0, .9),
+    "city-093": (0, 0, .5), "city-094": (.3, .4, .6), "city-098": (0, 0, .5),
+    # Paso 23: servicios, envolvente y equipamiento.
+    "city-110": (0, -.3, .9), "city-112": (0, -.1, .6), "city-113": (0, -.3, .8), "city-122": (0, 0, .35),
+    "city-123": (0, 0, .7), "city-124": (0, 0, 1.5), "city-125": (0, 0, 1.5), "city-127": (0, 0, 1.2),
+    "city-128": (0, 0, 1.4), "city-130": (1.9, 0, .1), "city-132": (.5, 0, 1.0), "city-133": (0, 0, 1.1),
+    "city-136": (0, 0, .5), "city-137": (0, 0, 1.2), "city-139": (0, 0, .9), "city-148": (0, 0, 1.1),
+    "city-160": (0, -.15, 2.3),
+}
+# Objetos chicos o que en el juego van montados en pared o en mesada: cámara (posición, objetivo) a 0,3–0,7 m.
+CLOSE = {
+    "city-014": ((.12, -.25, .14), (0, 0, .0625)), "city-015": ((.12, -.25, .14), (0, 0, .0625)),
+    "city-016": ((.10, -.22, .10), (0, 0, .043)), "city-024": ((.35, -.6, .35), (.15, 0, .14)),
+    "city-034": ((.10, -.20, .20), (0, 0, .02)), "city-048": ((.20, -.55, .40), (0, 0, .17)),
+    "city-049": ((.15, -.55, .35), (.1, 0, .15)), "city-050": ((.35, -.7, .45), (0, .1, .2)),
+    "city-052": ((.25, -.45, .45), (0, -.08, .22)), "city-054": ((.30, -.40, .35), (0, 0, .12)),
+    "city-055": ((.25, -.40, .35), (0, 0, .13)), "city-056": ((.25, -.45, .40), (0, -.03, .18)),
+    "city-057": ((.25, -.45, .45), (0, 0, .22)), "city-058": ((.25, -.45, .45), (0, 0, .20)),
+    "city-060": ((.25, -.55, .45), (0, 0, .1)), "city-061": ((.3, -.9, .6), (0, .1, .4)),
+    "city-070": ((.15, -.55, .35), (-.05, -.23, .02)), "city-078": ((.3, -.9, .6), (0, 0, .4)),
+    "city-151": ((.3, -.6, 1.6), (0, .07, 1.48)), "city-152": ((.12, -.22, .10), (-.05, 0, .022)),
+    "city-153": ((.12, -.22, .10), (0, 0, .022)), "city-154": ((.10, -.22, .10), (-.05, 0, .02)),
+    "city-155": ((.15, -.25, .22), (0, 0, .03)), "city-156": ((.20, -.40, .25), (-.05, -.1, .06)),
+    "city-009": ((.30, -.55, .75), (0, 0, .45)), "city-020": ((.80, -.50, .35), (.95, 0, .06)),
+    "city-025": ((.35, -.70, .70), (.2, 0, .35)), "city-036": ((.6, -1.2, .9), (0, 0, 0)),
+    "city-518": ((.30, -.70, .70), (0, -.2, .4)), "city-519": ((.40, -.80, .70), (0, 0, .35)),
+    "city-085": ((.12, -.35, .25), (0, 0, .16)), "city-086": ((.15, -.30, .20), (0, 0, .06)),
+    "city-087": ((.08, -.20, .10), (0, 0, .06)), "city-089": ((.15, -.45, .40), (0, 0, .30)),
+    "city-096": ((.20, -.45, .10), (0, 0, .05)), "city-097": ((.25, -.60, .55), (0, 0, .30)),
+    "city-099": ((.30, -.80, .60), (0, -.1, .03)), "city-100": ((.10, -.20, .12), (0, 0, .04)),
+    "city-101": ((.12, -.20, .12), (0, 0, .02)), "city-102": ((.15, -.35, .15), (0, 0, .09)),
+    "city-103": ((.20, -.55, .25), (0, 0, .15)),
+    "city-104": ((.12, -.40, .20), (0, 0, .12)), "city-105": ((.30, -.80, .55), (0, 0, .30)),
+    "city-109": ((.15, -.45, .35), (0, 0, .25)), "city-114": ((.30, -.50, .40), (.05, 0, .15)),
+    "city-116": ((.10, -.20, .12), (0, 0, .04)), "city-117": ((.30, -.90, .70), (0, 0, .45)),
+    "city-118": ((.12, -.25, .15), (0, 0, .07)), "city-119": ((.35, -.60, .60), (0, 0, .30)),
+    "city-120": ((.15, -.30, .30), (0, 0, .01)), "city-121": ((.25, -.45, .40), (0, 0, .08)),
+    "city-129": ((.80, -1.4, .90), (0, 0, .30)), "city-131": ((.35, -.60, .50), (0, 0, .15)),
+    "city-134": ((.15, -.40, .25), (0, 0, .10)), "city-140": ((.40, -.90, .90), (0, 0, .50)),
+    "city-141": ((.40, -.80, .70), (0, 0, .30)), "city-142": ((.12, -.35, .20), (0, 0, .12)),
+    "city-143": ((.12, -.30, .15), (0, 0, .10)), "city-144": ((.15, -.40, .25), (0, 0, .15)),
+    "city-145": ((.30, -.70, 1.30), (0, 0, .95)), "city-149": ((.20, -.50, 1.20), (0, 0, 1.05)),
+}
+args = sys.argv[sys.argv.index("--") + 1:]
+out = Path(args[0]).resolve()
+out.mkdir(parents=True, exist_ok=True)
+
+
+def setup(scene):
+    scene.render.engine = "CYCLES"
+    print("Dispositivo de render:", pbr.enable_gpu(scene))
+    scene.cycles.samples = 64
+    scene.cycles.adaptive_threshold = .02
+    scene.cycles.use_denoising = True
+    scene.view_settings.view_transform = "AgX"
+    scene.render.resolution_x, scene.render.resolution_y = 1600, 1000
+    world = bpy.data.worlds.new("Cielo de revisión")
+    world.use_nodes = True
+    sky = world.node_tree.nodes.new("ShaderNodeTexSky")
+    sky.sun_elevation, sky.sun_rotation = math.radians(40), math.radians(150)
+    world.node_tree.links.new(sky.outputs["Color"], world.node_tree.nodes["Background"].inputs["Color"])
+    world.node_tree.nodes["Background"].inputs["Strength"].default_value = .045
+    scene.world = world
+
+
+def camera(scene, location, target, lens=35):
+    data = bpy.data.cameras.new("Cámara de revisión")
+    data.lens = lens
+    data.clip_start = .01
+    cam = bpy.data.objects.new("Cámara de revisión", data)
+    scene.collection.objects.link(cam)
+    cam.location = location
+    cam.rotation_euler = (Vector(target) - Vector(location)).to_track_quat("-Z", "Y").to_euler()
+    scene.camera = cam
+    return cam
+
+
+for asset_id in args[1:]:
+    bpy.ops.wm.open_mainfile(filepath=str(ROOT / "assets" / asset_id / "model.blend"))
+    scene = bpy.context.scene
+    scene.frame_set(1)
+    for obj in scene.objects:
+        if obj.type == "MESH":
+            obj.hide_render = obj.name.endswith(("_LOD1", "_LOD2"))
+        if obj.type in {"CAMERA", "LIGHT"}:
+            bpy.data.objects.remove(obj, do_unlink=True)
+    meshes = [o for o in scene.objects if o.type == "MESH" and not o.hide_render]
+    pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
+    lo = Vector([min(p[i] for p in pts) for i in range(3)])
+    hi = Vector([max(p[i] for p in pts) for i in range(3)])
+    center, size = (lo + hi) / 2, hi - lo
+    # Piso de referencia de hormigón si existe en la biblioteca; si no, gris neutro.
+    bpy.ops.mesh.primitive_plane_add(size=max(size.x, size.y) * 4 + 4, location=(center.x, center.y, lo.z - .001))
+    floor = bpy.context.object
+    floor_mat = bpy.data.materials.new("Piso neutro")
+    floor_mat.use_nodes = True
+    floor_mat.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (.18, .18, .18, 1)
+    floor_mat.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .8
+    floor.data.materials.append(floor_mat)
+    setup(scene)
+    # Vista general: la esfera que envuelve el objeto entra completa en el encuadre vertical (lente 35 mm, 16:10).
+    radius = max(size.length / 2, .25)
+    fov = 2 * math.atan(18 / 35 / 1.6)
+    distance = radius / math.sin(fov / 2) * 1.08
+    direction = Vector((.55, -.8, .38)).normalized()
+    camera(scene, center + direction * distance, center)
+    scene.render.filepath = str(out / f"{asset_id}-general.png")
+    bpy.ops.render.render(write_still=True)
+    # Primer plano en primera persona: ojos a 1,65 m, a 0,9 m por delante del punto de interés.
+    focus = Vector(FOCUS.get(asset_id, (center.x, lo.y, center.z)))
+    if asset_id in CLOSE:
+        camera(scene, Vector(CLOSE[asset_id][0]), Vector(CLOSE[asset_id][1]))
+    else:
+        camera(scene, Vector((focus.x + .35, focus.y - .9, 1.65)), focus)
+    scene.render.filepath = str(out / f"{asset_id}-cerca.png")
+    bpy.ops.render.render(write_still=True)
+    if asset_id == "city-029":
+        light = bpy.data.lights.new("Relleno para inspeccionar costuras", "AREA")
+        light.energy = 120
+        light.shape = "DISK"
+        light.size = 1.2
+        lamp = bpy.data.objects.new(light.name, light)
+        scene.collection.objects.link(lamp)
+        lamp.location = (1.25, -.75, 1.4)
+        lamp.rotation_euler = (Vector((.33, -.23, .48))-lamp.location).to_track_quat("-Z", "Y").to_euler()
+        camera(scene, (.78, -.90, 1.43), (.25, -.20, .51))
+        scene.render.filepath = str(out / f"{asset_id}-costura.png")
+        bpy.ops.render.render(write_still=True)
+    elif asset_id == "city-064":
+        camera(scene, (.48, -.31, 1.65), (0, .64, .63))
+        scene.render.filepath = str(out / f"{asset_id}-fundas.png")
+        bpy.ops.render.render(write_still=True)
+    print("REVISION", asset_id, "medidas", [round(v, 3) for v in size])

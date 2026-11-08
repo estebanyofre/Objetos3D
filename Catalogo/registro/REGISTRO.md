@@ -1,0 +1,691 @@
+# Registro de trabajo — rehacer el piloto con calidad AAA
+
+Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado y evidencia guardada en `evidencias/`. Los pasos no se reescriben: si algo se corrige, se agrega un paso nuevo que lo explica.
+
+| Paso | Fecha | Tema | Resultado |
+|---|---|---|---|
+| 1 | 2026-11-06 | Auditoría técnica del piloto anterior | 21 de 21 **No pasa** |
+| 2 | 2026-11-06 | Decisión de la fuente de texturas | Texturas CC0 descargadas (decisión del usuario) |
+| 3 | 2026-11-06 | Búsqueda y selección de texturas | 17 materiales elegidos |
+| 4 | 2026-11-06 | Descarga de texturas y modelos CC0 | 15 texturas y 5 plantas, con checksums |
+| 5 | 2026-11-06 | Biblioteca PBR procesada | 21 materiales con textura y 3 físicos sin textura; 2 correcciones |
+| 6 | 2026-11-06 | Reconstrucción de los 21 assets | Exportados y verificados; LOD0/1/2 y UV a escala real |
+| 7 | 2026-11-06 | Primera revisión visual con cielo físico | 12 defectos encontrados; ninguno pasa todavía |
+| 8 | 2026-11-06 | Correcciones de la primera revisión | Normales, desgaste, cama, sillón, baldes, calesita, encuadre |
+| 9 | 2026-11-06 | Reconstrucción y revisión AAA final | 16 Pasa, 5 No pasa |
+| 10 | 2026-11-06 | Importación y validación en Unity URP y HDRP | 21 de 21 sin problemas (U1); capturas en motor |
+| 11 | 2026-11-06 | Rehacer los 5 que no pasaban | 21 de 21 Pasa; U1 de nuevo sin problemas en URP y HDRP |
+| 12 | 2026-11-06 | Reubicar los muebles de la escena piloto | Casa de 2 ambientes; 0 superposiciones en URP y HDRP; control probado con fallas a propósito |
+| 13–14 | 2026-11-07 | Auditoría crítica AAA y corrección de tapicería | Ver pasos 13 y 14 |
+| 15–19 | 2026-11-07 | Lotes PH-1, PR-A, PR-B y PR-C, visor 3D y sala de exhibición HDRP | 128 assets en la sala; 107 Pasa, 1 No pasa |
+| 20 | 2026-11-07 | Lote PR-D/E: cocina, baño, electrodomésticos y equipos de red (40 IDs) | 40 Pasa; HDRP 168 prefabs sin problemas; cielo en la sala |
+| 21 | 2026-11-07 | Lote PR-F: mobiliario interior (31 IDs) | 31 Pasa; HDRP 199 prefabs sin problemas |
+| 22 | 2026-11-07 | Lote PR-G1: acceso, circulación e incendio (22 IDs) | 22 Pasa; HDRP 221 prefabs sin problemas |
+| 23 | 2026-11-07 | Lote PR-G2: servicios, envolvente, estructura y equipamiento (38 IDs) | 38 Pasa; HDRP 296 prefabs sin problemas |
+
+---
+
+## Paso 1 — Auditoría técnica del piloto anterior
+
+- **Qué:** medir la calidad de los 21 assets exportados antes de rehacerlos.
+- **Cómo:** se leyeron `Catalogo/manifest.json` (triángulos, LOD, materiales, estado en URP y HDRP), las cabeceras PNG de `Catalogo/textures` y las referencias a texturas en `tools/wood.py` y `tools/architecture.py`.
+- **Resultado:**
+  - La única textura del proyecto es `textures/roble` (color, rugosidad y normal), de **512 × 512 px**, generada con fórmulas. La usan city-001, city-481, city-482, city-484 y city-485.
+  - Los otros 16 assets usan solo colores planos.
+  - La geometría va de 324 a 12.480 triángulos, solo hay LOD0 y nada se validó todavía en URP ni en HDRP.
+  - Contra los criterios de `prompt.md`, los 21 quedan en **No pasa**.
+- **Evidencia:**
+  - [auditoria-tecnica.json](evidencias/paso-01-auditoria/auditoria-tecnica.json): datos medidos.
+  - [ESTADO-antes.md](evidencias/paso-01-auditoria/ESTADO-antes.md): tabla de calidad en ese momento.
+  - [miniaturas-antes/](evidencias/paso-01-auditoria/miniaturas-antes): las 21 miniaturas originales.
+  - [assets-antes/](evidencias/paso-01-auditoria/assets-antes): copia completa de los `.blend`, FBX y miniaturas anteriores.
+  - [tools-antes/](evidencias/paso-01-auditoria/tools-antes): copia de los generadores. `catalog.py` ya incluye el registro de calidad del paso previo; los demás scripts son los originales.
+
+## Paso 2 — Decisión de la fuente de texturas
+
+- **Qué:** elegir de dónde salen las texturas realistas.
+- **Opciones presentadas:**
+  1. Texturas fotoescaneadas CC0 de ambientCG y Poly Haven (requieren descarga).
+  2. Texturas procedurales hechas localmente en Blender.
+  3. Texturas que aporta el usuario.
+- **Decisión del usuario (2026-11-06):** "Descargar CC0 (Recomendado)".
+- **Reglas de manejo:**
+  - Las descargas van a `descargas/`, separadas del código.
+  - Se registra la URL y el SHA-256 de cada archivo.
+  - Las texturas se procesan desde Blender, con rutas pasadas como argumento.
+  - Al catálogo solo se copian los mapas procesados.
+
+## Paso 3 — Búsqueda y selección de texturas
+
+- **Qué:** buscar candidatos por familia de material y elegirlos viendo las texturas.
+- **Cómo:**
+  - Se consultó la API pública de ambientCG (`/api/v2/full_json`). Las respuestas están en [candidatos-ambientcg.json](evidencias/paso-03-busqueda-texturas/candidatos-ambientcg.json).
+  - Se descargaron las vistas previas de color (`*_SQ_Color.jpg`, 2048 px) a `descargas/previews-ambientcg/`.
+  - Con `tools/contact_sheet.py`, ejecutado en Blender 5.2.2, se armaron hojas de contacto con una fila por familia. El JSON de cada hoja indica qué ID va en cada celda.
+- **Evidencia visual:**
+  - [Hoja 1](evidencias/paso-03-busqueda-texturas/hoja-contacto-1.png) y su [leyenda](evidencias/paso-03-busqueda-texturas/hoja-contacto-1.json): maderas, telas y revoques.
+  - [Hoja 2](evidencias/paso-03-busqueda-texturas/hoja-contacto-2.png) y su [leyenda](evidencias/paso-03-busqueda-texturas/hoja-contacto-2.json): hormigón, metales, caucho, madera exterior y hojas.
+  - [Hoja 3](evidencias/paso-03-busqueda-texturas/hoja-contacto-3.png) y su [leyenda](evidencias/paso-03-busqueda-texturas/hoja-contacto-3.json): pinturas y aceros rayados.
+- **Selección y motivo:**
+
+| Material del modelo | Textura CC0 | Resolución | Motivo |
+|---|---|---|---|
+| Roble natural (puerta, piso, zócalo) | ambientCG Wood049 | 4K | Roble liso con veta natural, sin juntas pintadas en la textura: las tablas son geometría real. |
+| Oak / warm satin (mesas, sillas, cama) | ambientCG Wood048 | 2K | Roble dorado con veta de catedral, típico de muebles macizos. |
+| Oak / pale satin (placard, cómoda) | ambientCG Wood095 | 2K | Roble claro de veta suave, adecuado para frentes de muebles. |
+| Walnut / dark satin (patas, marcos) | ambientCG Wood060 | 2K | Nogal marrón oscuro con veta fina. |
+| Cabinet interior / pale wood | ambientCG Wood061 | 2K | Cara de contrachapado claro, como el interior de un mueble real. |
+| Tapizados (slate blue, piping) | ambientCG Fabric086 | 2K | Tela de tapicería gris neutra que se recolorea sin perder la trama. |
+| Linen (warm white, charcoal) | ambientCG Fabric066 | 2K | Trama de lino visible, adecuada para ropa de cama. |
+| Revoque mineral | ambientCG Plaster001 | 4K | Revoque fino con variación suave; Plaster003 tiene demasiado relieve para interiores. |
+| Hormigón claro | ambientCG Concrete034 | 4K | Hormigón liso claro sin manchas fuertes, para losas y escaleras. |
+| Acero grafito (herrajes, marcos) | ambientCG Metal028 | 2K | Metal oscuro con microvariación. |
+| Steel / brushed | ambientCG Metal009 | 2K | Cepillado direccional real. |
+| Acero galvanizado | ambientCG Metal037 | 2K | Muestra las flores de zinc típicas del galvanizado en caliente. |
+| Esmaltes, pintura en polvo y acero pintado (rojo, azul, amarillo, blanco, antracita) | ambientCG Metal034, recoloreado | 2K | Pintura limpia. Las PaintedMetal001 a 007 tienen óxido y rayones excesivos para mobiliario urbano en uso. Se conserva la variación de luminancia y se cambia el tono. |
+| Caucho | ambientCG Rubber001 | 2K | Caucho negro con granulado fino. |
+| Urban / treated timber | ambientCG Wood062 | 2K | Madera exterior algo envejecida y agrisada. |
+| Follaje y flores (puesto de flores) | Poly Haven `flower_*` (modelos CC0) | 2K | Plantas fotoescaneadas reales en lugar de esferas. Se revisan en el paso de descarga. |
+| Vidrio y difusor de luz | Sin textura | — | Vidrio y emisión se resuelven con parámetros físicos del shader. Queda registrado. |
+
+## Paso 4 — Descarga de texturas y modelos CC0
+
+- **Qué:** descargar las texturas elegidas y las plantas fotoescaneadas para el puesto de flores.
+- **Cómo:**
+  - `python -I tools/download_textures.py descargas/ambientcg <evidencia>` bajó los zip `*-JPG` de ambientCG.
+    - Se calculó el SHA-256 de cada zip.
+    - Solo se extrajeron imágenes que estaban en la raíz del zip.
+    - Se omitieron sin abrir los `.blend`, `.usdc`, `.mtlx` y `.tres` que venían adentro.
+  - `python -I tools/download_models.py descargas/polyhaven <evidencia>` bajó cinco modelos de Poly Haven en glTF 2K: `flower_gazania`, `flower_ursinia`, `flower_stinkkruid`, `periwinkle_plant` y `potted_plant_04`.
+    - Se usó glTF porque es solo datos y no ejecuta scripts como podría un `.blend`.
+    - Se verificó el MD5 oficial de cada archivo y se calculó su SHA-256.
+    - Se rechazan las rutas absolutas o con `..`.
+- **Resultado:**
+  - ambientCG: 15 zip, 536,5 MB en total. Wood049, Plaster001 y Concrete034 se bajaron en 4K; los demás en 2K.
+  - Poly Haven: 25 archivos, 31,8 MB, todos con el MD5 oficial correcto.
+  - Las plantas son geometría real (no tarjetas con transparencia), con color, normal y un mapa combinado de oclusión, rugosidad y metalicidad.
+  - Licencia: CC0 1.0 en todos los casos. La página de cada recurso queda registrada.
+- **Evidencia:**
+  - [descargas-ambientcg.json](evidencias/paso-04-descargas/descargas-ambientcg.json): URL, página, bytes, SHA-256, archivos extraídos y omitidos de cada zip.
+  - [descargas-polyhaven.json](evidencias/paso-04-descargas/descargas-polyhaven.json): URL, bytes, MD5 verificado y SHA-256 de cada archivo.
+
+## Paso 5 — Biblioteca PBR procesada
+
+- **Qué:** convertir las descargas en mapas finales, con valores físicamente plausibles y empaquetados para URP y HDRP.
+- **Cómo:**
+  - `tools/pbr.py` define la biblioteca: textura de origen, medida real de la muestra y, cuando hace falta, recoloreado y rugosidad media.
+  - `tools/build_library.py`, ejecutado en Blender 5.2.2 con numpy, genera por material 7 PNG en `Catalogo/textures/<slug>/`:
+    - `BaseColor` en sRGB, `Normal` en convención OpenGL, `Roughness`, `Metallic` y `AO`.
+    - `MaskMap` para HDRP: R metal, G oclusión, B detalle, A suavidad.
+    - `MetallicSmoothness` para URP: R metal, A suavidad.
+  - El recoloreado conserva la variación de luminancia de la foto y cambia solo el tono; los colores de referencia son RAL reales.
+- **Controles aplicados a cada material:**
+  - Densidad de texel en px/m, contra el mínimo de 1.024.
+  - Color medio en sRGB.
+  - Porcentaje de píxeles con luminancia fuera de 30–240 (rango PBR para materiales no metálicos).
+  - Rugosidad y metalicidad medias.
+  - SHA-256 de cada mapa generado.
+- **Correcciones encontradas en el control:**
+  1. **Error de medición propio.** La primera corrida promedió 16 millones de valores en float32 sobre un eje no contiguo, y numpy pierde precisión en ese caso: el revoque daba 238 de media cuando el valor real era 206. Se pasó a float64. Los mapas no estaban afectados, solo la estadística. La corrida queda en [biblioteca-intento-1.json](evidencias/paso-05-biblioteca/biblioteca-intento-1.json).
+  2. **Valores no plausibles en esa misma corrida:**
+     - Metales con color base de 29 a 145 sRGB, cuando un metal debe estar entre 180 y 250. El cepillado y el galvanizado se llevaron a 197 y 186. El "Acero grafito" (Metal028, de 29 sRGB) se reemplazó por **aluminio lacado grafito** no metálico, que es lo que usan los marcos de ventana y herrajes reales; Metal028 queda descargado y sin uso.
+     - Lino blanco con 33 % de píxeles sobre 240: se bajó el tono y se limitó la variación.
+     - Colores de esmalte inventados: se pasaron a RAL 7016, 3020, 5017, 1023 y 9016.
+     - Caucho de 26 sRGB de media: se llevó a 37.
+- **Resultado final:**
+  - Los 21 materiales con textura están entre 2.048 y 6.827 px/m, todos sobre el mínimo de 1.024.
+  - Tres materiales van en 4K: roble natural, revoque y hormigón.
+  - Todos tienen 0–3,5 % de píxeles fuera de rango, salvo el caucho negro (41 % bajo 30 de luminancia, media 37). Se acepta como **excepción**: el caucho negro real está en 30–40 sRGB.
+  - Vidrio, vidrio gris y difusor no llevan textura; se resuelven con transmisión y emisión físicas.
+  - En total ocupa 723 MB en `Catalogo/textures`.
+- **Observación para la revisión AAA:**
+  - Maderas, revoque, hormigón, galvanizado, caucho y madera exterior se ven fotorrealistas.
+  - Los esmaltes y pinturas se ven **demasiado limpios**: les falta polvo, desgaste en los bordes y suciedad. Queda como pendiente de calidad.
+- **Evidencia:**
+  - [biblioteca.json](evidencias/paso-05-biblioteca/biblioteca.json): estadísticas y SHA-256 de cada mapa.
+  - [muestras-materiales.png](evidencias/paso-05-biblioteca/muestras-materiales.png): render Cycles de 96 muestras de los 24 materiales sobre bloques biselados de 0,5 m con UV a escala real. El orden está en la salida de `tools/render_materials.py`: roble natural, roble dorado, roble claro, nogal, contrachapado, tapizado pizarra / vivo, lino blanco, lino grafito, revoque, hormigón, aluminio grafito / acero cepillado, galvanizado, antracita, esmalte rojo, azul, amarillo / esmalte blanco, caucho, madera exterior, vidrio, vidrio gris, difusor.
+
+## Paso 6 — Reconstrucción de los 21 assets
+
+- **Qué:** rehacer la geometría y conectar los materiales PBR, con UV a escala real y tres niveles de detalle.
+- **Cómo:**
+  - **Módulos nuevos:**
+    - `tools/geo.py`: primitivas biseladas, almohadones subdivididos, arrugas de tela, cadenas de eslabones reales, caños curvos, tuercas y afinado de patas.
+    - `tools/pbr.py`, función `finalize_scene()`:
+      - Normales ponderadas sobre biseles reales.
+      - UV de caja en metros: 1 unidad UV equivale a la medida real de la textura.
+      - La veta sigue el eje más largo de **cada pieza suelta**, y cada pieza recibe un desplazamiento estable para que las tablas repetidas no muestren la misma veta.
+      - LOD1 con bisel de 1 segmento o 50 % de decimado; LOD2 sin bisel o con 22 % de decimado.
+  - **Generadores reescritos:**
+    - `tools/architecture.py`: puerta, ventana, hamaca y módulos.
+    - `tools/interior.py`: muebles.
+    - `tools/urban.py`: mobiliario urbano.
+  - **Cambios de diseño:**
+    - Puerta con hoja estándar de 0,90 × 2,10 m, en lugar de la hoja de 1,095 m de antes. El vano de city-484 pasó de 1,25 a 1,00 m de ancho para que encaje.
+    - Puesto de flores con **plantas fotoescaneadas reales de Poly Haven, a tamaño real**, en lugar de esferas.
+    - Hamaca con cadenas de eslabones reales.
+    - Escalera con baranda a 0,90 m y narices antideslizantes.
+    - Muebles con tiradores con separadores, bisagras de cazoleta y guías telescópicas.
+  - **Comandos:**
+    - `blender --background --factory-startup --python tools/catalog.py -- --pilot --force`: ver [blender-piloto.log](evidencias/paso-06-reconstruccion/blender-piloto.log). Código de salida 0, 21 miniaturas, sin errores.
+    - `tools/profile_materials.py` registra en el manifiesto materiales, texturas y triángulos por LOD: ver [perfil-materiales.log](evidencias/paso-06-reconstruccion/perfil-materiales.log).
+    - `tools/verify_fbx.py` importa cada FBX en un Blender limpio y verifica medidas (±2,5 cm) y movimiento de las piezas animadas: ver [verificacion-fbx.log](evidencias/paso-06-reconstruccion/verificacion-fbx.log) y [validacion-blender.json](evidencias/paso-06-reconstruccion/validacion-blender.json). **21 de 21 correctos.**
+- **Resultado por asset:**
+
+| ID | Asset | Triángulos antes | LOD0 / LOD1 / LOD2 ahora | Materiales con textura | Densidad mínima (px/m) | Medidas reales (m) |
+|---|---|---|---|---|---|---|
+| city-001 | Puerta principal | 1.296 | 7.108 / 2.908 / 1.200 | 2 de 2 | 2.048 | 1,0 × 0,187 × 2,25 |
+| city-017 | Ventana corrediza | 1.428 | 6.416 / 1.508 / 412 | 3 de 4 | 2.048 | 1,495 × 0,1 × 1,25 |
+| city-029 | Sillón individual | 2.256 | 14.556 / 4.120 / 1.914 | 4 de 4 | 2.048 | 0,896 × 0,839 × 0,98 |
+| city-041 | Mesa de comedor | 1.692 | 3.496 / 1.112 / 408 | 3 de 3 | 2.048 | 1,65 × 0,9 × 0,77 |
+| city-042 | Silla de comedor | 2.256 | 5.168 / 1.484 / 614 | 4 de 4 | 2.048 | 0,46 × 0,44 × 0,92 |
+| city-064 | Cama doble | 2.256 | 15.240 / 3.792 / 1.836 | 4 de 4 | 2.560 | 1,68 × 2,15 × 1,2 |
+| city-066 | Placard | 2.728 | 6.072 / 2.808 / 1.224 | 4 de 4 | 2.048 | 1,45 × 0,657 × 2,05 |
+| city-067 | Cómoda | 7.724 | 8.940 / 2.860 / 1.036 | 5 de 5 | 2.048 | 1,16 × 0,538 × 1,0 |
+| city-176 | Placa de nombre de calle | 1.736 | 4.992 / 2.666 / 1.203 | 6 de 6 | 2.048 | 0,8 × 0,28 × 3,05 |
+| city-177 | Poste de alumbrado | 852 | 5.348 / 2.654 / 1.156 | 3 de 4 | 2.048 | 1,222 × 0,36 × 3,75 |
+| city-273 | Parada de colectivo | 2.808 | 15.436 / 6.268 / 2.524 | 7 de 8 | 2.048 | 3,0 × 1,365 × 2,644 |
+| city-297 | Quiosco de diarios | 4.704 | 10.152 / 2.456 / 696 | 8 de 8 | 2.048 | 2,65 × 2,05 × 2,74 |
+| city-298 | Puesto de flores | 12.480 | 70.740 / 34.898 / 15.374 | 9 de 9 | 2.048 | 2,24 × 1,306 × 2,347 |
+| city-474 | Columpio infantil | 1.620 | 61.220 / 29.740 / 13.200 | 3 de 3 | 2.048 | 2,6 × 1,8 × 2,275 |
+| city-477 | Calesita | 3.048 | 15.216 / 8.592 / 3.884 | 6 de 6 | 2.048 | 2,4 × 2,4 × 1,295 |
+| city-481 | Piso modular de madera | 1.836 | 11.844 / 2.772 / 756 | 2 de 2 | 3.724 | 4,0 × 4,0 × 0,248 |
+| city-482 | Pared maciza de revoque | 324 | 940 / 220 / 60 | 2 de 2 | 2.048 | 4,0 × 0,274 × 3,0 |
+| city-483 | Cubierta plana con remate | 432 | 1.128 / 264 / 72 | 3 de 3 | 2.048 | 4,0 × 4,02 × 0,265 |
+| city-484 | Pared con vano de puerta | 756 | 2.068 / 484 / 132 | 2 de 2 | 2.048 | 4,0 × 0,274 × 3,0 |
+| city-485 | Pared con vano de ventana | 1.080 | 3.008 / 704 / 192 | 2 de 2 | 2.048 | 4,0 × 0,274 × 3,0 |
+| city-486 | Escalera modular interior | 1.512 | 8.756 / 3.464 / 1.411 | 2 de 2 | 3.413 | 1,25 × 3,92 × 3,44 |
+
+  - Los materiales sin textura son vidrio, vidrio gris y difusor, que son físicos por diseño.
+  - En el puesto de flores no se cuenta la densidad de las plantas, porque usan sus propias UV de Poly Haven.
+- **Evidencia visual:**
+  - [miniaturas-antes.png](evidencias/paso-06-reconstruccion/miniaturas-antes.png) y [miniaturas-despues.png](evidencias/paso-06-reconstruccion/miniaturas-despues.png), en el mismo orden ([orden-miniaturas.txt](evidencias/paso-06-reconstruccion/orden-miniaturas.txt)).
+- **Problemas detectados en las miniaturas:**
+  1. La iluminación de estudio de las miniaturas sobreexpone: el roble del piso y el revoque se ven casi blancos. Los materiales están bien, como muestra el render con cielo físico del paso 5.
+  2. Los pasamanos de la calesita bajan desde el centro como patas de araña y no son creíbles.
+  3. La hamaca tiene 61.220 triángulos en LOD0, casi todos de las cadenas: es alto para un prop de plaza.
+  - Se corrigen en el paso 8.
+
+## Paso 7 — Primera revisión visual con cielo físico
+
+- **Qué:** revisar cada asset con los criterios de [CRITERIOS-AAA.md](CRITERIOS-AAA.md), mirando una vista general y un primer plano en primera persona.
+- **Cómo:** `tools/render_review.py` renderiza en Cycles con cielo físico y sol a 40°.
+- **Incidentes de ejecución, resueltos y registrados:**
+  1. **Render en CPU demasiado lento.** En unos 10 minutos salió 1 imagen de 42, porque `--factory-startup` deja Cycles en CPU. Se detuvo el proceso y se agregó `pbr.enable_gpu()`.
+  2. **OptiX no carga su kernel con el driver instalado** (`OPTIX_ERROR_INTERNAL_COMPILER_ERROR`): ver [blender-piloto-intento-optix-fallido.log](evidencias/paso-08-correcciones/blender-piloto-intento-optix-fallido.log). Se usa **CUDA** con la RTX 3050 Laptop; una prueba de render en CUDA dio correcta.
+  3. **Archivo temporal `model.blend@`** que dejó un proceso cortado a mitad de un guardado (city-176). Hizo fallar la reconstrucción siguiente ("Cannot change old file"). Se borró el temporal.
+  4. **Proceso de render huérfano** (PID 17820): se cerró. Había otro Blender abierto (PID 43804) **que no es de esta sesión**: era el Blender interactivo del usuario y no se tocó.
+- **Defectos encontrados** (primeros planos de la primera corrida, reemplazados después por los del paso 9):
+  1. **Relieve de madera exagerado.** Puerta, piso, patas de nogal y cama parecían madera aserrada en bruto y no lijada y barnizada.
+  2. **Revoque de pared demasiado áspero**, de aspecto exterior.
+  3. **Pinturas y esmaltes "de catálogo"**, sin suciedad ni desgaste (criterio V3).
+  4. **Sillón:** los vivos del apoyabrazos parecían palitos pegados y había puntas en el borde del asiento.
+  5. **Cama:** el acolchado era una losa sin caída ni arrugas, y el doblez parecía una tabla.
+  6. **Puesto de flores:** el "borde del balde" era un disco macizo que tapaba cada balde, y las plantas lo atravesaban.
+  7. **Calesita** (ya corregida en la reconstrucción del paso 8): pasamanos "de araña".
+  8. **Hamaca:** 61.220 triángulos, sobre todo en las cadenas.
+  9. **Quiosco:** las revistas son cajas de color liso, sin impresión. **No resuelto** en este ciclo.
+  10. **Encuadre de los renders:** en objetos altos (cartel, poste, escalera) la vista general cortaba la parte superior y el primer plano mostraba solo un caño.
+  11. **Miniaturas sobreexpuestas** por la luz de estudio.
+  12. **Mallas creadas desde cero** (acolchado y cadenas) con la capa UV mal nombrada: el material no veía la textura. Se detectó en la prueba del paso 8.
+
+## Paso 8 — Correcciones de la primera revisión
+
+- **Materiales** (`tools/pbr.py`):
+  - **Intensidad de normal horneada en el mapa**, así se ve igual en Blender, URP y HDRP:
+    - roble natural 0,40, roble dorado 0,45, roble claro 0,60, nogal 0,35;
+    - contrachapado 0,50, revoque 0,45, hormigón 0,80.
+  - **Desgaste en pinturas y esmaltes** con dos texturas CC0 nuevas de ambientCG: SurfaceImperfections015 (suciedad) y Scratches003 (rayones). La suciedad oscurece el color y sube la rugosidad; los rayones dejan ver acero metálico.
+    - Se aplica a: antracita (0,80 / 0,45), esmaltes rojo, azul y amarillo (0,60 / 0,45), blanco (0,65 / 0,40) y aluminio grafito (0,25 / 0,20).
+    - Descarga con SHA-256 en [descargas-ambientcg-paso8.json](evidencias/paso-08-correcciones/descargas-ambientcg-paso8.json). Elección visual en [hoja-desgaste.png](evidencias/paso-08-correcciones/hoja-desgaste.png), con el orden de [shortlist-3.txt](evidencias/paso-08-correcciones/shortlist-3.txt).
+  - Estadísticas antes del cambio en [biblioteca-antes-paso8.json](evidencias/paso-08-correcciones/biblioteca-antes-paso8.json); después, en [biblioteca.json](evidencias/paso-05-biblioteca/biblioteca.json). Todos siguen con 0 % de píxeles fuera de rango.
+  - Las UV de mallas creadas con bmesh se renombran a `UVMap`.
+- **Geometría:**
+  - Sillón: sin vivos.
+  - Cama: acolchado nuevo con `geo.drape()`, que cae por los costados y los pies con el canto redondeado y lleva arrugas en malla densa. Sin el doblez y con almohadas más mullidas.
+  - Puesto de flores: baldes abiertos con chapa de 1,2 mm y aro enrollado (`geo.ring`), con la tierra visible.
+  - Calesita: marcos en L invertida y bancos de madera entre marcos.
+  - Hamaca: eslabones de 42 mm con menos polígonos, de 61.220 a 34.820 triángulos en LOD0.
+- **Renders:**
+  - Miniaturas con exposición −1.
+  - Vista general ajustada a la esfera del objeto.
+  - Primer plano con un punto de interés por asset, ojos a 1,65 m y 0,9 m de distancia.
+- **Pruebas antes de la corrida completa:** cama, sillón y puesto de flores reconstruidos y renderizados sin errores.
+
+## Paso 9 — Reconstrucción y revisión AAA final
+
+- **Cómo:**
+  - Se reconstruyeron los 21 assets con las correcciones del paso 8: ver [blender-piloto.log](evidencias/paso-08-correcciones/blender-piloto.log). Código de salida 0, render en CUDA.
+  - Perfil de materiales: [perfil-materiales.log](evidencias/paso-08-correcciones/perfil-materiales.log).
+  - Verificación de FBX: [verificacion-fbx.log](evidencias/paso-08-correcciones/verificacion-fbx.log) y [validacion-blender.json](evidencias/paso-08-correcciones/validacion-blender.json). **21 de 21 correctos.**
+  - 42 renders de revisión en `evidencias/paso-07-revision/`, que reemplazan a los de la primera corrida. Se armaron hojas con `tools/review_sheet.py`:
+    - primeros planos: [1](evidencias/paso-09-revision-final/cerca-1.png), [2](evidencias/paso-09-revision-final/cerca-2.png), [3](evidencias/paso-09-revision-final/cerca-3.png), [4](evidencias/paso-09-revision-final/cerca-4.png);
+    - vistas generales: [1](evidencias/paso-09-revision-final/general-1.png), [2](evidencias/paso-09-revision-final/general-2.png), [3](evidencias/paso-09-revision-final/general-3.png), [4](evidencias/paso-09-revision-final/general-4.png);
+    - el orden de cada hoja está en la salida del script y coincide con el orden de IDs de la tabla de abajo.
+  - Miniaturas finales en [miniaturas-finales.png](evidencias/paso-09-revision-final/miniaturas-finales.png), con el orden de [orden-miniaturas.txt](evidencias/paso-06-reconstruccion/orden-miniaturas.txt).
+- **Criterios:** [CRITERIOS-AAA.md](CRITERIOS-AAA.md). Los técnicos T1–T7 se cumplen en los 21 assets. El resultado se decide con los visuales V1–V4.
+- **Aclaración:** la revisión la hizo el mismo agente que produjo los assets, con criterios escritos y evidencia para que el usuario la pueda auditar. **No reemplaza la revisión visual del usuario.**
+- **Resultado** (registrado con `python -I tools/record_quality.py`; ver [resultado-calidad.json](evidencias/paso-09-revision-final/resultado-calidad.json) y [ESTADO-despues.md](evidencias/paso-09-revision-final/ESTADO-despues.md)):
+
+| ID | Asset | Resultado | Motivo | Evidencia |
+|---|---|---|---|---|
+| city-001 | Puerta principal | **Pasa** | Roble 4K con relieve de barniz, bastidor y tableros, tres bisagras, manija y bocallave. Medidas de hoja 0,90 × 2,10 m. | [general](evidencias/paso-07-revision/city-001-general.png) · [cerca](evidencias/paso-07-revision/city-001-cerca.png) |
+| city-017 | Ventana corrediza | **Pasa** | Aluminio lacado con desgaste leve, burletes de caucho, rieles, vidrio físico. | [general](evidencias/paso-07-revision/city-017-general.png) · [cerca](evidencias/paso-07-revision/city-017-cerca.png) |
+| city-029 | Sillón individual | **No pasa** | Tapizado sin costuras ni pespuntes; volúmenes de bloque redondeado; la tela no se lee a distancia de juego. | [general](evidencias/paso-07-revision/city-029-general.png) · [cerca](evidencias/paso-07-revision/city-029-cerca.png) |
+| city-041 | Mesa de comedor | **Pasa** | Tablero de roble con veta real, fajas, patas cónicas de nogal y regatones. | [general](evidencias/paso-07-revision/city-041-general.png) · [cerca](evidencias/paso-07-revision/city-041-cerca.png) |
+| city-042 | Silla de comedor | **Pasa** | Silla de nogal y roble con asiento tapizado; construcción de travesaños creíble. | [general](evidencias/paso-07-revision/city-042-general.png) · [cerca](evidencias/paso-07-revision/city-042-cerca.png) |
+| city-064 | Cama doble | **No pasa** | Almohadas cilíndricas; el acolchado cae pero casi no muestra arrugas; falta ropa de cama de detalle. | [general](evidencias/paso-07-revision/city-064-general.png) · [cerca](evidencias/paso-07-revision/city-064-cerca.png) |
+| city-066 | Placard | **Pasa** | Roble claro con veta vertical, tiradores con separadores, bisagras de cazoleta y barral. | [general](evidencias/paso-07-revision/city-066-general.png) · [cerca](evidencias/paso-07-revision/city-066-cerca.png) |
+| city-067 | Cómoda | **Pasa** | Frentes con veta distinta por cajón, guías telescópicas y tiradores reales. | [general](evidencias/paso-07-revision/city-067-general.png) · [cerca](evidencias/paso-07-revision/city-067-cerca.png) |
+| city-176 | Placa de nombre de calle | **Pasa** | Chapa esmaltada con texto en relieve, poste galvanizado y abrazaderas con tuercas. | [general](evidencias/paso-07-revision/city-176-general.png) · [cerca](evidencias/paso-07-revision/city-176-cerca.png) |
+| city-177 | Poste de alumbrado | **No pasa** | Base y columna correctas con desgaste, pero la luminaria es una caja simple sin óptica ni disipador. | [general](evidencias/paso-07-revision/city-177-general.png) · [cerca](evidencias/paso-07-revision/city-177-cerca.png) |
+| city-273 | Parada de colectivo | **Pasa** | Listones de madera exterior, vidrio laminado con fijaciones puntuales, columnas con desgaste. | [general](evidencias/paso-07-revision/city-273-general.png) · [cerca](evidencias/paso-07-revision/city-273-cerca.png) |
+| city-297 | Quiosco de diarios | **No pasa** | Las revistas son cajas de color liso sin impresión; los paneles y el mostrador están bien. | [general](evidencias/paso-07-revision/city-297-general.png) · [cerca](evidencias/paso-07-revision/city-297-cerca.png) |
+| city-298 | Puesto de flores | **Pasa** | Plantas fotoescaneadas a tamaño real en baldes galvanizados abiertos con tierra; madera exterior. | [general](evidencias/paso-07-revision/city-298-general.png) · [cerca](evidencias/paso-07-revision/city-298-cerca.png) |
+| city-474 | Columpio infantil | **Pasa** | Cadenas de eslabones reales, asientos de caucho, caño pintado con suciedad y rayones, anclajes. | [general](evidencias/paso-07-revision/city-474-general.png) · [cerca](evidencias/paso-07-revision/city-474-cerca.png) |
+| city-477 | Calesita | **No pasa** | Los caños de los pasamanos tienen quiebres en las curvas (polilínea sin radio de curvado); bancos de bloque. | [general](evidencias/paso-07-revision/city-477-general.png) · [cerca](evidencias/paso-07-revision/city-477-cerca.png) |
+| city-481 | Piso modular de madera | **Pasa** | Tablas de roble 4K de largo variable con juntas desfasadas y veta propia por tabla; losa de hormigón 4K. | [general](evidencias/paso-07-revision/city-481-general.png) · [cerca](evidencias/paso-07-revision/city-481-cerca.png) |
+| city-482 | Pared maciza de revoque | **Pasa** | Revoque 4K con relieve fino y zócalo de roble con moldura. | [general](evidencias/paso-07-revision/city-482-general.png) · [cerca](evidencias/paso-07-revision/city-482-cerca.png) |
+| city-483 | Cubierta plana con remate | **Pasa** | Losa de hormigón 4K, terminación de revoque inferior, babeta y gotero galvanizados. | [general](evidencias/paso-07-revision/city-483-general.png) · [cerca](evidencias/paso-07-revision/city-483-cerca.png) |
+| city-484 | Pared con vano de puerta | **Pasa** | Revoque 4K, vano de 1,00 × 2,25 m que encaja la puerta, zócalo de roble. | [general](evidencias/paso-07-revision/city-484-general.png) · [cerca](evidencias/paso-07-revision/city-484-cerca.png) |
+| city-485 | Pared con vano de ventana | **Pasa** | Revoque 4K con vano de 1,50 × 1,25 m a 0,875 m del piso; zócalo de roble. | [general](evidencias/paso-07-revision/city-485-general.png) · [cerca](evidencias/paso-07-revision/city-485-cerca.png) |
+| city-486 | Escalera modular interior | **Pasa** | Peldaños de hormigón 4K de 18 × 28 cm, narices antideslizantes y baranda a 0,90 m. | [general](evidencias/paso-07-revision/city-486-general.png) · [cerca](evidencias/paso-07-revision/city-486-cerca.png) |
+
+## Paso 10 — Importación y validación en Unity URP y HDRP
+
+- **Cambios en el importador** (`unity/Shared/Assets/City/Editor/CityCatalogTools.cs`):
+  - Un material por material de la biblioteca, compartido entre assets, con sus mapas conectados:
+    - URP: `_BaseMap`, `_BumpMap`, `_MetallicGlossMap` y `_OcclusionMap`.
+    - HDRP: `_BaseColorMap`, `_NormalMap` y `_MaskMap`.
+  - Vidrio transparente y plantas con doble cara.
+  - UV2 para lightmaps, escala de archivo 1:1 y normales importadas.
+  - Colisiones solo en LOD0, sin plantas ni piezas menores a 3 cm.
+  - `LODGroup` de tres niveles, que Unity ya crea a partir de los sufijos `_LODn`.
+  - **Se corrigió un error previo:** `GetComponent<Animator>() ?? AddComponent<Animator>()` no funciona con objetos de Unity, porque Unity redefine la comparación con null. Era la causa de que la importación anterior a esta sesión fallara en HDRP con `MissingComponentException`.
+- **Validación nueva:** `CityCatalogValidation.cs` (menú `Ciudad > Validar prefabs`) controla en cada prefab niveles de LOD, materiales sin mapas, colisionadores, Animator e interacción, y medidas.
+- **Ejecución** en Unity 6000.6.7f1, modo batch:
+  - Importación: [importacion-URP.log](evidencias/paso-10-unity/importacion-URP.log) e [importacion-HDRP.log](evidencias/paso-10-unity/importacion-HDRP.log). "21 modelos importados" en cada uno, sin errores.
+  - Validación: [validacion-URP.json](evidencias/paso-10-unity/validacion-URP.json) y [validacion-HDRP.json](evidencias/paso-10-unity/validacion-HDRP.json). **0 prefabs con problemas en cada pipeline.**
+    - La primera corrida de HDRP marcó 3 falsos positivos: vidrio y difusor no llevan textura por diseño, y el filtro comparaba mayúsculas. Se corrigió el filtro.
+    - En URP, la primera ejecución de cada tanda falló por un bloqueo de `Library/ilpp.pid` que dejaba un proceso auxiliar de la corrida anterior ([validacion-URP-intento-1-ilpp-bloqueado.log](evidencias/paso-10-unity/validacion-URP-intento-1-ilpp-bloqueado.log), [capturas-URP-intento-1-ilpp-bloqueado.log](evidencias/paso-10-unity/capturas-URP-intento-1-ilpp-bloqueado.log)). No es un error de código; al reintentar funcionó.
+- **Capturas en motor** (`CityCatalogCapture.cs`, ojos a 1,65 m) en `evidencias/paso-10-unity/capturas/`, cuatro vistas por pipeline:
+  - HDRP: [dormitorio](evidencias/paso-10-unity/capturas/HDRP-interior-dormitorio.png), [puerta](evidencias/paso-10-unity/capturas/HDRP-interior-puerta.png), [mobiliario](evidencias/paso-10-unity/capturas/HDRP-calle-mobiliario.png), [plaza](evidencias/paso-10-unity/capturas/HDRP-calle-plaza.png).
+  - URP: [dormitorio](evidencias/paso-10-unity/capturas/URP-interior-dormitorio.png), [puerta](evidencias/paso-10-unity/capturas/URP-interior-puerta.png), [mobiliario](evidencias/paso-10-unity/capturas/URP-calle-mobiliario.png), [plaza](evidencias/paso-10-unity/capturas/URP-calle-plaza.png).
+  - Muestran texturas, desgaste, vidrio y plantas funcionando en ambos pipelines.
+- **Problemas de la escena de prueba** (no de los assets):
+  1. La escena piloto ubica los muebles en posiciones fijas pensadas para las medidas anteriores, y ahora se superponen: la cómoda y la mesa invaden la cama.
+  2. El interior queda apagado porque solo entra luz por la ventana y el ambiente es plano y azulado.
+  - Quedan pendientes junto con el recorrido.
+- **Pendiente (U2):** el recorrido jugable en primera persona (entrar y salir, puertas, cajones, juegos) requiere una sesión interactiva de Unity. **Ningún asset pasa a "aprobado" hasta hacerlo.**
+
+## Paso 11 — Rehacer los 5 que no pasaban
+
+- **Pedido del usuario:** "Sí, rehacer los 5" (city-029, city-064, city-177, city-297, city-477).
+- **Cambios por asset:**
+  - **Calesita (city-477):** `geo.tube_path` dibujaba en realidad una polilínea con quiebres, aunque su descripción decía "curvas suaves". Ahora curva cada vértice con un radio de eje de 4 × el radio del caño (mínimo 3 cm). Los bancos macizos pasaron a ser bancos de tres listones atornillados sobre un bastidor de caño de 32 mm. El curvado nuevo también suaviza la manija de la puerta, la baranda de la escalera y el brazo del poste.
+  - **Poste (city-177):** luminaria LED vial con carcasa de aluminio, 9 aletas de disipación, manguito al brazo, módulo de 4 × 10 lentes, vidrio templado, tornillos y fotocélula.
+  - **Sillón (city-029):** vivos de tapicería con `geo.welt()`, que lee la malla ya subdividida y sigue su contorno real: asiento arriba y abajo, almohadón de respaldo, frentes de los apoyabrazos y bastidor.
+    - *Error propio en la primera prueba:* se usaba el radio de soporte y se dibujaba la curva pedal, con lóbulos en forma de flor que agrandaban el sillón a 1,024 m de ancho. Se corrigió para usar el vértice más saliente; el ancho volvió a 0,896 m.
+  - **Cama (city-064):**
+    - Almohadas con `geo.pillow()`: dos caras cosidas en el perímetro, gruesas al centro y finas en las puntas, inclinadas contra la cabecera (el origen se pasó al centro para poder rotarlas).
+    - Sábana doblada sobre el acolchado.
+    - Arrugas que solo empujan hacia afuera: antes atravesaban el acolchado y asomaba el colchón.
+    - Esquinas del acolchado que caen en cono: antes quedaba una ranura.
+  - **Quiosco (city-297):** `tools/print_atlas.py` genera en Blender un atlas de impresos de 2048 px: 12 tapas de revista, 2 portadas de diario, cantos de pila y papel liso.
+    - Títulos y textos inventados y genéricos.
+    - Las fotos de tapa son renders propios del proyecto: con recortes de texturas no parecían fotos, así que se descartó ese primer intento.
+    - El quiosco tiene un exhibidor de tres estantes con 24 revistas inclinadas 15° y pilas de diarios con portada, con UV asignadas a mano a cada celda.
+    - Mapas: [impresos_BaseColor.png](../textures/impresos/impresos_BaseColor.png). SHA-256 en [atlas-impresos.json](evidencias/paso-11-rehechos/atlas-impresos.json).
+- **Errores de infraestructura encontrados y corregidos:**
+  1. **LOD:** las mallas simples sin bisel (vidrios, revistas, cilindros chicos) se decimaban siempre al 50 % y al 22 % y quedaban rotas en LOD1 y LOD2. Ahora solo se decima por encima de 500 triángulos.
+  2. **Guardado bloqueado:** un `model.blend@` volvió a impedir el guardado (city-177) y la reconstrucción paró en el asset 10 ([blender-piloto-intento-1-blend-bloqueado.log](evidencias/paso-11-rehechos/blender-piloto-intento-1-blend-bloqueado.log)). `catalog.build` ahora borra el temporal y reintenta una vez. Los 12 restantes se reconstruyeron: [blender-piloto-resto.log](evidencias/paso-11-rehechos/blender-piloto-resto.log). En ese momento había un Blender del usuario abierto (PID 44464), que no se tocó.
+  3. **Bloqueos de Windows en Unity HDRP** (error 1224 en archivos del sistema de build): el script de Unity ahora reintenta hasta 3 veces. Los intentos fallidos quedan guardados como `*-archivo-bloqueado.log`.
+- **Verificación:**
+  - Perfil: [perfil-materiales.log](evidencias/paso-11-rehechos/perfil-materiales.log).
+  - FBX: [verificacion-fbx.log](evidencias/paso-11-rehechos/verificacion-fbx.log) y [validacion-blender.json](evidencias/paso-11-rehechos/validacion-blender.json). **21 de 21 correctos.**
+  - Renders de revisión regenerados en `evidencias/paso-07-revision/`.
+  - Hojas de los rehechos: [primeros planos](evidencias/paso-11-rehechos/cerca-rehechos-1.png) (orden: 029, 064, 177, 297, 477, 001) y [vistas generales](evidencias/paso-11-rehechos/general-rehechos-1.png) (orden: 029, 064, 177, 297, 477, 486).
+  - Vista frontal del quiosco: [city-297-frente.png](evidencias/paso-11-rehechos/city-297-frente.png). Confirma las tres filas de revistas, que los renders en diagonal no mostraban completas.
+- **Unity 6000.6.7f1:**
+  - Reimportación: [importacion-URP.log](evidencias/paso-11-rehechos/unity/importacion-URP.log) e [importacion-HDRP.log](evidencias/paso-11-rehechos/unity/importacion-HDRP.log).
+  - Validación: [validacion-URP.json](evidencias/paso-11-rehechos/unity/validacion-URP.json) y [validacion-HDRP.json](evidencias/paso-11-rehechos/unity/validacion-HDRP.json). **0 prefabs con problemas en cada pipeline.**
+  - Capturas en motor en `evidencias/paso-11-rehechos/unity/capturas/`.
+- **Triángulos de los rehechos** (LOD0 / LOD1 / LOD2):
+
+| ID | Triángulos |
+|---|---|
+| city-029 | 22.740 / 8.364 / 3.938 |
+| city-064 | 77.552 / 32.692 / 14.686 |
+| city-177 | 16.680 / 9.382 / 4.570 |
+| city-297 | 5.964 / 1.724 / 732 |
+| city-477 | 30.096 / 17.860 / 9.776 |
+
+- **Resultado de calidad** (revisión propia con [CRITERIOS-AAA.md](CRITERIOS-AAA.md); antes en [resultado-calidad-antes.json](evidencias/paso-11-rehechos/resultado-calidad-antes.json), ahora en [resultado-calidad.json](evidencias/paso-11-rehechos/resultado-calidad.json) y [ESTADO-despues.md](evidencias/paso-11-rehechos/ESTADO-despues.md)):
+
+| ID | Asset | Resultado | Motivo |
+|---|---|---|---|
+| city-029 | Sillón individual | **Pasa** | Vivos de tapicería que siguen el contorno real de asiento, respaldo, apoyabrazos y bastidor; tela con trama, patas cónicas. |
+| city-064 | Cama doble | **Pasa** | Acolchado que cae por costados, pies y esquinas, con arrugas; sábana doblada; almohadas con forma real; madera con relieve de barniz. |
+| city-177 | Poste de alumbrado | **Pasa** | Luminaria LED vial con aletas de disipación, módulo de 40 lentes, vidrio templado y fotocélula; brazo curvado; base con registro y anclajes. |
+| city-297 | Quiosco de diarios | **Pasa** | Exhibidor de 24 revistas con tapas impresas y pilas de diarios con portada (atlas propio de 2048 px); paneles con desgaste. |
+| city-477 | Calesita | **Pasa** | Pasamanos de caño curvado con radio real, bancos de tres listones atornillados sobre bastidor tubular, piso galvanizado. |
+
+  - En total: **21 de 21 Pasa**.
+- **Sigue pendiente:**
+  - El recorrido jugable en primera persona (U2), que requiere una sesión interactiva de Unity.
+  - Reubicar los muebles de la escena piloto según las medidas nuevas.
+  - **Ningún asset está "aprobado" todavía.**
+
+## Paso 12 — Reubicar los muebles de la escena piloto
+
+- **Pedido del usuario:** "Sí, reubicar".
+- **Problema:** la escena ubicaba los muebles en posiciones fijas pensadas para las medidas anteriores. Con las medidas reales, la cómoda y la mesa invadían la cama, y en un solo ambiente de 3,75 × 3,75 m no entran cama, placard, cómoda, sillón, mesa y sillas sin bloquear las puertas.
+- **Paso 1: medir los ejes, no suponerlos.**
+  - Se compararon las cajas mínimo/máximo de piezas asimétricas en Blender (por ejemplo, el brazo del poste hacia +X y el frente del placard hacia −Y) con las mismas cajas en Unity. Para eso la validación ahora informa `min` y `max`: ver [validacion-URP.json](evidencias/paso-12-escena/validacion-URP.json).
+  - **Resultado:** Unity X = −X de Blender, Unity Y = Z y Unity Z = −Y. Con rotación 0 el frente de un mueble mira a +Z en Unity y la cabecera de la cama a −Z.
+- **Paso 2: diseñar la planta** (`unity/Shared/Assets/City/Editor/CityCatalogScene.cs`, con el motivo de cada pieza en el código):
+  - **Estructura:** casa de dos ambientes con los módulos de 4 m: 2 pisos, 2 cubiertas, 5 muros exteriores y 1 tabique con vano. Entrada al sur del comedor, una ventana al sur del dormitorio y otra al norte del comedor.
+  - **Dormitorio:**
+    - cama con cabecera contra el muro oeste (x −1,86 a 0,29);
+    - placard contra el muro norte, mirando al ambiente;
+    - cómoda contra el muro norte, junto a la cabecera;
+    - sillón en la esquina sureste, mirando a la cama.
+  - **Comedor:** mesa con dos sillas enfrentadas, fuera del barrido de las dos puertas.
+  - **Puertas:** abren hacia el comedor. Se reservan 1 × 1 m libres en el barrido de cada una.
+  - **Otros cambios:**
+    - Un plafón cálido por ambiente, porque el interior quedaba apagado.
+    - Suelo de prueba con la cara superior a 0 m: antes estaba a −0,05 y la escalera flotaba.
+    - Jugador frente a la entrada.
+  - `CityCatalogTools.CreateScene()` ahora delega en esta escena.
+- **Paso 3: control automático de distribución** (menú `Ciudad > Controlar distribución`). Usa las cajas LOD0 de cada mueble y detecta:
+  - superposición entre muebles (con 1 cm de tolerancia),
+  - mueble que atraviesa un muro,
+  - mueble fuera de su ambiente,
+  - mueble dentro del barrido de una puerta.
+- **Resultado:**
+  - [distribucion-URP.json](evidencias/paso-12-escena/distribucion-URP.json) y [distribucion-HDRP.json](evidencias/paso-12-escena/distribucion-HDRP.json): **7 muebles, 0 problemas** en cada pipeline.
+  - Las cajas reales coinciden con las calculadas a mano; por ejemplo, la cama ocupa x −1,860 a 0,292 y z −0,503 a 1,203.
+  - Logs: [escena-URP.log](evidencias/paso-12-escena/escena-URP.log) y [escena-HDRP.log](evidencias/paso-12-escena/escena-HDRP.log).
+- **Prueba negativa del control** (para demostrar que no devuelve siempre 0), menú `Ciudad > Probar control de distribución`, sin guardar la escena:
+  - El primer intento estaba mal diseñado: corrí la mesa a x = 3,0, lejos de las sillas, y solo se detectó la invasión del barrido de la puerta. Ver [distribucion-prueba-negativa-intento-1-URP.json](evidencias/paso-12-escena/distribucion-prueba-negativa-intento-1-URP.json).
+  - El segundo intento pone la mesa encima de la silla sur y el sillón dentro del comedor, sobre el barrido de la puerta interior. Se detectaron **5 problemas que cubren los 4 tipos**: superposición, fuera de su ambiente, atraviesa el tabique (dos veces, una por cada paño) e invade el barrido. Ver [distribucion-prueba-negativa-URP.json](evidencias/paso-12-escena/distribucion-prueba-negativa-URP.json) y [distribucion-prueba-negativa-HDRP.json](evidencias/paso-12-escena/distribucion-prueba-negativa-HDRP.json).
+- **Capturas en motor** (ojos a 1,65 m), con las vistas actualizadas a la casa nueva:
+  - dormitorio-cama: [URP](evidencias/paso-12-escena/capturas/URP-dormitorio-cama.png) · [HDRP](evidencias/paso-12-escena/capturas/HDRP-dormitorio-cama.png)
+  - dormitorio-placard: [URP](evidencias/paso-12-escena/capturas/URP-dormitorio-placard.png) · [HDRP](evidencias/paso-12-escena/capturas/HDRP-dormitorio-placard.png)
+  - comedor: [URP](evidencias/paso-12-escena/capturas/URP-comedor.png) · [HDRP](evidencias/paso-12-escena/capturas/HDRP-comedor.png)
+  - comedor-hacia-dormitorio: [URP](evidencias/paso-12-escena/capturas/URP-comedor-hacia-dormitorio.png) · [HDRP](evidencias/paso-12-escena/capturas/HDRP-comedor-hacia-dormitorio.png)
+  - entrada: [URP](evidencias/paso-12-escena/capturas/URP-entrada.png) · [HDRP](evidencias/paso-12-escena/capturas/HDRP-entrada.png)
+  - calle-mobiliario: [URP](evidencias/paso-12-escena/capturas/URP-calle-mobiliario.png) · [HDRP](evidencias/paso-12-escena/capturas/HDRP-calle-mobiliario.png)
+  - calle-plaza: [URP](evidencias/paso-12-escena/capturas/URP-calle-plaza.png) · [HDRP](evidencias/paso-12-escena/capturas/HDRP-calle-plaza.png)
+- **Observaciones:**
+  - Los módulos de muro (482, 484 y 485) llevan zócalo de madera en ambas caras, así que también aparece en la fachada exterior. Es un detalle del módulo, no de la distribución, y queda como pendiente menor.
+  - En HDRP el interior se ve azulado por el ambiente plano de la escena de prueba.
+- **Pendiente:** el recorrido jugable en primera persona (U2) en el editor de Unity. Ningún asset pasa a "aprobado" hasta hacerlo.
+
+
+## Paso 13. Auditoría crítica del catálogo y calidad AAA — 2026-11-07
+
+Se revisó el trabajo existente y las versiones rehechas del piloto, con una revisión paralela de mobiliario, objetos urbanos y métricas. El dictamen actual sustituye la aprobación visual general anterior, conservada en el informe JSON y en los registros históricos.
+
+- Inventario de 540 fichas, 21 modelos exportados y 519 pendientes.
+- Dictamen visual del piloto. Dos modelos no pasan el objetivo visual AAA (sillón y cama). Diecinueve requieren evidencia adicional. Ninguno tiene aprobación AAA final.
+- Reimportación actual de los 21 FBX en Blender con comprobación de archivos, dimensiones y movimiento de los seis modelos interactivos.
+- Auditoría estática de referencias locales, mapas PNG y copias SHA-256 de FBX en ambos proyectos Unity, sin errores.
+- Catálogo ampliado con selección de modelos disponibles o pendientes, contadores, fichas técnicas y enlaces a prefabs. Lógica de filtrado probada con un DOM simulado. El navegador integrado bloqueó file, por lo que no hubo revisión interactiva del HTML.
+- Sin nuevos recorridos jugables U2 ni perfiles de rendimiento. Las observaciones de iluminación se basan en las capturas existentes.
+
+Evidencias y hallazgos por modelo en [DICTAMEN-AAA.md](evidencias/paso-13-auditoria/DICTAMEN-AAA.md), [dictamen-aaa.json](evidencias/paso-13-auditoria/dictamen-aaa.json), [auditoria-catalogo.json](evidencias/paso-13-auditoria/auditoria-catalogo.json), [verificacion-fbx.log](evidencias/paso-13-auditoria/verificacion-fbx.log) y [prueba-filtros.json](evidencias/paso-13-auditoria/prueba-filtros.json).
+
+## Paso 14. Corrección de tapicería y ropa de cama — 2026-11-07
+
+Se corrigieron el sillón city-029 y la cama city-064 tras el dictamen visual del paso 13. Se guardaron renders de antes y después, la densidad de texel medida por área, la reimportación FBX y los informes de Unity. Las versiones finales tienen los mapas asignados y los tres LOD en ambos pipelines. La primera tanda de Unity tuvo bloqueos de archivos del compilador al relanzarse; la reimportación y la validación en una sola ejecución por proyecto terminaron correctamente.
+
+El [veredicto vigente](evidencias/paso-13-auditoria/DICTAMEN-AAA.md) registra la corrección visual y U1 para ambos muebles. U2 jugable, la revisión de exposición en HDRP, las transiciones LOD y el rendimiento siguen pendientes. La evidencia de esta revisión está en [paso-14-tapiceria](evidencias/paso-14-tapiceria).
+
+## Paso 15. Lote PH-1: fotoescaneos CC0 de Poly Haven, catálogo con visor 3D — 2026-11-07
+
+- **Pedido del usuario:** "se tiene que armar el catalogo en el archivo index.html para poder ver los objetos. gpt-6.1 sol dijo que no tenian la calidad suficiente lso objetos. armar los 520 objetos y agregrlos al catalogo y a una escena para poder verlos. usar el pluging de blender y de unity y unity vli. recordar que tiene que tener calidad AAA y realistas con texturas 2k y 4k". Luego: "dejar registro en los archivos md para poder continuar y revisar con otro modelo".
+- **Plan y traspaso:** [PRODUCCION.md](PRODUCCION.md) contiene:
+  - el plan por lotes para los 540 IDs (el inventario real es de 540, no de 520);
+  - el estado de las herramientas;
+  - el procedimiento para retomar el trabajo y los puntos a revisar.
+- **Plugins:**
+  - El complemento MCP de Blender está instalado y su servidor corriendo, pero esta sesión no tiene herramientas MCP conectadas.
+  - El paquete MCP de Unity no está instalado en los proyectos.
+  - Por eso todo se hizo con las CLI: `blender -b` y `Unity.exe -batchmode`. El detalle está en PRODUCCION.md.
+- **Fuente:** Poly Haven publica 521 modelos fotoescaneados CC0 a escala real, con mapas de 2K y 4K. Se cruzaron con el inventario y se eligieron 59 coincidencias directas.
+  - Descarga de glTF 2K (props) y 4K (piezas grandes y arquitectónicas): 59 modelos, 1,2 GB, MD5 oficial verificado en todos.
+  - Evidencia: [descargas.json](evidencias/paso-15-polyhaven/descargas.json) y [descargas.log](evidencias/paso-15-polyhaven/descargas.log).
+- **Conversión** (`tools/polyhaven_assets.py`, integrada en `catalog.build`):
+  - glTF importado sin jerarquía, apoyado en el piso y centrado en el origen.
+  - Mapas convertidos al estándar del proyecto: color base, normal OpenGL, rugosidad, metal y oclusión, más MaskMap (HDRP) y MetallicSmoothness (URP), con `material.json` por material.
+  - Vidrios con transmisión o alfa pasan al vidrio físico del proyecto; los opalinos conservan su textura.
+  - Hojas con recorte alfa, también en Unity: se agregó `alphaClip` a `CityCatalogTools.cs`.
+  - LOD1 y LOD2 por decimado; UV originales del escaneo.
+- **Revisión y descartes** (hojas [a](evidencias/paso-15-polyhaven/hoja-a.png), [b](evidencias/paso-15-polyhaven/hoja-b.png), [c](evidencias/paso-15-polyhaven/hoja-c.png) y [d](evidencias/paso-15-polyhaven/hoja-d.png)). Se descartaron 11 coincidencias, que volvieron a pendiente y se borraron sus archivos (59 − 11 + city-183 = 49):
+  - city-049 microondas y city-055 pava: estética vintage; la pava no es eléctrica.
+  - city-086: cámara tipo bala, no domo.
+  - city-090: escalera de emergencia que viene como kit desarmado.
+  - city-097: matafuego con base con rótulos en coreano.
+  - city-102: pulsador manual en inglés, no sirena.
+  - city-180: cableado de muro, no aéreo.
+  - city-195: mata silvestre de 0,4 m, no arbusto ornamental.
+  - city-233: teléfono de pared sin cabina.
+  - city-410: banco de interior con estante.
+  - city-461: lámpara industrial vintage.
+- **Correcciones durante el lote:**
+  - Archivos con variantes o kits: se conserva solo la pieza pedida. Ejemplos: persianas sin grafiti, pachira de 1,65 m, tramo de conducto de 1,80 m, poste armado (preset 02) y el preset 01 con transformador, que resolvió además **city-183**.
+  - Vidrio del cuadro (037): era opaco y tapaba la lámina; quedó como vidrio físico.
+  - Lámpara (012): su globo es opalino, no transparente.
+  - Canaleta (189): se quitó el soporte que flotaba.
+- **Resultado:** **49 assets** exportados.
+  - Mapeo final: `MAPPING` en `tools/polyhaven_assets.py`.
+  - Vistas cercanas a 1,65 m en [revision](evidencias/paso-15-polyhaven/revision).
+- **Catálogo con visor 3D:**
+  - `index.html` ahora tiene un botón **Ver en 3D** en cada ficha con modelo. Abre un visor orbital ([model-viewer 4.4.0](https://modelviewer.dev), Apache-2.0, copiado en `Catalogo/vendor/`) con las medidas reales.
+  - Cada asset tiene `web.glb` (LOD0 con texturas WebP de 1024 px, solo para inspección), generado por `tools/export_web.py`.
+  - Como el navegador no carga modelos desde `file://`, se agregó `ver-catalogo.cmd`, que abre un servidor local en `http://localhost:8765`.
+  - Probado en el navegador integrado: [visor-city-012.jpg](evidencias/paso-15-polyhaven/visor/visor-city-012.jpg).
+- **Carteles** (`tools/labels.py`): ID, nombre y medidas de cada asset, para la sala de Unity y las hojas de revisión (`tools/thumb_grid.py`).
+
+## Paso 16. Lote PR-A: arquitectura modular 487–495 — 2026-11-07
+
+- **Texturas nuevas CC0 de ambientCG** (elegidas en [hoja-contacto-1.png](evidencias/paso-16-modular/hoja-contacto-1.png)), con evidencia en [descargas-texturas.json](evidencias/paso-16-modular/descargas-texturas.json):
+  - Bricks051 4K, Bricks097 4K, Asphalt033 4K, Concrete049 4K y PavingStones138 4K;
+  - Marble012, Granite002A, Terrazzo013, Tiles107 y Plastic010 en 2K.
+  - Procesadas con `tools/process_materials.py`: [materiales-1.json](evidencias/paso-16-modular/materiales-1.json).
+- **Calibración:**
+  - El azulejo blanco medía 248 sRGB de media (fuera del rango PBR) y se llevó a 212.
+  - El plástico blanco se llevó de 163 a 203.
+  - Evidencia: [materiales-2.json](evidencias/paso-16-modular/materiales-2.json).
+- **Generador:** `tools/modular.py`, con booleanos para vanos y conos de encofrado y bisel aplicado después del corte.
+  - Piezas: descanso de escalera, columna, viga, muro con arco, esquina de ladrillo, divisor acristalado, umbral, rampa accesible y lucernario.
+- **Defectos encontrados en la revisión cercana y corregidos:**
+  - En tramos más altos que largos, el ladrillo quedaba con hiladas verticales. Se agregó el modo `upright` en `pbr.real_scale_uv` para ladrillo y azulejo.
+  - Las dovelas salientes y el esquinero repetían varias piezas de textura dentro de cada ladrillo, y se eliminaron.
+  - Evidencia: [revision](evidencias/paso-16-modular/revision) y [hoja-prueba-1.png](evidencias/paso-16-modular/hoja-prueba-1.png).
+- **Resultado:** 9 assets exportados.
+
+## Paso 17. Lote PR-B: señalética (22 IDs) — 2026-11-07
+
+- **Atlas propios** (`tools/signs_atlas.py`, Workbench con colores planos exactos):
+  - [senales_viales](../textures/senales_viales/senales_viales_BaseColor.png) y [senales_info](../textures/senales_info/senales_info_BaseColor.png), de 4096 px con celdas de 1024 px. Densidad de 1024 a 1365 px/m en todas las caras.
+  - Contenido: colores RAL de señalización, pictogramas de Segoe UI Symbol y textos y mapas inventados.
+  - Suciedad leve con la superposición CC0 del paso 8. En la placa de bronce el relieve es metálico y la pátina no.
+  - Primera versión con defectos que se corrigieron: el triángulo de ceda el paso invadía otra celda, el camión era chico y los senderos se salían del plano.
+  - Evidencia: [atlas.json](evidencias/paso-17-senales/atlas.json).
+- **Material nuevo:** bronce (Metal034 teñido), en [material-bronce.json](evidencias/paso-17-senales/material-bronce.json).
+- **Generador** (`tools/signs.py`):
+  - Señales de poste: chapa con el contorno real y canto biselado, lámina con UV a mano, poste galvanizado de 60 mm con tapa y collar, y abrazaderas con riel y bulones.
+  - Además: nomenclador doble en cruz, placas de pared con tornillos, tótem de mapa a doble faz con vidrio, cartel y atril sobre madera, estaca botánica y placa de bronce sobre granito.
+- **Resultado:** 22 assets exportados: 095, 135, 175, 230, 238, 239, 306, 307, 345–354, 402, 403, 424 y 425.
+  - Evidencia: [hoja-prueba-1.png](evidencias/paso-17-senales/hoja-prueba-1.png) y vistas cercanas de PARE, nomenclador, mapa y placa en [revision](evidencias/paso-17-senales/revision).
+- **Verificación FBX en Blender:** 101 assets reimportados sin errores (dimensiones y animaciones), en [verificacion-fbx.log](evidencias/paso-17-senales/logs/verificacion-fbx.log).
+
+
+## Paso 18. Sala de exhibición en Unity HDRP, validación y dictamen de los lotes — 2026-11-07
+
+- **Código nuevo:** `unity/Shared/Assets/City/Editor/CityCatalogShowroom.cs`, copiado a HDRP.
+  - Menú `Ciudad > Crear sala de exhibición`: arma una fila por categoría con todos los prefabs a escala real, apoyados en el piso. Cada asset lleva delante su cartel inclinado (`Catalogo/labels/<id>.png`, de `tools/labels.py`) y cada fila empieza con un maniquí de 1,80 m. Incluye jugador FPS.
+  - Menú `Ciudad > Capturar sala de exhibición`: genera una captura 3/4 en motor de cada asset.
+  - `ImportAndShowroom` para la CLI: importar, validar, crear la sala y capturar.
+- **Intentos 1 y 2 colgados** (logs conservados: [unity-HDRP.log](evidencias/paso-18-sala/unity-HDRP.log) y [unity-HDRP-2.log](evidencias/paso-18-sala/unity-HDRP-2.log)):
+  - La importación quedó detenida en **city-193 (jacarandá)**, sin uso de CPU, y se cerraron solo esos procesos batch; el editor URP abierto por el usuario no se tocó.
+  - Causa: su LOD0 tiene **3,86 millones de triángulos**.
+  - Se agregó `triangleCount` a la entrada del manifiesto en Unity. Las mallas de más de 150.000 triángulos ya no generan UV2 de lightmap.
+  - city-193 queda **No pasa** por presupuesto de geometría y fuera de Unity hasta rehacerlo.
+- **Intento 3** ([unity-HDRP-3.log](evidencias/paso-18-sala/unity-HDRP-3.log)), con `CITY_ASSET_IDS` = los 128 exportados sin 193:
+  - 128 modelos importados.
+  - [validacion-HDRP.json](evidencias/paso-18-sala/validacion-HDRP.json): **128 prefabs, 0 con problemas** (LOD, mapas, colisionadores y medidas).
+  - Sala `Assets/City/Generated/SalaExhibicion.unity` con los 128 assets; posiciones en [sala-HDRP.csv](evidencias/paso-18-sala/sala-HDRP.csv).
+  - **128 capturas en motor** en [sala-HDRP](evidencias/paso-18-sala/sala-HDRP), con una muestra en [hoja-sala-HDRP.png](evidencias/paso-18-sala/hoja-sala-HDRP.png).
+  - Observación: el piso de la sala usa el material por defecto y se ve sobreexpuesto a 30.000 lux; no afecta a los assets.
+- **URP:** no se pudo importar por CLI porque el proyecto URP estaba abierto en el editor del usuario (`unity/URP/Temp/UnityLockfile`). Queda como "pendiente de importar".
+- **Dictamen de los lotes** (`tools/record_quality_lotes.py`, en [dictamen-lotes.json](evidencias/paso-18-sala/dictamen-lotes.json)):
+  - **107 Pasa** (PH-1 menos 193, PR-A, PR-B y PR-C) y **1 No pasa** (193).
+  - Revisión hecha: miniaturas, hojas de lote, vistas cercanas a 1,65 m (Blender) y captura en motor (HDRP).
+  - Las observaciones por asset (estética retro o rústica, texto WATER en la tapa, letras de bronce sin relieve geométrico) figuran en cada ficha y en ESTADO.md.
+  - Ninguno está "aprobado": falta U2 y URP.
+- **Catálogo:** 540 fichas, **129 con "Ver en 3D"**. Evidencia: [visor-city-353.jpg](evidencias/paso-18-sala/visor-city-353.jpg).
+
+## Paso 19. Lote PR-C: vialidad y pavimentos (28 IDs) — 2026-11-07
+
+- **Materiales nuevos**, procesados con `tools/process_materials.py` ([materiales.json](evidencias/paso-19-vialidad/materiales.json)):
+  - Pintura vial termoplástica: blanca, amarilla y verde de ciclovía.
+  - Polietileno naranja RAL 2009.
+  - Hierro fundido.
+- **Corrección de la fundición:** el primer proceso la dejaba metálica con 118 sRGB, por debajo del rango de 180–250 para metales. Una tapa de fundición real está cubierta de óxido oscuro dieléctrico, así que quedó no metálica con 66 sRGB ([materiales-2.json](evidencias/paso-19-vialidad/materiales-2.json)).
+- **Generador:** `tools/roads.py`. Módulos de 4 m con la superficie terminada en z = 0 y la demarcación como geometría de 3 mm, con leyendas y pictogramas convertidos a malla. Piezas:
+  - **Pavimentos:** calzada, carril de colectivos, ciclovía, carril de giro, separador, cordón cuneta, vereda de baldosas, rampa de cordón, cruce peatonal, línea de detención, flecha y línea discontinua.
+  - **Elementos:** tacha, delineador, cono, barril, guardarraíl, bolardo retráctil, loma, senda elevada, badén, rejilla, boca de tormenta, boca de inspección, toma de bomberos, válvula, reductor modular e isleta.
+- **Revisión** ([hoja-prueba-1.png](evidencias/paso-19-vialidad/hoja-prueba-1.png)). Hubo tres correcciones, verificadas en [hoja-prueba-2.png](evidencias/paso-19-vialidad/hoja-prueba-2.png):
+  - 328: la franja táctil quedaba bajo la pendiente; ahora se apoya sobre la rampa.
+  - 385: la boca de tormenta mostraba la cámara enterrada; quedó solo la parte visible.
+  - 387: el marco tapaba el gabinete y los aros estaban fuera de lugar.
+  - Además, la flecha de giro se rehízo en tres piezas para evitar un polígono que se cortaba a sí mismo, y se quitaron los chevrones de la loma porque flotaban sobre la curva.
+- **Resultado:** 28 assets exportados: 235, 236, 240, 321–337 (sin 338, que viene de PH-1), 339, 384–387, 389, 399 y 400.
+
+## Paso 20. Lote PR-D/E: cocina, baño, electrodomésticos y equipos de red (40 IDs) — 2026-11-07
+
+- **Fuentes:** se revisó el catálogo de modelos de Poly Haven (521 modelos, [listado](../../descargas/ph-api/models.json) fuera del catálogo) para estos 40 IDs. Solo había versiones vintage o de otro tipo:
+  - Televisores CRT, pava y microondas vintage.
+  - Una cocina eléctrica con marca impresa (la pedida es a gas).
+  - La unidad exterior de aire, que ya es city-107.
+  - Por eso el lote entero es procedural.
+- **Texturas nuevas** ([texturas.json](evidencias/paso-20-cocina-bano/texturas.json), SHA-256): Porcelain001 (cerámica esmaltada blanca) y Porcelain003 (esmalte negro), ambientCG 2K CC0.
+- **Materiales nuevos** (`tools/pbr.py`; [materiales.json](evidencias/paso-20-cocina-bano/materiales.json), [-2](evidencias/paso-20-cocina-bano/materiales-2.json), [-3](evidencias/paso-20-cocina-bano/materiales-3.json), [-4](evidencias/paso-20-cocina-bano/materiales-4.json)):
+  - Texturados: cerámica sanitaria (sRGB 221), vidrio negro (33), plástico negro (41), plástico blanco liso (212), plástico azul de cable, cromo (metal, 206), laca blanca (209), esmalte de electrodoméstico (218), espejo (metal, 231), acero inoxidable satinado de electrodoméstico (metal, 203) y chapa negra de equipos (51).
+  - Físicos sin textura: LED verde, ámbar y azul, difusor LED frío, café y agua.
+  - Correcciones de calibración:
+    - El vidrio negro daba 9 sRGB por los brillos de la muestra. Se agregó a `pbr.process` el límite inferior `ratio_min` y quedó en 33.
+    - El acero cepillado general mostraba vetas oscuras en los electrodomésticos. Se reemplazó por el inoxidable satinado (`inox_electro`).
+    - El espejo mostraba las vetas de la muestra. Se agregó `rough_flat`, que deja la rugosidad uniforme.
+- **Atlas de paneles impresos** `paneles_electro` de 4096 px (`tools/appliance_atlas.py`, [atlas.json](evidencias/paso-20-cocina-bano/atlas.json)):
+  - Paneles: termostato, control remoto, cocina, lavavajillas, lavarropas, secarropas, microondas, horno, kiosco, cafetera, split, switch, router, patch panel y leyendas de teclado latinoamericano.
+  - Textos inventados, sin marcas. Los íconos que las fuentes de Windows no traen se dibujan como formas.
+  - Los generadores ubican perillas y botones con las mismas coordenadas normalizadas del atlas.
+- **Generador:** `tools/household.py`, con primitivas nuevas:
+  - Torneado con control de normales, secciones superelípticas con tapas en anillos, láminas del atlas, booleanos con un solo cortador por equipo y unión de piezas.
+  - Detalles: patas IRAM en el tomacorriente, parrillas de fundición, cavidad del horno con rejilla y resistencias, tambor visible en el lavarropas, puertos RJ45 con jaula, muesca y contactos, rack equipado con 24 cables de parcheo y teclado con 84 leyendas.
+- **Revisión:**
+  - Hojas de prueba [1a](evidencias/paso-20-cocina-bano/hoja-prueba-1a.png) y [1b](evidencias/paso-20-cocina-bano/hoja-prueba-1b.png). Se corrigieron estas fallas:
+    - Inodoro y bidé: estrías en el borde por subdividir tapas n-gonales (ahora son anillos con abanico) y un bloque trasero pegado (se integró al pedestal).
+    - Pico de la pava corto y macizo.
+    - Barras de la parrilla con puntos de dos coordenadas.
+    - Acabados del inoxidable y de la chapa de los equipos.
+  - Hojas finales [lote-a](evidencias/paso-20-cocina-bano/hoja-lote-a.png) y [lote-b](evidencias/paso-20-cocina-bano/hoja-lote-b.png).
+  - Vistas generales y primeros planos en [revision](evidencias/paso-20-cocina-bano/revision), con hojas [cerca-a](evidencias/paso-20-cocina-bano/hoja-cerca-a.png) y [cerca-b](evidencias/paso-20-cocina-bano/hoja-cerca-b.png).
+  - `tools/render_review.py` tiene ahora `CLOSE`: cámaras a 0,3–0,9 m para objetos chicos o de pared.
+- **Verificación:**
+  - [validacion-blender.json](evidencias/paso-20-cocina-bano/validacion-blender.json): reimportación del FBX en Blender, 40 sin problemas.
+  - Perfiles de materiales y triángulos en el manifiesto. El LOD0 más pesado es el rack (91.396 triángulos); el resto queda entre 1.000 y 30.000.
+  - `web.glb` para el visor, de los 40.
+- **Unity HDRP** (CLI, `CITY_ASSET_IDS` = los 40; el editor URP del usuario seguía abierto):
+  - [unity-HDRP.log](evidencias/paso-20-cocina-bano/unity-HDRP.log): 40 importados y sala con 168 assets. La primera validación ([validacion-HDRP-1.json](evidencias/paso-20-cocina-bano/validacion-HDRP-1.json)) marcó 11 prefabs. La causa eran los materiales físicos sin textura (LED y café), que la regla solo exceptuaba para vidrio y difusor. Se amplió la excepción en `CityCatalogValidation.cs` y la revalidación ([validacion-HDRP.json](evidencias/paso-20-cocina-bano/validacion-HDRP.json)) dio **168 prefabs, 0 con problemas**.
+  - Las capturas mostraban los metales pulidos casi negros ([hoja-sala-HDRP-sin-cielo.png](evidencias/paso-20-cocina-bano/hoja-sala-HDRP-sin-cielo.png)). La sala no tenía cielo y el inoxidable y el cromo reflejaban negro.
+  - Se agregó a la sala un volumen con cielo degradado de HDRP (EV 13). Se arma por reflexión, para que el código compartido compile también en URP. Además se ocultan los carteles durante las capturas, porque tapaban las piezas chicas.
+  - Nuevas capturas en [sala-HDRP](evidencias/paso-20-cocina-bano/sala-HDRP) ([hoja-sala-HDRP.png](evidencias/paso-20-cocina-bano/hoja-sala-HDRP.png), [log](evidencias/paso-20-cocina-bano/unity-HDRP-sala-cielo.log)).
+  - Comando nuevo sin reimportar: `CityCatalog.Editor.CityCatalogShowroom.ShowroomOnly`.
+  - Los archivos de `unity/Shared` se copiaron a HDRP. **URP no se tocó**; hay que copiarlos con `Preparar.ps1` antes de usarlo.
+- **Dictamen** (`tools/record_quality_lotes.py`, lote PR-D/E; [dictamen-lotes.json](evidencias/paso-20-cocina-bano/dictamen-lotes.json)): **40 Pasa**, con observaciones por asset en ESTADO.md. Ninguno está aprobado: falta U2 y URP.
+- **Total del catálogo:** 205 exportados con "Ver en 3D".
+  - Calidad: 147 Pasa, 1 No pasa (193) y 21 No demostrado (piloto).
+  - Hay además 36 sin revisar. No son de esta sesión: son las variantes de aberturas 541–570 y las piezas de entrada 002–007 de `tools/entryway_*.py`, exportadas por otra sesión.
+
+## Paso 21. Lote PR-F: mobiliario interior (31 IDs) — 2026-11-07
+
+- **Fuentes:** los muebles de Poly Haven que podían servir (sofás, consola, sillones, banco) son de estilo clásico, tallado o vintage ([hoja-muebles.png](../../descargas/ph-api/hoja-muebles.png), fuera del catálogo). Se descartaron y el lote es procedural (`tools/furniture.py`).
+- **Texturas nuevas** ([texturas.json](evidencias/paso-21-mobiliario/texturas.json), SHA-256): Carpet012 (alfombra de pelo) y Fabric034 (fieltro), ambientCG 2K CC0.
+- **Materiales nuevos** ([materiales.json](evidencias/paso-21-mobiliario/materiales.json), [-2](evidencias/paso-21-mobiliario/materiales-2.json)):
+  - Texturados: alfombra (recalibrada; la muestra tenía 20 % de píxeles bajo 30 sRGB y quedó en 0 %), fieltro gris, fieltro azul petróleo y vinilo sanitario.
+  - Físicos sin textura: malla de mosquitero y brasas.
+- **Generador:** reutiliza las primitivas de `household.py` y el tapizado del sillón piloto (`interior.upholstered_pad`) para el sofá de tres cuerpos. Agrega ruedas giratorias, caño cuadrado, marcos, texto en relieve y un paño de cortina con pliegues irregulares.
+- **Revisión:** hojas de prueba [1a](evidencias/paso-21-mobiliario/hoja-prueba-1a.png) y [1b](evidencias/paso-21-mobiliario/hoja-prueba-1b.png); primeros planos en [revision](evidencias/paso-21-mobiliario/revision) ([cerca-a](evidencias/paso-21-mobiliario/hoja-cerca-a.png), [cerca-b](evidencias/paso-21-mobiliario/hoja-cerca-b.png)). Correcciones:
+  - **019 cortina:**
+    - Los pliegues eran regulares, con crestas de 7 mm de radio que se marcaban como aristas.
+    - Se pasó a un paso de 15 cm con anchos y profundidades al azar (crestas de unos 2 cm).
+    - Se agregó la propiedad `soft` en `pbr._prepare_shading`, que evita marcar aristas vivas en telas.
+    - Se quitó la cinta de cabecera, que se abría hacia afuera.
+  - **021 mosquitero:** la malla se veía negra opaca y se aclaró.
+  - **523 torno:** el rotor estaba dentro del gabinete. Quedó afuera, con el eje inclinado hacia quien llega y un brazo horizontal cruzando el paso.
+  - **512 mesa de laboratorio:** la tapa del gabinete tapaba la bacha. Ahora también se recorta.
+  - Error de código: `sphere` recibía la cantidad de segmentos en la posición de `parent`.
+- **Verificación:** [validacion-blender.json](evidencias/paso-21-mobiliario/validacion-blender.json), 31 sin problemas; perfiles de materiales y `web.glb` de los 31.
+- **Unity HDRP:**
+  - El intento 1 ([unity-HDRP-intento1-ilpp.log](evidencias/paso-21-mobiliario/unity-HDRP-intento1-ilpp.log)) falló por un bloqueo transitorio de `Library/ilpp.pid` durante la compilación. No había ningún proceso HDRP abierto; los procesos activos eran del editor URP del usuario y no se tocaron.
+  - El intento 2 ([unity-HDRP.log](evidencias/paso-21-mobiliario/unity-HDRP.log)) importó los 31 y armó la sala con 199 assets y 31 capturas ([hoja-sala-HDRP.png](evidencias/paso-21-mobiliario/hoja-sala-HDRP.png)).
+  - La validación marcó 3 por materiales físicos sin textura (malla y brasas; [validacion-HDRP-1.json](evidencias/paso-21-mobiliario/validacion-HDRP-1.json)). Se agregaron a la excepción y la revalidación dio **199 prefabs, 0 con problemas** ([validacion-HDRP.json](evidencias/paso-21-mobiliario/validacion-HDRP.json)).
+- **Dictamen:** 31 **Pasa** (registrado junto con el paso 22 en `tools/record_quality_lotes.py`). Observaciones: el ropero de vestuario está gastado a propósito (esmalte con rayones) y los asientos del banco de espera no tienen perforado.
+
+## Paso 22. Lote PR-G1: acceso, circulación y seguridad contra incendios (22 IDs) — 2026-11-07
+
+- **Alcance:** PR-G tiene 56 pendientes y se dividió en dos.
+  - **G1:** 081–094 y 096–103.
+  - **G2:** servicios, envolvente, estructura y equipamiento de edificio. Queda pendiente.
+  - Incluye los descartados de PH-1: 086 (era bullet, no domo), 090 (kit desarmado), 097 (rótulos en coreano) y 102 (pulsador en inglés).
+- **Generador:** `tools/building.py`. Primitivas nuevas: pared curva con espesor (tambor de la puerta giratoria) y baranda sobre polilínea. Reutiliza `household.py` y `furniture.py`.
+- **Material nuevo:** esmalte rojo de equipo contra incendio con desgaste leve ([materiales.json](evidencias/paso-22-edificio-acceso/materiales.json)). El rojo general tenía rayones que no corresponden a equipos mantenidos.
+- **Revisión:**
+  - Hoja de prueba [1](evidencias/paso-22-edificio-acceso/hoja-prueba-1.png) y primeros planos ([hoja-cerca.png](evidencias/paso-22-edificio-acceso/hoja-cerca.png)).
+  - Correcciones ([hoja-correcciones.png](evidencias/paso-22-edificio-acceso/hoja-correcciones.png)):
+    - 093: el perfil de la rampa tenía un escalón vertical en lugar de la pendiente.
+    - 086, 100 y 101: las cámaras de primer plano estaban bajo el piso y daban imagen negra.
+  - Los objetos de techo (domo, rociador, detector) se modelan en su posición de montaje, con la base arriba.
+- **Verificación:** [validacion-blender.json](evidencias/paso-22-edificio-acceso/validacion-blender.json), 22 sin problemas; perfiles de materiales y `web.glb` de los 22.
+- **Unity HDRP** ([unity-HDRP.log](evidencias/paso-22-edificio-acceso/unity-HDRP.log)): 22 importados, **221 prefabs, 0 con problemas** ([validacion-HDRP.json](evidencias/paso-22-edificio-acceso/validacion-HDRP.json)), sala con 221 assets y 22 capturas ([hoja-sala-HDRP.png](evidencias/paso-22-edificio-acceso/hoja-sala-HDRP.png)).
+- **Dictamen** ([dictamen-lotes.json](evidencias/paso-22-edificio-acceso/dictamen-lotes.json), incluye también PR-F): 22 **Pasa**. Observaciones:
+  - Techo macizo de la puerta giratoria.
+  - Nombres genéricos en el tótem y el portero.
+  - Manguera arrollada como vueltas concéntricas.
+- **Total del catálogo:** 258 exportados.
+  - Calidad: 200 Pasa, 1 No pasa (193) y 21 No demostrado (piloto).
+  - 36 sin revisar, de otra sesión.
+  - **Pendientes del inventario: 312.**
+
+## Paso 23. Lote PR-G2: servicios, envolvente, estructura y equipamiento de edificio (38 IDs) — 2026-11-07
+
+- **Textura nueva:** Travertine009, ambientCG 2K CC0 ([texturas.json](evidencias/paso-23-edificio-servicios/texturas.json)).
+  - Material `travertino` con UV en modo hiladas, sRGB medio 223/203/172 ([materiales.json](evidencias/paso-23-edificio-servicios/materiales.json)).
+- **Generador:** `tools/building_services.py`, que reutiliza las primitivas de `household.py`, `furniture.py` y `building.py`. Piezas:
+  - **Instalaciones:** rejilla, extractor axial, medidores de luz, agua y gas, transformador seco, banco de baterías, tanque, bomba, válvula, pluvial, desagües.
+  - **Envolvente:** tragaluz, cúpula, muro cortina, paneles de aluminio compuesto, parasoles, travertino.
+  - **Estructura:** columna circular, viga en T invertida, losa alveolar, junta de dilatación.
+  - **Cerramientos:** tabique de vidrio, puerta cortafuego, cierrapuertas.
+  - **Equipamiento:** buzones, casillero de paquetería, compactadora, carrito de limpieza, lustradora, dispensadores, secador, bebedero, máquina expendedora, dispensador de turnos y cartel corporativo.
+- **Revisión:** hojas de prueba [1a](evidencias/paso-23-edificio-servicios/hoja-prueba-1a.png) y [1b](evidencias/paso-23-edificio-servicios/hoja-prueba-1b.png). Correcciones:
+  - 148: el cortador no llegaba al frente y la máquina expendedora quedaba cerrada, sin productos visibles.
+  - 122: un faldón del tragaluz estaba girado con el signo invertido.
+  - Primeros planos: [cerca-a](evidencias/paso-23-edificio-servicios/hoja-cerca-a.png) y [cerca-b](evidencias/paso-23-edificio-servicios/hoja-cerca-b.png).
+- **Verificación:** [validacion-blender.json](evidencias/paso-23-edificio-servicios/validacion-blender.json), 38 sin problemas; perfiles y `web.glb` de los 38.
+- **Unity HDRP:**
+  - El intento 1 ([unity-HDRP-intento1-ocupado.log](evidencias/paso-23-edificio-servicios/unity-HDRP-intento1-ocupado.log)) no arrancó: el proyecto HDRP estaba abierto por otro proceso ajeno a esta sesión (`CityCatalogPushProbe.Run`, lanzado desde PowerShell). No se tocó; se esperó a que terminara.
+  - El intento 2 ([unity-HDRP.log](evidencias/paso-23-edificio-servicios/unity-HDRP.log)) importó los 38. Resultado: **296 prefabs, 0 con problemas**, sala con 296 assets y 38 capturas ([hoja-sala-HDRP.png](evidencias/paso-23-edificio-servicios/hoja-sala-HDRP.png)).
+- **Dictamen** ([dictamen-lotes.json](evidencias/paso-23-edificio-servicios/dictamen-lotes.json)): 38 **Pasa**. Observaciones: transformador sin envolvente, productos genéricos sin marca y nombre de edificio inventado.
+- **Total del catálogo:** 296 exportados (266 del inventario).
+  - Calidad: 238 Pasa, 1 No pasa (193) y 21 No demostrado (piloto).
+  - 36 sin revisar, de otra sesión.
+  - **Pendientes del inventario: 274.**
+- **Control de versiones** (pedido del usuario: "ir haciendo commits"; elección: ignorar la caché, sin LFS):
+  - Se agregó `.gitignore` y se dejó de versionar `unity/*/Library`, `Temp`, `Logs`, `UserSettings` y los `.csproj`/`.sln`. Eran unos 39.000 archivos que Unity regenera; quedan en el disco.
+  - Los binarios del catálogo siguen en git normal. A partir de aquí, un commit por lote.
+

@@ -1,0 +1,1292 @@
+[
+  {
+    "id": "city-001",
+    "meshes": 105,
+    "sizeMeters": [
+      1.0,
+      0.187,
+      2.25
+    ],
+    "animatedNodes": 85
+  },
+  {
+    "id": "city-011",
+    "meshes": 3,
+    "sizeMeters": [
+      0.486,
+      0.026,
+      0.744
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-012",
+    "meshes": 3,
+    "sizeMeters": [
+      0.432,
+      0.434,
+      0.952
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-017",
+    "meshes": 108,
+    "sizeMeters": [
+      1.495,
+      0.1,
+      1.25
+    ],
+    "animatedNodes": 43
+  },
+  {
+    "id": "city-018",
+    "meshes": 3,
+    "sizeMeters": [
+      2.1,
+      0.3,
+      1.851
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-023",
+    "meshes": 6,
+    "sizeMeters": [
+      1.463,
+      1.463,
+      0.516
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-029",
+    "meshes": 60,
+    "sizeMeters": [
+      0.906,
+      0.832,
+      0.978
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-030",
+    "meshes": 3,
+    "sizeMeters": [
+      0.6,
+      1.202,
+      0.391
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-031",
+    "meshes": 3,
+    "sizeMeters": [
+      0.55,
+      0.45,
+      0.551
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-032",
+    "meshes": 3,
+    "sizeMeters": [
+      1.374,
+      0.581,
+      2.063
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-035",
+    "meshes": 3,
+    "sizeMeters": [
+      0.724,
+      0.186,
+      0.47
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-037",
+    "meshes": 3,
+    "sizeMeters": [
+      0.594,
+      0.016,
+      0.841
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-038",
+    "meshes": 12,
+    "sizeMeters": [
+      0.321,
+      0.048,
+      0.322
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-039",
+    "meshes": 6,
+    "sizeMeters": [
+      1.055,
+      0.998,
+      1.902
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-040",
+    "meshes": 3,
+    "sizeMeters": [
+      0.267,
+      0.265,
+      0.222
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-041",
+    "meshes": 54,
+    "sizeMeters": [
+      1.65,
+      0.9,
+      0.77
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-042",
+    "meshes": 51,
+    "sizeMeters": [
+      0.46,
+      0.44,
+      0.92
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-043",
+    "meshes": 9,
+    "sizeMeters": [
+      2.44,
+      0.52,
+      0.68
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-044",
+    "meshes": 15,
+    "sizeMeters": [
+      1.195,
+      0.618,
+      1.188
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-059",
+    "meshes": 3,
+    "sizeMeters": [
+      0.45,
+      0.247,
+      0.041
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-064",
+    "meshes": 42,
+    "sizeMeters": [
+      1.66,
+      2.12,
+      1.2
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-065",
+    "meshes": 6,
+    "sizeMeters": [
+      0.505,
+      0.509,
+      0.616
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-066",
+    "meshes": 90,
+    "sizeMeters": [
+      1.45,
+      0.657,
+      2.05
+    ],
+    "animatedNodes": 62
+  },
+  {
+    "id": "city-067",
+    "meshes": 147,
+    "sizeMeters": [
+      1.16,
+      0.538,
+      1.0
+    ],
+    "animatedNodes": 124
+  },
+  {
+    "id": "city-068",
+    "meshes": 27,
+    "sizeMeters": [
+      2.001,
+      0.947,
+      0.788
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-071",
+    "meshes": 3,
+    "sizeMeters": [
+      0.202,
+      0.615,
+      0.893
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-095",
+    "meshes": 18,
+    "sizeMeters": [
+      0.4,
+      0.006,
+      0.2
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-106",
+    "meshes": 3,
+    "sizeMeters": [
+      0.663,
+      1.8,
+      0.513
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-107",
+    "meshes": 3,
+    "sizeMeters": [
+      0.8,
+      0.375,
+      0.928
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-108",
+    "meshes": 6,
+    "sizeMeters": [
+      0.461,
+      0.399,
+      0.504
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-111",
+    "meshes": 12,
+    "sizeMeters": [
+      0.819,
+      0.566,
+      0.577
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-115",
+    "meshes": 3,
+    "sizeMeters": [
+      0.1,
+      0.1,
+      2.0
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-135",
+    "meshes": 18,
+    "sizeMeters": [
+      0.25,
+      0.006,
+      0.25
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-138",
+    "meshes": 12,
+    "sizeMeters": [
+      0.779,
+      0.558,
+      0.906
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-147",
+    "meshes": 3,
+    "sizeMeters": [
+      0.885,
+      0.621,
+      0.624
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-157",
+    "meshes": 6,
+    "sizeMeters": [
+      1.094,
+      0.916,
+      1.8
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-169",
+    "meshes": 3,
+    "sizeMeters": [
+      1.915,
+      0.049,
+      2.37
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-175",
+    "meshes": 12,
+    "sizeMeters": [
+      0.2,
+      0.006,
+      0.12
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-176",
+    "meshes": 48,
+    "sizeMeters": [
+      0.8,
+      0.28,
+      3.05
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-177",
+    "meshes": 240,
+    "sizeMeters": [
+      1.34,
+      0.36,
+      3.785
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-179",
+    "meshes": 39,
+    "sizeMeters": [
+      1.2,
+      0.852,
+      6.13
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-182",
+    "meshes": 3,
+    "sizeMeters": [
+      0.52,
+      0.432,
+      1.12
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-183",
+    "meshes": 81,
+    "sizeMeters": [
+      1.2,
+      1.957,
+      6.13
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-189",
+    "meshes": 3,
+    "sizeMeters": [
+      1.512,
+      0.39,
+      0.141
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-193",
+    "meshes": 3,
+    "sizeMeters": [
+      24.419,
+      19.17,
+      19.479
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-197",
+    "meshes": 3,
+    "sizeMeters": [
+      0.915,
+      0.416,
+      0.426
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-198",
+    "meshes": 6,
+    "sizeMeters": [
+      0.469,
+      0.25,
+      0.559
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-199",
+    "meshes": 15,
+    "sizeMeters": [
+      0.351,
+      0.249,
+      0.204
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-205",
+    "meshes": 9,
+    "sizeMeters": [
+      0.742,
+      1.718,
+      0.859
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-230",
+    "meshes": 39,
+    "sizeMeters": [
+      0.6,
+      0.26,
+      3.062
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-235",
+    "meshes": 6,
+    "sizeMeters": [
+      4.0,
+      3.7,
+      0.4
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-236",
+    "meshes": 27,
+    "sizeMeters": [
+      4.0,
+      4.2,
+      0.403
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-238",
+    "meshes": 39,
+    "sizeMeters": [
+      0.6,
+      0.26,
+      2.762
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-239",
+    "meshes": 39,
+    "sizeMeters": [
+      0.6,
+      0.26,
+      2.762
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-240",
+    "meshes": 12,
+    "sizeMeters": [
+      4.0,
+      2.0,
+      0.25
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-273",
+    "meshes": 231,
+    "sizeMeters": [
+      3.0,
+      1.365,
+      2.644
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-297",
+    "meshes": 171,
+    "sizeMeters": [
+      2.65,
+      2.05,
+      2.74
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-298",
+    "meshes": 210,
+    "sizeMeters": [
+      2.24,
+      1.306,
+      2.347
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-306",
+    "meshes": 39,
+    "sizeMeters": [
+      0.9,
+      0.26,
+      3.262
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-307",
+    "meshes": 30,
+    "sizeMeters": [
+      1.4,
+      0.34,
+      2.3
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-321",
+    "meshes": 3,
+    "sizeMeters": [
+      4.0,
+      4.0,
+      0.3
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-322",
+    "meshes": 15,
+    "sizeMeters": [
+      4.0,
+      3.5,
+      0.303
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-323",
+    "meshes": 30,
+    "sizeMeters": [
+      4.0,
+      2.6,
+      0.42
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-324",
+    "meshes": 15,
+    "sizeMeters": [
+      4.0,
+      3.51,
+      0.303
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-325",
+    "meshes": 12,
+    "sizeMeters": [
+      4.0,
+      1.2,
+      0.4
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-326",
+    "meshes": 12,
+    "sizeMeters": [
+      4.0,
+      0.6,
+      0.4
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-327",
+    "meshes": 183,
+    "sizeMeters": [
+      4.0,
+      2.5,
+      0.112
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-328",
+    "meshes": 432,
+    "sizeMeters": [
+      2.7,
+      1.9,
+      0.25
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-329",
+    "meshes": 15,
+    "sizeMeters": [
+      4.0,
+      4.0,
+      0.303
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-330",
+    "meshes": 6,
+    "sizeMeters": [
+      4.0,
+      2.0,
+      0.303
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-331",
+    "meshes": 6,
+    "sizeMeters": [
+      4.0,
+      3.5,
+      0.303
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-332",
+    "meshes": 6,
+    "sizeMeters": [
+      4.0,
+      3.5,
+      0.303
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-333",
+    "meshes": 9,
+    "sizeMeters": [
+      0.1,
+      0.1,
+      0.02
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-334",
+    "meshes": 24,
+    "sizeMeters": [
+      0.22,
+      0.22,
+      1.017
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-335",
+    "meshes": 12,
+    "sizeMeters": [
+      0.38,
+      0.38,
+      0.75
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-336",
+    "meshes": 15,
+    "sizeMeters": [
+      0.68,
+      0.68,
+      1.04
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-337",
+    "meshes": 33,
+    "sizeMeters": [
+      4.0,
+      0.22,
+      0.86
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-338",
+    "meshes": 3,
+    "sizeMeters": [
+      1.545,
+      0.639,
+      0.831
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-339",
+    "meshes": 30,
+    "sizeMeters": [
+      0.5,
+      0.5,
+      0.828
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-345",
+    "meshes": 30,
+    "sizeMeters": [
+      1.04,
+      1.04,
+      3.26
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-346",
+    "meshes": 39,
+    "sizeMeters": [
+      0.75,
+      0.26,
+      2.912
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-347",
+    "meshes": 39,
+    "sizeMeters": [
+      0.75,
+      0.26,
+      2.912
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-348",
+    "meshes": 39,
+    "sizeMeters": [
+      0.75,
+      0.26,
+      2.912
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-349",
+    "meshes": 39,
+    "sizeMeters": [
+      0.85,
+      0.26,
+      3.012
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-350",
+    "meshes": 39,
+    "sizeMeters": [
+      0.75,
+      0.26,
+      2.912
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-351",
+    "meshes": 39,
+    "sizeMeters": [
+      0.75,
+      0.26,
+      2.912
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-352",
+    "meshes": 39,
+    "sizeMeters": [
+      0.9,
+      0.26,
+      2.941
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-353",
+    "meshes": 39,
+    "sizeMeters": [
+      0.812,
+      0.26,
+      2.974
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-354",
+    "meshes": 39,
+    "sizeMeters": [
+      0.6,
+      0.26,
+      3.062
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-361",
+    "meshes": 3,
+    "sizeMeters": [
+      1.08,
+      0.3,
+      2.4
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-383",
+    "meshes": 6,
+    "sizeMeters": [
+      0.736,
+      0.736,
+      0.068
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-384",
+    "meshes": 69,
+    "sizeMeters": [
+      1.2,
+      1.0,
+      0.46
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-385",
+    "meshes": 81,
+    "sizeMeters": [
+      2.0,
+      1.5,
+      0.405
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-386",
+    "meshes": 45,
+    "sizeMeters": [
+      1.1,
+      1.1,
+      0.187
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-387",
+    "meshes": 36,
+    "sizeMeters": [
+      0.622,
+      0.195,
+      0.422
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-388",
+    "meshes": 15,
+    "sizeMeters": [
+      0.275,
+      0.318,
+      0.8
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-389",
+    "meshes": 12,
+    "sizeMeters": [
+      0.5,
+      0.5,
+      0.107
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-390",
+    "meshes": 3,
+    "sizeMeters": [
+      0.92,
+      0.432,
+      1.12
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-399",
+    "meshes": 120,
+    "sizeMeters": [
+      4.0,
+      0.48,
+      0.044
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-400",
+    "meshes": 30,
+    "sizeMeters": [
+      4.0,
+      2.0,
+      1.37
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-402",
+    "meshes": 33,
+    "sizeMeters": [
+      0.83,
+      0.11,
+      1.94
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-403",
+    "meshes": 15,
+    "sizeMeters": [
+      1.12,
+      0.76,
+      1.168
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-406",
+    "meshes": 12,
+    "sizeMeters": [
+      2.565,
+      12.407,
+      4.694
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-411",
+    "meshes": 3,
+    "sizeMeters": [
+      2.241,
+      3.022,
+      0.747
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-424",
+    "meshes": 12,
+    "sizeMeters": [
+      0.3,
+      0.144,
+      0.652
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-425",
+    "meshes": 9,
+    "sizeMeters": [
+      0.8,
+      0.45,
+      0.7
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-437",
+    "meshes": 18,
+    "sizeMeters": [
+      8.005,
+      6.952,
+      1.77
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-438",
+    "meshes": 3,
+    "sizeMeters": [
+      3.051,
+      0.278,
+      0.29
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-439",
+    "meshes": 3,
+    "sizeMeters": [
+      1.426,
+      1.59,
+      0.574
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-450",
+    "meshes": 3,
+    "sizeMeters": [
+      0.168,
+      0.046,
+      1.101
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-456",
+    "meshes": 3,
+    "sizeMeters": [
+      0.191,
+      0.452,
+      0.197
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-474",
+    "meshes": 123,
+    "sizeMeters": [
+      2.6,
+      1.8,
+      2.275
+    ],
+    "animatedNodes": 44
+  },
+  {
+    "id": "city-477",
+    "meshes": 324,
+    "sizeMeters": [
+      2.4,
+      2.4,
+      1.225
+    ],
+    "animatedNodes": 211
+  },
+  {
+    "id": "city-481",
+    "meshes": 189,
+    "sizeMeters": [
+      4.0,
+      4.0,
+      0.248
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-482",
+    "meshes": 15,
+    "sizeMeters": [
+      4.0,
+      0.274,
+      3.0
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-483",
+    "meshes": 18,
+    "sizeMeters": [
+      4.0,
+      4.02,
+      0.265
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-484",
+    "meshes": 33,
+    "sizeMeters": [
+      4.0,
+      0.274,
+      3.0
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-485",
+    "meshes": 48,
+    "sizeMeters": [
+      4.0,
+      0.274,
+      3.0
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-486",
+    "meshes": 129,
+    "sizeMeters": [
+      1.25,
+      3.92,
+      3.44
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-487",
+    "meshes": 60,
+    "sizeMeters": [
+      1.25,
+      1.25,
+      2.364
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-488",
+    "meshes": 3,
+    "sizeMeters": [
+      0.3,
+      0.3,
+      2.8
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-489",
+    "meshes": 3,
+    "sizeMeters": [
+      4.0,
+      0.25,
+      0.45
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-490",
+    "meshes": 12,
+    "sizeMeters": [
+      4.02,
+      0.32,
+      3.06
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-491",
+    "meshes": 24,
+    "sizeMeters": [
+      2.04,
+      2.055,
+      3.06
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-492",
+    "meshes": 240,
+    "sizeMeters": [
+      4.0,
+      0.1,
+      3.0
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-493",
+    "meshes": 6,
+    "sizeMeters": [
+      1.1,
+      0.35,
+      0.042
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-494",
+    "meshes": 90,
+    "sizeMeters": [
+      1.4,
+      3.961,
+      1.102
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-495",
+    "meshes": 42,
+    "sizeMeters": [
+      1.23,
+      1.222,
+      0.437
+    ],
+    "animatedNodes": 0
+  },
+  {
+    "id": "city-502",
+    "meshes": 3,
+    "sizeMeters": [
+      0.92,
+      0.759,
+      1.509
+    ],
+    "animatedNodes": 0
+  }
+]

@@ -1,0 +1,161 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Unity.Collections;
+using UnityEditor;
+using UnityEngine;
+
+namespace CityCatalog.Editor
+{
+    internal static class CityCatalogPhysics
+    {
+        // Masa aproximada en kg, para objetos sueltos en la configuración del modelo.
+        // Los objetos instalados o pesados no llevan Rigidbody aunque sean pequeños.
+        private static readonly Dictionary<string, float> Masses = new()
+        {
+            ["city-008"] = 6f,    // Perchero de pie
+            ["city-009"] = 4f,    // Paragüero
+            ["city-029"] = 19f,   // Sillón individual
+            ["city-030"] = 12f,   // Mesa ratona
+            ["city-031"] = 5f,    // Mesa lateral
+            ["city-033"] = 12f,   // Televisor con base
+            ["city-034"] = 0.15f, // Control remoto con pilas
+            ["city-035"] = 6f,    // Equipo de audio
+            ["city-039"] = 12f,   // Planta de interior con maceta y tierra
+            ["city-040"] = 2f,    // Maceta de cerámica
+            ["city-042"] = 5f,    // Silla de comedor
+            ["city-045"] = 5f,    // Lámpara de pie
+            ["city-048"] = 9f,    // Horno eléctrico de sobremesa
+            ["city-049"] = 12f,   // Microondas
+            ["city-054"] = 1.4f,  // Tostadora
+            ["city-055"] = 1f,    // Pava eléctrica vacía
+            ["city-056"] = 3.5f,  // Cafetera
+            ["city-057"] = 2.8f,  // Licuadora
+            ["city-058"] = 3.2f,  // Procesadora
+            ["city-059"] = 0.8f,  // Tabla de cortar
+            ["city-060"] = 1.2f,  // Escurridor con vajilla
+            ["city-065"] = 10f,   // Mesa de luz
+            ["city-069"] = 12f,   // Silla de oficina
+            ["city-070"] = 13f,   // Computadora con monitor y periféricos
+            ["city-071"] = 2.5f,  // Velador
+            ["city-097"] = 9f,    // Matafuego portátil cargado
+            ["city-138"] = 9f,    // Contenedor vacío
+            ["city-140"] = 17f,   // Carrito de limpieza
+            ["city-147"] = 7f,    // Puf
+            ["city-156"] = 3f,    // Proyector de mesa
+            ["city-157"] = 7f,    // Pantalla de proyección con trípode
+            ["city-199"] = 0.7f,  // Aspersor portátil
+            ["city-335"] = 3.5f,  // Cono con base de goma
+            ["city-336"] = 10f,   // Barril vial vacío
+            ["city-450"] = 1.8f,  // Pala
+            ["city-456"] = 0.9f,  // Regadera vacía
+            ["city-502"] = 6f,    // Pizarra de cafetería
+            ["city-511"] = 16f,   // Pupitre doble
+            ["city-513"] = 18f,   // Pizarra sobre ruedas
+            ["city-514"] = 20f,   // Carro de medicación vacío
+            ["city-516"] = 9f,    // Biombo plegable
+            ["city-517"] = 5f,    // Soporte de suero
+            ["city-518"] = 17f,   // Archivador móvil vacío
+            ["city-522"] = 15f,   // Atril
+        };
+
+        // Conserva pendientes, arcos y pasos libres en las piezas cuya caja taparía el paso.
+        private static readonly HashSet<string> MeshCollision = new()
+        {
+            "city-090", "city-093", "city-235", "city-236", "city-240", "city-328",
+            "city-399", "city-400", "city-406", "city-486", "city-490", "city-491", "city-494",
+        };
+
+        internal static float MassKg(Entry entry) => Masses.TryGetValue(entry.id, out float mass) ? mass : 0f;
+
+        internal static bool IsLowerLod(string name) =>
+            name.EndsWith("_LOD1", StringComparison.Ordinal) || name.EndsWith("_LOD2", StringComparison.Ordinal);
+
+        internal static void Configure(GameObject root, Entry entry)
+        {
+            var filters = root.GetComponentsInChildren<MeshFilter>()
+                .Where(f => f.sharedMesh != null && f.TryGetComponent<MeshRenderer>(out _) && !IsLowerLod(f.name)).ToArray();
+            if (entry.id == "city-193")
+            {
+                // La sección del tronco a 70 cm excluye las raíces extendidas y la copa.
+                Bounds trunk = SliceBounds(root, filters, 0.55f, 0.85f);
+                var capsule = root.AddComponent<CapsuleCollider>();
+                capsule.center = new Vector3(trunk.center.x, 1.25f, trunk.center.z);
+                capsule.radius = Mathf.Min(trunk.extents.x, trunk.extents.z);
+                capsule.height = 2.5f;
+                return;
+            }
+            if (entry.id == "city-039")
+            {
+                // La maceta sostiene el objeto; la copa no forma una caja sólida.
+                Bounds pot = SliceBounds(root, filters, -0.01f, 0.25f);
+                var box = root.AddComponent<BoxCollider>();
+                box.center = pot.center;
+                box.size = pot.size;
+            }
+            else ConfigurePieces(entry, filters);
+
+            float mass = MassKg(entry);
+            if (mass <= 0f) return;
+            var body = root.AddComponent<Rigidbody>();
+            body.mass = mass;
+            body.interpolation = RigidbodyInterpolation.Interpolate;
+            body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+        }
+
+        private static void ConfigurePieces(Entry entry, MeshFilter[] filters)
+        {
+            bool meshCollision = MeshCollision.Contains(entry.id);
+            var pieces = filters.Where(f => !f.name.StartsWith("Planta", StringComparison.OrdinalIgnoreCase) &&
+                !f.name.StartsWith("Tierra", StringComparison.OrdinalIgnoreCase) &&
+                !f.name.Contains("leaf", StringComparison.OrdinalIgnoreCase) &&
+                !f.name.Contains("leaves", StringComparison.OrdinalIgnoreCase) &&
+                f.GetComponent<MeshRenderer>().bounds.size.magnitude >= 0.03f).ToArray();
+            // Las piezas diminutas y las plantas también necesitan colisión; usar su pieza principal.
+            if (pieces.Length == 0 && filters.Length > 0)
+                pieces = new[] { filters.OrderByDescending(f => f.GetComponent<MeshRenderer>().bounds.size.sqrMagnitude).First() };
+            if (pieces.Length == 0) throw new InvalidOperationException("Sin malla para colisión: " + entry.id);
+
+            foreach (var piece in pieces)
+            {
+                var mesh = piece.sharedMesh;
+                if (meshCollision)
+                {
+                    piece.gameObject.AddComponent<MeshCollider>().sharedMesh = mesh;
+                    continue;
+                }
+                var box = piece.gameObject.AddComponent<BoxCollider>();
+                box.center = mesh.bounds.center;
+                Vector3 scale = piece.transform.lossyScale;
+                // Evita cajas degeneradas en superficies planas (mínimo 1 mm en el mundo).
+                box.size = Vector3.Max(mesh.bounds.size, new Vector3(
+                    MinimumSize(scale.x), MinimumSize(scale.y), MinimumSize(scale.z)));
+            }
+        }
+
+        private static Bounds SliceBounds(GameObject root, MeshFilter[] filters, float minHeight, float maxHeight)
+        {
+            var bounds = new Bounds();
+            bool found = false;
+            foreach (var filter in filters)
+            {
+                var toRoot = root.transform.worldToLocalMatrix * filter.transform.localToWorldMatrix;
+                using var data = MeshUtility.AcquireReadOnlyMeshData(filter.sharedMesh);
+                using var vertices = new NativeArray<Vector3>(data[0].vertexCount, Allocator.Temp);
+                data[0].GetVertices(vertices);
+                foreach (var vertex in vertices)
+                {
+                    Vector3 local = toRoot.MultiplyPoint3x4(vertex);
+                    if (local.y < minHeight || local.y > maxHeight) continue;
+                    if (found) bounds.Encapsulate(local);
+                    else { bounds = new Bounds(local, Vector3.zero); found = true; }
+                }
+            }
+            if (!found || bounds.extents.x <= 0f || bounds.extents.z <= 0f)
+                throw new InvalidOperationException("No se encontró la base de " + root.name);
+            return bounds;
+        }
+
+        private static float MinimumSize(float scale) => 0.001f / Mathf.Max(Mathf.Abs(scale), 0.0001f);
+    }
+}

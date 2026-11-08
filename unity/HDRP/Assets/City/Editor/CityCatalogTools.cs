@@ -1,0 +1,409 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Animations;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace CityCatalog.Editor
+{
+    [Serializable] public sealed class Catalog { public Entry[] assets; }
+    [Serializable] public sealed class Entry
+    {
+        public string id, name, category, description, status, fbx, thumbnail;
+        public bool interactive;
+        public int triangleCount;
+        public MaterialProfile[] materialProfiles;
+    }
+    [Serializable] public sealed class MaterialProfile
+    {
+        public string name, slug;
+        public float[] color, emission;
+        public float roughness, metallic, emissionStrength;
+        public bool textured, transparent, doubleSided, alphaClip;
+        public TextureSet textures;
+    }
+    [Serializable] public sealed class TextureSet
+    {
+        public string baseColor, normal, maskMap, metallicSmoothness, aO;
+    }
+
+    public static class CityCatalogTools
+    {
+        private const string Root = "Assets/City/Generated";
+        private static string Workspace => Path.GetFullPath(Path.Combine(Application.dataPath, "../../.."));
+        private static string CatalogDir => Path.Combine(Workspace, "Catalogo");
+        private static string Manifest => Path.Combine(CatalogDir, "manifest.json");
+
+        [MenuItem("Ciudad/Importar catálogo y crear escena")]
+        public static void ImportCatalog() => Import(createScene: true);
+
+        [MenuItem("Ciudad/Importar prefabs del catálogo")]
+        public static void ImportPrefabs() => Import(createScene: false);
+
+        public static void ImportPrefabsAndValidatePhysics()
+        {
+            ImportPrefabs();
+            CityCatalogValidation.ValidatePhysics();
+        }
+
+        private static void Import(bool createScene)
+        {
+            if (!File.Exists(Manifest)) throw new FileNotFoundException("Falta el manifiesto", Manifest);
+            var catalog = JsonUtility.FromJson<Catalog>(File.ReadAllText(Manifest));
+            if (catalog?.assets == null) throw new InvalidDataException("El manifiesto debe contener assets.");
+            var selected = (Environment.GetEnvironmentVariable("CITY_ASSET_IDS") ?? "")
+                .Split(',').Select(id => id.Trim()).Where(id => id.Length > 0).ToHashSet();
+            var entries = selected.Count == 0 ? catalog.assets : catalog.assets.Where(entry => selected.Contains(entry.id)).ToArray();
+            if (selected.Count > 0 && (entries.Length != selected.Count ||
+                entries.Any(entry => !File.Exists(Path.Combine(CatalogDir, "assets", entry.id, "model.fbx")))))
+                throw new InvalidDataException("CITY_ASSET_IDS debe contener IDs de modelos exportados.");
+            Directory.CreateDirectory(Root);
+            Directory.CreateDirectory(Root + "/Models");
+            Directory.CreateDirectory(Root + "/Prefabs");
+            Directory.CreateDirectory(Root + "/Controllers");
+            Directory.CreateDirectory(Root + "/Thumbnails");
+            Directory.CreateDirectory(Root + "/Materials");
+            File.Copy(Manifest, Root + "/manifest.json", true);
+            AssetDatabase.Refresh();
+            ConfigurePipeline();
+            processed.Clear();
+            int imported = 0;
+            var preview = EditorSceneManager.NewPreviewScene();
+            try
+            {
+                foreach (Entry entry in entries)
+                {
+                    string source = Path.Combine(CatalogDir, "assets", entry.id, "model.fbx");
+                    if (!File.Exists(source)) continue;
+                    string model = Root + "/Models/" + entry.id + ".fbx";
+                    if (CopyIfChanged(source, model) || AssetImporter.GetAtPath(model) == null)
+                        AssetDatabase.ImportAsset(model, ImportAssetOptions.ForceSynchronousImport);
+                    string image = Path.Combine(CatalogDir, "assets", entry.id, "thumbnail.png");
+                    if (File.Exists(image)) CopyIfChanged(image, Root + "/Thumbnails/" + entry.id + ".png");
+                    var importer = (ModelImporter)AssetImporter.GetAtPath(model);
+                    // Evita desenvolver UV2 en las mallas más pesadas (por ejemplo, árboles fotoescaneados).
+                    bool lightmapUV = entry.triangleCount <= 150000;
+                    if (importer.animationType != ModelImporterAnimationType.Generic || !importer.importAnimation ||
+                        importer.generateSecondaryUV != lightmapUV || importer.importNormals != ModelImporterNormals.Import ||
+                        !importer.useFileScale || importer.globalScale != 1f)
+                    {
+                        importer.animationType = ModelImporterAnimationType.Generic;
+                        importer.importAnimation = true;
+                        importer.generateSecondaryUV = lightmapUV;
+                        importer.importNormals = ModelImporterNormals.Import;
+                        importer.useFileScale = true;
+                        importer.globalScale = 1f;
+                        importer.SaveAndReimport();
+                    }
+                    CreatePrefab(entry, model, preview);
+                    imported++;
+                    if (imported % 25 == 0) Debug.Log($"Ciudad: {imported} prefabs generados ({entry.id}).");
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(preview); }
+            if (createScene && (selected.Count == 0 || !File.Exists(Root + "/EscenaPiloto.unity"))) CreateScene();
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            Debug.Log($"Ciudad: {imported} modelos importados de {catalog.assets.Length} entradas.");
+        }
+
+        private static bool CopyIfChanged(string source, string target)
+        {
+            var from = new FileInfo(source);
+            var to = new FileInfo(target);
+            if (to.Exists && from.Length == to.Length && from.LastWriteTimeUtc == to.LastWriteTimeUtc) return false;
+            File.Copy(source, target, true);
+            return true;
+        }
+
+        public static void ImportAndValidate()
+        {
+            ImportCatalog();
+            CityCatalogValidation.Validate();
+            CityCatalogCapture.Capture();
+        }
+
+        private static void CreatePrefab(Entry entry, string modelPath, UnityEngine.SceneManagement.Scene preview)
+        {
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(modelPath);
+            if (model == null) throw new InvalidDataException("Modelo no importado: " + entry.id);
+            var root = (GameObject)PrefabUtility.InstantiatePrefab(model, preview);
+            root.name = entry.id + " " + entry.name;
+            foreach (var renderer in root.GetComponentsInChildren<MeshRenderer>())
+            {
+                var filter = renderer.GetComponent<MeshFilter>();
+                if (filter == null || filter.sharedMesh == null) continue;
+                renderer.sharedMaterials = renderer.sharedMaterials.Select(m => ConvertMaterial(m, entry)).ToArray();
+            }
+            CityCatalogPhysics.Configure(root, entry);
+            ConfigureLods(root);
+            if (entry.interactive)
+            {
+                AnimationClip clip = AssetDatabase.LoadAllAssetsAtPath(modelPath).OfType<AnimationClip>()
+                    .Where(c => !c.name.StartsWith("__preview__", StringComparison.Ordinal)).OrderByDescending(c => c.length).FirstOrDefault();
+                if (clip == null) Debug.LogWarning("Falta animación para " + entry.id);
+                else
+                {
+                    string path = Root + "/Controllers/" + entry.id + ".controller";
+                    var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
+                    if (controller == null) controller = AnimatorController.CreateAnimatorControllerAtPath(path);
+                    var machine = controller.layers[0].stateMachine;
+                    var state = machine.states.Select(s => s.state).FirstOrDefault(s => s.name == "Motion");
+                    if (state == null) state = machine.AddState("Motion");
+                    state.motion = clip;
+                    EditorUtility.SetDirty(state);
+                    // Unity redefine == null en sus objetos: "??" no sirve para componentes ausentes.
+                    var animator = root.GetComponent<Animator>();
+                    if (animator == null) animator = root.AddComponent<Animator>();
+                    animator.runtimeAnimatorController = controller;
+                    var moving = AnimationUtility.GetCurveBindings(clip)
+                        .Where(binding => binding.type == typeof(Transform) && Varies(clip, binding))
+                        .Select(binding => string.IsNullOrEmpty(binding.path) ? root.transform : root.transform.Find(binding.path))
+                        .Where(target => target != null)
+                        .SelectMany(target => target.GetComponentsInChildren<Collider>())
+                        .Distinct().ToArray();
+                    root.AddComponent<CityInteraction>().Configure(moving, Mathf.Max(clip.length * 0.5f, 0.01f));
+                    if (moving.Length == 0) Debug.LogWarning("Sin colisionadores móviles identificados para " + entry.id);
+                }
+            }
+            PrefabUtility.SaveAsPrefabAsset(root, Root + "/Prefabs/" + entry.id + ".prefab", out bool saved);
+            UnityEngine.Object.DestroyImmediate(root);
+            if (!saved) throw new IOException("No se pudo guardar el prefab: " + entry.id);
+        }
+
+        private static bool Varies(AnimationClip clip, EditorCurveBinding binding)
+        {
+            var curve = AnimationUtility.GetEditorCurve(clip, binding);
+            if (curve == null || curve.length < 2) return false;
+            float first = curve.keys[0].value;
+            return curve.keys.Any(key => Mathf.Abs(key.value - first) > 0.0001f);
+        }
+
+        private static bool IsHdrp => GraphicsSettings.defaultRenderPipeline != null && GraphicsSettings.defaultRenderPipeline.GetType().Name.Contains("HD");
+        private static readonly System.Collections.Generic.HashSet<string> processed = new System.Collections.Generic.HashSet<string>();
+
+        private static void ConfigureLods(GameObject root)
+        {
+            var renderers = root.GetComponentsInChildren<MeshRenderer>();
+            Renderer[] Level(int i) => renderers.Where(r => r.gameObject.name.EndsWith("_LOD" + i)).Cast<Renderer>().ToArray();
+            var lod0 = Level(0);
+            if (lod0.Length == 0) return;
+            var group = root.GetComponent<LODGroup>();
+            if (group == null) group = root.AddComponent<LODGroup>();
+            group.SetLODs(new[] { new LOD(0.45f, lod0), new LOD(0.15f, Level(1)), new LOD(0.02f, Level(2)) });
+            group.RecalculateBounds();
+        }
+
+        private static Texture2D ImportTexture(string relative, bool color, bool normal)
+        {
+            if (string.IsNullOrEmpty(relative)) return null;
+            string source = Path.Combine(CatalogDir, relative);
+            if (!File.Exists(source)) { Debug.LogError("Falta textura " + source); return null; }
+            string target = Root + "/" + relative.Replace('\\', '/');
+            Directory.CreateDirectory(Path.GetDirectoryName(target));
+            if (CopyIfChanged(source, target) || AssetImporter.GetAtPath(target) == null)
+                AssetDatabase.ImportAsset(target, ImportAssetOptions.ForceSynchronousImport);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(target);
+            var type = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
+            if (importer.textureType != type || importer.sRGBTexture != color || importer.maxTextureSize != 4096 ||
+                !importer.mipmapEnabled || importer.anisoLevel != 8 || importer.textureCompression != TextureImporterCompression.CompressedHQ)
+            {
+                importer.textureType = type;
+                importer.sRGBTexture = color;
+                importer.maxTextureSize = 4096;
+                importer.mipmapEnabled = true;
+                importer.anisoLevel = 8;
+                importer.textureCompression = TextureImporterCompression.CompressedHQ;
+                importer.SaveAndReimport();
+            }
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(target);
+        }
+
+        private static Material ConvertMaterial(Material original, Entry entry)
+        {
+            if (original == null) return null;
+            var profile = entry.materialProfiles?.FirstOrDefault(p => p.name == original.name);
+            string key = !string.IsNullOrEmpty(profile?.slug) ? profile.slug : entry.id + "_" + original.name;
+            string safe = string.Concat(key.Select(c => char.IsLetterOrDigit(c) || c == '_' ? c : '_'));
+            // Un material por slug, compartido por todos los assets que lo usan.
+            string path = Root + "/Materials/" + safe + ".mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material != null && processed.Contains(path)) return material;
+            var shader = Shader.Find(IsHdrp ? "HDRP/Lit" : "Universal Render Pipeline/Lit");
+            if (shader == null) { Debug.LogError("Shader de pipeline no disponible para " + original.name); return original; }
+            if (material == null)
+            {
+                material = new Material(shader) { name = profile?.name ?? original.name };
+                AssetDatabase.CreateAsset(material, path);
+            }
+            material.shader = shader;
+            processed.Add(path);
+            if (profile == null) { EditorUtility.SetDirty(material); return material; }
+            var color = profile.color?.Length >= 4 ? new Color(profile.color[0], profile.color[1], profile.color[2], profile.color[3]) : Color.white;
+            if (profile.textured && profile.textures != null)
+            {
+                var baseMap = ImportTexture(profile.textures.baseColor, true, false);
+                var normalMap = ImportTexture(profile.textures.normal, false, true);
+                if (IsHdrp)
+                {
+                    material.SetTexture("_BaseColorMap", baseMap);
+                    material.SetColor("_BaseColor", Color.white);
+                    material.SetTexture("_NormalMap", normalMap);
+                    material.SetTexture("_MaskMap", ImportTexture(profile.textures.maskMap, false, false));
+                    material.SetFloat("_MetallicRemapMin", 0); material.SetFloat("_MetallicRemapMax", 1);
+                    material.SetFloat("_SmoothnessRemapMin", 0); material.SetFloat("_SmoothnessRemapMax", 1);
+                    material.SetFloat("_AORemapMin", 0); material.SetFloat("_AORemapMax", 1);
+                }
+                else
+                {
+                    material.SetTexture("_BaseMap", baseMap);
+                    material.SetColor("_BaseColor", Color.white);
+                    material.SetTexture("_BumpMap", normalMap);
+                    material.EnableKeyword("_NORMALMAP");
+                    material.SetTexture("_MetallicGlossMap", ImportTexture(profile.textures.metallicSmoothness, false, false));
+                    material.EnableKeyword("_METALLICSPECGLOSSMAP");
+                    material.SetFloat("_Smoothness", 1f);
+                    material.SetFloat("_SmoothnessTextureChannel", 0);
+                    material.SetTexture("_OcclusionMap", ImportTexture(profile.textures.aO, false, false));
+                    material.EnableKeyword("_OCCLUSIONMAP");
+                }
+            }
+            else
+            {
+                material.SetColor("_BaseColor", color);
+                if (material.HasProperty("_Metallic")) material.SetFloat("_Metallic", profile.metallic);
+                if (material.HasProperty("_Smoothness")) material.SetFloat("_Smoothness", 1f - profile.roughness);
+            }
+            if (profile.transparent)
+            {
+                if (IsHdrp) { material.SetFloat("_SurfaceType", 1); material.SetFloat("_BlendMode", 0); }
+                else
+                {
+                    material.SetFloat("_Surface", 1); material.SetFloat("_Blend", 0);
+                    material.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha); material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+                    material.SetFloat("_ZWrite", 0);
+                    material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                    material.renderQueue = (int)RenderQueue.Transparent;
+                }
+            }
+            if (profile.alphaClip)
+            {
+                // Hojas y follaje fotoescaneados: recorte alfa (canal A del color base).
+                if (IsHdrp) { material.SetFloat("_AlphaCutoffEnable", 1); material.SetFloat("_AlphaCutoff", 0.5f); }
+                else
+                {
+                    material.SetFloat("_AlphaClip", 1); material.SetFloat("_Cutoff", 0.5f);
+                    material.EnableKeyword("_ALPHATEST_ON");
+                    material.renderQueue = (int)RenderQueue.AlphaTest;
+                }
+            }
+            if (profile.doubleSided)
+            {
+                if (IsHdrp) material.SetFloat("_DoubleSidedEnable", 1);
+                else material.SetFloat("_Cull", (float)CullMode.Off);
+            }
+            if (profile.emission?.Length >= 3 && profile.emissionStrength > 0)
+            {
+                var emission = new Color(profile.emission[0], profile.emission[1], profile.emission[2]);
+                if (IsHdrp) { material.SetColor("_EmissiveColor", emission * profile.emissionStrength * 400f); material.SetColor("_EmissiveColorLDR", emission); }
+                else { material.SetColor("_EmissionColor", emission * profile.emissionStrength); material.EnableKeyword("_EMISSION"); }
+            }
+#if CITY_HDRP
+            UnityEditor.Rendering.HighDefinition.HDShaderUtils.ResetMaterialKeywords(material);
+#endif
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        private static void ConfigurePipeline()
+        {
+            PlayerSettings.colorSpace = ColorSpace.Linear;
+            string pipelinePath = Root + "/Pipeline.asset";
+            var pipeline = AssetDatabase.LoadAssetAtPath<RenderPipelineAsset>(pipelinePath);
+            if (pipeline == null)
+            {
+#if CITY_HDRP
+                pipeline = ScriptableObject.CreateInstance<UnityEngine.Rendering.HighDefinition.HDRenderPipelineAsset>();
+#else
+                var renderer = ScriptableObject.CreateInstance<UnityEngine.Rendering.Universal.UniversalRendererData>();
+                AssetDatabase.CreateAsset(renderer, Root + "/Renderer.asset");
+                pipeline = UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset.Create(renderer);
+#endif
+                AssetDatabase.CreateAsset(pipeline, pipelinePath);
+            }
+            GraphicsSettings.defaultRenderPipeline = pipeline;
+            QualitySettings.renderPipeline = pipeline;
+        }
+
+        // La escena piloto (distribución de la casa y control de superposiciones) vive en CityCatalogScene.cs.
+        private static void CreateScene() => CityCatalogScene.Create();
+    }
+
+    public sealed class CityCatalogWindow : EditorWindow
+    {
+        private const int PageSize = 25;
+        private const string Generated = "Assets/City/Generated";
+        private Catalog catalog;
+        private System.Collections.Generic.HashSet<string> prefabIds;
+        private string query = "";
+        private int page;
+        private Vector2 scroll;
+        [MenuItem("Ciudad/Buscar catálogo")]
+        public static void Open() => GetWindow<CityCatalogWindow>("Catálogo ciudad");
+        private void OnEnable()
+        {
+            var manifest = AssetDatabase.LoadAssetAtPath<TextAsset>(Generated + "/manifest.json");
+            catalog = manifest != null ? JsonUtility.FromJson<Catalog>(manifest.text) : null;
+            prefabIds = AssetDatabase.IsValidFolder(Generated + "/Prefabs") ?
+                AssetDatabase.FindAssets("t:Prefab", new[] { Generated + "/Prefabs" })
+                    .Select(guid => Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(guid))).ToHashSet() : new();
+        }
+        private void OnFocus() => OnEnable();
+
+        private void OnGUI()
+        {
+            string search = EditorGUILayout.TextField("Buscar", query);
+            if (search != query) { query = search; page = 0; scroll = Vector2.zero; }
+            if (GUILayout.Button("Actualizar catálogo")) OnEnable();
+            if (catalog?.assets == null) { EditorGUILayout.HelpBox("Ejecutá Ciudad > Importar prefabs del catálogo.", MessageType.Info); return; }
+            int available = catalog.assets.Count(entry => prefabIds.Contains(entry.id));
+            EditorGUILayout.LabelField($"{available} prefabs disponibles · {catalog.assets.Length - available} pendientes");
+            var matches = catalog.assets.Where(entry => (entry.name + " " + entry.category + " " + entry.id)
+                .IndexOf(query.Trim(), StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
+            if (matches.Length == 0) { EditorGUILayout.LabelField("No se encontraron objetos."); return; }
+            int pages = (matches.Length + PageSize - 1) / PageSize;
+            page = Mathf.Clamp(page, 0, pages - 1);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                using (new EditorGUI.DisabledScope(page == 0))
+                    if (GUILayout.Button("Anterior")) { page--; scroll = Vector2.zero; }
+                GUILayout.Label($"{page + 1} / {pages}");
+                using (new EditorGUI.DisabledScope(page >= pages - 1))
+                    if (GUILayout.Button("Siguiente")) { page++; scroll = Vector2.zero; }
+            }
+            scroll = EditorGUILayout.BeginScrollView(scroll);
+            foreach (Entry entry in matches.Skip(page * PageSize).Take(PageSize))
+            {
+                EditorGUILayout.BeginHorizontal("box");
+                var thumb = AssetDatabase.LoadAssetAtPath<Texture2D>(Generated + "/Thumbnails/" + entry.id + ".png");
+                GUILayout.Box(thumb != null ? thumb : Texture2D.grayTexture, GUILayout.Width(70), GUILayout.Height(70));
+                EditorGUILayout.BeginVertical();
+                EditorGUILayout.LabelField(entry.id + " · " + entry.name, EditorStyles.boldLabel);
+                var prefab = prefabIds.Contains(entry.id) ?
+                    AssetDatabase.LoadAssetAtPath<GameObject>(Generated + "/Prefabs/" + entry.id + ".prefab") : null;
+                var body = prefab != null ? prefab.GetComponent<Rigidbody>() : null;
+                string state = prefab == null ? (entry.status == "pendiente" ? "Sin modelo" : "Prefab pendiente de importar") :
+                    body != null ? $"Empujable · {body.mass:0.##} kg" : "Fijo";
+                EditorGUILayout.LabelField(entry.category + " · " + state);
+                EditorGUILayout.LabelField(entry.description, EditorStyles.wordWrappedLabel);
+                if (prefab != null && GUILayout.Button("Localizar prefab")) { Selection.activeObject = prefab; EditorGUIUtility.PingObject(prefab); }
+                EditorGUILayout.EndVertical();
+                EditorGUILayout.EndHorizontal();
+            }
+            EditorGUILayout.EndScrollView();
+        }
+    }
+}

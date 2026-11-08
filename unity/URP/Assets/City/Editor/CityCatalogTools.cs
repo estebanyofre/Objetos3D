@@ -344,42 +344,56 @@ namespace CityCatalog.Editor
 
     public sealed class CityCatalogWindow : EditorWindow
     {
+        private const int PageSize = 25;
+        private const string Generated = "Assets/City/Generated";
         private Catalog catalog;
-        private System.Collections.Generic.Dictionary<string, GameObject> prefabs;
+        private System.Collections.Generic.HashSet<string> prefabIds;
         private string query = "";
+        private int page;
         private Vector2 scroll;
         [MenuItem("Ciudad/Buscar catálogo")]
         public static void Open() => GetWindow<CityCatalogWindow>("Catálogo ciudad");
         private void OnEnable()
         {
-            var manifest = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/City/Generated/manifest.json");
+            var manifest = AssetDatabase.LoadAssetAtPath<TextAsset>(Generated + "/manifest.json");
             catalog = manifest != null ? JsonUtility.FromJson<Catalog>(manifest.text) : null;
-            prefabs = new();
-            if (catalog?.assets == null) return;
-            foreach (var entry in catalog.assets)
-            {
-                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/City/Generated/Prefabs/" + entry.id + ".prefab");
-                if (prefab != null) prefabs[entry.id] = prefab;
-            }
+            prefabIds = AssetDatabase.IsValidFolder(Generated + "/Prefabs") ?
+                AssetDatabase.FindAssets("t:Prefab", new[] { Generated + "/Prefabs" })
+                    .Select(guid => Path.GetFileNameWithoutExtension(AssetDatabase.GUIDToAssetPath(guid))).ToHashSet() : new();
         }
         private void OnFocus() => OnEnable();
 
         private void OnGUI()
         {
-            query = EditorGUILayout.TextField("Buscar", query);
+            string search = EditorGUILayout.TextField("Buscar", query);
+            if (search != query) { query = search; page = 0; scroll = Vector2.zero; }
             if (GUILayout.Button("Actualizar catálogo")) OnEnable();
             if (catalog?.assets == null) { EditorGUILayout.HelpBox("Ejecutá Ciudad > Importar prefabs del catálogo.", MessageType.Info); return; }
-            EditorGUILayout.LabelField($"{prefabs.Count} prefabs disponibles · {catalog.assets.Length - prefabs.Count} pendientes");
-            scroll = EditorGUILayout.BeginScrollView(scroll);
-            foreach (Entry entry in catalog.assets)
+            int available = catalog.assets.Count(entry => prefabIds.Contains(entry.id));
+            EditorGUILayout.LabelField($"{available} prefabs disponibles · {catalog.assets.Length - available} pendientes");
+            var matches = catalog.assets.Where(entry => (entry.name + " " + entry.category + " " + entry.id)
+                .IndexOf(query.Trim(), StringComparison.OrdinalIgnoreCase) >= 0).ToArray();
+            if (matches.Length == 0) { EditorGUILayout.LabelField("No se encontraron objetos."); return; }
+            int pages = (matches.Length + PageSize - 1) / PageSize;
+            page = Mathf.Clamp(page, 0, pages - 1);
+            using (new EditorGUILayout.HorizontalScope())
             {
-                if (!(entry.name + " " + entry.category + " " + entry.id).ToLowerInvariant().Contains(query.ToLowerInvariant())) continue;
+                using (new EditorGUI.DisabledScope(page == 0))
+                    if (GUILayout.Button("Anterior")) { page--; scroll = Vector2.zero; }
+                GUILayout.Label($"{page + 1} / {pages}");
+                using (new EditorGUI.DisabledScope(page >= pages - 1))
+                    if (GUILayout.Button("Siguiente")) { page++; scroll = Vector2.zero; }
+            }
+            scroll = EditorGUILayout.BeginScrollView(scroll);
+            foreach (Entry entry in matches.Skip(page * PageSize).Take(PageSize))
+            {
                 EditorGUILayout.BeginHorizontal("box");
-                var thumb = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/City/Generated/Thumbnails/" + entry.id + ".png");
+                var thumb = AssetDatabase.LoadAssetAtPath<Texture2D>(Generated + "/Thumbnails/" + entry.id + ".png");
                 GUILayout.Box(thumb != null ? thumb : Texture2D.grayTexture, GUILayout.Width(70), GUILayout.Height(70));
                 EditorGUILayout.BeginVertical();
                 EditorGUILayout.LabelField(entry.id + " · " + entry.name, EditorStyles.boldLabel);
-                prefabs.TryGetValue(entry.id, out var prefab);
+                var prefab = prefabIds.Contains(entry.id) ?
+                    AssetDatabase.LoadAssetAtPath<GameObject>(Generated + "/Prefabs/" + entry.id + ".prefab") : null;
                 var body = prefab != null ? prefab.GetComponent<Rigidbody>() : null;
                 string state = prefab == null ? (entry.status == "pendiente" ? "Sin modelo" : "Prefab pendiente de importar") :
                     body != null ? $"Empujable · {body.mass:0.##} kg" : "Fijo";

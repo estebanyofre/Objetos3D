@@ -50,9 +50,11 @@ namespace CityCatalog
             if (body == null || body.isKinematic || Mathf.Abs(hit.normal.y) > 0.6f) return;
             Vector3 away = Vector3.ProjectOnPlane(-hit.normal, Vector3.up).normalized;
             float contact = Vector3.Dot(walkingDirection, away);
-            if (contact < 0.2f || Vector3.Dot(body.linearVelocity, away) >= speed || !pushedBodies.Add(body)) return;
+            float speedLeft = speed - Vector3.Dot(body.linearVelocity, away);
+            if (contact < 0.2f || speedLeft <= 0f || !pushedBodies.Add(body)) return;
             // El mismo empuje produce menos aceleración en los objetos más pesados.
-            body.AddForce(away * (pushForce * contact * Time.deltaTime), ForceMode.Impulse);
+            float impulse = Mathf.Min(pushForce * contact * Time.deltaTime, body.mass * speedLeft);
+            body.AddForce(away * impulse, ForceMode.Impulse);
         }
     }
 }

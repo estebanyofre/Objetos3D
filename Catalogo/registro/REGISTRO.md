@@ -25,6 +25,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 24 | 2026-11-08 | Lote PR-H1: cercos, portones, servicios domiciliarios, techos y plantas (22 IDs) | 22 Pasa; HDRP 318 prefabs sin problemas; hojas con recorte alfa y LOD de follaje |
 | 25 | 2026-11-08 | Lote PR-H2: patio, pileta, mascotas, residuos y seguridad (27 IDs) | 27 Pasa; HDRP 345 prefabs sin problemas; PR-H completo |
 | 26 | 2026-11-08 | Lote PR-K1: portal, senderos, puentes, servicios y miradores del parque (19 IDs) | 19 Pasa; HDRP 364 prefabs sin problemas; medidas reales en todo el catálogo |
+| 27 | 2026-11-08 | Unity URP: importación y validación U1 de todo el catálogo | URP 363 prefabs sin problemas; estado de motor en el manifiesto |
 
 ---
 
@@ -784,3 +785,19 @@ El [veredicto vigente](evidencias/paso-13-auditoria/DICTAMEN-AAA.md) registra la
 - **Total del catálogo:** 364 exportados (334 del inventario).
   - Calidad: 306 Pasa, 1 No pasa (193), 21 No demostrado (piloto) y 36 sin revisar (de otra sesión).
   - **Pendientes del inventario: 206.**
+
+## Paso 27. Unity URP: importación y validación U1 de todo el catálogo — 2026-11-08
+
+- **Contexto:** URP estaba pendiente desde el paso 18 porque el editor del usuario tenía el proyecto abierto. Ya estaba cerrado (no existía `unity/URP/Temp/UnityLockfile`) y tenía 178 prefabs viejos.
+- **Sincronización:** se corrió `unity/Preparar.ps1`. URP recibió las versiones de `unity/Shared` de `CityCatalogTools.cs` y `CityPlayer.cs`, que la otra sesión había actualizado (catálogo paginado en el editor e impulso de empuje limitado). HDRP ya estaba al día.
+- **Prueba** ([prueba/](evidencias/paso-27-urp/prueba/), [unity-URP-prueba.log](evidencias/paso-27-urp/unity-URP-prueba.log)): 8 assets elegidos por pipeline: puerta, cocina, portón, arbusto y ligustrina con recorte alfa, pileta con agua, pérgola con enredadera y torre.
+  - Compiló sin errores y las 8 capturas se ven bien.
+  - La validación marcó 23 prefabs con problemas, pero eran prefabs viejos que no se reimportaron en la prueba: sus materiales se habían creado antes de que existieran algunos mapas (por ejemplo `pintura_equipo`).
+- **Importación completa** ([unity-URP.log](evidencias/paso-27-urp/unity-URP.log)): los 363 exportados menos city-193, que está rechazado por su peso.
+  - Resultado: **363 prefabs, 0 con problemas** ([validacion-URP.json](evidencias/paso-27-urp/validacion-URP.json)).
+  - Sala de exhibición con 363 capturas ([hojas 1 a 7](evidencias/paso-27-urp/hoja-sala-URP-1.png), [sala-URP/](evidencias/paso-27-urp/sala-URP/)). Se revisaron las siete hojas: maderas, metales, vidrios, hojas con recorte alfa, agua y lonas se ven bien en URP.
+- **Estado de motor en el manifiesto:** el nuevo `tools/record_engine_status.py` toma el estado de cada asset de la validación más reciente de cada pipeline: URP la de este paso, HDRP la completa del paso 26 ([estado-motor.json](evidencias/paso-27-urp/estado-motor.json)).
+  - Se actualizaron 727 campos. Los 235 que decían "pendiente de reimportar" en HDRP se habían validado en los pasos 20 a 26, pero nadie había actualizado el campo.
+  - Si un FBX se reconstruye después de una validación, su estado sigue pendiente.
+  - Resultado: **URP 363 y HDRP 364 "importado y validado (U1)"**; city-193 queda sin importar en URP.
+- **Pendiente:** el recorrido jugable U2 en ambos pipelines, necesario para aprobar los assets. **Aprobados: 0.**

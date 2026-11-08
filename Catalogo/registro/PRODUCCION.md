@@ -85,14 +85,14 @@ Los rangos de los lotes pendientes son una propuesta de agrupación por familia.
 
 - **Exportados:** 334 de los 540 IDs del inventario, más las 30 variantes 541–570.
 - **Calidad:** 306 **Pasa**, 1 **No pasa** (193), 21 **No demostrado** y 36 **sin revisar**. **Aprobados: 0** (falta U2 y URP).
-- **Unity HDRP:** 364 prefabs, 0 con problemas. **URP:** pendiente.
+- **Unity HDRP:** 364 prefabs, 0 con problemas. **URP (paso 27):** 363 prefabs, 0 con problemas (todos los exportados menos 193). El estado de cada asset en el manifiesto lo actualiza `tools/record_engine_status.py` con las validaciones.
 - **Medidas:** `catalog.build` y `verify_fbx` miden sobre los vértices reales (`tools/measure_dimensions.py`). Antes, la caja local de los objetos girados inflaba las medidas; se corrigieron 27 assets del manifiesto.
 - **Pendientes:** 206 IDs: 013, 161, 162, 163, 164, 165, 222, 223, 224, 225, 226, 227, 228, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 299, 300, 301, 302, 303, 304, 305, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 340, 341, 342, 343, 344, 355, 356, 357, 358, 359, 360, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 391, 392, 393, 394, 395, 396, 397, 398, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 451, 452, 453, 454, 455, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 475, 476, 478, 479, 480, 496, 497, 498, 499, 500, 501, 503, 504, 505, 506, 507, 508, 509, 510, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540.
 
 ### Siguiente lote recomendado (desde el paso 26)
 
-1. **PR-K2** y **PR-K3** en `tools/park.py`.
-2. **Unity URP:** correr `Preparar.ps1` y después `ImportAndShowroom` con los exportados menos 193.
+1. **PR-K2** y **PR-K3** en `tools/park.py`. Después de cada lote, importar en HDRP y en URP (correr `Preparar.ps1` si cambió `unity/Shared`) y actualizar el estado con `tools/record_engine_status.py`.
+2. **Recorrido jugable U2** en URP y HDRP con un conjunto representativo: es lo que falta para aprobar assets.
 3. **Rehacer city-193** con `leaf_cloud()` y `branches()`, por debajo de 150.000 triángulos.
 4. **PR-L**; por último **PR-I** y **PR-J**.
 

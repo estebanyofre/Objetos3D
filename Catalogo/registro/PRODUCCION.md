@@ -92,7 +92,10 @@ Los rangos de los lotes pendientes son una propuesta de agrupación por familia.
   1. Cerrar el editor.
   2. Correr `unity/Preparar.ps1`.
   3. Correr `ImportAndShowroom` con `CITY_ASSET_IDS` = exportados menos 193.
-- **Git:** un commit por lote. La caché de Unity está en `.gitignore`; los binarios van en git normal (sin LFS, por decisión del usuario).
+- **Git:** un commit por lote, **solo código y registro** (decisión del usuario del 2026-11-07).
+  - `.gitignore` excluye la caché de Unity, `Catalogo/assets/**/*.blend|*.fbx|*.glb`, `Catalogo/textures/`, `descargas/` (salvo `ph-api`), `unity/*/Assets/City/Generated/` y los `.log`.
+  - Esos binarios se regeneran con los scripts. El commit `Iniciar` del usuario los conserva en el historial.
+  - Antes de commitear, no incluir archivos en curso de otra sesión que trabaje en el mismo repositorio.
 - **Pendientes:** 274 IDs: 013, 161, 162, 163, 164, 165, 166, 167, 168, 170, 171, 172, 173, 174, 178, 180, 181, 184, 185, 186, 187, 188, 190, 191, 192, 194, 195, 196, 200, 201, 202, 203, 204, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 231, 232, 233, 234, 237, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 274, 275, 276, 277, 278, 279, 280, 281, 282, 283, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 299, 300, 301, 302, 303, 304, 305, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 340, 341, 342, 343, 344, 355, 356, 357, 358, 359, 360, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 391, 392, 393, 394, 395, 396, 397, 398, 401, 404, 405, 407, 408, 409, 410, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 451, 452, 453, 454, 455, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 475, 476, 478, 479, 480, 496, 497, 498, 499, 500, 501, 503, 504, 505, 506, 507, 508, 509, 510, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536, 537, 538, 539, 540.
 
 ### Siguiente lote recomendado

@@ -38,6 +38,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 37 | 2026-11-08 | Lote PR-I: edificios completos (34 IDs) | Blender sin problemas |
 | 38 | 2026-11-08 | city-193 rehecho procedural (jacarandá de ≈70 000 triángulos) | Blender sin problemas |
 | 39 | 2026-11-08 | Importación en Unity de los 159 IDs nuevos; inventario completo | HDRP 570 y URP 570 prefabs, 0 con problemas |
+| 40 | 2026-11-08 | Texturas de los `.blend` por ruta relativa en todo el catálogo | 32,16 GB → 0,40 GB; D: de 16 a 45 GB libres |
 
 ---
 
@@ -1037,3 +1038,20 @@ Pedido del usuario: "terminar de generar los modelos". Se produjeron todos los I
   - Los vehículos son carrocerías genéricas sin interior detallado.
   - La guirnalda (464) no emite luz en el motor.
   - Las tribunas del estadio son una sola pieza torneada.
+
+## Paso 40. Liberación de disco: `.blend` sin texturas empaquetadas — 2026-11-08
+
+- **Pedido del usuario:** liberar el espacio de los `.blend` empaquetados de los lotes anteriores al paso 32.
+- **Herramienta:** `tools/unpack_blends.py` abre cada `model.blend`, reemplaza las imágenes empaquetadas por su archivo original (`unpack_all(method="USE_ORIGINAL")`), aplica rutas relativas y guarda.
+  - No reconstruye nada: la geometría, el FBX, el GLB, la miniatura y el manifiesto no cambian.
+  - Con IDs como argumentos procesa solo esos.
+- **Resultado** ([desempaquetado.json](evidencias/paso-40-blend/desempaquetado.json)):
+  - 570 assets recorridos, 408 con texturas empaquetadas.
+  - **32,16 GB → 0,40 GB.** El disco D: pasó de 16 GB a 45 GB libres.
+  - No hizo falta reescribir ningún original: todos estaban en `Catalogo/textures` o en `descargas/`.
+  - Sin errores.
+- **Verificación:**
+  - Prueba previa con 001, 192 y 406 ([hoja](evidencias/paso-40-blend/hoja-prueba-1.png)).
+  - Muestra posterior de seis familias: 029, 035, 107 (Poly Haven), 321, 481 y 541 ([hoja](evidencias/paso-40-blend/hoja-muestra-1.png)).
+  - Las texturas resuelven y los renders no cambian.
+- **Consecuencia:** los `.blend` dependen ahora de `Catalogo/textures` y de `descargas/`. Para llevar un `.blend` suelto a otra máquina, empaquetalo antes (Archivo > Externo > Empaquetar recursos).

@@ -84,11 +84,10 @@ Los rangos de los lotes pendientes son una propuesta de agrupación por familia.
 - **Inventario completo:** 570 de 570 fichas construidas; 0 pendientes. city-193 se rehízo procedural (paso 38).
 - **Calidad:** 513 Pasa, 0 No pasa, 21 No demostrado y 36 sin revisar. **Aprobados: 0** (falta U2).
 - **Unity:** HDRP 570 y URP 570 prefabs (0 y 0 con problemas).
-- **Disco:** `catalog.py` ya no empaqueta texturas en los `.blend` (ver REGISTRO, pasos 32 a 39).
+- **Disco:** ningún `.blend` empaqueta texturas. Lo hace `catalog.py` desde el paso 32, y en el paso 40 se convirtieron los anteriores (32 GB liberados). Ver REGISTRO, pasos 32 a 40.
 - **Siguiente:**
   1. Revisión humana de las 159 fichas nuevas y de las 13 corregidas.
   2. Recorrido jugable U2.
-  3. Reconstruir los `.blend` empaquetados de los lotes anteriores para liberar disco.
 
 ## Estado al cierre del paso 31 (2026-11-08)
 

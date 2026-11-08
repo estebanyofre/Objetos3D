@@ -29,8 +29,8 @@ El inventario está completo: 570 de 570 fichas construidas, con GLB y prefabs e
   - Cuando la producción atiende una observación, usá `tools/record_corrections.py` (ajustá `DATE`, `STEP` y `FIXES`).
 - **Validación jugable U2** en ambos proyectos con un conjunto representativo. Sin U2 no hay aprobados.
 - **Disco:**
-  - `catalog.py` guarda los `.blend` con texturas por ruta relativa.
-  - Los `.blend` de los lotes anteriores siguen empaquetados (≈50 GB). Reconstruirlos con `catalog.py --id … --force` libera espacio.
+  - Desde el paso 40, todos los `.blend` guardan las texturas por ruta relativa (`Catalogo/textures` y `descargas/`). Los 570 suman 0,4 GB.
+  - `tools/unpack_blends.py` vuelve a aplicarlo si algún `.blend` queda empaquetado.
   - Antes de lotes grandes, revisá el espacio libre en D:.
 - **Mejoras posibles:** interiores de edificios, interiores de vehículos y luces reales en guirnaldas y faroles.
 - **Generadores por familia:**

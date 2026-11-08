@@ -33,7 +33,7 @@ Los IDs de la tabla usan el prefijo `city-`. **Construido** significa que hay .b
 - **URP.** [Validación del paso 39](evidencias/paso-39-unity/validacion-URP.json): 570 prefabs, 0 con problemas.
 - **Estado por asset.** `tools/record_engine_status.py` actualiza los campos `urp` y `hdrp` del manifiesto con la validación más reciente: 570 y 570 "importado y validado (U1, paso 39)".
 - **Física.** `CityCatalogPhysics.cs` asigna masa a los objetos sueltos y colisión por malla a los que tienen arcos, rampas o pasos. En los pasos 32 a 37 se agregaron 19 masas y 25 piezas con colisión por malla.
-- **Archivos .blend.** Desde el paso 32 guardan las texturas por ruta relativa a `Catalogo/textures`, sin empaquetarlas. Los de lotes anteriores siguen empaquetados.
+- **Archivos .blend.** Guardan las texturas por ruta relativa a `Catalogo/textures` y `descargas/`, sin empaquetarlas. Los nuevos lo hacen desde el paso 32 y los anteriores se convirtieron en el paso 40 con `tools/unpack_blends.py`: los 570 suman 0,4 GB.
 - **Aprobaciones.** 0 aprobaciones manuales de AAA y de Realismo. Para cerrar un objeto, comprobá U1 y el recorrido U2 en ambos pipelines.
 
 ## Brechas por ID

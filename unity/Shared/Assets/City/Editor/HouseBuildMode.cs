@@ -440,6 +440,13 @@ namespace CityCatalog.Editor
                     if (wall.transform.localScale != scale) wall.transform.localScale = scale;
                 }
             }
+            // Una esquina baja solo si bajan los dos muros que une; si no, queda como pilar, igual que en los Sims.
+            foreach (var (joint, a, b) in live.Joints)
+            {
+                if (joint == null) continue;
+                var scale = new Vector3(1, Lowered.Contains(a) && Lowered.Contains(b) ? LowWall : 1, 1);
+                if (joint.transform.localScale != scale) joint.transform.localScale = scale;
+            }
         }
 
         private static bool Cut(HouseEdge edge, Dictionary<Vector2Int, int> cells, Vector3 camera, Vector2 look)

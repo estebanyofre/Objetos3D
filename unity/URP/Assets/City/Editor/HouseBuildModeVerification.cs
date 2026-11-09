@@ -22,6 +22,7 @@ namespace CityCatalog.Editor
         {
             VerifyWalls();
             VerifySchema();
+            VerifyJoints();
             string draft = JsonUtility.ToJson(HouseSession.Plan);
             try
             {
@@ -83,6 +84,46 @@ namespace CityCatalog.Editor
             catch (ArgumentException) { rejected = true; }
             Check(rejected, "se rechazan terminaciones fuera de la paleta");
         }
+
+        // Las esquinas en L, los parapetos y la faja entre plantas no dejan huecos ni escalones contra el techo.
+        private static void VerifyJoints()
+        {
+            var scene = EditorSceneManager.NewPreviewScene();
+            try
+            {
+                using (var flat = new HouseBuild(HouseVerification.Example(false), scene))
+                {
+                    flat.Assemble();
+                    Check(flat.Errors.Count == 0, "uniones sin errores · " + string.Join(" | ", flat.Errors));
+                    var corner = flat.Joints.Select(item => item.joint).FirstOrDefault(item => item.name == "Unión (4, 0)");
+                    Check(corner != null && Covered(corner, new Vector3(16.06f, 1.5f, -.06f)) && Covered(corner, new Vector3(16.06f, 3.3f, -.06f)),
+                        "la esquina exterior se cierra hasta el parapeto");
+                    Check(Covered(corner, new Vector3(16.15f, 3.47f, -.15f)) && Covered(corner, new Vector3(16.07f, -.1f, -.07f)),
+                        "la albardilla y el zócalo doblan la esquina");
+                    var renderers = flat.Root.GetComponentsInChildren<MeshRenderer>(true);
+                    float roof = renderers.Where(item => item.GetComponentsInParent<Transform>(true).Any(parent => parent.name.StartsWith("city-483")))
+                        .Select(item => item.bounds.max.y).DefaultIfEmpty(0).Max();
+                    float coping = renderers.Where(item => item.name == "Albardilla").Select(item => item.bounds.max.y).DefaultIfEmpty(0).Max();
+                    Check(roof > 3 && coping > roof + .15f, "el parapeto supera la cubierta y tapa su borde");
+                    Check(flat.Joints.Count >= 4 && flat.Joints.All(item => item.joint.transform.Find("Esquina") != null),
+                        "cada esquina en L recibe su pieza de cierre");
+                }
+                using (var upper = new HouseBuild(HouseVerification.Example(true), scene))
+                {
+                    upper.Assemble();
+                    var names = upper.Root.GetComponentsInChildren<Transform>(true).Select(item => item.name).ToHashSet();
+                    Check(names.Contains("Faja entre plantas") && names.Contains("Esquina de la faja") && names.Contains("Frontón de ladrillo"),
+                        "faja entre plantas y frontón macizo en la casa de dos pisos");
+                    var gable = upper.Root.GetComponentsInChildren<MeshFilter>(true).First(item => item.name == "Frontón de ladrillo");
+                    var bounds = gable.GetComponent<MeshRenderer>().bounds;
+                    Check(bounds.size.z > .27f || bounds.size.x > 8.2f, "el frontón llega a la cara del ladrillo");
+                }
+            }
+            finally { EditorSceneManager.ClosePreviewScene(scene); }
+        }
+
+        private static bool Covered(GameObject root, Vector3 point) =>
+            root.GetComponentsInChildren<MeshRenderer>(true).Any(item => item.bounds.Contains(point));
 
         private static void VerifyDraftEditing()
         {

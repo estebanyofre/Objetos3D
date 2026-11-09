@@ -1101,3 +1101,27 @@ Pedido del usuario: "terminar de generar los modelos". Se produjeron todos los I
   - URP y HDRP: 68 comprobaciones previas y 26 nuevas, todas OK y sin errores de compilación.
   - Las nuevas cubren muro que divide y mazo que une, rechazos, muebles que acompañan al ambiente, esquema 3 y lectura de la versión 2, pintura de piso y pared, encaje y apilado de muebles, choques con muros y muebles, y entrada y salida del modo sobre una casa publicada rotada y desplazada.
 - **Pendiente:** falta una prueba manual con ratón y teclado en el editor con gráficos, sobre todo de la prioridad de los atajos sobre W/E/Q de Unity y de la vista recortada. No hay capturas.
+
+## Paso 43. Uniones de muros, techo y losas — 2026-11-08
+
+- **Pedido del usuario (con captura):** las uniones entre paredes y techo y entre paredes no eran realistas.
+- **Causas:**
+  - Cada muro de 4 m terminaba en el eje del otro y dejaba vacío el cuadrante exterior de cada esquina en L.
+  - La cubierta plana terminaba en el eje del muro, y el muro asomaba 12,5 cm (15 con ladrillo) bajo el borde del techo.
+  - Lo mismo pasaba con el canto de la losa entre plantas y con el frontón, que era un plano sobre el eje.
+  - El módulo de muro traía zócalo de madera también en la cara exterior.
+  - Las secciones de muro se tocaban sin solaparse y en HDRP dejaban pasar luz en las juntas.
+- **Cambios en `HouseBuild.cs`:**
+  - Pieza de esquina por cada L, con la terminación de cada cara: revoque, pintura o ladrillo.
+  - Parapeto de 45 cm con albardilla galvanizada.
+  - Faja entre plantas.
+  - Zócalo de hormigón exterior, y babeta de chapa donde la planta alta apoya sobre una azotea.
+  - Frontón macizo hasta la cara del ladrillo.
+  - Solape de 3 mm en las secciones de muro.
+- **Modo construcción:** las esquinas bajan con los muros bajos o recortados. Si solo baja uno de los dos muros, la esquina queda como pilar.
+- **Verificación:**
+  - `HouseVerification.Run` en HDRP: 70 comprobaciones del constructor y 33 del modo construcción, todas OK. 7 de ellas son nuevas y miden con bounds el cierre de esquina, la albardilla, el zócalo, el parapeto sobre la cubierta, la faja y el frontón.
+  - URP no se volvió a correr porque el proyecto está abierto en el editor. El código ya está sincronizado.
+- **Evidencia:** `HouseJointCapture.Run` en HDRP generó 11 capturas en `evidencias/paso-43-uniones/`. Muestran la esquina de la azotea con pintura, el zócalo, la esquina cóncava, la faja, el frontón y el parapeto contra la planta alta.
+  - Quedan algunos puntos de luz aislados en el borde superior del módulo `city-482`, que es una malla del catálogo.
+  - `.gitignore` excluye `Catalogo/registro/*`, así que las capturas quedan solo en local.

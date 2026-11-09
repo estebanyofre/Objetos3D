@@ -18,6 +18,15 @@ namespace CityCatalog.Editor
         private const string Outputs = Catalog + "/Casas";
         private const string SceneTemplate = "Assets/City/Editor/CasaVacia.unity";
         private const float WallHeight = 3f;
+        // Medidas de las uniones: medio espesor del muro, parapeto de la azotea, albardilla y zócalo bajo el piso.
+        private const float HalfWall = .125f;
+        private const float ParapetTop = 3.45f;
+        private const float CopingHeight = .04f;
+        private const float CopingOverhang = .03f;
+        private const float PlinthDepth = .25f;
+        private const float PlinthTop = .10f;
+        private const float Proud = .015f;
+        private const float Seal = .003f;
         private readonly HousePlan plan;
         private readonly string output;
         private readonly Func<string, GameObject> prefabs;
@@ -27,6 +36,11 @@ namespace CityCatalog.Editor
         public readonly List<HousePlacedFurniture> Furniture = new();
         public readonly Dictionary<HouseEdge, GameObject> WallObjects = new();
         public readonly Dictionary<int, GameObject> PropObjects = new();
+        // Piezas que cierran las esquinas en L. Llevan los dos muros que unen para seguir la vista de muros bajos.
+        public readonly List<(GameObject joint, HouseEdge a, HouseEdge b)> Joints = new();
+        private HashSet<Vector2Int> levelAbove = new();
+        private HashSet<Vector2Int> levelBelow = new();
+        private bool levelGable;
         public readonly GameObject Root;
 
         public HouseBuild(HousePlan plan, Scene scene, string output = null, Func<string, GameObject> prefabs = null)
@@ -107,13 +121,12 @@ namespace CityCatalog.Editor
                         Finish(Place("city-481", center, 0, floors, $"Piso ({cell.x}, {cell.y})"), "roble_natural", room?.floorMaterial);
                 }
                 var openings = plan.openings.Where(item => item.edge.floor == floor && plan.FitsWall(item, cells, out _)).ToArray();
+                var exposed = LevelContext(floor, cells, upper);
                 foreach (var edge in plan.Edges(floor, cells))
                     Wall(edge, cells, openings, walls);
+                Corners(floor, cells, walls);
 
-                var exposed = cells.Keys.Where(cell => floor > 0 || !upper.ContainsKey(cell)).ToHashSet();
-                if (plan.style == HouseStyle.LadrilloVisto && floor == plan.floors - 1 && exposed.Count > 0 &&
-                    exposed.Count == (exposed.Max(cell => cell.x) - exposed.Min(cell => cell.x) + 1) *
-                        (exposed.Max(cell => cell.y) - exposed.Min(cell => cell.y) + 1))
+                if (levelGable)
                     GableRoof(roof, exposed);
                 else
                     foreach (var cell in exposed.OrderBy(cell => cell.y).ThenBy(cell => cell.x))
@@ -174,8 +187,159 @@ namespace CityCatalog.Editor
             PropObjects[index] = instance;
         }
 
+        // Prepara lo que necesitan los remates de un nivel: losa encima, techo de abajo y si el techo es a dos aguas.
+        private HashSet<Vector2Int> LevelContext(int floor, Dictionary<Vector2Int, int> cells, Dictionary<Vector2Int, int> upper)
+        {
+            var exposed = cells.Keys.Where(cell => floor > 0 || !upper.ContainsKey(cell)).ToHashSet();
+            levelAbove = floor == 0 && plan.floors == 2 ? upper.Keys.ToHashSet() : new HashSet<Vector2Int>();
+            levelBelow = floor == 1 ? plan.Cells(0).Keys.ToHashSet() : new HashSet<Vector2Int>();
+            levelGable = plan.style == HouseStyle.LadrilloVisto && floor == plan.floors - 1 && exposed.Count > 0 &&
+                exposed.Count == (exposed.Max(cell => cell.x) - exposed.Min(cell => cell.x) + 1) *
+                    (exposed.Max(cell => cell.y) - exposed.Min(cell => cell.y) + 1);
+            return exposed;
+        }
+
+        private enum Crowning { Ninguno, Faja, Parapeto }
+        private enum Footing { Ninguno, Zocalo, Babeta }
+
+        // Qué remata un muro exterior arriba (faja hasta la planta alta o parapeto de azotea) y abajo
+        // (zócalo de hormigón sobre el terreno o babeta de chapa donde la planta alta apoya sobre una azotea).
+        private (Crowning top, Footing bottom, int outward, Vector2Int outside) Profile(HouseEdge edge, Dictionary<Vector2Int, int> cells)
+        {
+            int negative = HousePlan.Owner(cells, edge.Negative), positive = HousePlan.Owner(cells, edge.Positive);
+            if ((negative == 0) == (positive == 0)) return (Crowning.Ninguno, Footing.Ninguno, 0, default);
+            var inside = negative == 0 ? edge.Positive : edge.Negative;
+            var outside = negative == 0 ? edge.Negative : edge.Positive;
+            var top = levelAbove.Contains(inside) ? Crowning.Faja : levelGable ? Crowning.Ninguno : Crowning.Parapeto;
+            var bottom = edge.floor == 0 ? Footing.Zocalo : levelBelow.Contains(outside) ? Footing.Babeta : Footing.Ninguno;
+            return (top, bottom, negative == 0 ? -1 : 1, outside);
+        }
+
+        // Terminación vista de una cara de muro y la distancia de su plano al eje. Null si es el revoque del muro.
+        private (Material material, float extent, float bottom)? Skin(HouseEdge edge, bool positiveSide, Dictionary<Vector2Int, int> cells)
+        {
+            int owner = HousePlan.Owner(cells, positiveSide ? edge.Positive : edge.Negative);
+            int other = HousePlan.Owner(cells, positiveSide ? edge.Negative : edge.Positive);
+            bool clad = plan.style == HouseStyle.LadrilloVisto && owner == 0 && other != 0;
+            var paint = plan.paints.Find(item => item.edge.Equals(edge) && item.positive == positiveSide);
+            if (paint != null) return (Material(paint.material), clad ? .157f : .1305f, .10f);
+            if (clad) return (Material("ladrillo_visto"), .1535f, 0);
+            return null;
+        }
+
+        private (float bottom, float top, Material material) FootingSpan(Footing footing) => footing == Footing.Zocalo
+            ? (-PlinthDepth, PlinthTop, Material("hormigon"))
+            : (-.03f, PlinthTop + .02f, Material("acero_galvanizado"));
+
+        // Remates de un muro exterior. Los zócalos y la faja sobresalen un poco del paramento, como en obra.
+        private void Crown(Transform wall, HouseEdge edge, Dictionary<Vector2Int, int> cells)
+        {
+            var (top, bottom, outward, _) = Profile(edge, cells);
+            if (outward == 0) return;
+            var skin = Skin(edge, outward > 0, cells);
+            float extent = skin?.extent ?? HalfWall;
+            var revoque = Material("revoque");
+
+            void Layer(string name, float low, float high, float inner, float outer, Material material, bool collision = false)
+            {
+                if (high - low < .001f || material == null) return;
+                var point = new Vector3(0, (low + high) * .5f, outward * (inner + outer) * .5f);
+                Box(wall, name, point, new Vector3(HousePlan.Module, high - low, outer - inner), material, collision,
+                    UvAlong(edge, point));
+            }
+
+            if (top == Crowning.Parapeto)
+            {
+                Layer("Parapeto", WallHeight - Seal, ParapetTop, -HalfWall, HalfWall, revoque, true);
+                if (skin.HasValue) Layer("Revestimiento del parapeto", WallHeight - Seal, ParapetTop, HalfWall, extent, skin.Value.material);
+                Layer("Albardilla", ParapetTop, ParapetTop + CopingHeight, -HalfWall - CopingOverhang, extent + CopingOverhang,
+                    Material("acero_galvanizado"));
+            }
+            else if (top == Crowning.Faja)
+            {
+                Layer("Losa en el borde", WallHeight - Seal, HousePlan.Storey, -HalfWall, HalfWall, revoque, true);
+                Layer("Faja entre plantas", WallHeight - Seal, HousePlan.Storey + PlinthTop, HalfWall, extent + Proud,
+                    skin?.material ?? revoque);
+            }
+            if (bottom != Footing.Ninguno)
+            {
+                var (low, high, material) = FootingSpan(bottom);
+                Layer(bottom == Footing.Zocalo ? "Zócalo de hormigón" : "Babeta de chapa", low, high, 0, extent + Proud, material);
+            }
+        }
+
+        // Cierra las esquinas en L: cada muro termina en el eje del otro y deja libre un cuadrante en el lado convexo.
+        private void Corners(int floor, Dictionary<Vector2Int, int> cells, Transform parent)
+        {
+            var walls = plan.Edges(floor, cells).ToHashSet();
+            var vertices = walls.SelectMany(edge => new[]
+            {
+                new Vector2Int(edge.x, edge.z), edge.alongX ? new Vector2Int(edge.x + 1, edge.z) : new Vector2Int(edge.x, edge.z + 1)
+            }).Distinct().OrderBy(vertex => vertex.y).ThenBy(vertex => vertex.x).ToArray();
+            foreach (var vertex in vertices)
+            foreach (int sx in new[] { -1, 1 })
+            foreach (int sz in new[] { -1, 1 })
+            {
+                if (walls.Contains(new HouseEdge(floor, sx > 0 ? vertex.x : vertex.x - 1, vertex.y, true)) ||
+                    walls.Contains(new HouseEdge(floor, vertex.x, sz > 0 ? vertex.y : vertex.y - 1, false))) continue;
+                var alongX = new HouseEdge(floor, sx > 0 ? vertex.x - 1 : vertex.x, vertex.y, true);
+                var alongZ = new HouseEdge(floor, vertex.x, sz > 0 ? vertex.y - 1 : vertex.y, false);
+                if (walls.Contains(alongX) && walls.Contains(alongZ)) Corner(vertex, sx, sz, alongX, alongZ, cells, parent);
+            }
+        }
+
+        private void Corner(Vector2Int vertex, int sx, int sz, HouseEdge alongX, HouseEdge alongZ, Dictionary<Vector2Int, int> cells, Transform parent)
+        {
+            var joint = Group($"Unión ({vertex.x}, {vertex.y})", parent, new Vector3(vertex.x * HousePlan.Module, 0, vertex.y * HousePlan.Module));
+            Joints.Add((joint.gameObject, alongX, alongZ));
+            var quadrant = new Vector2Int(sx > 0 ? vertex.x : vertex.x - 1, sz > 0 ? vertex.y : vertex.y - 1);
+            bool outside = HousePlan.Owner(cells, quadrant) == 0;
+            // La cara del muro en X que mira al cuadrante fija el ancho en Z; la del muro en Z, el ancho en X.
+            var skinX = Skin(alongX, sz > 0, cells);
+            var skinZ = Skin(alongZ, sx > 0, cells);
+            var skin = skinX ?? skinZ;
+            float width = skinZ?.extent ?? HalfWall, depth = skinX?.extent ?? HalfWall;
+            var profileX = Profile(alongX, cells);
+            var profileZ = Profile(alongZ, cells);
+
+            // Cada bloque entra unos milímetros en los muros vecinos para que la junta no deje pasar luz.
+            void Block(string name, float x, float z, float bottom, float top, Material material, bool collision = false)
+            {
+                if (top - bottom < .001f || material == null) return;
+                var center = new Vector3(sx * (x - Seal) * .5f, (bottom + top) * .5f, sz * (z - Seal) * .5f);
+                Box(joint, name, center, new Vector3(x + Seal, top - bottom, z + Seal), material, collision,
+                    new Vector2(vertex.x * HousePlan.Module + vertex.y * HousePlan.Module + center.x + center.z,
+                        alongX.floor * HousePlan.Storey + center.y));
+            }
+
+            var revoque = Material("revoque");
+            Block("Esquina", HalfWall, HalfWall, 0, WallHeight, revoque, true);
+            if (skin.HasValue)
+                Block("Esquina revestida", width, depth, Mathf.Min(skinX?.bottom ?? WallHeight, skinZ?.bottom ?? WallHeight),
+                    WallHeight, skin.Value.material);
+            if (profileX.top == Crowning.Parapeto && profileZ.top == Crowning.Parapeto)
+            {
+                Block("Esquina del parapeto", HalfWall, HalfWall, WallHeight - Seal, ParapetTop, revoque, true);
+                if (outside && skin.HasValue) Block("Esquina revestida del parapeto", width, depth, WallHeight - Seal, ParapetTop, skin.Value.material);
+                Block("Esquina de la albardilla", (outside ? width : HalfWall) + CopingOverhang, (outside ? depth : HalfWall) + CopingOverhang,
+                    ParapetTop, ParapetTop + CopingHeight, Material("acero_galvanizado"));
+            }
+            else if (profileX.top == Crowning.Faja && profileZ.top == Crowning.Faja)
+            {
+                Block("Esquina de la losa", HalfWall, HalfWall, WallHeight - Seal, HousePlan.Storey, revoque, true);
+                if (outside)
+                    Block("Esquina de la faja", width + Proud, depth + Proud, WallHeight - Seal, HousePlan.Storey + PlinthTop, skin?.material ?? revoque);
+            }
+            if (outside && profileX.bottom != Footing.Ninguno && profileX.bottom == profileZ.bottom)
+            {
+                var (low, high, material) = FootingSpan(profileX.bottom);
+                Block(profileX.bottom == Footing.Zocalo ? "Esquina del zócalo" : "Esquina de la babeta", width + Proud, depth + Proud, low, high, material);
+            }
+        }
+
         public void AssembleWallPreview(int floor, IEnumerable<HouseEdge> edges, Dictionary<Vector2Int, int> cells, HouseAperture[] openings)
         {
+            LevelContext(floor, cells, plan.Cells(1));
             var level = Group("Previsualización del muro", Root.transform, Vector3.up * floor * HousePlan.Storey);
             foreach (var edge in edges) Wall(edge, cells, openings, level);
         }
@@ -236,6 +400,7 @@ namespace CityCatalog.Editor
                         collision: false, uvOrigin: UvAlong(edge, point));
                 }
             }
+            Crown(wall, edge, cells);
             foreach (var item in cuts.Where(item => item.edge.Equals(edge)))
             {
                 var point = new Vector3(edge.alongX ? item.offset : -item.offset, item.Bottom, 0);
@@ -273,7 +438,7 @@ namespace CityCatalog.Editor
         }
 
         private static (Vector3 center, Vector3 size) Section(float left, float right, float bottom, float top) =>
-            (new Vector3((left + right) * .5f, (bottom + top) * .5f, 0), new Vector3(right - left, top - bottom, .25f));
+            (new Vector3((left + right) * .5f, (bottom + top) * .5f, 0), new Vector3(right - left + Seal * 2, top - bottom + Seal * 2, .25f));
         private void Gate(Transform wall, Vector3 point, bool intoPositive)
         {
             var gate = Place("city-167", point, intoPositive ? 180 : 0, wall, "Portón levadizo");
@@ -360,20 +525,53 @@ namespace CityCatalog.Editor
                     rise - (span * .5f + .25f) * .5f * Mathf.Tan(pitch * Mathf.Deg2Rad), 0),
                     new Vector3(slope, .10f, length + .50f), Material("acero_galvanizado"));
                 panel.localRotation = Quaternion.Euler(0, 0, -sign * pitch);
-                float z = sign * length * .5f;
-                var points = new[] { new Vector3(-span / 2, 0, z), new Vector3(0, rise, z), new Vector3(span / 2, 0, z) };
-                var mesh = new Mesh { name = "Frontón" };
-                mesh.vertices = points.Concat(points).ToArray();
-                mesh.triangles = sign < 0 ? new[] { 0, 1, 2, 3, 5, 4 } : new[] { 0, 2, 1, 3, 4, 5 };
-                mesh.uv = mesh.vertices.Select(point => new Vector2(point.x, point.y)).ToArray();
-                mesh.RecalculateNormals();
-                mesh.RecalculateTangents();
+                // El frontón es macizo: va del filo interior del muro a la cara del revestimiento, sin escalón bajo el alero.
+                var mesh = GablePrism(span, rise, sign * (length * .5f + .1535f), sign * (length * .5f - HalfWall));
                 var front = Surface(roof, "Frontón de ladrillo", Vector3.zero, mesh, Material("ladrillo_visto"));
                 front.gameObject.AddComponent<MeshCollider>().sharedMesh = mesh;
             }
             foreach (var cell in cells)
                 Box(parent, "Cielorraso", new Vector3(cell.x * 4 + 2, WallHeight + .03f, cell.y * 4 + 2),
                     new Vector3(4, .06f, 4), Material("revoque"));
+        }
+
+        // Prisma triangular con caras planas. Cada cara se orienta hacia afuera del sólido.
+        private static Mesh GablePrism(float span, float rise, float outer, float inner)
+        {
+            var vertices = new List<Vector3>();
+            var triangles = new List<int>();
+            var uv = new List<Vector2>();
+            var centroid = new Vector3(0, rise / 3, (outer + inner) * .5f);
+            Vector3 P(float x, float y, float z) => new(x, y, z);
+            void Face(params Vector3[] corners)
+            {
+                var middle = corners.Aggregate(Vector3.zero, (sum, point) => sum + point) / corners.Length;
+                int start = vertices.Count;
+                vertices.AddRange(corners);
+                bool flat = Mathf.Abs(corners[0].z - corners[1].z) < .001f && Mathf.Abs(corners[1].z - corners[2].z) < .001f;
+                uv.AddRange(corners.Select(point => flat ? new Vector2(point.x, point.y) : new Vector2(point.z, point.x + point.y)));
+                for (int i = 1; i + 1 < corners.Length; i++)
+                {
+                    int a = start, b = start + i, c = start + i + 1;
+                    var normal = Vector3.Cross(corners[i] - corners[0], corners[i + 1] - corners[0]);
+                    if (Vector3.Dot(normal, middle - centroid) < 0) (b, c) = (c, b);
+                    triangles.AddRange(new[] { a, b, c });
+                }
+            }
+            float half = span * .5f;
+            Face(P(-half, 0, outer), P(0, rise, outer), P(half, 0, outer));
+            Face(P(-half, 0, inner), P(0, rise, inner), P(half, 0, inner));
+            Face(P(-half, 0, outer), P(-half, 0, inner), P(0, rise, inner), P(0, rise, outer));
+            Face(P(half, 0, outer), P(0, rise, outer), P(0, rise, inner), P(half, 0, inner));
+            Face(P(-half, 0, outer), P(half, 0, outer), P(half, 0, inner), P(-half, 0, inner));
+            var mesh = new Mesh { name = "Frontón" };
+            mesh.SetVertices(vertices);
+            mesh.SetTriangles(triangles, 0);
+            mesh.SetUVs(0, uv);
+            mesh.RecalculateNormals();
+            mesh.RecalculateTangents();
+            mesh.RecalculateBounds();
+            return mesh;
         }
 
         private void CutFloor(Vector2Int cell, Transform parent)

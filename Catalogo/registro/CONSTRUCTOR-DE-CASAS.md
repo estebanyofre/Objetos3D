@@ -57,12 +57,19 @@ Si **Generar casa** aparece deshabilitado, revisá los avisos debajo del botón.
 ## Encaje y archivos
 
 - **Contemporánea** usa muros revocados y cubierta plana. **Ladrillo visto** agrega revestimiento exterior y un techo de chapa a dos aguas sobre la huella rectangular del nivel más alto. Los sectores bajos expuestos conservan la cubierta plana.
+- Las uniones se cierran con piezas propias del ensamble:
+  - **Esquinas en L:** como cada muro termina en el eje del otro, una pieza de esquina rellena el cuadrante libre con la terminación de la cara (revoque, pintura o ladrillo).
+  - **Azoteas:** los muros exteriores siguen como parapeto de 45 cm con albardilla de chapa galvanizada que dobla las esquinas y tapa el borde de la cubierta.
+  - **Entre plantas:** una faja de 1,5 cm cubre el canto de la losa.
+  - **Base:** abajo hay un zócalo de hormigón hasta 10 cm sobre el piso. Donde la planta alta apoya sobre una azotea, una babeta de chapa cumple esa función.
+  - **Frontón:** el de ladrillo es macizo hasta la cara del revestimiento.
+  - **Juntas:** las secciones de muro se solapan 3 mm para que la luz no se filtre por las juntas.
 - El ensamble usa módulos `city-481` a `city-485`, puertas `city-001`, ventanas `city-017` y muebles esenciales del catálogo. La escalera interior sigue el diseño de `city-486` con una geometría calculada para 3,25 m entre pisos. Cada cochera recibe un vano propio y una instancia animada de `city-167` que usa la interacción FPS del proyecto.
 - Cada entrega se guarda bajo `Assets/City/Generated/Casas` con `Casa.prefab`, `Recorrido.unity`, `Plano.json` y las mallas y animaciones necesarias. Unity conserva las referencias a los prefabs y materiales del catálogo. Usá **Guardar JSON** si querés llevar el plano a otro proyecto o guardar un borrador antes de generar.
 - El esquema JSON versión 3 conserva el ID de catálogo, la posición y la altura de cada marco. También guarda el material de piso de cada ambiente (`floorMaterial`), la pintura de cada cara de muro (`paints`) y los muebles colocados a mano (`props`, con posición, giro y altura). Se pueden seguir abriendo los planos de versión 1 y 2. Los materiales y muebles fuera de la paleta del editor se rechazan. Los niveles y las celdas se guardan con índices desde cero. La coordenada Z crece hacia el norte.
 
 ## Verificación
 
-Ejecutá el método de editor `CityCatalog.Editor.HouseVerification.Run` en cada proyecto cerrado para validar dos casas generadas, propuestas repetibles, reapertura de planos, paso físico por aberturas, portón, peldaños y casos inválidos. El mismo método ejecuta `CityCatalog.Editor.HouseBuildModeVerification.Run`, que prueba las operaciones de muro, la pintura, el encaje de muebles, el esquema 3 y la entrada y salida del modo construcción sobre una casa publicada.
+Ejecutá el método de editor `CityCatalog.Editor.HouseVerification.Run` en cada proyecto cerrado para validar dos casas generadas, propuestas repetibles, reapertura de planos, paso físico por aberturas, portón, peldaños y casos inválidos. El mismo método ejecuta `CityCatalog.Editor.HouseBuildModeVerification.Run`, que prueba las operaciones de muro, la pintura, el encaje de muebles, el esquema 3, el cierre de esquinas, parapetos, fajas y frontones, y la entrada y salida del modo construcción sobre una casa publicada. `CityCatalog.Editor.HouseJointCapture.Run` (en batchmode con gráficos) guarda capturas de esas uniones en `evidencias/paso-43-uniones`.
 
 Para repetir también el recorrido automático, usá `-batchmode -executeMethod CityCatalog.Editor.HousePlayVerification.Run` sin `-quit`. La prueba cierra el editor al finalizar. Mueve el CharacterController del jugador FPS a través de las aberturas de las dos casas, comprueba el cierre obstruido del portón y recorre la escalera en ambos sentidos. Definí `CITY_HOUSE_EVIDENCE` para guardar el informe, los dos ejemplos JSON y las capturas cuando el editor se ejecute con gráficos.

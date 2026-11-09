@@ -80,14 +80,27 @@ class Geo:
 
     def _bucket(self, group, slug):
         key = (group, slug if slug in pbr.LIBRARY else "")
-        return self.buckets.setdefault(key, ([], [], []))
+        return self.buckets.setdefault(key, ([], [], [], []))
 
     def poly(self, group, slug, T, pts):
-        verts, faces, slugs = self._bucket(group, slug)
+        verts, faces, slugs, uvs = self._bucket(group, slug)
         base = len(verts)
         verts.extend((T @ Vector(p)).to_tuple() for p in pts)
         faces.append(list(range(base, base + len(pts))))
         slugs.append(slug)
+        uvs.append(None)
+
+    def decal(self, group, slug, T, u0, u1, z0, z1, y, cell, flip=False):
+        """Calco del atlas suciedad_fachada (4 × 2 celdas) en el plano y, mirando a −Y, con UV propia."""
+        if u1 - u0 < .05 or z1 - z0 < .05:
+            return
+        col, row = cell % 4, (1 if cell < 4 else 0)
+        a, b = col / 4 + .002, (col + 1) / 4 - .002
+        if flip:
+            a, b = b, a
+        v0, v1 = row / 2 + .002, (row + 1) / 2 - .002
+        self.poly(group, slug, T, [(u0, y, z0), (u1, y, z0), (u1, y, z1), (u0, y, z1)])
+        self._bucket(group, slug)[3][-1] = [(a, v0), (b, v0), (b, v1), (a, v1)]
 
     def rect_y(self, group, slug, T, y, u0, u1, z0, z1, toward=-1):
         """Rectángulo en el plano y; toward = −1 mira hacia afuera (−Y), +1 hacia adentro."""
@@ -117,12 +130,13 @@ class Geo:
         if rot is not None:
             c = (Vector(lo) + Vector(hi)) / 2
             pts = [c + rot @ (p - c) for p in pts]
-        verts, faces, slugs = self._bucket(group, slug)
+        verts, faces, slugs, uvs = self._bucket(group, slug)
         base = len(verts)
         verts.extend((T @ p).to_tuple() for p in pts)
         for f in ((0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)):
             faces.append([base + i for i in f])
             slugs.append(slug)
+            uvs.append(None)
 
     def ring(self, group, slug, T, u0, u1, z0, z1, width, y0, y1, bottom=None):
         """Marco rectangular de cuatro barras (perfil de carpintería)."""
@@ -153,7 +167,7 @@ class Geo:
 
     def build(self):
         objs = []
-        for (group, _), (verts, faces, slugs) in sorted(self.buckets.items(), key=lambda kv: kv[0]):
+        for (group, _), (verts, faces, slugs, uvs) in sorted(self.buckets.items(), key=lambda kv: kv[0]):
             if not faces:
                 continue
             mesh = bpy.data.meshes.new(group)
@@ -170,9 +184,17 @@ class Geo:
                 bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
                 bm.to_mesh(mesh)
                 bm.free()
+            if any(uvs):
+                layer = mesh.uv_layers.new(name="UVMap")
+                for polygon, uv in zip(mesh.polygons, uvs):
+                    for k, li in enumerate(polygon.loop_indices):
+                        layer.data[li].uv = uv[k] if uv else (0.0, 0.0)
             mesh.validate()
             mesh.update()
             obj = bpy.data.objects.new(group, mesh)
+            if any(uvs):
+                obj["keep_uv"] = True
+                obj["lod_drop"] = 2  # calcos: de cerca y a media distancia
             bpy.context.scene.collection.objects.link(obj)
             width = GROUP_BEVEL.get(group)
             if width:
@@ -198,7 +220,7 @@ def _overlap(a0, a1, b0, b1, eps=1e-4):
 class Shell:
     """Volumen prismático W × D × H con fachadas de vanos reales. Se arma con build() al final."""
 
-    def __init__(self, geo, W, D, H, mat, z0=0.0, center=(0.0, 0.0), wall=.28, seed=0, roof="same", hollow=False):
+    def __init__(self, geo, W, D, H, mat, z0=0.0, center=(0.0, 0.0), wall=.28, seed=0, roof="same", hollow=False, weathering=1.0):
         self.g, self.W, self.D, self.H, self.mat, self.z0 = geo, W, D, H, mat, z0
         self.center, self.t, self.hollow = center, wall, hollow
         self.roof = mat if roof == "same" else roof
@@ -207,6 +229,7 @@ class Shell:
         self.bands = []
         self.belts = []
         self.rooms = []
+        self.weathering = weathering
 
     def T(self, side):
         return side_matrix(side, self.W, self.D, self.center)
@@ -314,6 +337,93 @@ class Shell:
             getattr(self, "_insert_" + o["kind"])(T, o, rng)
             if o.get("box"):
                 self._furnish(T, o, rng)
+        if self.weathering:
+            self._grime()
+
+    # ---- desgaste: calcos de suciedad -----------------------------------------------------------
+
+    def _proud(self, side, z0, z1):
+        """Saliente máximo de molduras en esa franja: el calco va delante de ellas."""
+        best = 0.0
+        for z, h, proud, slug, sides in self.belts:
+            if side in sides and _overlap(z0, z1, z, z + h):
+                best = max(best, proud)
+        return best
+
+    def _blocked(self, side, u0, u1, z0, z1, pad=.02):
+        return any(o["side"] == side and _overlap(u0, u1, o["u0"] - pad, o["u1"] + pad) and _overlap(z0, z1, o["za"] - pad, o["zb"] + pad)
+                   for o in self.openings)
+
+    def _runs(self, side, z0, z1, length=(2.5, 4.5)):
+        """Tramos libres del lado entre z0 y z1, cortados por los vanos y subdivididos en largos al azar."""
+        L = self.length(side)
+        cuts = sorted((o["u0"], o["u1"]) for o in self.openings if o["side"] == side and _overlap(z0, z1, o["za"] - .02, o["zb"] + .02))
+        free, start = [], -L / 2
+        for a, b in cuts + [(L / 2, L / 2)]:
+            if a - start > .3:
+                free.append((start, a))
+            start = max(start, b)
+        runs = []
+        for a, b in free:
+            u = a
+            while b - u > .3:
+                w = min(b - u, self.rng.uniform(*length))
+                if b - (u + w) < .6:
+                    w = b - u
+                runs.append((u, u + w))
+                u += w
+        return runs
+
+    def _grime(self):
+        """Chorreaduras bajo alféizares, salpicado en la base, manchas bajo el remate y hollín (criterio V3)."""
+        g, rng, k = self.g, self.rng, self.weathering
+        top = self.z0 + self.H
+        for side in SIDES:
+            T = self.T(side)
+            ops = [o for o in self.openings if o["side"] == side]
+            # Chorreaduras bajo cada alféizar: hasta el vano, el dintel o la moldura de abajo.
+            for o in ops:
+                if o["kind"] not in ("window", "louvre") or o["za"] - self.z0 < .5:
+                    continue
+                st = o["style"]
+                ztop = o["za"] - (.15 if st["surround"] else .065)
+                floor_z = self.z0 + .05
+                for p in ops:
+                    if p is not o and p["zb"] <= o["za"] and _overlap(o["u0"] - .1, o["u1"] + .1, p["u0"], p["u1"]):
+                        floor_z = max(floor_z, p["zb"] + (.35 if p["style"]["lintel"] or p["style"]["surround"] else .08))
+                for z, h, proud, slug, sides in self.belts:
+                    if side in sides and z + h <= ztop and proud >= .05:
+                        floor_z = max(floor_z, z + h)
+                length = min(ztop - floor_z, rng.uniform(.6, 1.9) * k)
+                if length < .25 or rng.random() > .85:
+                    continue
+                y = -self._proud(side, ztop - length, ztop) - .006
+                ext = rng.uniform(.0, .12)
+                g.decal("Suciedad", "suciedad_fachada", T, o["u0"] - ext, o["u1"] + ext, ztop - length, ztop, y, rng.randrange(4), rng.random() < .5)
+            # Salpicado de lluvia y humedad en la base.
+            h = rng.uniform(.55, .95)
+            for a, b in self._runs(side, self.z0, self.z0 + h):
+                hh = h * rng.uniform(.75, 1.15)
+                cell = 7 if (side == "back" and rng.random() < .5) or rng.random() < .15 else 4
+                y = -self._proud(side, self.z0, self.z0 + hh) - .006
+                g.decal("Suciedad", "suciedad_fachada", T, a, b, self.z0, self.z0 + hh, y, cell, rng.random() < .5)
+            # Chorreaduras bajo la albardilla o la cornisa.
+            h = rng.uniform(.7, 1.5) * k
+            for a, b in self._runs(side, top - h, top):
+                hh = min(h * rng.uniform(.6, 1.2), self.H - .3)
+                y = -self._proud(side, top - hh, top) - .006
+                g.decal("Suciedad", "suciedad_fachada", T, a, b, top - hh, top - .01, y, 5, rng.random() < .5)
+            # Hollín y manchas en los paños ciegos grandes.
+            L = self.length(side)
+            for _ in range(int(L * self.H / 60 * k)):
+                w, hh = rng.uniform(1.0, 2.2), rng.uniform(1.6, 3.2)
+                if L < 2 * w + .2 or self.H < hh + 1.5:
+                    continue
+                u, z = rng.uniform(-L / 2 + w, L / 2 - w), rng.uniform(self.z0 + .8, top - hh - .5)
+                if self._blocked(side, u - w / 2, u + w / 2, z, z + hh, .15):
+                    continue
+                y = -self._proud(side, z, z + hh) - .006
+                g.decal("Suciedad", "suciedad_fachada", T, u - w / 2, u + w / 2, z, z + hh, y, 6, rng.random() < .5)
 
     def _cell_slug(self, za, zb):
         zc = (za + zb) / 2

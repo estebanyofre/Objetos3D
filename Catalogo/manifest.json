@@ -28589,7 +28589,7 @@
       "status": "exportado",
       "dimensions": [
         12.4,
-        11.008,
+        11.019,
         5.787
       ],
       "materials": [
@@ -28620,6 +28620,7 @@
         "Revoque mineral",
         "Roble natural",
         "Sillares de piedra arenisca",
+        "Suciedad y chorreaduras de fachada",
         "Tapizado azul pizarra",
         "Teja cerámica de terracota",
         "Terrazo de granulado mixto",
@@ -28635,8 +28636,8 @@
       "blend": "assets/city-161/model.blend",
       "fbx": "assets/city-161/model.fbx",
       "thumbnail": "assets/city-161/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -28648,16 +28649,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-161-general.png",
-          "registro/evidencias/paso-44-fachadas/city-161-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-161-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-161-general.png",
+          "registro/evidencias/paso-45-revision/city-161-calle.png",
+          "registro/evidencias/paso-45-revision/city-161-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -29433,6 +29435,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tapizado azul pizarra",
           "slug": "tapizado_pizarra",
           "color": [
@@ -29566,11 +29599,11 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 33208,
+      "triangleCount": 80084,
       "triangleCountByLod": {
-        "LOD0": 33208,
-        "LOD1": 12674,
-        "LOD2": 8291
+        "LOD0": 80084,
+        "LOD1": 36074,
+        "LOD2": 18547
       },
       "web": "assets/city-161/web.glb"
     },
@@ -29587,7 +29620,7 @@
       "dimensions": [
         15.0,
         10.86,
-        6.708
+        6.71
       ],
       "materials": [
         "Acero galvanizado",
@@ -29615,6 +29648,7 @@
         "Plástico blanco texturado",
         "Revoque mineral",
         "Roble natural",
+        "Suciedad y chorreaduras de fachada",
         "Tapizado azul pizarra",
         "Vidrio float de fachada",
         "Zócalo interior de madera pintada"
@@ -29628,8 +29662,8 @@
       "blend": "assets/city-162/model.blend",
       "fbx": "assets/city-162/model.fbx",
       "thumbnail": "assets/city-162/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -29641,16 +29675,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-162-general.png",
-          "registro/evidencias/paso-44-fachadas/city-162-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-162-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-162-general.png",
+          "registro/evidencias/paso-45-revision/city-162-calle.png",
+          "registro/evidencias/paso-45-revision/city-162-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -30364,6 +30399,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tapizado azul pizarra",
           "slug": "tapizado_pizarra",
           "color": [
@@ -30435,11 +30501,11 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 23922,
+      "triangleCount": 26930,
       "triangleCountByLod": {
-        "LOD0": 23922,
-        "LOD1": 9408,
-        "LOD2": 6845
+        "LOD0": 26930,
+        "LOD1": 10702,
+        "LOD2": 7342
       },
       "web": "assets/city-162/web.glb"
     },
@@ -30485,6 +30551,7 @@
         "Plástico negro satinado",
         "Revoque mineral",
         "Roble natural",
+        "Suciedad y chorreaduras de fachada",
         "Tapizado azul pizarra",
         "Vidrio float de fachada",
         "Zócalo interior de madera pintada"
@@ -30498,8 +30565,8 @@
       "blend": "assets/city-163/model.blend",
       "fbx": "assets/city-163/model.fbx",
       "thumbnail": "assets/city-163/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -30511,16 +30578,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-163-general.png",
-          "registro/evidencias/paso-44-fachadas/city-163-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-163-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-163-general.png",
+          "registro/evidencias/paso-45-revision/city-163-calle.png",
+          "registro/evidencias/paso-45-revision/city-163-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -31265,6 +31333,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tapizado azul pizarra",
           "slug": "tapizado_pizarra",
           "color": [
@@ -31336,10 +31435,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 119876,
+      "triangleCount": 120070,
       "triangleCountByLod": {
-        "LOD0": 119876,
-        "LOD1": 42924,
+        "LOD0": 120070,
+        "LOD1": 43118,
         "LOD2": 37235
       },
       "web": "assets/city-163/web.glb"
@@ -31367,6 +31466,7 @@
         "Cartón corrugado",
         "Cielorraso de yeso",
         "Difusor de policarbonato",
+        "Esmalte blanco cálido",
         "Granito gris pulido",
         "Hormigón claro",
         "Luminaria apagada",
@@ -31374,6 +31474,7 @@
         "Pintura interior blanca",
         "Pintura interior gris perla",
         "Revoque mineral",
+        "Suciedad y chorreaduras de fachada",
         "Vidrio float de fachada",
         "Zócalo interior de madera pintada"
       ],
@@ -31386,8 +31487,8 @@
       "blend": "assets/city-164/model.blend",
       "fbx": "assets/city-164/model.fbx",
       "thumbnail": "assets/city-164/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -31399,16 +31500,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-164-general.png",
-          "registro/evidencias/paso-44-fachadas/city-164-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-164-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-164-general.png",
+          "registro/evidencias/paso-45-revision/city-164-calle.png",
+          "registro/evidencias/paso-45-revision/city-164-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -31608,6 +31710,37 @@
           "emissionStrength": 6.0
         },
         {
+          "name": "Esmalte blanco cálido",
+          "slug": "esmalte_blanco",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/esmalte_blanco/esmalte_blanco_BaseColor.png",
+            "normal": "textures/esmalte_blanco/esmalte_blanco_Normal.png",
+            "roughness": "textures/esmalte_blanco/esmalte_blanco_Roughness.png",
+            "metallic": "textures/esmalte_blanco/esmalte_blanco_Metallic.png",
+            "aO": "textures/esmalte_blanco/esmalte_blanco_AO.png",
+            "maskMap": "textures/esmalte_blanco/esmalte_blanco_MaskMap.png",
+            "metallicSmoothness": "textures/esmalte_blanco/esmalte_blanco_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Granito gris pulido",
           "slug": "granito",
           "color": [
@@ -31792,6 +31925,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Vidrio float de fachada",
           "slug": "vidrio_fachada",
           "color": [
@@ -31832,10 +31996,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 2944,
+      "triangleCount": 2980,
       "triangleCountByLod": {
-        "LOD0": 2944,
-        "LOD1": 960,
+        "LOD0": 2980,
+        "LOD1": 996,
         "LOD2": 836
       },
       "web": "assets/city-164/web.glb"
@@ -31869,8 +32033,8 @@
       "blend": "assets/city-165/model.blend",
       "fbx": "assets/city-165/model.fbx",
       "thumbnail": "assets/city-165/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -31882,13 +32046,14 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: reconstruido sin cambios de diseño (sin fachada con vanos). Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Paso 45: reconstruido sin cambios de diseño. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -48140,7 +48305,7 @@
       "status": "exportado",
       "dimensions": [
         35.0,
-        25.75,
+        25.756,
         15.5
       ],
       "materials": [
@@ -48166,6 +48331,7 @@
         "Pintura interior marfil",
         "Plástico blanco liso (ABS)",
         "Plástico negro satinado",
+        "Suciedad y chorreaduras de fachada",
         "Tela de estor screen",
         "Travertino crema apomazado",
         "Vidrio float de fachada",
@@ -48181,8 +48347,8 @@
       "blend": "assets/city-241/model.blend",
       "fbx": "assets/city-241/model.fbx",
       "thumbnail": "assets/city-241/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -48194,16 +48360,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-241-general.png",
-          "registro/evidencias/paso-44-fachadas/city-241-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-241-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-241-general.png",
+          "registro/evidencias/paso-45-revision/city-241-calle.png",
+          "registro/evidencias/paso-45-revision/city-241-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -48813,6 +48980,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tela de estor screen",
           "slug": "estor",
           "color": [
@@ -48935,10 +49133,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 93802,
+      "triangleCount": 94032,
       "triangleCountByLod": {
-        "LOD0": 93802,
-        "LOD1": 35110,
+        "LOD0": 94032,
+        "LOD1": 35340,
         "LOD2": 28289
       },
       "web": "assets/city-241/web.glb"
@@ -48955,7 +49153,7 @@
       "status": "exportado",
       "dimensions": [
         43.0,
-        29.579,
+        29.585,
         22.32
       ],
       "materials": [
@@ -48983,6 +49181,7 @@
         "Plástico blanco liso (ABS)",
         "Plástico negro satinado",
         "Revoque mineral",
+        "Suciedad y chorreaduras de fachada",
         "Tela de estor screen",
         "Terrazo de granulado mixto",
         "Vidrio float de fachada",
@@ -48997,8 +49196,8 @@
       "blend": "assets/city-242/model.blend",
       "fbx": "assets/city-242/model.fbx",
       "thumbnail": "assets/city-242/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -49010,16 +49209,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-242-general.png",
-          "registro/evidencias/paso-44-fachadas/city-242-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-242-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-242-general.png",
+          "registro/evidencias/paso-45-revision/city-242-calle.png",
+          "registro/evidencias/paso-45-revision/city-242-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -49691,6 +49891,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tela de estor screen",
           "slug": "estor",
           "color": [
@@ -49782,10 +50013,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 194632,
+      "triangleCount": 195150,
       "triangleCountByLod": {
-        "LOD0": 194632,
-        "LOD1": 74240,
+        "LOD0": 195150,
+        "LOD1": 74758,
         "LOD2": 63221
       },
       "web": "assets/city-242/web.glb"
@@ -49829,6 +50060,7 @@
         "Plástico blanco liso (ABS)",
         "Plástico negro satinado",
         "Revoque mineral",
+        "Suciedad y chorreaduras de fachada",
         "Tela de estor screen",
         "Terrazo de granulado mixto",
         "Travertino crema apomazado",
@@ -49846,8 +50078,8 @@
       "blend": "assets/city-243/model.blend",
       "fbx": "assets/city-243/model.fbx",
       "thumbnail": "assets/city-243/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -49859,16 +50091,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-243-general.png",
-          "registro/evidencias/paso-44-fachadas/city-243-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-243-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-243-general.png",
+          "registro/evidencias/paso-45-revision/city-243-calle.png",
+          "registro/evidencias/paso-45-revision/city-243-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -50498,6 +50731,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tela de estor screen",
           "slug": "estor",
           "color": [
@@ -50671,10 +50935,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 78534,
+      "triangleCount": 78752,
       "triangleCountByLod": {
-        "LOD0": 78534,
-        "LOD1": 29746,
+        "LOD0": 78752,
+        "LOD1": 29964,
         "LOD2": 23524
       },
       "web": "assets/city-243/web.glb"
@@ -50719,6 +50983,7 @@
         "Plástico blanco liso (ABS)",
         "Plástico negro satinado",
         "Roble claro satinado",
+        "Suciedad y chorreaduras de fachada",
         "Tela de estor screen",
         "Terrazo de granulado mixto",
         "Vidrio float de fachada",
@@ -50734,8 +50999,8 @@
       "blend": "assets/city-244/model.blend",
       "fbx": "assets/city-244/model.fbx",
       "thumbnail": "assets/city-244/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -50747,16 +51012,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-244-general.png",
-          "registro/evidencias/paso-44-fachadas/city-244-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-244-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-244-general.png",
+          "registro/evidencias/paso-45-revision/city-244-calle.png",
+          "registro/evidencias/paso-45-revision/city-244-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -51439,6 +51705,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tela de estor screen",
           "slug": "estor",
           "color": [
@@ -51561,10 +51858,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 101092,
+      "triangleCount": 101282,
       "triangleCountByLod": {
-        "LOD0": 101092,
-        "LOD1": 39966,
+        "LOD0": 101282,
+        "LOD1": 40156,
         "LOD2": 22736
       },
       "web": "assets/city-244/web.glb"
@@ -51608,6 +51905,7 @@
         "Plástico negro satinado",
         "Revoque mineral",
         "Roble claro satinado",
+        "Suciedad y chorreaduras de fachada",
         "Tapizado azul pizarra",
         "Tela de estor screen",
         "Terrazo de granulado mixto",
@@ -51624,8 +51922,8 @@
       "blend": "assets/city-245/model.blend",
       "fbx": "assets/city-245/model.fbx",
       "thumbnail": "assets/city-245/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -51637,16 +51935,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-245-general.png",
-          "registro/evidencias/paso-44-fachadas/city-245-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-245-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-245-general.png",
+          "registro/evidencias/paso-45-revision/city-245-calle.png",
+          "registro/evidencias/paso-45-revision/city-245-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -52298,6 +52597,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tapizado azul pizarra",
           "slug": "tapizado_pizarra",
           "color": [
@@ -52451,10 +52781,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 161486,
+      "triangleCount": 161846,
       "triangleCountByLod": {
-        "LOD0": 161486,
-        "LOD1": 56744,
+        "LOD0": 161846,
+        "LOD1": 57104,
         "LOD2": 36131
       },
       "web": "assets/city-245/web.glb"
@@ -52491,6 +52821,7 @@
         "Pintura interior blanca",
         "Pintura interior marfil",
         "Roble natural",
+        "Suciedad y chorreaduras de fachada",
         "Tapizado azul pizarra",
         "Travertino crema apomazado",
         "Vidrio float de fachada",
@@ -52505,8 +52836,8 @@
       "blend": "assets/city-246/model.blend",
       "fbx": "assets/city-246/model.fbx",
       "thumbnail": "assets/city-246/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -52518,16 +52849,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-246-general.png",
-          "registro/evidencias/paso-44-fachadas/city-246-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-246-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-246-general.png",
+          "registro/evidencias/paso-45-revision/city-246-calle.png",
+          "registro/evidencias/paso-45-revision/city-246-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -52984,6 +53316,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tapizado azul pizarra",
           "slug": "tapizado_pizarra",
           "color": [
@@ -53086,10 +53449,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 75478,
+      "triangleCount": 75612,
       "triangleCountByLod": {
-        "LOD0": 75478,
-        "LOD1": 25652,
+        "LOD0": 75612,
+        "LOD1": 25786,
         "LOD2": 14545
       },
       "web": "assets/city-246/web.glb"
@@ -53135,6 +53498,7 @@
         "Plástico blanco liso (ABS)",
         "Plástico negro satinado",
         "Revoque mineral",
+        "Suciedad y chorreaduras de fachada",
         "Tela de estor screen",
         "Vidrio float de fachada",
         "Vidrio templado negro",
@@ -53149,8 +53513,8 @@
       "blend": "assets/city-247/model.blend",
       "fbx": "assets/city-247/model.fbx",
       "thumbnail": "assets/city-247/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -53162,16 +53526,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-247-general.png",
-          "registro/evidencias/paso-44-fachadas/city-247-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-247-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-247-general.png",
+          "registro/evidencias/paso-45-revision/city-247-calle.png",
+          "registro/evidencias/paso-45-revision/city-247-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -53874,6 +54239,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tela de estor screen",
           "slug": "estor",
           "color": [
@@ -53965,10 +54361,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 71288,
+      "triangleCount": 71456,
       "triangleCountByLod": {
-        "LOD0": 71288,
-        "LOD1": 25826,
+        "LOD0": 71456,
+        "LOD1": 25994,
         "LOD2": 19613
       },
       "web": "assets/city-247/web.glb"
@@ -53984,7 +54380,7 @@
       "interactive": false,
       "status": "exportado",
       "dimensions": [
-        28.13,
+        28.136,
         28.25,
         16.65
       ],
@@ -54008,6 +54404,7 @@
         "Pintura interior gris perla",
         "Plástico blanco liso (ABS)",
         "Plástico negro satinado",
+        "Suciedad y chorreaduras de fachada",
         "Tela de estor screen",
         "Vidrio float de fachada",
         "Vidrio templado negro",
@@ -54022,8 +54419,8 @@
       "blend": "assets/city-248/model.blend",
       "fbx": "assets/city-248/model.fbx",
       "thumbnail": "assets/city-248/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -54035,16 +54432,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-248-general.png",
-          "registro/evidencias/paso-44-fachadas/city-248-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-248-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-248-general.png",
+          "registro/evidencias/paso-45-revision/city-248-calle.png",
+          "registro/evidencias/paso-45-revision/city-248-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -54583,6 +54981,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tela de estor screen",
           "slug": "estor",
           "color": [
@@ -54674,11 +55103,11 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 69024,
+      "triangleCount": 70260,
       "triangleCountByLod": {
-        "LOD0": 69024,
-        "LOD1": 26358,
-        "LOD2": 19300
+        "LOD0": 70260,
+        "LOD1": 26858,
+        "LOD2": 19590
       },
       "web": "assets/city-248/web.glb"
     },
@@ -54716,6 +55145,7 @@
         "Pintura vial termoplástica amarilla",
         "Revoque mineral",
         "Sillares de piedra arenisca",
+        "Suciedad y chorreaduras de fachada",
         "Vidrio float de fachada",
         "Zócalo interior de madera pintada"
       ],
@@ -54728,8 +55158,8 @@
       "blend": "assets/city-249/model.blend",
       "fbx": "assets/city-249/model.fbx",
       "thumbnail": "assets/city-249/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -54741,16 +55171,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-249-general.png",
-          "registro/evidencias/paso-44-fachadas/city-249-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-249-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-249-general.png",
+          "registro/evidencias/paso-45-revision/city-249-calle.png",
+          "registro/evidencias/paso-45-revision/city-249-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -55269,6 +55700,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Vidrio float de fachada",
           "slug": "vidrio_fachada",
           "color": [
@@ -55309,10 +55771,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 56536,
+      "triangleCount": 56728,
       "triangleCountByLod": {
-        "LOD0": 56536,
-        "LOD1": 21310,
+        "LOD0": 56728,
+        "LOD1": 21502,
         "LOD2": 17185
       },
       "web": "assets/city-249/web.glb"
@@ -55357,6 +55819,7 @@
         "Plástico blanco liso (ABS)",
         "Plástico negro satinado",
         "Revoque mineral",
+        "Suciedad y chorreaduras de fachada",
         "Tela de estor screen",
         "Vidrio float de fachada",
         "Vidrio templado negro",
@@ -55371,8 +55834,8 @@
       "blend": "assets/city-250/model.blend",
       "fbx": "assets/city-250/model.fbx",
       "thumbnail": "assets/city-250/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -55384,16 +55847,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-250-general.png",
-          "registro/evidencias/paso-44-fachadas/city-250-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-250-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-250-general.png",
+          "registro/evidencias/paso-45-revision/city-250-calle.png",
+          "registro/evidencias/paso-45-revision/city-250-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -56065,6 +56529,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tela de estor screen",
           "slug": "estor",
           "color": [
@@ -56156,10 +56651,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 19586,
+      "triangleCount": 19668,
       "triangleCountByLod": {
-        "LOD0": 19586,
-        "LOD1": 9074,
+        "LOD0": 19668,
+        "LOD1": 9156,
         "LOD2": 6381
       },
       "web": "assets/city-250/web.glb"
@@ -56202,6 +56697,7 @@
         "Pintura interior marfil",
         "Plástico blanco liso (ABS)",
         "Plástico negro satinado",
+        "Suciedad y chorreaduras de fachada",
         "Tela de estor screen",
         "Vidrio de control solar",
         "Vidrio float de fachada",
@@ -56217,8 +56713,8 @@
       "blend": "assets/city-251/model.blend",
       "fbx": "assets/city-251/model.fbx",
       "thumbnail": "assets/city-251/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -56230,16 +56726,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-251-general.png",
-          "registro/evidencias/paso-44-fachadas/city-251-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-251-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-251-general.png",
+          "registro/evidencias/paso-45-revision/city-251-calle.png",
+          "registro/evidencias/paso-45-revision/city-251-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -56849,6 +57346,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tela de estor screen",
           "slug": "estor",
           "color": [
@@ -56960,10 +57488,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 36342,
+      "triangleCount": 36574,
       "triangleCountByLod": {
-        "LOD0": 36342,
-        "LOD1": 14796,
+        "LOD0": 36574,
+        "LOD1": 15028,
         "LOD2": 10634
       },
       "web": "assets/city-251/web.glb"
@@ -56980,7 +57508,7 @@
       "status": "exportado",
       "dimensions": [
         37.0,
-        28.6,
+        28.606,
         13.4
       ],
       "materials": [
@@ -56997,6 +57525,7 @@
         "Pintura interior blanca",
         "Pintura interior marfil",
         "Sillares de piedra arenisca",
+        "Suciedad y chorreaduras de fachada",
         "Travertino crema apomazado",
         "Vidrio float de fachada",
         "Zócalo interior de madera pintada"
@@ -57010,8 +57539,8 @@
       "blend": "assets/city-252/model.blend",
       "fbx": "assets/city-252/model.fbx",
       "thumbnail": "assets/city-252/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -57023,16 +57552,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-252-general.png",
-          "registro/evidencias/paso-44-fachadas/city-252-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-252-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-252-general.png",
+          "registro/evidencias/paso-45-revision/city-252-calle.png",
+          "registro/evidencias/paso-45-revision/city-252-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -57396,6 +57926,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Travertino crema apomazado",
           "slug": "travertino",
           "color": [
@@ -57467,10 +58028,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 54946,
+      "triangleCount": 55142,
       "triangleCountByLod": {
-        "LOD0": 54946,
-        "LOD1": 22162,
+        "LOD0": 55142,
+        "LOD1": 22358,
         "LOD2": 18686
       },
       "web": "assets/city-252/web.glb"
@@ -57514,6 +58075,7 @@
         "Pintura interior gris perla",
         "Pintura interior marfil",
         "Revoque mineral",
+        "Suciedad y chorreaduras de fachada",
         "Travertino crema apomazado",
         "Vidrio float de fachada",
         "Zócalo interior de madera pintada"
@@ -57527,8 +58089,8 @@
       "blend": "assets/city-253/model.blend",
       "fbx": "assets/city-253/model.fbx",
       "thumbnail": "assets/city-253/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -57540,16 +58102,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-253-general.png",
-          "registro/evidencias/paso-44-fachadas/city-253-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-253-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-253-general.png",
+          "registro/evidencias/paso-45-revision/city-253-calle.png",
+          "registro/evidencias/paso-45-revision/city-253-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -58168,6 +58731,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Travertino crema apomazado",
           "slug": "travertino",
           "color": [
@@ -58239,11 +58833,11 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 46266,
+      "triangleCount": 59242,
       "triangleCountByLod": {
-        "LOD0": 46266,
-        "LOD1": 19140,
-        "LOD2": 12741
+        "LOD0": 59242,
+        "LOD1": 25692,
+        "LOD2": 15611
       },
       "web": "assets/city-253/web.glb"
     },
@@ -58271,6 +58865,8 @@
         "Cielorraso de yeso",
         "Difusor LED blanco frío",
         "Difusor de policarbonato",
+        "Esmalte amarillo",
+        "Esmalte azul",
         "Esmalte blanco cálido",
         "Esmalte rojo",
         "Granito gris pulido",
@@ -58281,8 +58877,10 @@
         "Luminaria apagada",
         "Mármol blanco veteado",
         "Pintura en polvo antracita",
+        "Pintura en polvo verde (equipamiento de plaza)",
         "Pintura interior blanca",
         "Pintura interior gris perla",
+        "Suciedad y chorreaduras de fachada",
         "Tapizado azul pizarra",
         "Vidrio float de fachada",
         "Zócalo interior de madera pintada"
@@ -58296,8 +58894,8 @@
       "blend": "assets/city-254/model.blend",
       "fbx": "assets/city-254/model.fbx",
       "thumbnail": "assets/city-254/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -58309,16 +58907,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-254-general.png",
-          "registro/evidencias/paso-44-fachadas/city-254-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-254-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-254-general.png",
+          "registro/evidencias/paso-45-revision/city-254-calle.png",
+          "registro/evidencias/paso-45-revision/city-254-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -58536,6 +59135,68 @@
             1.0
           ],
           "emissionStrength": 4.0
+        },
+        {
+          "name": "Esmalte amarillo",
+          "slug": "esmalte_amarillo",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/esmalte_amarillo/esmalte_amarillo_BaseColor.png",
+            "normal": "textures/esmalte_amarillo/esmalte_amarillo_Normal.png",
+            "roughness": "textures/esmalte_amarillo/esmalte_amarillo_Roughness.png",
+            "metallic": "textures/esmalte_amarillo/esmalte_amarillo_Metallic.png",
+            "aO": "textures/esmalte_amarillo/esmalte_amarillo_AO.png",
+            "maskMap": "textures/esmalte_amarillo/esmalte_amarillo_MaskMap.png",
+            "metallicSmoothness": "textures/esmalte_amarillo/esmalte_amarillo_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Esmalte azul",
+          "slug": "esmalte_azul",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/esmalte_azul/esmalte_azul_BaseColor.png",
+            "normal": "textures/esmalte_azul/esmalte_azul_Normal.png",
+            "roughness": "textures/esmalte_azul/esmalte_azul_Roughness.png",
+            "metallic": "textures/esmalte_azul/esmalte_azul_Metallic.png",
+            "aO": "textures/esmalte_azul/esmalte_azul_AO.png",
+            "maskMap": "textures/esmalte_azul/esmalte_azul_MaskMap.png",
+            "metallicSmoothness": "textures/esmalte_azul/esmalte_azul_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
         },
         {
           "name": "Esmalte blanco cálido",
@@ -58815,6 +59476,37 @@
           ]
         },
         {
+          "name": "Pintura en polvo verde (equipamiento de plaza)",
+          "slug": "pintura_verde",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/pintura_verde/pintura_verde_BaseColor.png",
+            "normal": "textures/pintura_verde/pintura_verde_Normal.png",
+            "roughness": "textures/pintura_verde/pintura_verde_Roughness.png",
+            "metallic": "textures/pintura_verde/pintura_verde_Metallic.png",
+            "aO": "textures/pintura_verde/pintura_verde_AO.png",
+            "maskMap": "textures/pintura_verde/pintura_verde_MaskMap.png",
+            "metallicSmoothness": "textures/pintura_verde/pintura_verde_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Pintura interior blanca",
           "slug": "interior_blanco",
           "color": [
@@ -58853,6 +59545,37 @@
             0
           ],
           "emissionStrength": 0.0
+        },
+        {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
         },
         {
           "name": "Tapizado azul pizarra",
@@ -58926,11 +59649,11 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 23292,
+      "triangleCount": 51822,
       "triangleCountByLod": {
-        "LOD0": 23292,
-        "LOD1": 10116,
-        "LOD2": 5671
+        "LOD0": 51822,
+        "LOD1": 24390,
+        "LOD2": 12031
       },
       "web": "assets/city-254/web.glb"
     },
@@ -58969,8 +59692,8 @@
       "blend": "assets/city-255/model.blend",
       "fbx": "assets/city-255/model.fbx",
       "thumbnail": "assets/city-255/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -58982,13 +59705,14 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: reconstruido sin cambios de diseño (sin fachada con vanos). Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Paso 45: reconstruido sin cambios de diseño. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -59305,6 +60029,7 @@
         "Pintura interior blanca",
         "Pintura interior gris perla",
         "Policarbonato alveolar opalino",
+        "Suciedad y chorreaduras de fachada",
         "Vidrio float de fachada",
         "Zócalo interior de madera pintada"
       ],
@@ -59317,8 +60042,8 @@
       "blend": "assets/city-256/model.blend",
       "fbx": "assets/city-256/model.fbx",
       "thumbnail": "assets/city-256/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -59330,16 +60055,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-256-general.png",
-          "registro/evidencias/paso-44-fachadas/city-256-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-256-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-256-general.png",
+          "registro/evidencias/paso-45-revision/city-256-calle.png",
+          "registro/evidencias/paso-45-revision/city-256-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -59887,6 +60613,37 @@
           "emissionStrength": 0.0
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Vidrio float de fachada",
           "slug": "vidrio_fachada",
           "color": [
@@ -59927,10 +60684,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 18010,
+      "triangleCount": 18164,
       "triangleCountByLod": {
-        "LOD0": 18010,
-        "LOD1": 7178,
+        "LOD0": 18164,
+        "LOD1": 7332,
         "LOD2": 4054
       },
       "web": "assets/city-256/web.glb"
@@ -59966,6 +60723,7 @@
         "Pintura interior blanca",
         "Pintura interior marfil",
         "Policarbonato alveolar opalino",
+        "Suciedad y chorreaduras de fachada",
         "Vidrio float de fachada",
         "Zócalo interior de madera pintada"
       ],
@@ -59978,8 +60736,8 @@
       "blend": "assets/city-257/model.blend",
       "fbx": "assets/city-257/model.fbx",
       "thumbnail": "assets/city-257/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -59991,16 +60749,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-257-general.png",
-          "registro/evidencias/paso-44-fachadas/city-257-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-257-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-257-general.png",
+          "registro/evidencias/paso-45-revision/city-257-calle.png",
+          "registro/evidencias/paso-45-revision/city-257-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -60415,6 +61174,37 @@
           "emissionStrength": 0.0
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Vidrio float de fachada",
           "slug": "vidrio_fachada",
           "color": [
@@ -60455,11 +61245,11 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 23418,
+      "triangleCount": 25940,
       "triangleCountByLod": {
-        "LOD0": 23418,
-        "LOD1": 11452,
-        "LOD2": 9036
+        "LOD0": 25940,
+        "LOD1": 12614,
+        "LOD2": 9540
       },
       "web": "assets/city-257/web.glb"
     },
@@ -60475,7 +61265,7 @@
       "status": "exportado",
       "dimensions": [
         101.0,
-        54.2,
+        54.206,
         14.77
       ],
       "materials": [
@@ -60501,6 +61291,7 @@
         "Pintura vial termoplástica blanca",
         "Plástico blanco texturado",
         "Polipropileno rojo",
+        "Suciedad y chorreaduras de fachada",
         "Vidrio de control solar",
         "Vidrio float de fachada",
         "Vidrio templado negro",
@@ -60515,8 +61306,8 @@
       "blend": "assets/city-258/model.blend",
       "fbx": "assets/city-258/model.fbx",
       "thumbnail": "assets/city-258/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -60528,16 +61319,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-258-general.png",
-          "registro/evidencias/paso-44-fachadas/city-258-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-258-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-258-general.png",
+          "registro/evidencias/paso-45-revision/city-258-calle.png",
+          "registro/evidencias/paso-45-revision/city-258-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -61180,6 +61972,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Vidrio de control solar",
           "slug": "vidrio_control_solar",
           "color": [
@@ -61271,10 +62094,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 41142,
+      "triangleCount": 41496,
       "triangleCountByLod": {
-        "LOD0": 41142,
-        "LOD1": 14070,
+        "LOD0": 41496,
+        "LOD1": 14424,
         "LOD2": 5547
       },
       "web": "assets/city-258/web.glb"
@@ -61317,6 +62140,7 @@
         "Pintura vial termoplástica blanca",
         "Plástico blanco texturado",
         "Polipropileno rojo",
+        "Suciedad y chorreaduras de fachada",
         "Vidrio float de fachada",
         "Zócalo interior de madera pintada"
       ],
@@ -61329,8 +62153,8 @@
       "blend": "assets/city-259/model.blend",
       "fbx": "assets/city-259/model.fbx",
       "thumbnail": "assets/city-259/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -61342,16 +62166,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-259-general.png",
-          "registro/evidencias/paso-44-fachadas/city-259-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-259-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-259-general.png",
+          "registro/evidencias/paso-45-revision/city-259-calle.png",
+          "registro/evidencias/paso-45-revision/city-259-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -61983,6 +62808,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Vidrio float de fachada",
           "slug": "vidrio_fachada",
           "color": [
@@ -62023,10 +62879,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 17156,
+      "triangleCount": 17400,
       "triangleCountByLod": {
-        "LOD0": 17156,
-        "LOD1": 6750,
+        "LOD0": 17400,
+        "LOD1": 6994,
         "LOD2": 3493
       },
       "web": "assets/city-259/web.glb"
@@ -62066,6 +62922,7 @@
         "Plástico blanco texturado",
         "Polipropileno rojo",
         "Revoque mineral",
+        "Suciedad y chorreaduras de fachada",
         "Vidrio float de fachada",
         "Zócalo interior de madera pintada"
       ],
@@ -62078,8 +62935,8 @@
       "blend": "assets/city-260/model.blend",
       "fbx": "assets/city-260/model.fbx",
       "thumbnail": "assets/city-260/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -62091,16 +62948,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-260-general.png",
-          "registro/evidencias/paso-44-fachadas/city-260-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-260-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-260-general.png",
+          "registro/evidencias/paso-45-revision/city-260-calle.png",
+          "registro/evidencias/paso-45-revision/city-260-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -62650,6 +63508,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Vidrio float de fachada",
           "slug": "vidrio_fachada",
           "color": [
@@ -62690,10 +63579,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 8962,
+      "triangleCount": 9012,
       "triangleCountByLod": {
-        "LOD0": 8962,
-        "LOD1": 3658,
+        "LOD0": 9012,
+        "LOD1": 3708,
         "LOD2": 1989
       },
       "web": "assets/city-260/web.glb"
@@ -62733,6 +63622,7 @@
         "Pintura interior marfil",
         "Plástico blanco liso (ABS)",
         "Plástico negro satinado",
+        "Suciedad y chorreaduras de fachada",
         "Tela de estor screen",
         "Vidrio de control solar",
         "Vidrio float de fachada",
@@ -62748,8 +63638,8 @@
       "blend": "assets/city-261/model.blend",
       "fbx": "assets/city-261/model.fbx",
       "thumbnail": "assets/city-261/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -62761,16 +63651,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-261-general.png",
-          "registro/evidencias/paso-44-fachadas/city-261-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-261-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-261-general.png",
+          "registro/evidencias/paso-45-revision/city-261-calle.png",
+          "registro/evidencias/paso-45-revision/city-261-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -63298,6 +64189,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tela de estor screen",
           "slug": "estor",
           "color": [
@@ -63409,10 +64331,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 12874,
+      "triangleCount": 12968,
       "triangleCountByLod": {
-        "LOD0": 12874,
-        "LOD1": 5388,
+        "LOD0": 12968,
+        "LOD1": 5482,
         "LOD2": 2712
       },
       "web": "assets/city-261/web.glb"
@@ -63451,8 +64373,8 @@
       "blend": "assets/city-262/model.blend",
       "fbx": "assets/city-262/model.fbx",
       "thumbnail": "assets/city-262/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -63464,13 +64386,14 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: reconstruido sin cambios de diseño (sin fachada con vanos). Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Paso 45: reconstruido sin cambios de diseño. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -63754,11 +64677,13 @@
         "Luminaria apagada",
         "Mármol blanco veteado",
         "Nogal oscuro satinado",
+        "Pintura en polvo antracita",
         "Pintura interior blanca",
         "Pintura interior gris perla",
         "Plástico blanco liso (ABS)",
         "Plástico negro satinado",
         "Revoque mineral",
+        "Suciedad y chorreaduras de fachada",
         "Tela de estor screen",
         "Vidrio float de fachada",
         "Vidrio templado negro",
@@ -63773,8 +64698,8 @@
       "blend": "assets/city-263/model.blend",
       "fbx": "assets/city-263/model.fbx",
       "thumbnail": "assets/city-263/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -63786,16 +64711,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-263-general.png",
-          "registro/evidencias/paso-44-fachadas/city-263-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-263-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-263-general.png",
+          "registro/evidencias/paso-45-revision/city-263-calle.png",
+          "registro/evidencias/paso-45-revision/city-263-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -64314,6 +65240,37 @@
           ]
         },
         {
+          "name": "Pintura en polvo antracita",
+          "slug": "pintura_antracita",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/pintura_antracita/pintura_antracita_BaseColor.png",
+            "normal": "textures/pintura_antracita/pintura_antracita_Normal.png",
+            "roughness": "textures/pintura_antracita/pintura_antracita_Roughness.png",
+            "metallic": "textures/pintura_antracita/pintura_antracita_Metallic.png",
+            "aO": "textures/pintura_antracita/pintura_antracita_AO.png",
+            "maskMap": "textures/pintura_antracita/pintura_antracita_MaskMap.png",
+            "metallicSmoothness": "textures/pintura_antracita/pintura_antracita_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Pintura interior blanca",
           "slug": "interior_blanco",
           "color": [
@@ -64447,6 +65404,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tela de estor screen",
           "slug": "estor",
           "color": [
@@ -64538,10 +65526,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 57410,
+      "triangleCount": 57576,
       "triangleCountByLod": {
-        "LOD0": 57410,
-        "LOD1": 21230,
+        "LOD0": 57576,
+        "LOD1": 21396,
         "LOD2": 15948
       },
       "web": "assets/city-263/web.glb"
@@ -64589,6 +65577,7 @@
         "Plástico blanco texturado",
         "Plástico negro satinado",
         "Revoque mineral",
+        "Suciedad y chorreaduras de fachada",
         "Tela de estor screen",
         "Travertino crema apomazado",
         "Vidrio float de fachada",
@@ -64604,8 +65593,8 @@
       "blend": "assets/city-264/model.blend",
       "fbx": "assets/city-264/model.fbx",
       "thumbnail": "assets/city-264/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -64617,16 +65606,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-264-general.png",
-          "registro/evidencias/paso-44-fachadas/city-264-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-264-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-264-general.png",
+          "registro/evidencias/paso-45-revision/city-264-calle.png",
+          "registro/evidencias/paso-45-revision/city-264-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -65380,6 +66370,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Tela de estor screen",
           "slug": "estor",
           "color": [
@@ -65502,10 +66523,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 245732,
+      "triangleCount": 246124,
       "triangleCountByLod": {
-        "LOD0": 245732,
-        "LOD1": 93554,
+        "LOD0": 246124,
+        "LOD1": 93946,
         "LOD2": 75167
       },
       "web": "assets/city-264/web.glb"
@@ -65550,6 +66571,7 @@
         "Pintura interior marfil",
         "Roble dorado satinado",
         "Roble natural",
+        "Suciedad y chorreaduras de fachada",
         "Vidrio float de fachada",
         "Zócalo interior de madera pintada"
       ],
@@ -65562,8 +66584,8 @@
       "blend": "assets/city-265/model.blend",
       "fbx": "assets/city-265/model.fbx",
       "thumbnail": "assets/city-265/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -65575,16 +66597,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-265-general.png",
-          "registro/evidencias/paso-44-fachadas/city-265-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-265-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-265-general.png",
+          "registro/evidencias/paso-45-revision/city-265-calle.png",
+          "registro/evidencias/paso-45-revision/city-265-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -66267,6 +67290,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Vidrio float de fachada",
           "slug": "vidrio_fachada",
           "color": [
@@ -66307,10 +67361,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 25152,
+      "triangleCount": 25240,
       "triangleCountByLod": {
-        "LOD0": 25152,
-        "LOD1": 10764,
+        "LOD0": 25240,
+        "LOD1": 10852,
         "LOD2": 6562
       },
       "web": "assets/city-265/web.glb"
@@ -66353,6 +67407,7 @@
         "Revoque mineral",
         "Roble dorado satinado",
         "Roble natural",
+        "Suciedad y chorreaduras de fachada",
         "Vidrio float de fachada",
         "Zócalo interior de madera pintada"
       ],
@@ -66365,8 +67420,8 @@
       "blend": "assets/city-266/model.blend",
       "fbx": "assets/city-266/model.fbx",
       "thumbnail": "assets/city-266/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -66378,16 +67433,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-266-general.png",
-          "registro/evidencias/paso-44-fachadas/city-266-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-266-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-266-general.png",
+          "registro/evidencias/paso-45-revision/city-266-calle.png",
+          "registro/evidencias/paso-45-revision/city-266-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -67008,6 +68064,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Vidrio float de fachada",
           "slug": "vidrio_fachada",
           "color": [
@@ -67048,10 +68135,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 7106,
+      "triangleCount": 7156,
       "triangleCountByLod": {
-        "LOD0": 7106,
-        "LOD1": 3314,
+        "LOD0": 7156,
+        "LOD1": 3364,
         "LOD2": 2120
       },
       "web": "assets/city-266/web.glb"
@@ -67096,6 +68183,7 @@
         "Plástico blanco texturado",
         "Plástico negro satinado",
         "Polipropileno rojo",
+        "Suciedad y chorreaduras de fachada",
         "Vidrio float de fachada",
         "Vidrio templado negro",
         "Zócalo interior de madera pintada"
@@ -67109,8 +68197,8 @@
       "blend": "assets/city-267/model.blend",
       "fbx": "assets/city-267/model.fbx",
       "thumbnail": "assets/city-267/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -67122,16 +68210,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-267-general.png",
-          "registro/evidencias/paso-44-fachadas/city-267-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-267-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-267-general.png",
+          "registro/evidencias/paso-45-revision/city-267-calle.png",
+          "registro/evidencias/paso-45-revision/city-267-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -67814,6 +68903,37 @@
           ]
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Vidrio float de fachada",
           "slug": "vidrio_fachada",
           "color": [
@@ -67885,10 +69005,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 224390,
+      "triangleCount": 224436,
       "triangleCountByLod": {
-        "LOD0": 224390,
-        "LOD1": 117940,
+        "LOD0": 224436,
+        "LOD1": 117986,
         "LOD2": 60398
       },
       "web": "assets/city-267/web.glb"
@@ -67928,6 +69048,7 @@
         "Pintura interior gris perla",
         "Plástico negro satinado",
         "Policarbonato alveolar opalino",
+        "Suciedad y chorreaduras de fachada",
         "Vidrio float de fachada",
         "Vidrio templado negro",
         "Zócalo interior de madera pintada"
@@ -67941,8 +69062,8 @@
       "blend": "assets/city-268/model.blend",
       "fbx": "assets/city-268/model.fbx",
       "thumbnail": "assets/city-268/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -67954,16 +69075,17 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: fachadas con vanos reales (tools/facade.py): mochetas del espesor del muro, carpinterías empotradas con hojas y vidrio de 6 mm, alféizares con goterón, dinteles, molduras, persianas y rejas, e interiores amueblados detrás del vidrio. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Pasos 44–45: vanos reales con carpinterías empotradas e interiores detrás del vidrio; desgaste con calcos de suciedad (chorreaduras, salpicado, hollín, verdín) para cumplir V3. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/city-268-general.png",
-          "registro/evidencias/paso-44-fachadas/city-268-calle.png",
-          "registro/evidencias/paso-44-fachadas/city-268-cerca.png",
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/city-268-general.png",
+          "registro/evidencias/paso-45-revision/city-268-calle.png",
+          "registro/evidencias/paso-45-revision/city-268-cerca.png",
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [
@@ -68491,6 +69613,37 @@
           "emissionStrength": 0.0
         },
         {
+          "name": "Suciedad y chorreaduras de fachada",
+          "slug": "suciedad_fachada",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/suciedad_fachada/suciedad_fachada_BaseColor.png",
+            "normal": "textures/suciedad_fachada/suciedad_fachada_Normal.png",
+            "roughness": "textures/suciedad_fachada/suciedad_fachada_Roughness.png",
+            "metallic": "textures/suciedad_fachada/suciedad_fachada_Metallic.png",
+            "aO": "textures/suciedad_fachada/suciedad_fachada_AO.png",
+            "maskMap": "textures/suciedad_fachada/suciedad_fachada_MaskMap.png",
+            "metallicSmoothness": "textures/suciedad_fachada/suciedad_fachada_MetallicSmoothness.png"
+          },
+          "texelDensity": 512,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Vidrio float de fachada",
           "slug": "vidrio_fachada",
           "color": [
@@ -68562,10 +69715,10 @@
           "emissionStrength": 0.0
         }
       ],
-      "triangleCount": 8926,
+      "triangleCount": 9008,
       "triangleCountByLod": {
-        "LOD0": 8926,
-        "LOD1": 3760,
+        "LOD0": 9008,
+        "LOD1": 3842,
         "LOD2": 2298
       },
       "web": "assets/city-268/web.glb"
@@ -68602,8 +69755,8 @@
       "blend": "assets/city-269/model.blend",
       "fbx": "assets/city-269/model.fbx",
       "thumbnail": "assets/city-269/thumbnail.png",
-      "urp": "pendiente de reimportar (paso 44: el proyecto URP estaba abierto en el editor)",
-      "hdrp": "importado y validado (U1, paso 44); falta recorrido jugable",
+      "urp": "importado y validado (U1, paso 45); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 45); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -68615,13 +69768,14 @@
       "quality": {
         "level": "AAA en Blender",
         "reviewed": true,
-        "review": "visual en Blender (vista general, peatón a 1,7 m y primer plano de ventana con cielo físico) y validación U1 en HDRP; falta URP y U2",
-        "date": "2026-11-08",
+        "review": "revisión AAAA de los 34 edificios contra CRITERIOS-AAA (V1–V4) con vista general, peatón y primer plano con cielo físico; capturas en motor; U1 en URP y HDRP; falta U2",
+        "date": "2026-11-09",
         "result": "Pasa",
-        "notes": "Paso 44: reconstruido sin cambios de diseño (sin fachada con vanos). Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
+        "notes": "Paso 45: reconstruido sin cambios de diseño. Materiales fotoescaneados 2K/4K; sin marcas comerciales.",
         "batch": "PR-I",
         "evidence": [
-          "registro/evidencias/paso-44-fachadas/validacion-HDRP.json"
+          "registro/evidencias/paso-45-revision/validacion-HDRP.json",
+          "registro/evidencias/paso-45-revision/validacion-URP.json"
         ]
       },
       "materialProfiles": [

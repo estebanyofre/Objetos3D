@@ -117,6 +117,11 @@ namespace CityCatalog.Editor
             "city-300", "city-304", "city-274", "city-165", "city-161", "city-241", "city-244", "city-249",
             "city-250", "city-251", "city-252", "city-253", "city-255", "city-258", "city-264", "city-267",
             "city-269",
+            // Paso 44: fachadas con vanos reales. Las piezas van agrupadas por material (muro, carpintería, molduras),
+            // y la caja de cada grupo taparía la vereda bajo balcones y marquesinas.
+            "city-162", "city-163", "city-164", "city-242", "city-243", "city-245", "city-246", "city-247",
+            "city-248", "city-254", "city-256", "city-257", "city-259", "city-260", "city-261", "city-263",
+            "city-265", "city-266", "city-268",
         };
 
         internal static float MassKg(Entry entry) => Masses.TryGetValue(entry.id, out float mass) ? mass : 0f;
@@ -161,6 +166,7 @@ namespace CityCatalog.Editor
             bool meshCollision = MeshCollision.Contains(entry.id);
             var pieces = filters.Where(f => !f.name.StartsWith("Planta", StringComparison.OrdinalIgnoreCase) &&
                 !f.name.StartsWith("Tierra", StringComparison.OrdinalIgnoreCase) &&
+                !f.name.StartsWith("Suciedad", StringComparison.Ordinal) &&
                 !f.name.Contains("leaf", StringComparison.OrdinalIgnoreCase) &&
                 !f.name.Contains("leaves", StringComparison.OrdinalIgnoreCase) &&
                 f.GetComponent<MeshRenderer>().bounds.size.magnitude >= 0.03f).ToArray();

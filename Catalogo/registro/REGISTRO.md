@@ -41,6 +41,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 40 | 2026-11-08 | Texturas de los `.blend` por ruta relativa en todo el catálogo | 32,16 GB → 0,40 GB; D: de 16 a 45 GB libres |
 | 41 | 2026-11-08 | Catálogo exportable como paquete UPM de Unity (URP y HDRP) | Instalado en un proyecto URP vacío: 570 prefabs cargados, 0 scripts faltantes, 0 materiales faltantes, 0 shaders con error y 0 mallas faltantes |
 | 44 | 2026-11-08 | Fachadas con vanos reales en los 34 edificios del lote PR-I | Blender sin problemas; HDRP 570 prefabs, 0 con problemas y física OK; URP pendiente (editor abierto) |
+| 45 | 2026-11-09 | Revisión AAAA de los 34 edificios: desgaste con calcos, tejas reales y correcciones | Blender sin problemas; URP y HDRP 570 prefabs, 0 con problemas, física 34/34 |
 
 ---
 
@@ -1159,3 +1160,50 @@ Pedido del usuario: "terminar de generar los modelos". Se produjeron todos los I
   - Reimportar en URP con el editor cerrado: `CITY_ASSET_IDS` con los 34 IDs, `ImportPrefabs`, `Validate` y `ValidatePhysics`.
   - Hacer el recorrido U2.
   - Mejoras posibles: suciedad y chorreaduras bajo los alféizares (necesita un shader de detalle en Unity), techos de tejas con relieve en la casa y plantas en los halls.
+
+## Paso 45. Revisión AAAA de los edificios del lote PR-I y correcciones — 2026-11-09
+
+- **Pedido del usuario:**
+  - No veía los cambios en URP, porque en el paso 44 el editor estaba abierto y no se pudo reimportar.
+  - Pidió revisar todos los elementos y comprobar que sean realistas, con un nivel AAA o superior.
+  - Eligió revisar los 34 edificios. Cerró el editor URP para que se pudiera importar en batch.
+- **URP:** importación, validación y física de los 34 IDs con la versión del paso 44: 570 prefabs, 0 con problemas. Después se volvió a importar con las correcciones de este paso.
+- **Revisión:** 90 renders (vista general, peatón y primer plano) de los 30 edificios con fachada, contra `CRITERIOS-AAA.md`. Hallazgos:
+  1. **V3, en todos:** acabado "de catálogo", sin suciedad, chorreaduras ni manchas. En los paños grandes se notaba la repetición de la textura.
+  2. **V4, natatorio (257):** el extremo de la bóveda se veía como un semicírculo negro. La tapa inferior del tubo coincidía con el plano del muro.
+  3. **V1, casa (161):** el techo de tejas era una losa plana con textura. La galería tenía el mismo problema.
+  4. **V1, teatro (253) y cine (254):** las carteleras eran tablas rojas lisas o cajas emisivas encandiladas.
+  5. **V1, bomberos (248):** el portón abierto mostraba un local vacío y blanco.
+  6. **V1, garaje (164):** el portón galvanizado se leía como piedra.
+  7. **V1, correo (263):** el texto blanco sobre el cartel amarillo no se leía.
+  8. **Evidencia:** en 164, 253 y 254 el primer plano apuntaba a algo tapado.
+- **Correcciones:**
+  - **Suciedad (`tools/grime_atlas.py`, material `suciedad_fachada`):**
+    - Atlas propio de 2048 px en 4 × 2 celdas: cuatro chorreaduras, salpicado de base, chorreaduras bajo albardilla, hollín y verdín. La rotura del borde usa SurfaceImperfections015 (ambientCG, CC0).
+    - Es transparente por alfa (`alpha_blend`). En Unity se importa como material transparente.
+  - **Colocación automática (`facade.Shell._grime`):** calcos con UV propia a 6 mm del muro, delante de las molduras.
+    - Chorreaduras bajo cada alféizar, hasta el vano o la moldura de abajo.
+    - Salpicado de lluvia y verdín en la base, cortado en los vanos.
+    - Chorreaduras bajo el remate.
+    - Hollín en los paños ciegos.
+    - Los calcos no llegan a LOD2. En Unity no proyectan sombra ni tienen colisión (`CityCatalogTools.ConfigureLods`, `CityCatalogPhysics`).
+  - **Tejas y chapa (`buildings._corrugated`):**
+    - Tejas de canal de 21 cm con hiladas de 36 cm y escalón de 2,8 cm, entablonado de alero, tabla de alero y cumbrera en la casa y su galería.
+    - Chapa sinusoidal de 76 mm sobre correas en el dúplex.
+  - **Otras correcciones:**
+    - Natatorio: la bóveda se acorta 6 cm en cada extremo y se cierra con tímpanos de hormigón y paños de policarbonato.
+    - Carteleras (`_poster`): marco, afiche impreso con título, subtítulo y renglones de créditos, vidrio y tubo de luz.
+    - Bomberos: los tres portones cerrados.
+    - Garaje: portón esmaltado.
+    - Correo: texto antracita.
+    - `render_buildings.py`: un rayo descarta las ventanas tapadas en el primer plano.
+- **Resultados:**
+  - Blender: 34 de 34 exportados y GLB web. Ejemplos de triángulos LOD0/1/2: 161 → 80 084 / 36 074 / 18 547 (tejas reales); 163 → 120 070 / 43 118 / 37 235; 254 → 51 822 / 24 390 / 12 031.
+  - HDRP y URP: `ImportPrefabs`, `Validate` y `ValidatePhysics` para los 34 IDs. 570 prefabs con 0 problemas en cada pipeline; los 34 con LOD 3/3, mapas completos y física correcta.
+  - Capturas en motor (`ShowroomOnly`) de 161, 163, 242, 248, 254 y 264 en los dos pipelines: los calcos se ven sin sombra doble ni parpadeo.
+- **Evidencia:** `evidencias/paso-45-revision/` contiene los renders con cielo físico, `sala-HDRP/` y `sala-URP/`, los logs, `validacion-*.json`, `fisica-*.csv` y `atlas-suciedad.json`. No se versiona.
+- **Calidad:** los 34 quedan en "Pasa" técnico, con V3 cumplido. La revisión humana y U2 siguen pendientes.
+- **Ajustes posibles:**
+  - En la municipalidad, las manchas de hollín sobre el travertino se ven marcadas. Se pueden suavizar con `weathering` por edificio.
+  - Hormigón visto con juntas de encofrado (universidad).
+  - Vegetación y mobiliario en los halls.

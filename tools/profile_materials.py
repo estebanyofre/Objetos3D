@@ -39,7 +39,7 @@ for asset in manifest["assets"]:
             entry = pbr.LIBRARY[slug]
             profile.update(color=[1, 1, 1, 1], roughness=-1, metallic=-1, textured=True,
                            doubleSided=bool(entry.get("double_sided")),
-                           transparent=bool(entry.get("transmission", 0) > .3), alphaClip=bool(entry.get("alpha_clip")),
+                           transparent=bool(entry.get("transmission", 0) > .3 or entry.get("alpha_blend")), alphaClip=bool(entry.get("alpha_clip")),
                            textures={key[0].lower() + key[1:]: f"textures/{slug}/{slug}_{key}.png" for key in pbr.MAPS},
                            texelDensity=round(entry["res"] / entry["size"][0]), resolution=entry["res"])
         elif slug in pbr.PLAIN:

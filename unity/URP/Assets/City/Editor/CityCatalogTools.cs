@@ -188,6 +188,12 @@ namespace CityCatalog.Editor
         private static void ConfigureLods(GameObject root)
         {
             var renderers = root.GetComponentsInChildren<MeshRenderer>();
+            // Calcos de suciedad de fachada (paso 45): translúcidos a 6 mm del muro; sin sombra propia ni sondas.
+            foreach (var decal in renderers.Where(r => r.gameObject.name.StartsWith("Suciedad", System.StringComparison.Ordinal)))
+            {
+                decal.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                decal.allowOcclusionWhenDynamic = false;
+            }
             Renderer[] Level(int i) => renderers.Where(r => r.gameObject.name.EndsWith("_LOD" + i)).Cast<Renderer>().ToArray();
             var lod0 = Level(0);
             if (lod0.Length == 0) return;

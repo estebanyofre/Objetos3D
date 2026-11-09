@@ -128,6 +128,23 @@ def _flagpoles(xs, y, h=8.0):
             fabric("Bandera", 16, 2, lambda u, v, k=k, x=x: Vector((x + .03 + u * 1.2, y + .05 * math.sin(u * 5) * u, h - .1 - (k + v) * .27)), M(m), .002, soft=False)
 
 
+def _poster(x, y, z, w, h, title, bg, frame="acero_grafito"):
+    """Cartelera con marco, afiche impreso (título, subtítulo y franja de créditos) y tubo de luz arriba."""
+    g = _geo()
+    g.box("Moldura", frame, I4, (x - w / 2 - .08, y - .14, z - h / 2 - .08), (x + w / 2 + .08, y + .01, z + h / 2 + .08))
+    g.box("Moldura", bg, I4, (x - w / 2, y - .15, z - h / 2), (x + w / 2, y - .14, z + h / 2))
+    g.box("Moldura", "pintura_antracita", I4, (x - w / 2 + .1, y - .155, z - h / 2 + .1), (x + w / 2 - .1, y - .15, z - h / 2 + .55))
+    g.box("Vidrio", "vidrio_fachada", I4, (x - w / 2, y - .19, z - h / 2), (x + w / 2, y - .184, z + h / 2))
+    g.box("Equipo", "acero_cepillado", I4, (x - w / 2 + .1, y - .30, z + h / 2 + .1), (x + w / 2 - .1, y - .2, z + h / 2 + .16))
+    g.box("Equipo", "led_blanco", I4, (x - w / 2 + .15, y - .29, z + h / 2 + .085), (x + w / 2 - .15, y - .21, z + h / 2 + .1))
+    text_mesh("Título", title, (x, y - .156, z + h * .18), w * .13, M("esmalte_blanco"), depth=.004)
+    text_mesh("Subtítulo", "FUNCIONES DIARIAS", (x, y - .156, z - h * .12), w * .05, M("esmalte_blanco"), depth=.002)
+    # Bloque de créditos: renglones impresos (a la distancia de juego se leen como texto chico).
+    for r, frac in enumerate((.86, .74, .80)):
+        zz = z - h / 2 + .42 - r * .09
+        g.box("Moldura", "esmalte_blanco", I4, (x - (w - .4) * frac / 2, y - .157, zz - .018), (x + (w - .4) * frac / 2, y - .155, zz + .018))
+
+
 def _balcony(cx, y, z, w, depth, glass=False):
     """Balcón en voladizo sobre la fachada frontal (cara en y): losa con goterón y baranda."""
     g = _geo()
@@ -191,7 +208,7 @@ def _downpipes(sh, corners=("back",)):
 
 
 def _office_block(W, D, floors, fh, mat, name, sign_bg="esmalte_azul", seed=0, win=(1.4, 1.5, 2.4), frame="acero_grafito",
-                  interior="oficina", grille=False, lintel=None, fins=False):
+                  interior="oficina", grille=False, lintel=None, fins=False, sign_fg="esmalte_blanco"):
     """Bloque institucional: planta baja con acceso vidriado y pisos de ventanas en las cuatro caras."""
     w, h, spacing = win
     H = floors * fh
@@ -212,19 +229,69 @@ def _office_block(W, D, floors, fh, mat, name, sign_bg="esmalte_azul", seed=0, w
     _downpipes(sh)
     _parapet(W, D, H, mat)
     _rooftop(W, D, H, random.Random(seed))
-    _sign(name, 0, -D / 2, fh - .3, min(W * .6, len(name) * .55 + 1.0), .6, bg=sign_bg)
+    _sign(name, 0, -D / 2, fh - .3, min(W * .6, len(name) * .55 + 1.0), .6, bg=sign_bg, fg=sign_fg)
     _sidewalk(W, D)
     return sh, H
 
 
 # --------------------------------------------------------------------------- barrio
 
+def _corrugated(name, mat, x0, x1, eave, ridge, pitch, amp, course=None, step=.028, cols_per=8, barrel=True):
+    """Superficie ondulada (tejas o chapa) entre la línea de alero eave = (y, z) y la de cumbrera ridge = (y, z).
+
+    barrel: tejas de canal (|sen|); si no, chapa sinusoidal. course: largo de hilada; cada hilada arranca levantada
+    step metros sobre la anterior, lo que forma el escalón visible de la teja.
+    """
+    import bmesh
+    ey, ez = eave
+    ry, rz = ridge
+    L = math.hypot(ry - ey, rz - ez)
+    dy, dz = (ry - ey) / L, (rz - ez) / L
+    ny, nz = (-dz, dy) if dy > 0 else (dz, -dy)
+    rows = []
+    if course:
+        n = max(1, round(L / course))
+        c = L / n
+        for k in range(n):
+            rows += [(k * c, step), ((k + 1) * c - .002, 0.0)]
+    else:
+        rows = [(0.0, 0.0), (L, 0.0)]
+    cols = max(2, int((x1 - x0) / pitch * cols_per))
+    bm = bmesh.new()
+    grid = []
+    for sv, lift in rows:
+        row = []
+        for i in range(cols + 1):
+            x = x0 + (x1 - x0) * i / cols
+            wave = abs(math.sin(math.pi * (x - x0) / pitch)) if barrel else .5 + .5 * math.sin(2 * math.pi * (x - x0) / pitch)
+            off = amp * wave + lift
+            row.append(bm.verts.new((x, ey + dy * sv + ny * off, ez + dz * sv + nz * off)))
+        grid.append(row)
+    flip = dy < 0
+    for j in range(len(grid) - 1):
+        for i in range(cols):
+            quad = (grid[j][i], grid[j][i + 1], grid[j + 1][i + 1], grid[j + 1][i])
+            bm.faces.new(quad[::-1] if flip else quad)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.collection.objects.link(obj)
+    obj.data.materials.append(M(mat))
+    return obj
+
+
 def _gable_roof(W, D, z, rise, mat, overhang=.4):
+    run = D / 2 + overhang
+    slope = math.atan2(rise, run)
     for s in (-1, 1):
-        slope = math.atan2(rise, D / 2 + overhang)
-        L = math.hypot(D / 2 + overhang, rise)
-        r = box("Faldón", (0, s * (D / 2 + overhang) / 2, z + rise / 2), (W + 2 * overhang, L, .08), M(mat), bevel=.01)
+        L = math.hypot(run, rise)
+        # Entablonado del alero (se ve desde abajo) y tejas de canal con hiladas de 36 cm.
+        r = box("Entablonado", (0, s * run / 2, z + rise / 2 - .06), (W + 2 * overhang, L, .04), M("madera_exterior"), bevel=.006)
         r.rotation_euler.x = -s * slope
+        _corrugated("Tejas", mat, -W / 2 - overhang, W / 2 + overhang, (s * run, z - .035), (0, z + rise - .035), .21, .045, course=.36)
+        box("Tabla de alero", (0, s * (run - .01), z - .06), (W + 2 * overhang, .03, .14), M("madera_exterior"), bevel=.004)
+    rod("Cumbrera", (-W / 2 - overhang, 0, z + rise + .005), (W / 2 + overhang, 0, z + rise + .005), .11, M(mat), 16)
     for x in (-W / 2, W / 2):
         g = extrude_y("Hastial", [(-D / 2, 0), (D / 2, 0), (0, rise * D / 2 / (D / 2 + overhang))], -.15, .15, M("revoque"), bevel=.004)
         g.rotation_euler.z = math.pi / 2
@@ -253,8 +320,9 @@ def single_house():
     box("Galería", (0, -D / 2 - 1.2, .15), (5.0, 2.4, .30), M("terrazo"), bevel=.01)
     for x in (-2.4, 2.4):
         box("Columna de galería", (x, -D / 2 - 2.3, 1.75), (.20, .20, 2.9), M("madera_exterior"), bevel=.01)
-    roof = box("Techo de galería", (0, -D / 2 - 1.2, 3.25), (5.2, 2.6, .10), M("terracota"), bevel=.01)
+    roof = box("Entablonado de galería", (0, -D / 2 - 1.2, 3.20), (5.2, 2.6, .04), M("madera_exterior"), bevel=.006)
     roof.rotation_euler.x = math.radians(-6)
+    _corrugated("Tejas de galería", "terracota", -2.6, 2.6, (-D / 2 - 2.5, 3.08), (-D / 2 + .05, 3.36), .21, .045, course=.36)
     box("Chimenea", (3.0, 1.5, 4.6), (.60, .60, 2.2), M("ladrillo_visto"), bevel=.01)
     box("Sombrerete", (3.0, 1.5, 5.75), (.75, .75, .06), M("hormigon"), bevel=.01)
     lathe("Aplique", [(0, 0), (.07, 0), (.07, .14), (0, .14)], M("difusor"), (.95, -D / 2 - .08, 2.75), "-y", 16)
@@ -269,8 +337,14 @@ def duplex():
     st = dict(frame="esmalte_blanco", shutter=.9, interior="vivienda", frame_y=.12, stool="marmol")
     box("Platea", (0, 0, .075), (W + .3, D + .3, .15), M("hormigon"), bevel=.01)
     box("Medianera", (0, 0, fh + .2), (.25, D + .6, 2 * fh + .4), M("ladrillo_visto"), bevel=.01)
-    roof = box("Techo de chapa", (0, 0, 2 * fh + .45), (W + .6, D + .6, .08), M("chapa_prepintada"), bevel=.01)
-    roof.rotation_euler.x = math.radians(5)
+    # Chapa sinusoidal de 76 mm con 5° de pendiente hacia el fondo, sobre correas.
+    zt = 2 * fh + .45
+    rise = (D + .6) * math.tan(math.radians(5))
+    _corrugated("Techo de chapa", "chapa_prepintada", -W / 2 - .3, W / 2 + .3, (D / 2 + .3, zt - rise / 2), (-D / 2 - .3, zt + rise / 2), .076, .018, barrel=False, cols_per=6)
+    for k in range(5):
+        y = -D / 2 + k * D / 4
+        box("Correa", (0, y, zt - .06 - (y / (D + .6)) * rise), (W + .4, .08, .10), M("acero_galvanizado"), bevel=.004)
+    box("Babeta", (0, -D / 2 - .3, zt + rise / 2 + .02), (W + .6, .25, .04), M("chapa_prepintada"), bevel=.004)
     for s in (-1, 1):
         cx = s * W / 4
         sh.window("front", cx + s * 1.3, z0, 1.6, 1.3, sill=1.0, fh=fh, **st)
@@ -327,7 +401,7 @@ def detached_garage():
     W, D, H = 3.6, 6.0, 2.8
     sh = _shell(W, D, H, "revoque", seed=164, wall=.2)
     sh.belt(0, .3, .015, "hormigon")
-    sh.garage("front", 0, 2.5, 2.2, panel="acero_galvanizado")
+    sh.garage("front", 0, 2.5, 2.2, panel="esmalte_blanco")
     sh.door("right", 1.5, .9, 2.1, leaf="madera", interior="deposito", fh=H)
     sh.window("back", 0, 0, 1.0, .6, sill=1.5, fh=H, interior="deposito", leaves=1)
     box("Losa", (0, 0, H + .1), (W + .3, D + .3, .2), M("hormigon"), bevel=.01)
@@ -509,7 +583,7 @@ def fire_station():
     sh.band(0, .5, "hormigon")
     fs = dict(frame="esmalte_blanco", lintel="hormigon", interior="oficina", stool="laca_blanca", sill_mat="hormigon")
     for k, x in enumerate((-7.0, 0, 7.0)):
-        sh.garage("front", x, 5.0, 4.2, panel="esmalte_rojo_liso", vision=True, open_=(k == 1), fh=fh, interior="deposito")
+        sh.garage("front", x, 5.0, 4.2, panel="esmalte_rojo_liso", vision=True, fh=fh, interior="deposito")
         text_mesh("Número", str(k + 1), (x, -D / 2 - .03, 4.75), .35, M("esmalte_blanco"), depth=.01)
     sh.grid(("front",), [fh], fh, 3.0, 1.6, 1.6, sill=1.7, **fs)
     sh.grid(("back", "left"), [0, fh], fh, 3.0, 1.6, 1.6, sill=1.2, **fs)
@@ -638,9 +712,8 @@ def theater():
     from household import merge
     merge("Lámparas de marquesina", [sphere("Lámpara", (x, -D / 2 - 6.02, 4.0), .08, M("led_blanco"), segments=8) for x in [-7.5 + k * .5 for k in range(31)]])
     _sign("TEATRO MUNICIPAL", 0, -D / 2 - 6.0, 5.2, 12.0, 1.0, bg="pintura_antracita", fg="led_ambar")
-    for x in (-10.5, 10.5):
-        box("Cartelera", (x, -D / 2 - .10, 2.5), (3.0, .15, 4.0), M("esmalte_rojo"), bevel=.02)
-        text_mesh("Obra", "TEMPORADA\nDE ÓPERA", (x, -D / 2 - .19, 2.5), .32, M("esmalte_blanco"), depth=.005)
+    for k, x in enumerate((-10.5, 10.5)):
+        _poster(x, -D / 2, 2.6, 2.6, 3.6, ("TEMPORADA\nDE ÓPERA", "BALLET\nCLÁSICO")[k], ("esmalte_rojo", "pintura_antracita")[k], frame="bronce")
     _parapet(W, D, H, "travertino", h=.6)
     _sidewalk(W, D, margin=7.0)
 
@@ -656,8 +729,8 @@ def cinema():
     box("Banda luminosa", (0, -D / 2 - 6.02, 7.4), (W, .02, .6), M("led_azul"), bevel=0)
     _sign("CINE · 8 SALAS", 0, -D / 2, 11.0, 14.0, 2.0, bg="esmalte_rojo", fg="esmalte_blanco", depth=.3)
     for k, x in enumerate((-11.0, -5.5, 5.5, 11.0)):
-        box("Cartelera", (x, -D / 2 - .15, 4.0), (3.0, .2, 4.5), M("led_blanco"), bevel=.02)
-        text_mesh("Película", ("ESTRENO", "AVENTURA", "COMEDIA", "ANIMADA")[k], (x, -D / 2 - .26, 4.0), .35, M("pintura_antracita"), depth=.005)
+        _poster(x, -D / 2, 3.9, 2.4, 3.6, ("ESTRENO", "AVENTURA", "COMEDIA", "ANIMADA")[k],
+                ("esmalte_azul", "esmalte_rojo", "esmalte_amarillo", "pintura_verde")[k], frame="pintura_antracita")
     box("Boletería", (0, -D / 2 - 3.0, 1.35), (6.0, 1.0, 2.4), M("esmalte_rojo"), bevel=.02)
     _parapet(W, D, H, "pintura_antracita", h=.6)
     _sidewalk(W, D, margin=6.0)
@@ -716,9 +789,18 @@ def natatorium():
     sh.door("front", 0, 4.0, 2.6, leaf="vidrio", interior="hall", fh=4.0)
     sh.grid(("front", "back"), [0], H, 5.0, 3.0, 1.6, sill=2.3, interior="hall", frame="acero_cepillado", sill_mat="chapa_prepintada",
             stool=None, skip=lambda s, f, i, n: s == "front" and abs(i - (n - 1) / 2) < 1)
-    vault = loft("Bóveda traslúcida", [(0, 0, -W / 2, 6.0, D / 2, 2.0), (0, 0, W / 2, 6.0, D / 2, 2.0)], M("policarbonato"), count=64)
+    # Las tapas del tubo quedan 6 cm adentro, ocultas tras los tímpanos (antes coincidían con el muro y se veían negras).
+    vault = loft("Bóveda traslúcida", [(0, 0, -W / 2 + .06, 6.0, D / 2, 2.0), (0, 0, W / 2 - .06, 6.0, D / 2, 2.0)], M("policarbonato"), count=64)
     vault.rotation_euler.y = math.pi / 2
     vault.location = (0, 0, H)
+    arch = [(D / 2 * math.cos(t), 6.0 * math.sin(t)) for t in [math.pi * k / 32 for k in range(33)]]
+    for x in (-W / 2 - .02, W / 2 + .02):
+        tym = extrude_y("Tímpano", arch, -.14, .14, M("hormigon"), bevel=.004)
+        tym.rotation_euler.z = math.pi / 2
+        tym.location = (x, 0, H)
+        for u in (-D / 4, 0, D / 4):
+            hz = 6.0 * math.sqrt(max(0.0, 1 - (2 * u / D) ** 2)) - 1.0
+            box("Paño de policarbonato", (x + (.15 if x > 0 else -.15), u, H + .4 + hz / 2), (.02, 2.2, hz - .4), M("policarbonato"), bevel=.004)
     for x in [-W / 2 + k * 5.0 for k in range(11)]:
         tube_path("Arco", [(x, D / 2 * math.cos(t), H + 6.0 * math.sin(t)) for t in [math.pi * k / 16 for k in range(17)]], .15, M("acero_cepillado"), vertices=8, bend=0)
     _sign("NATATORIO MUNICIPAL", 0, -D / 2, 4.6, 14.0, 1.2, bg="esmalte_azul")
@@ -815,7 +897,7 @@ def atm_kiosk():
 
 def post_office():
     W, D = 18.0, 16.0
-    _office_block(W, D, 2, 3.5, "ladrillo_visto", "CORREO", sign_bg="esmalte_amarillo", seed=263, lintel="hormigon")
+    _office_block(W, D, 2, 3.5, "ladrillo_visto", "CORREO", sign_bg="esmalte_amarillo", sign_fg="pintura_antracita", seed=263, lintel="hormigon")
     lathe("Buzón", [(0, 0), (.25, 0), (.25, 1.0), (.20, 1.15), (0, 1.2)], M("esmalte_amarillo"), (W / 2 - 2.0, -D / 2 - 1.0, 0), segments=32)
     box("Boca del buzón", (W / 2 - 2.0, -D / 2 - 1.25, .95), (.20, .02, .04), M("plastico_negro"), bevel=.004)
 

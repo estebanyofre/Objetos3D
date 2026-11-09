@@ -138,6 +138,8 @@ LIBRARY = {
     "senales_info":      dict(name="Láminas de cartelería informativa", generated=True, res=4096, size=(4, 4)),
     "paneles_electro":   dict(name="Paneles impresos de electrodomésticos", generated=True, res=4096, size=(4, 4)),
     "impresos":          dict(name="Impresos (revistas y diarios)", generated=True, res=2048, size=(1.12, 1.12)),
+    # Paso 45: calcos translúcidos de suciedad de fachada (tools/grime_atlas.py), con UV propia y mezcla por alfa.
+    "suciedad_fachada":  dict(name="Suciedad y chorreaduras de fachada", generated=True, res=2048, size=(4, 4), alpha_blend=True),
 }
 POLYHAVEN = ROOT / "descargas" / "polyhaven"
 # Materiales externos ya convertidos (modelos fotoescaneados del lote PH-1, tools/polyhaven_assets.py):
@@ -393,6 +395,9 @@ def get(slug):
     if entry.get("alpha_clip"):
         links.new(base.outputs["Alpha"], shader.inputs["Alpha"])
         mat.surface_render_method = "DITHERED"
+    if entry.get("alpha_blend"):
+        links.new(base.outputs["Alpha"], shader.inputs["Alpha"])
+        mat.surface_render_method = "BLENDED"
     links.new(tex("Roughness", False, 0).outputs["Color"], shader.inputs["Roughness"])
     links.new(tex("Metallic", False, -300).outputs["Color"], shader.inputs["Metallic"])
     normal = nodes.new("ShaderNodeNormalMap")

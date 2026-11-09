@@ -127,9 +127,19 @@ def main():
         # Primer plano: la ventana del frente más cercana a un punto a la izquierda del eje, entre 1,5 y 9 m de altura.
         glass = [o.matrix_world @ v.co for o in meshes if o.name.startswith("Vidrio") for v in o.data.vertices]
         glass = [p for p in glass if p.y < fy + .45 and 1.5 < p.z < 9.0] or [Vector((c.x - W * .18, fy, 3.5))]
-        aim = min(glass, key=lambda p: abs(p.x - (c.x - W * .2)) + abs(p.z - 4.0) * .5)
-        target = Vector((aim.x, fy, aim.z))
-        shoot(out / f"{asset_id}-cerca.png", target + Vector((-1.8, -3.6, -1.0)), target, 35)
+        # Se descartan las ventanas tapadas (columnas, marquesinas, carteleras): un rayo desde la cámara debe llegar
+        # al vidrio o a su carpintería.
+        depsgraph = bpy.context.evaluated_depsgraph_get()
+        offset = Vector((-1.8, -3.6, -1.0))
+        target = None
+        for aim in sorted(glass, key=lambda p: abs(p.x - (c.x - W * .2)) + abs(p.z - 4.0) * .5)[::7][:80]:
+            eye = aim + offset
+            hit, loc, _, _, obj, _ = bpy.context.scene.ray_cast(depsgraph, eye, (aim - eye).normalized(), distance=(aim - eye).length + .2)
+            if hit and obj.name.startswith(("Vidrio", "Carpinter", "Interior", "Mueble")) and (loc - aim).length < .6:
+                target = Vector((aim.x, fy, aim.z))
+                break
+        target = target or Vector((glass[0].x, fy, glass[0].z))
+        shoot(out / f"{asset_id}-cerca.png", target + offset, target, 35)
 
 
 main()

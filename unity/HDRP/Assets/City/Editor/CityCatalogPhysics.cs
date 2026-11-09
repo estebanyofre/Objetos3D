@@ -166,6 +166,7 @@ namespace CityCatalog.Editor
             bool meshCollision = MeshCollision.Contains(entry.id);
             var pieces = filters.Where(f => !f.name.StartsWith("Planta", StringComparison.OrdinalIgnoreCase) &&
                 !f.name.StartsWith("Tierra", StringComparison.OrdinalIgnoreCase) &&
+                !f.name.StartsWith("Suciedad", StringComparison.Ordinal) &&
                 !f.name.Contains("leaf", StringComparison.OrdinalIgnoreCase) &&
                 !f.name.Contains("leaves", StringComparison.OrdinalIgnoreCase) &&
                 f.GetComponent<MeshRenderer>().bounds.size.magnitude >= 0.03f).ToArray();

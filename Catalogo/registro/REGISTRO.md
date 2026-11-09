@@ -1079,3 +1079,25 @@ Pedido del usuario: "terminar de generar los modelos". Se produjeron todos los I
   - No instalar el paquete en `unity/URP` ni en `unity/HDRP`: comparten GUID con `Assets/City/Generated`.
   - `CityPlayer` usa el Input Manager clásico. Con el Input System nuevo hay que activar *Active Input Handling: Both*.
   - Para distribuirlo por git conviene Git LFS, por el tamaño.
+
+## Paso 42. Modo construcción en la escena, al estilo de los Sims — 2026-11-08
+
+- **Pedido del usuario:** que el constructor de casas funcione como el modo construcción de los Sims, en modo Edit. Eligió:
+  - editar en la Scene view de Unity;
+  - mantener la grilla de 4 m;
+  - priorizar muros y ambientes, mano y mazo, cámara y muros bajos, y muebles y pintura.
+- **Herramienta:** `HouseSceneTool` es un `EditorTool` global con overlay propio. Se abre con **Ciudad > Modo construcción en la escena**.
+  - Las herramientas son ambiente, muro, aberturas, escalera, mano, mazo, pintura y muebles.
+  - La cámara se maneja con WASD, Q/E y Z/X, y las plantas con RePág/AvPág. Los muros se ven altos, recortados o bajos.
+  - Los atajos son un contexto de `ShortcutManager` que solo está activo con la herramienta.
+- **Escena:** la casa publicada (seleccionada o la primera de la escena) se oculta con `SceneVisibilityManager`. En su lugar se arma una casa en vivo con `HideFlags.DontSave`. **Publicar casa** genera una entrega nueva y reemplaza la instancia con Deshacer.
+- **Plano compartido:** `HouseSession` une la ventana y la escena en un solo estado y un solo historial de Deshacer.
+- **Esquema 3:**
+  - Agrega `floorMaterial` por ambiente, `paints` por cara de muro y `props` con posición, giro y altura.
+  - Las versiones 1 y 2 se siguen abriendo.
+  - Las paletas están en `HouseDecor.cs`: 54 muebles del catálogo, 14 pisos y 13 paredes.
+- **Operaciones nuevas del plano:** `SplitRooms` divide los ambientes rectangulares que cruza un muro, `MergeRooms` une dos ambientes al quitar el muro, y están además `MoveRoom`, `RemoveRoom` y `RoomProblem`.
+- **Verificación:** `CityCatalog.Editor.HouseVerification.Run` en batchmode, que ahora incluye `HouseBuildModeVerification.Run`.
+  - URP y HDRP: 68 comprobaciones previas y 26 nuevas, todas OK y sin errores de compilación.
+  - Las nuevas cubren muro que divide y mazo que une, rechazos, muebles que acompañan al ambiente, esquema 3 y lectura de la versión 2, pintura de piso y pared, encaje y apilado de muebles, choques con muros y muebles, y entrada y salida del modo sobre una casa publicada rotada y desplazada.
+- **Pendiente:** falta una prueba manual con ratón y teclado en el editor con gráficos, sobre todo de la prioridad de los atajos sobre W/E/Q de Unity y de la vista recortada. No hay capturas.

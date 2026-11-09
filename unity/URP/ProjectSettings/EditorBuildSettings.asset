@@ -8,4 +8,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/City/Generated/EscenaPiloto.unity
     guid: 63d7b1a5d50d98640961d86fd6c42f0c
+  - enabled: 1
+    path: Assets/City/Generated/SalaExhibicion.unity
+    guid: cdde59af7376469488439e49019c4b84
   m_configObjects: {}

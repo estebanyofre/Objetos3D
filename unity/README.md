@@ -18,7 +18,7 @@ La creación de prefabs y escena no equivale a aprobar el asset. Es necesario co
 
 ## Escena piloto y controles
 
-Para diseñar una casa propia con los prefabs importados, abrí **Ciudad → Constructor de casas**. El [manual del constructor](../Catalogo/registro/CONSTRUCTOR-DE-CASAS.md) describe el plano 2D, la planta alta, la vista 3D y las pruebas en ambos pipelines.
+Para diseñar una casa con los prefabs importados, abrí **Ciudad → Modo construcción en la escena**. **Ciudad → Constructor de casas** abre el programa, el plano 2D y las opciones para guardar JSON. [Manual del constructor](../Catalogo/registro/CONSTRUCTOR-DE-CASAS.md).
 
 La escena piloto es una casa de dos ambientes (dormitorio y comedor) armada con los módulos de 4 m, con la calle delante. La distribución y el motivo de cada pieza están en `Shared/Assets/City/Editor/CityCatalogScene.cs`. Menús disponibles:
 

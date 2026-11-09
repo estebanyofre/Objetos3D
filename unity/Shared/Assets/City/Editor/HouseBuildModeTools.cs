@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -29,15 +30,26 @@ namespace CityCatalog.Editor
         private static void Hover(Vector2 mouse, Event input)
         {
             status = null;
+            hoverSide = HandleAt(mouse);
             switch (tool)
             {
+                case HouseBuildTool.Ambiente:
+                    hover = hoverSide == null ? Pick(mouse, false, false) : null;
+                    if (hover?.kind != TargetKind.Ambiente) hover = null;
+                    if (hoverSide != null) status = PushHint;
+                    else if (hover != null) status = $"{Describe(hover)} · clic: elegir · arrastrar: mover · Ctrl+Mayús+clic: demoler";
+                    break;
                 case HouseBuildTool.Abertura:
                     OpeningCandidate(LocalRay(mouse), openingAsset, sill, flipDoor, null);
                     break;
                 case HouseBuildTool.Mano:
                 case HouseBuildTool.Mazo:
-                    hover = Pick(mouse);
-                    status = Describe(hover);
+                    hover = hoverSide == null ? Pick(mouse) : null;
+                    status = hoverSide != null ? PushHint : Describe(hover);
+                    break;
+                case HouseBuildTool.Cuentagotas:
+                    hover = Pick(mouse, true, true, true, true);
+                    status = hover == null ? null : "Copiar · " + Describe(hover);
                     break;
                 case HouseBuildTool.Pintura:
                     hover = paintWalls ? Pick(mouse, false, true, false, true) : Pick(mouse, false, false);
@@ -59,8 +71,27 @@ namespace CityCatalog.Editor
             switch (tool)
             {
                 case HouseBuildTool.Ambiente:
+                {
+                    if (BeginPush(mouse)) break;
+                    var existing = Pick(mouse, false, false);
+                    if (existing?.kind == TargetKind.Ambiente)
+                    {
+                        if (input.control && input.shift)
+                        {
+                            Demolish(existing);
+                            roomFocus = 0;
+                            break;
+                        }
+                        // Como en los Sims: un clic elige el ambiente y arrastrarlo lo mueve con lo que tiene adentro.
+                        roomFocus = existing.room.id;
+                        grabbed = existing;
+                        BeginGrab(ray);
+                        break;
+                    }
+                    roomFocus = 0;
                     if (FloorHit(ray, out var roomPoint) && InLot(CellOf(roomPoint))) dragCell = CellOf(roomPoint);
                     break;
+                }
                 case HouseBuildTool.Muro:
                     if (FloorHit(ray, out var wallPoint)) wallStart = Vertex(wallPoint);
                     break;
@@ -73,8 +104,10 @@ namespace CityCatalog.Editor
                     if (FloorHit(ray, out var stairPoint)) PlaceStair(CellOf(stairPoint));
                     break;
                 case HouseBuildTool.Mano:
+                    if (BeginPush(mouse)) break;
                     grabbed = Pick(mouse);
                     selected = grabbed;
+                    roomFocus = grabbed?.kind == TargetKind.Ambiente ? grabbed.room.id : 0;
                     if (grabbed != null) BeginGrab(ray);
                     break;
                 case HouseBuildTool.Mazo:
@@ -83,38 +116,67 @@ namespace CityCatalog.Editor
                     hover = null;
                     break;
                 case HouseBuildTool.Pintura:
-                    PaintAt(mouse, input);
+                    if (input.control || input.shift) PaintAt(mouse, input);
+                    else
+                    {
+                        stroking = true;
+                        StrokeAt(mouse);
+                    }
                     break;
                 case HouseBuildTool.Muebles:
                     PieceCandidate(mouse, input);
                     if (pendingProp != null && dragValid) PlacePiece();
                     else if (dragProblem != null) message = dragProblem;
                     break;
+                case HouseBuildTool.Cuentagotas:
+                    Eyedrop(mouse);
+                    break;
             }
         }
 
         private static void Drag(Vector2 mouse, Event input)
         {
-            if (tool == HouseBuildTool.Mano && grabbed != null) MoveGrab(mouse, input);
+            if (pushSide != null) MovePush(mouse, input);
+            else if (stroking) StrokeAt(mouse);
+            else if (tool is HouseBuildTool.Mano or HouseBuildTool.Ambiente && grabbed != null) MoveGrab(mouse, input);
         }
 
         private static void Release(Vector2 mouse, Event input)
         {
             var ray = LocalRay(mouse);
+            if (pushSide != null)
+            {
+                DropPush();
+                pushSide = null;
+                PushPreview.Clear();
+                return;
+            }
             switch (tool)
             {
+                case HouseBuildTool.Ambiente when grabbed != null:
+                    DropGrab();
+                    grabbed = null;
+                    candidateArea = null;
+                    break;
                 case HouseBuildTool.Ambiente when dragCell.HasValue:
                     if (FloorHit(ray, out var roomPoint)) BuildRoom(dragCell.Value, ClampCell(CellOf(roomPoint)));
                     dragCell = null;
                     break;
                 case HouseBuildTool.Muro when wallStart.HasValue:
-                    if (FloorHit(ray, out var wallPoint)) BuildWall(wallStart.Value, Vertex(wallPoint));
+                    if (FloorHit(ray, out var wallPoint))
+                    {
+                        if (input.control) RemoveWallLine(wallStart.Value, Vertex(wallPoint));
+                        else BuildWall(wallStart.Value, Vertex(wallPoint));
+                    }
                     wallStart = null;
                     break;
                 case HouseBuildTool.Mano when grabbed != null:
                     DropGrab();
                     grabbed = null;
                     candidateArea = null;
+                    break;
+                case HouseBuildTool.Pintura when stroking:
+                    ApplyStroke();
                     break;
             }
         }
@@ -169,18 +231,18 @@ namespace CityCatalog.Editor
             if (pending != null)
             {
                 int id = pending.id;
-                Apply("Ubicar " + pending.Label, plan =>
+                if (Apply("Ubicar " + pending.Label, plan =>
                 {
                     var room = plan.rooms.Find(item => item.id == id);
                     room.floor = level;
                     plan.MoveRoom(room, area);
                     return null;
-                });
+                })) roomFocus = id;
                 pendingRoom = 0;
                 return;
             }
             var kind = roomKind;
-            Apply("Construir " + kind, plan =>
+            if (Apply("Construir " + kind, plan =>
             {
                 plan.rooms.Add(new HouseRoomSpec
                 {
@@ -189,7 +251,131 @@ namespace CityCatalog.Editor
                 });
                 plan.CleanOpenings();
                 return null;
-            });
+            })) roomFocus = Plan.rooms.Find(room => room.placed && room.floor == level && room.Area.Equals(area))?.id ?? 0;
+        }
+
+        private static void RemoveWallLine(Vector2Int a, Vector2Int b)
+        {
+            if (a == b) return;
+            bool alongX = Mathf.Abs(b.x - a.x) >= Mathf.Abs(b.y - a.y);
+            int line = alongX ? a.y : a.x, from = alongX ? a.x : a.y, to = alongX ? b.x : b.y;
+            int level = floor;
+            Apply("Quitar muros", plan => plan.RemoveWalls(level, alongX, line, from, to, out string problem) > 0 ? null : problem);
+        }
+
+        // ---- Flechas del ambiente elegido: empujar y tirar muros, como en los Sims 4 ----
+
+        private const string PushHint = "Arrastrá la flecha para empujar o tirar el muro · Ctrl: sin mover el ambiente vecino";
+        private static readonly Vector2Int[] Sides = { Vector2Int.left, Vector2Int.right, Vector2Int.down, Vector2Int.up };
+
+        private static HouseRoomSpec FocusRoom
+        {
+            get
+            {
+                if (roomFocus == 0) return null;
+                var room = Plan.rooms.Find(item => item.id == roomFocus);
+                if (room != null && room.placed && room.floor == floor) return room;
+                roomFocus = 0;
+                return null;
+            }
+        }
+
+        private static Vector3 HandlePoint(HouseRoomSpec room, Vector2Int side)
+        {
+            var area = room.Area;
+            int line = pushSide == side ? pushLine : HousePlan.SideLine(area, side);
+            var center = area.center * HousePlan.Module;
+            var point = side.x != 0
+                ? new Vector2(line * HousePlan.Module + side.x * .9f, center.y)
+                : new Vector2(center.x, line * HousePlan.Module + side.y * .9f);
+            return new Vector3(point.x, Base + .05f, point.y);
+        }
+
+        private static Vector2Int? HandleAt(Vector2 mouse)
+        {
+            if (tool is not (HouseBuildTool.Ambiente or HouseBuildTool.Mano) || FocusRoom is not { } room) return null;
+            Vector2Int? best = null;
+            float nearest = 22;
+            foreach (var side in Sides)
+            {
+                float distance = Vector2.Distance(HandleUtility.WorldToGUIPoint(ToWorld(HandlePoint(room, side))), mouse);
+                if (distance >= nearest) continue;
+                nearest = distance;
+                best = side;
+            }
+            return best;
+        }
+
+        private static bool BeginPush(Vector2 mouse)
+        {
+            var side = HandleAt(mouse);
+            if (side == null) return false;
+            pushSide = side;
+            pushLine = HousePlan.SideLine(FocusRoom.Area, side.Value);
+            pushShared = true;
+            dragValid = false;
+            dragProblem = null;
+            PushPreview.Clear();
+            status = PushHint;
+            return true;
+        }
+
+        private static HousePlan Copy() => JsonUtility.FromJson<HousePlan>(JsonUtility.ToJson(Plan));
+
+        private static void MovePush(Vector2 mouse, Event input)
+        {
+            var room = FocusRoom;
+            if (room == null || !FloorHit(LocalRay(mouse), out var point)) return;
+            var side = pushSide.Value;
+            pushLine = Mathf.Clamp(Mathf.RoundToInt((side.x != 0 ? point.x : point.z) / HousePlan.Module), 0,
+                side.x != 0 ? Plan.width : Plan.depth);
+            pushShared = !input.control;
+            PushPreview.Clear();
+            var probe = Copy();
+            dragValid = probe.PushWall(room.id, side, pushLine, pushShared, out dragProblem);
+            var area = room.Area;
+            if (dragValid)
+                foreach (var item in probe.rooms)
+                {
+                    var before = Plan.rooms.Find(other => other.id == item.id);
+                    if (before != null && !before.Area.Equals(item.Area)) PushPreview.Add(item.Area);
+                    if (item.id == room.id) area = item.Area;
+                }
+            else
+            {
+                var wished = HousePlan.WithSide(room.Area, side, pushLine);
+                PushPreview.Add(wished.width > 0 && wished.height > 0 ? wished : room.Area);
+            }
+            status = dragProblem ?? $"{room.Label} · {area.width * 4} × {area.height * 4} m" +
+                (PushPreview.Count > 1 ? " · el ambiente vecino sigue al muro (Ctrl: no)" : "");
+        }
+
+        private static void DropPush()
+        {
+            if (!dragValid)
+            {
+                if (dragProblem != null) message = dragProblem;
+                return;
+            }
+            int id = roomFocus, line = pushLine;
+            var side = pushSide.Value;
+            bool shared = pushShared;
+            bool grows = (side.x + side.y > 0) == (line > HousePlan.SideLine(FocusRoom.Area, side));
+            Apply(grows ? "Agrandar ambiente" : "Achicar ambiente",
+                plan => plan.PushWall(id, side, line, shared, out string problem) ? null : problem ?? "El muro quedó en su lugar.");
+        }
+
+        private static void RotateRoom(bool clockwise)
+        {
+            if (FocusRoom is not { } room) return;
+            int id = room.id;
+            Apply("Girar " + room.Label, plan => plan.RotateRoom(id, clockwise, out string problem) ? null : problem);
+        }
+
+        private static void ChangeRoomKind(HouseRoomSpec room, HouseRoom kind)
+        {
+            int id = room.id;
+            Apply("Cambiar a " + kind, plan => plan.ChangeKind(id, kind));
         }
 
         private static void BuildWall(Vector2Int a, Vector2Int b)
@@ -793,6 +979,115 @@ namespace CityCatalog.Editor
                 foreach (var room in Plan.rooms.Where(room => all ? room.placed && room.floor == level : room.id == id))
                     room.floorMaterial = floorFinish;
             });
+        }
+
+        private static void StrokeAt(Vector2 mouse)
+        {
+            if (paintWalls)
+            {
+                var item = Pick(mouse, false, true, false, true);
+                if (item?.kind is TargetKind.Muro or TargetKind.Abertura && !StrokeFaces.Contains((item.edge, item.positiveSide)))
+                    StrokeFaces.Add((item.edge, item.positiveSide));
+                return;
+            }
+            var target = Pick(mouse, false, false);
+            if (target?.kind == TargetKind.Ambiente && !StrokeRooms.Contains(target.room.id)) StrokeRooms.Add(target.room.id);
+        }
+
+        // Pintar arrastrando, como en los Sims: el trazo entero es un solo paso de Deshacer.
+        private static void ApplyStroke()
+        {
+            stroking = false;
+            var faces = StrokeFaces.ToArray();
+            var ids = StrokeRooms.ToArray();
+            StrokeFaces.Clear();
+            StrokeRooms.Clear();
+            if (paintWalls && faces.Length > 0)
+            {
+                string slug = wallSlug;
+                HouseSession.Edit(faces.Length == 1 ? "Pintar muro" : "Pintar muros", () =>
+                {
+                    foreach (var (edge, positive) in faces)
+                    {
+                        Plan.paints.RemoveAll(paint => paint.edge.Equals(edge) && paint.positive == positive);
+                        if (slug.Length > 0) Plan.paints.Add(new HouseWallPaint { edge = edge, positive = positive, material = slug });
+                    }
+                });
+            }
+            else if (!paintWalls && ids.Length > 0)
+            {
+                string slug = floorSlug;
+                HouseSession.Edit(ids.Length == 1 ? "Pintar piso" : "Pintar pisos", () =>
+                {
+                    foreach (var room in Plan.rooms.Where(room => ids.Contains(room.id))) room.floorMaterial = slug;
+                });
+            }
+        }
+
+        // Cuentagotas de los Sims: copia el mueble, la abertura o el material bajo el cursor y deja lista la herramienta.
+        private static void Eyedrop(Vector2 mouse)
+        {
+            var item = Pick(mouse, true, true, true, true);
+            switch (item?.kind)
+            {
+                case TargetKind.Pieza:
+                    CopyFurniture(Plan.props[item.prop].assetId, Plan.props[item.prop].yaw);
+                    break;
+                case TargetKind.Mueble:
+                    CopyFurniture(Path.GetFileNameWithoutExtension(PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(item.instance) ?? ""),
+                        item.furniture.yaw);
+                    break;
+                case TargetKind.Abertura:
+                {
+                    var opening = item.opening;
+                    var asset = opening.Asset;
+                    if (asset == null || !HouseOpeningAsset.All.Contains(asset))
+                    {
+                        message = "Esa abertura no está en la paleta.";
+                        break;
+                    }
+                    bool flip = opening.intoPositive != DefaultFace(opening.edge, Plan.Cells(floor));
+                    SetTool(HouseBuildTool.Abertura);
+                    PickOpening(asset);
+                    (sill, flipDoor) = (opening.Bottom, flip);
+                    message = $"Copiado: {asset.Name}. Hacé clic en un muro para colocar otra.";
+                    break;
+                }
+                case TargetKind.Muro:
+                {
+                    var wall = item.edge;
+                    bool side = item.positiveSide;
+                    wallSlug = Plan.paints.Find(paint => paint.edge.Equals(wall) && paint.positive == side)?.material ?? "";
+                    paintWalls = true;
+                    SetTool(HouseBuildTool.Pintura);
+                    message = "Copiado: " + FinishName(HouseDecor.WallFinishes, wallSlug);
+                    break;
+                }
+                case TargetKind.Ambiente:
+                    floorSlug = item.room.floorMaterial ?? "";
+                    paintWalls = false;
+                    SetTool(HouseBuildTool.Pintura);
+                    message = "Copiado: " + FinishName(HouseDecor.FloorFinishes, floorSlug);
+                    break;
+                default:
+                    message = "Hacé clic sobre un mueble, una abertura, un muro o un piso para copiarlo.";
+                    break;
+            }
+        }
+
+        private static void CopyFurniture(string id, float yaw)
+        {
+            var asset = HouseDecor.Furniture(id);
+            if (asset == null)
+            {
+                message = "Ese mueble no está en la paleta de Muebles.";
+                return;
+            }
+            (furnitureAsset, furnitureFamily, lift) = (asset, asset.Family, 0);
+            furnitureYaw = Mathf.Repeat(Mathf.Round(yaw / 45) * 45, 360);
+            ClearPieceGhost();
+            SetTool(HouseBuildTool.Muebles);
+            message = $"Copiado: {asset.Name}. Hacé clic para colocar otro; Esc lo suelta.";
         }
 
         private static string FinishName(HouseFinish[] finishes, string slug) =>

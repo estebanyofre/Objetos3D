@@ -21,6 +21,7 @@ namespace CityCatalog.Editor
         public static void Run()
         {
             VerifyWalls();
+            VerifyRoomHandles();
             VerifySchema();
             VerifyJoints();
             string draft = JsonUtility.ToJson(HouseSession.Plan);
@@ -60,6 +61,49 @@ namespace CityCatalog.Editor
             Check(Mathf.Approximately(plan.props[0].x, 14) && Mathf.Approximately(plan.props[0].z, 6), "mover un ambiente lleva sus muebles");
             plan.RemoveRoom(plan.rooms[0]);
             Check(plan.rooms.Count == 0 && plan.props.Count == 0, "demoler un ambiente quita sus muebles");
+        }
+
+        // Flechas de los Sims: empujar y tirar muros, girar ambientes, quitar muros en línea y cambiar el uso.
+        private static void VerifyRoomHandles()
+        {
+            var plan = new HousePlan { width = 4, depth = 2 };
+            plan.rooms.Add(new HouseRoomSpec { id = 1, kind = HouseRoom.Living, width = 2, depth = 2, placed = true });
+            plan.rooms.Add(new HouseRoomSpec { id = 2, kind = HouseRoom.Comedor, x = 2, width = 2, depth = 2, placed = true });
+            plan.props.Add(new HouseProp { assetId = "city-031", x = 6, z = 2 });
+            Check(plan.PushWall(1, Vector2Int.right, 3, true, out _) && plan.rooms[0].width == 3 && plan.rooms[1].x == 3 && plan.rooms[1].width == 1,
+                "empujar un muro compartido agranda el ambiente y achica al vecino");
+            Check(!plan.PushWall(1, Vector2Int.right, 4, true, out string tooSmall) && tooSmall != null &&
+                plan.rooms[0].width == 3 && plan.rooms[1].width == 1, "el vecino no se achica por debajo de un módulo y nada cambia");
+            Check(plan.PushWall(1, Vector2Int.right, 2, true, out _) && plan.rooms[0].width == 2 && plan.rooms[1].x == 2 && plan.rooms[1].width == 2,
+                "tirar el muro compartido lo devuelve con el vecino");
+            Check(!plan.PushWall(1, Vector2Int.right, 3, false, out string overlap) && overlap.Contains("superpondría") && plan.rooms[0].width == 2,
+                "sin el vecino, empujar contra otro ambiente se rechaza");
+            Check(!plan.PushWall(1, Vector2Int.left, -1, true, out string outside) && outside.Contains("terreno"), "el muro no sale del terreno");
+            Check(plan.PushWall(1, Vector2Int.right, 1, false, out _) && plan.rooms[0].width == 1 && plan.rooms[1].x == 2 && plan.props.Count == 0,
+                "achicar solo este ambiente deja libre el resto y quita los muebles que quedan afuera");
+
+            var turning = new HousePlan { width = 6, depth = 6 };
+            turning.rooms.Add(new HouseRoomSpec { id = 1, kind = HouseRoom.Living, x = 1, z = 1, width = 3, depth = 1, placed = true });
+            turning.props.Add(new HouseProp { assetId = "city-031", x = 14, z = 6 });
+            turning.openings.Add(new HouseAperture { edge = new HouseEdge(0, 2, 1, true), kind = HouseOpening.Ventana, intoPositive = true });
+            turning.paints.Add(new HouseWallPaint { edge = new HouseEdge(0, 2, 1, true), positive = true, material = "pintura_verde" });
+            Check(turning.RotateRoom(1, true, out _) && turning.rooms[0].Area.Equals(new RectInt(2, 0, 1, 3)),
+                "girar un ambiente intercambia ancho y fondo sobre su centro");
+            Check(Mathf.Abs(turning.props[0].x - 10) < .01f && Mathf.Abs(turning.props[0].z - 2) < .01f && Mathf.Approximately(turning.props[0].yaw, 90),
+                "los muebles giran con el ambiente");
+            Check(turning.openings.Count == 1 && turning.openings[0].edge.Equals(new HouseEdge(0, 2, 1, false)) &&
+                turning.paints.Count == 1 && turning.paints[0].edge.Equals(new HouseEdge(0, 2, 1, false)) && turning.paints[0].positive,
+                "la ventana y la pintura siguen al muro girado");
+            turning.rooms.Add(new HouseRoomSpec { id = 2, kind = HouseRoom.Cochera, x = 4, width = 1, depth = 2, placed = true });
+            Check(!turning.RotateRoom(2, true, out string garage) && garage != null, "la cochera no se gira");
+            Check(turning.ChangeKind(1, HouseRoom.Cochera) != null && turning.ChangeKind(1, HouseRoom.Dormitorio) == null &&
+                turning.rooms[0].kind == HouseRoom.Dormitorio, "cambiar el uso respeta la medida de la cochera");
+
+            var row = new HousePlan { width = 2, depth = 3 };
+            for (int i = 0; i < 3; i++)
+                row.rooms.Add(new HouseRoomSpec { id = i + 1, kind = HouseRoom.Living, z = i, width = 2, depth = 1, placed = true });
+            Check(row.RemoveWalls(0, true, 1, 0, 2, out _) == 1 && row.rooms.Count == 2, "Ctrl con la herramienta Muro quita los muros de la línea");
+            Check(row.RemoveWalls(0, true, 0, 0, 2, out string none) == 0 && none != null, "los muros exteriores no se quitan en línea");
         }
 
         private static void VerifySchema()

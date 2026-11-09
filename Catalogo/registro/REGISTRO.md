@@ -42,6 +42,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 41 | 2026-11-08 | Catálogo exportable como paquete UPM de Unity (URP y HDRP) | Instalado en un proyecto URP vacío: 570 prefabs cargados, 0 scripts faltantes, 0 materiales faltantes, 0 shaders con error y 0 mallas faltantes |
 | 44 | 2026-11-08 | Fachadas con vanos reales en los 34 edificios del lote PR-I | Blender sin problemas; HDRP 570 prefabs, 0 con problemas y física OK; URP pendiente (editor abierto) |
 | 45 | 2026-11-09 | Revisión AAAA de los 34 edificios: desgaste con calcos, tejas reales y correcciones | Blender sin problemas; URP y HDRP 570 prefabs, 0 con problemas, física 34/34 |
+| 46 | 2026-11-09 | Modo construcción de casas al estilo de los Sims 4: flechas para empujar muros, giro de ambientes, cuentagotas, pintura arrastrando y atajos con letras | URP: 46 de 46 comprobaciones del modo construcción; la prueba con ratón queda pendiente |
 
 ---
 
@@ -1128,6 +1129,13 @@ Pedido del usuario: "terminar de generar los modelos". Se produjeron todos los I
   - Quedan algunos puntos de luz aislados en el borde superior del módulo `city-482`, que es una malla del catálogo.
   - `.gitignore` excluye `Catalogo/registro/*`, así que las capturas quedan solo en local.
 
+## Revisión del constructor en escena — 2026-11-08
+
+- **Alcance.** Pasos 42 y 43 desde `b8a279b`. Modo construcción en la Scene view, esquema 3, publicación y uniones de la casa. Las copias de los scripts del constructor coinciden entre Shared, URP y HDRP.
+- **HDRP.** Se repitió `HouseBuildModeVerification.Run` en Unity 6000.6.7f1 con 33 comprobaciones correctas. Se revisaron las capturas de la esquina, la cubierta y la casa de dos plantas del paso 43.
+- **URP.** Compilación correcta contra las referencias del proyecto. Pendiente repetir las comprobaciones en el editor y probar a mano los controles de la Scene view en ambos pipelines.
+- **Prioridad.** Proteger los borradores al volver al modo construcción y bloquear la publicación si el plano de la casa elegida falta o es inválido. Luego, verificar Deshacer tras publicar, conservar la escala, validar el mobiliario manual y corregir la selección de marcos con muros bajos. [Manual y mejoras pendientes](CONSTRUCTOR-DE-CASAS.md#estado-y-mejoras-pendientes).
+
 ## Paso 44. Fachadas con vanos reales en los edificios del lote PR-I — 2026-11-08
 
 - **Pedido del usuario:** las fachadas se veían falsas, las ventanas parecían puestas por arriba y los cristales no se veían bien. Pidió más realismo, con un nivel AAA o superior, y mantener los edificios como envolventes.
@@ -1207,3 +1215,30 @@ Pedido del usuario: "terminar de generar los modelos". Se produjeron todos los I
   - En la municipalidad, las manchas de hollín sobre el travertino se ven marcadas. Se pueden suavizar con `weathering` por edificio.
   - Hormigón visto con juntas de encofrado (universidad).
   - Vegetación y mobiliario en los halls.
+
+## Paso 46. Modo construcción al estilo de los Sims 4 — 2026-11-09
+
+- **Pedido:** facilitar el modo construcción de la Scene view tomando como referencia el modo construcción de los Sims.
+- **Referencia consultada:** guías del modo construcción de los Sims 4 ([SimsVIP](https://simsvip.com/the-sims-4-building-guide/), [TheGamer](https://www.thegamer.com/the-sims-4-building-shortcuts-explained/), [Magic Game World](https://www.magicgameworld.com/the-sims-4-build-mode-hotkeys-keyboard-shortcuts/)). Se tomó lo siguiente:
+  - Los ambientes se ajustan empujando y tirando sus muros con flechas, en lugar de borrarlos y redibujarlos. Los objetos que siguen entrando se conservan.
+  - Las flechas curvas giran el ambiente 90°.
+  - El cuentagotas (E) copia objetos y materiales.
+  - Mayús+clic pinta el ambiente entero.
+  - Con la herramienta Muro, Ctrl borra muros y Ctrl+Mayús+clic borra el ambiente.
+  - Atajos de herramientas: B muro, H mano, K mazo y R diseño.
+- **Cambios (`unity/Shared/Assets/City/Editor`):**
+  - `HousePlan`:
+    - `PushWall` mueve un lado del ambiente. El vecino sigue al muro compartido salvo que la cochera tenga medida fija. Se rechazan los cambios que achican un ambiente por debajo de un módulo, salen del terreno, superponen ambientes o la escalera, o dejan sin apoyo la planta alta. Si se rechaza, el plano no cambia.
+    - `RotateRoom` gira el ambiente con sus muebles colocados, sus aberturas y la pintura de sus caras.
+    - `RemoveWalls` une los ambientes a lo largo de una línea.
+    - `ChangeKind` cambia el uso del ambiente y respeta la forma de la cochera.
+  - `HouseBuildMode*`:
+    - Flechas dobles por lado en el ambiente elegido, con vista previa verde o roja y las medidas durante el arrastre.
+    - Con la herramienta Ambiente, un clic elige un ambiente y arrastrarlo lo mueve.
+    - Panel del ambiente con medidas, superficie, giro, uso y botón para quitarlo.
+    - Herramienta Cuentagotas (9 o I).
+    - Pintura por trazo, con un solo paso de Deshacer.
+    - Ctrl con la herramienta Muro quita muros.
+    - Letras P, B, H, K, R, M e I, T para la vista cenital y G para la grilla.
+- **Resultados:** en URP, `HouseBuildModeVerification.Run` en batchmode pasó 46 de 46 comprobaciones: las 33 anteriores y 13 nuevas para empujar y tirar, el vecino, los límites, el giro con muebles, aberturas y pintura, la cochera, el cambio de uso y los muros en línea. El código se copió también al proyecto HDRP.
+- **Pendiente:** probar con ratón y teclado en la Scene view de los dos pipelines las flechas, el cuentagotas, la pintura arrastrando y los atajos con letras.

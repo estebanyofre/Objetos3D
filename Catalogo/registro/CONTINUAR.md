@@ -10,7 +10,7 @@ Este es el punto de entrada para una persona o un LLM que retoma el proyecto. El
 | Elegir una familia o encontrar el generador de un lote previo | [Plan de producción](PRODUCCION.md) |
 | Modelar, exportar, dar de alta o corregir un objeto | [Flujo de assets](FLUJO-DE-ASSETS.md) y [criterios AAA](CRITERIOS-AAA.md) |
 | Importar, validar o capturar en motor | [Guía de Unity](../../unity/README.md) |
-| Diseñar una casa en 2D y generar el recorrido jugable | [Constructor de casas](CONSTRUCTOR-DE-CASAS.md) |
+| Construir en la Scene view, editar el plano o generar el recorrido jugable | [Constructor de casas](CONSTRUCTOR-DE-CASAS.md) |
 | Revisar evidencia o registrar lo que se hizo | [Registro de trabajo](REGISTRO.md) y [evidencias](evidencias/) |
 | Revisar alcance y convenciones de colaboración | [Pedido original](../../prompt.md) y [AGENTS.md](../../AGENTS.md) |
 
@@ -28,6 +28,7 @@ El inventario está completo: 570 de 570 fichas construidas, con GLB y prefabs e
   - Las 159 fichas nuevas están en "pendiente" y hay 13 en "corregido".
   - Cuando la producción atiende una observación, usá `tools/record_corrections.py` (ajustá `DATE`, `STEP` y `FIXES`).
 - **Validación jugable U2** en ambos proyectos con un conjunto representativo. Sin U2 no hay aprobados.
+- **Constructor de casas:** los pasos 42 y 43 agregaron el modo construcción en escena y cerraron las uniones de muros, cubierta y losas. Retomá por la protección de borradores y publicación y la prueba manual de la Scene view. [Estado y mejoras pendientes](CONSTRUCTOR-DE-CASAS.md#estado-y-mejoras-pendientes).
 - **Disco:**
   - Desde el paso 40, todos los `.blend` guardan las texturas por ruta relativa (`Catalogo/textures` y `descargas/`). Los 570 suman 0,4 GB.
   - `tools/unpack_blends.py` vuelve a aplicarlo si algún `.blend` queda empaquetado.

@@ -14,7 +14,19 @@ namespace CityCatalog.Editor
         private static readonly Color Picked = new(.35f, .8f, 1);
         private static readonly Dictionary<string, Texture2D> Thumbnails = new();
         private static readonly Dictionary<string, Material> Materials = new();
-        private static readonly string[] ToolNames = { "1 Ambiente", "2 Muro", "3 Aberturas", "4 Escalera", "5 Mano", "6 Mazo", "7 Pintura", "8 Muebles" };
+        // Mismas letras que el modo construcción de los Sims 4; los números siguen funcionando.
+        private static readonly GUIContent[] ToolNames =
+        {
+            new("Ambiente · P", "1 o P · Arrastrá para construir. Clic en un ambiente para elegirlo y empujar sus muros con las flechas."),
+            new("Muro · B", "2 o B · Arrastrá para dividir ambientes. Con Ctrl, quita los muros de la línea."),
+            new("Aberturas · 3", "3 · Puertas, ventanas y portones sobre los muros."),
+            new("Escalera · 4", "4 · Escalera entre las dos plantas."),
+            new("Mano · H", "5 o H · Mover, girar y elegir. Los ambientes elegidos muestran flechas para empujar muros."),
+            new("Mazo · K", "6 o K · Demoler."),
+            new("Pintura · R", "7 o R · Pisos y paredes. Arrastrá para pintar varias caras de una vez."),
+            new("Muebles · M", "8 o M · Muebles del catálogo."),
+            new("Cuentagotas · I", "9 o I · Copia un mueble, una abertura o un material.")
+        };
         private static Vector2 paletteScroll;
         private static GUIStyle tip;
 
@@ -30,7 +42,7 @@ namespace CityCatalog.Editor
                 var lot = new[] { new Vector3(0, y, 0), new Vector3(Plan.width * 4, y, 0), new Vector3(Plan.width * 4, y, Plan.depth * 4), new Vector3(0, y, Plan.depth * 4) };
                 Handles.color = new Color(1, 1, 1, .55f);
                 Handles.DrawAAPolyLine(2, lot[0], lot[1], lot[2], lot[3], lot[0]);
-                if (tool is HouseBuildTool.Ambiente or HouseBuildTool.Muro or HouseBuildTool.Escalera or HouseBuildTool.Mano)
+                if (showGrid && tool is HouseBuildTool.Ambiente or HouseBuildTool.Muro or HouseBuildTool.Escalera or HouseBuildTool.Mano)
                 {
                     Handles.color = new Color(.67f, .78f, .91f, .25f);
                     for (int x = 1; x < Plan.width; x++) Handles.DrawLine(new Vector3(x * 4, y, 0), new Vector3(x * 4, y, Plan.depth * 4));
@@ -51,6 +63,17 @@ namespace CityCatalog.Editor
                 switch (tool)
                 {
                     case HouseBuildTool.Ambiente:
+                        if (pushSide != null || hoverSide != null || stroking) break;
+                        if (grabbed != null)
+                        {
+                            if (candidateArea.HasValue) Fill(candidateArea.Value, y, dragValid ? Picked : Invalid);
+                            break;
+                        }
+                        if (dragCell == null && hover != null)
+                        {
+                            Highlight(hover, Picked, y);
+                            break;
+                        }
                         if (FloorHit(ray, out var roomPoint))
                         {
                             var cell = ClampCell(CellOf(roomPoint));
@@ -64,19 +87,25 @@ namespace CityCatalog.Editor
                         if (FloorHit(ray, out var wallPoint))
                         {
                             var end = Vertex(wallPoint);
+                            bool erase = Event.current.control;
+                            var pen = erase ? Invalid : Color.yellow;
                             if (wallStart is { } start)
                             {
                                 bool alongX = Mathf.Abs(end.x - start.x) >= Mathf.Abs(end.y - start.y);
                                 var finish = alongX ? new Vector2Int(end.x, start.y) : new Vector2Int(start.x, end.y);
-                                Handles.color = Color.yellow;
+                                Handles.color = pen;
                                 var a = new Vector3(start.x * 4, y, start.y * 4);
                                 var b = new Vector3(finish.x * 4, y, finish.y * 4);
                                 Handles.DrawAAPolyLine(6, a, b);
                                 Handles.DrawAAPolyLine(3, a + Vector3.up * HouseOpeningAsset.WallHeight, b + Vector3.up * HouseOpeningAsset.WallHeight);
-                                status = $"Muro de {(finish - start).magnitude * 4:0} m · soltá para dividir los ambientes que cruza";
+                                status = erase
+                                    ? $"Quitar muros en {(finish - start).magnitude * 4:0} m · soltá para unir los ambientes"
+                                    : $"Muro de {(finish - start).magnitude * 4:0} m · soltá para dividir los ambientes que cruza · Ctrl: quitar";
                             }
-                            else status = "Arrastrá entre dos esquinas de la grilla para dividir un ambiente.";
-                            Handles.color = Color.yellow;
+                            else status = erase
+                                ? "Ctrl: arrastrá sobre muros interiores para quitarlos."
+                                : "Arrastrá entre dos esquinas de la grilla para dividir un ambiente · Ctrl+arrastrar quita muros.";
+                            Handles.color = pen;
                             Handles.DrawSolidDisc(new Vector3(end.x * 4, y, end.y * 4), Vector3.up, .18f);
                         }
                         break;
@@ -93,6 +122,7 @@ namespace CityCatalog.Editor
                         }
                         break;
                     case HouseBuildTool.Mano:
+                        if (pushSide != null) break;
                         if (grabbed?.kind is TargetKind.Ambiente or TargetKind.Escalera && candidateArea.HasValue)
                             Fill(candidateArea.Value, y, dragValid ? Picked : Invalid);
                         else if (grabbed?.kind == TargetKind.Abertura && candidate != null)
@@ -104,9 +134,16 @@ namespace CityCatalog.Editor
                         if (hover != null) Highlight(hover, Invalid, y);
                         break;
                     case HouseBuildTool.Pintura:
-                        if (hover != null) Highlight(hover, Valid, y);
+                        foreach (var (edge, positive) in StrokeFaces)
+                            Highlight(new Target { kind = TargetKind.Muro, edge = edge, positiveSide = positive }, Valid, y);
+                        foreach (var room in Plan.rooms.Where(room => StrokeRooms.Contains(room.id))) Fill(room.Area, y, Valid);
+                        if (hover != null && !stroking) Highlight(hover, Valid, y);
+                        break;
+                    case HouseBuildTool.Cuentagotas:
+                        if (hover != null) Highlight(hover, Color.cyan, y);
                         break;
                 }
+                RoomHandles(y);
             }
 
             // Cajas de muebles en coordenadas de mundo.
@@ -115,8 +152,8 @@ namespace CityCatalog.Editor
             if (tool == HouseBuildTool.Mano && grabbed?.instance != null) ObjectBox(grabbed.instance, dragValid ? Valid : Invalid);
             else
             {
-                if (tool is HouseBuildTool.Mano or HouseBuildTool.Mazo && hover?.instance != null)
-                    ObjectBox(hover.instance, tool == HouseBuildTool.Mazo ? Invalid : Picked);
+                if (tool is HouseBuildTool.Mano or HouseBuildTool.Mazo or HouseBuildTool.Cuentagotas && hover?.instance != null)
+                    ObjectBox(hover.instance, tool switch { HouseBuildTool.Mazo => Invalid, HouseBuildTool.Cuentagotas => Color.cyan, _ => Picked });
                 if (tool == HouseBuildTool.Mano && selected?.instance != null && selected.instance != hover?.instance)
                     ObjectBox(selected.instance, Color.white);
             }
@@ -143,6 +180,25 @@ namespace CityCatalog.Editor
             Handles.color = color;
             var up = Vector3.up * HouseOpeningAsset.WallHeight * (walls == HouseWallView.Altos ? 1 : LowWall);
             for (int i = 0; i < 4; i++) Handles.DrawAAPolyLine(2, corners[i], corners[i] + up);
+        }
+
+        // Ambiente elegido: contorno blanco y una flecha doble por lado para empujar o tirar el muro.
+        private static void RoomHandles(float y)
+        {
+            if (tool is not (HouseBuildTool.Ambiente or HouseBuildTool.Mano) || FocusRoom is not { } room) return;
+            if (pushSide != null)
+                foreach (var area in PushPreview) Fill(area, y, dragValid ? Picked : Invalid);
+            else if (grabbed == null) Fill(room.Area, y, Color.white);
+            foreach (var side in Sides)
+            {
+                if (pushSide != null && pushSide != side) continue;
+                var point = HandlePoint(room, side);
+                var direction = new Vector3(side.x, 0, side.y);
+                float size = Mathf.Clamp(HandleUtility.GetHandleSize(point) * .22f, .25f, 1.2f);
+                Handles.color = side == pushSide || side == hoverSide ? Color.yellow : new Color(.35f, .8f, 1, .95f);
+                Handles.ConeHandleCap(0, point + direction * size * .55f, Quaternion.LookRotation(direction), size, EventType.Repaint);
+                Handles.ConeHandleCap(0, point - direction * size * .55f, Quaternion.LookRotation(-direction), size, EventType.Repaint);
+            }
         }
 
         private static void Highlight(Target item, Color color, float y)
@@ -226,7 +282,7 @@ namespace CityCatalog.Editor
                 return;
             }
             GUILayout.BeginVertical(GUILayout.Width(350));
-            int chosen = GUILayout.SelectionGrid((int)tool, ToolNames, 4, EditorStyles.miniButton);
+            int chosen = GUILayout.SelectionGrid((int)tool, ToolNames, 3, EditorStyles.miniButton);
             if (chosen != (int)tool) SetTool((HouseBuildTool)chosen);
 
             GUILayout.BeginHorizontal();
@@ -260,11 +316,14 @@ namespace CityCatalog.Editor
                     GUILayout.EndHorizontal();
                     break;
                 case HouseBuildTool.Mano:
-                    Hint("Arrastrá muebles, aberturas, ambientes o la escalera. , y . giran el mueble elegido; Supr lo quita. Ctrl mueve sin grilla.");
+                    Hint("Arrastrá muebles, aberturas, ambientes o la escalera. , y . giran lo elegido; Supr lo quita. Ctrl mueve sin grilla.");
                     SelectionPanel();
                     break;
                 case HouseBuildTool.Mazo:
                     Hint("Clic para demoler: muebles, aberturas, ambientes o la escalera. Un muro interior une los dos ambientes que separa.");
+                    break;
+                case HouseBuildTool.Cuentagotas:
+                    Hint("Hacé clic sobre un mueble, una abertura, un muro o un piso. Se copia y queda lista la herramienta para colocarlo o pintar con él.");
                     break;
                 case HouseBuildTool.Pintura: PaintPanel(); break;
                 case HouseBuildTool.Muebles: FurniturePanel(); break;
@@ -287,7 +346,8 @@ namespace CityCatalog.Editor
             if (GUILayout.Button("Constructor", GUILayout.Width(84))) EditorApplication.ExecuteMenuItem("Ciudad/Constructor de casas");
             if (GUILayout.Button("Salir", GUILayout.Width(52))) ToolManager.RestorePreviousPersistentTool();
             GUILayout.EndHorizontal();
-            GUILayout.Label("WASD mueve · Q/E gira · Z/X acerca · RePág/AvPág cambia de planta · Inicio cambia los muros", EditorStyles.centeredGreyMiniLabel);
+            GUILayout.Label("WASD mueve · Q/E gira · Z/X acerca · T cenital · G grilla · RePág/AvPág planta · Inicio muros",
+                EditorStyles.centeredGreyMiniLabel);
             GUILayout.EndVertical();
         }
 
@@ -307,7 +367,8 @@ namespace CityCatalog.Editor
 
         private static void RoomPanel()
         {
-            Hint("Arrastrá sobre el terreno para construir un ambiente de módulos de 4 m. La cochera ocupa 4 × 8 m en planta baja.");
+            FocusPanel();
+            Hint("Arrastrá sobre el terreno para construir un ambiente de módulos de 4 m. Clic en uno existente para elegirlo: sus flechas empujan los muros y , o . lo giran. Ctrl+Mayús+clic lo demuele.");
             var kinds = (HouseRoom[])Enum.GetValues(typeof(HouseRoom));
             int kind = GUILayout.SelectionGrid(Array.IndexOf(kinds, roomKind), kinds.Select(item => item.ToString()).ToArray(), 3, EditorStyles.miniButton);
             if (kinds[kind] != roomKind) { roomKind = kinds[kind]; pendingRoom = 0; }
@@ -415,8 +476,32 @@ namespace CityCatalog.Editor
                 : $"{furnitureAsset.Name} · giro {furnitureYaw:0}° · altura +{lift:0.00} m · Esc suelta la pieza.");
         }
 
+        // Panel del ambiente elegido: medidas, giro, uso y demolición.
+        private static void FocusPanel()
+        {
+            if (FocusRoom is not { } room) return;
+            GUILayout.BeginHorizontal();
+            GUILayout.Label($"{room.Label} · {room.width * 4} × {room.depth * 4} m · {room.width * room.depth * 16} m²", EditorStyles.miniBoldLabel);
+            if (GUILayout.Button(new GUIContent("⟲", "Girar 90° a la izquierda ( , )"), EditorStyles.miniButton, GUILayout.Width(26))) RotateRoom(false);
+            if (GUILayout.Button(new GUIContent("⟳", "Girar 90° a la derecha ( . )"), EditorStyles.miniButton, GUILayout.Width(26))) RotateRoom(true);
+            var kind = (HouseRoom)EditorGUILayout.EnumPopup(room.kind, GUILayout.Width(86));
+            if (kind != room.kind) ChangeRoomKind(room, kind);
+            if (GUILayout.Button("Quitar", EditorStyles.miniButton))
+            {
+                Demolish(new Target { kind = TargetKind.Ambiente, room = room });
+                roomFocus = 0;
+            }
+            GUILayout.EndHorizontal();
+            Hint("Arrastrá las flechas para empujar o tirar un muro. El ambiente vecino sigue al muro compartido; con Ctrl se mueve solo este. Arrastrá el piso para mover el ambiente.");
+        }
+
         private static void SelectionPanel()
         {
+            if (selected?.kind == TargetKind.Ambiente)
+            {
+                FocusPanel();
+                return;
+            }
             if (selected == null) return;
             GUILayout.BeginHorizontal();
             GUILayout.Label(Describe(selected) ?? "Selección", EditorStyles.miniBoldLabel);

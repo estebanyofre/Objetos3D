@@ -439,6 +439,179 @@ namespace CityCatalog.Editor
             return true;
         }
 
+        // Quita los muros interiores de una línea, como Ctrl con la herramienta Muro de los Sims.
+        public int RemoveWalls(int floor, bool alongX, int line, int from, int to, out string problem)
+        {
+            problem = null;
+            if (to < from) (from, to) = (to, from);
+            int merged = 0;
+            for (int along = from; along < to; along++)
+            {
+                var edge = alongX ? new HouseEdge(floor, along, line, true) : new HouseEdge(floor, line, along, false);
+                var cells = Cells(floor);
+                if (Owner(cells, edge.Negative) == Owner(cells, edge.Positive)) continue;
+                if (MergeRooms(edge, out string reason)) merged++;
+                else problem ??= reason;
+            }
+            if (merged == 0) problem ??= "No hay muros interiores en esa línea.";
+            return merged;
+        }
+
+        public static int SideLine(RectInt area, Vector2Int side) =>
+            side.x < 0 ? area.xMin : side.x > 0 ? area.xMax : side.y < 0 ? area.yMin : area.yMax;
+
+        public static RectInt WithSide(RectInt area, Vector2Int side, int line)
+        {
+            int xMin = area.xMin, xMax = area.xMax, yMin = area.yMin, yMax = area.yMax;
+            if (side.x < 0) xMin = line;
+            else if (side.x > 0) xMax = line;
+            else if (side.y < 0) yMin = line;
+            else yMax = line;
+            return new RectInt(xMin, yMin, xMax - xMin, yMax - yMin);
+        }
+
+        private int Unsupported()
+        {
+            if (floors < 2) return 0;
+            var below = Cells(0);
+            return Cells(1).Keys.Count(cell => !below.ContainsKey(cell));
+        }
+
+        private string OverlapProblem(int floor)
+        {
+            var placed = rooms.Where(room => room.placed && room.floor == floor).ToArray();
+            for (int i = 0; i < placed.Length; i++)
+            {
+                if (floors == 2 && hasStair && Stair.Overlaps(placed[i].Area)) return $"{placed[i].Label} invadiría la escalera.";
+                for (int j = i + 1; j < placed.Length; j++)
+                    if (placed[i].Area.Overlaps(placed[j].Area)) return $"{placed[i].Label} se superpondría con {placed[j].Label}.";
+            }
+            return null;
+        }
+
+        // Empuja o tira un muro del ambiente, como las flechas de los Sims. Si el muro es compartido, el vecino lo sigue.
+        public bool PushWall(int roomId, Vector2Int side, int line, bool shared, out string problem)
+        {
+            problem = null;
+            var room = rooms.Find(item => item.id == roomId);
+            if (room == null || !room.placed) { problem = "Elegí un ambiente ubicado."; return false; }
+            int old = SideLine(room.Area, side);
+            if (line == old) return false;
+            if (room.kind == HouseRoom.Cochera) { problem = "La cochera tiene una medida fija de 4 × 8 m."; return false; }
+            var changes = new List<(HouseRoomSpec room, RectInt area)> { (room, WithSide(room.Area, side, line)) };
+            if (shared)
+                foreach (var other in rooms.Where(other => other != room && other.placed && other.floor == room.floor &&
+                    other.kind != HouseRoom.Cochera && SideLine(other.Area, -side) == old))
+                {
+                    bool touching = side.x != 0
+                        ? other.z < room.z + room.depth && other.z + other.depth > room.z
+                        : other.x < room.x + room.width && other.x + other.width > room.x;
+                    if (touching) changes.Add((other, WithSide(other.Area, -side, line)));
+                }
+            foreach (var (item, area) in changes)
+            {
+                if (area.width < 1 || area.height < 1) { problem = $"{item.Label} no puede achicarse más."; return false; }
+                if (!Contains(area)) { problem = $"{item.Label} saldría del terreno."; return false; }
+            }
+            int unsupported = Unsupported();
+            var before = changes.Select(change => change.room.Area).ToArray();
+            foreach (var (item, area) in changes) (item.x, item.z, item.width, item.depth) = (area.xMin, area.yMin, area.width, area.height);
+            problem = OverlapProblem(room.floor);
+            if (problem == null && Unsupported() > unsupported) problem = "La planta alta quedaría sin apoyo.";
+            if (problem != null)
+            {
+                for (int i = 0; i < changes.Count; i++)
+                    (changes[i].room.x, changes[i].room.z, changes[i].room.width, changes[i].room.depth) =
+                        (before[i].xMin, before[i].yMin, before[i].width, before[i].height);
+                return false;
+            }
+            var ids = changes.Select(change => change.room.id).ToHashSet();
+            furnishings.RemoveAll(item => ids.Contains(item.room));
+            props.RemoveAll(item => item.floor == room.floor && RoomAt(item.floor, new Vector2(item.x, item.z)) == null);
+            CleanOpenings();
+            return true;
+        }
+
+        // Gira el ambiente 90° sobre su centro con sus muebles, aberturas y pintura.
+        public bool RotateRoom(int roomId, bool clockwise, out string problem)
+        {
+            problem = null;
+            var room = rooms.Find(item => item.id == roomId);
+            if (room == null || !room.placed) { problem = "Elegí un ambiente ubicado."; return false; }
+            if (room.kind == HouseRoom.Cochera) { problem = "La cochera mantiene el lado angosto hacia el frente."; return false; }
+            var old = room.Area;
+            if (old.height > width || old.width > depth) { problem = $"{room.Label} no entra girado en el terreno."; return false; }
+            var area = new RectInt(
+                Mathf.Clamp(old.x + Mathf.FloorToInt((old.width - old.height) * .5f), 0, width - old.height),
+                Mathf.Clamp(old.y + Mathf.FloorToInt((old.height - old.width) * .5f), 0, depth - old.width), old.height, old.width);
+            var cells = Cells(room.floor);
+            int unsupported = Unsupported();
+            (room.x, room.z, room.width, room.depth) = (area.xMin, area.yMin, area.width, area.height);
+            problem = OverlapProblem(room.floor);
+            if (problem == null && Unsupported() > unsupported) problem = "La planta alta quedaría sin apoyo.";
+            if (problem != null)
+            {
+                (room.x, room.z, room.width, room.depth) = (old.xMin, old.yMin, old.width, old.height);
+                return false;
+            }
+
+            float degrees = clockwise ? 90 : -90;
+            var turn = Quaternion.Euler(0, degrees, 0);
+            var from = old.center * Module;
+            var to = area.center * Module;
+            Vector2 Rotate(Vector2 vector)
+            {
+                var value = turn * new Vector3(vector.x, 0, vector.y);
+                return new Vector2(value.x, value.z);
+            }
+            Vector2 Move(Vector2 point) => to + Rotate(point - from);
+            HouseEdge Turned(HouseEdge edge, Vector2 point, bool positive, out float offset, out bool facing)
+            {
+                var center = Move(point);
+                var next = edge.alongX
+                    ? new HouseEdge(edge.floor, Mathf.RoundToInt(center.x / Module), Mathf.FloorToInt(center.y / Module + .0001f), false)
+                    : new HouseEdge(edge.floor, Mathf.FloorToInt(center.x / Module + .0001f), Mathf.RoundToInt(center.y / Module), true);
+                offset = next.alongX ? center.x - (next.x + .5f) * Module : center.y - (next.z + .5f) * Module;
+                facing = Vector2.Dot(Rotate(edge.Normal * (positive ? 1 : -1)), next.Normal) > 0;
+                return next;
+            }
+
+            var rect = new Rect(old.x * Module, old.y * Module, old.width * Module, old.height * Module);
+            foreach (var item in props.Where(item => item.floor == room.floor && rect.Contains(new Vector2(item.x, item.z))))
+            {
+                var point = Move(new Vector2(item.x, item.z));
+                (item.x, item.z, item.yaw) = (point.x, point.y, Mathf.Repeat(item.yaw + degrees, 360));
+            }
+            foreach (var item in openings.Where(item => item.edge.floor == room.floor &&
+                (Owner(cells, item.edge.Negative) == room.id || Owner(cells, item.edge.Positive) == room.id)))
+            {
+                item.edge = Turned(item.edge, item.Center, item.intoPositive, out float offset, out bool into);
+                (item.offset, item.intoPositive) = (offset, into);
+            }
+            foreach (var item in paints.Where(item => item.edge.floor == room.floor &&
+                Owner(cells, item.positive ? item.edge.Positive : item.edge.Negative) == room.id))
+            {
+                item.edge = Turned(item.edge, item.edge.Center, item.positive, out _, out bool into);
+                item.positive = into;
+            }
+            furnishings.RemoveAll(item => item.room == room.id);
+            CleanOpenings();
+            return true;
+        }
+
+        // Cambia el uso del ambiente. El amoblamiento automático se vuelve a calcular.
+        public string ChangeKind(int roomId, HouseRoom kind)
+        {
+            var room = rooms.Find(item => item.id == roomId);
+            if (room == null) return "Elegí un ambiente.";
+            if (kind == HouseRoom.Cochera && room.kind != HouseRoom.Cochera && !GarageShape(room))
+                return "La cochera necesita 4 × 8 m en planta baja con el lado angosto al frente.";
+            room.kind = kind;
+            furnishings.RemoveAll(item => item.room == roomId);
+            CleanOpenings();
+            return null;
+        }
+
         public bool GarageShape(HouseRoomSpec room) => room.floor == 0 &&
             (FrontDirection.y != 0 ? room.width == 1 && room.depth == 2 : room.width == 2 && room.depth == 1);
 

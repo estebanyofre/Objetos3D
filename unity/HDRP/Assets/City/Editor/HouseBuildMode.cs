@@ -11,7 +11,7 @@ using Object = UnityEngine.Object;
 
 namespace CityCatalog.Editor
 {
-    internal enum HouseBuildTool { Ambiente, Muro, Abertura, Escalera, Mano, Mazo, Pintura, Muebles }
+    internal enum HouseBuildTool { Ambiente, Muro, Abertura, Escalera, Mano, Mazo, Pintura, Muebles, Cuentagotas }
     internal enum HouseWallView { Altos, Recortados, Bajos }
 
     // Modo construcción en la Scene view: herramientas, cámara y vista de muros al estilo de los Sims.
@@ -85,6 +85,20 @@ namespace CityCatalog.Editor
         private static RectInt? candidateArea;
         private static HouseProp pendingProp;
 
+        // Ambiente elegido con sus flechas para empujar muros, como en los Sims 4.
+        private static int roomFocus;
+        private static Vector2Int? pushSide, hoverSide;
+        private static int pushLine;
+        private static bool pushShared;
+        private static readonly List<RectInt> PushPreview = new();
+        // Trazo de pintura: se aplica al soltar, en un solo paso de Deshacer.
+        private static bool stroking;
+        private static readonly List<(HouseEdge edge, bool positive)> StrokeFaces = new();
+        private static readonly List<int> StrokeRooms = new();
+        private static bool showGrid = true, topView;
+        private static Quaternion savedRotation;
+        private static bool savedOrthographic;
+
         private static HousePlan Plan => HouseSession.Plan;
         private static Matrix4x4 Anchor => Matrix4x4.TRS(anchorPosition, anchorRotation, Vector3.one);
         private static float Base => floor * HousePlan.Storey;
@@ -152,6 +166,11 @@ namespace CityCatalog.Editor
         {
             dragCell = wallStart = null;
             hover = selected = grabbed = null;
+            pushSide = hoverSide = null;
+            PushPreview.Clear();
+            stroking = false;
+            StrokeFaces.Clear();
+            StrokeRooms.Clear();
             candidate = null;
             candidateArea = null;
             pendingProp = null;
@@ -516,6 +535,7 @@ namespace CityCatalog.Editor
             }
             tool = next;
             ResetInteraction();
+            if (tool is not (HouseBuildTool.Ambiente or HouseBuildTool.Mano)) roomFocus = 0;
             ClearGhost();
             if (tool != HouseBuildTool.Muebles) ClearPieceGhost();
             status = null;
@@ -527,6 +547,7 @@ namespace CityCatalog.Editor
             next = Mathf.Clamp(next, 0, Plan.floors - 1);
             if (next == floor) return;
             floor = next;
+            roomFocus = 0;
             ResetInteraction();
             ClearGhost();
             SceneView.RepaintAll();
@@ -600,7 +621,9 @@ namespace CityCatalog.Editor
         private static void DeleteSelected()
         {
             if (selected != null) Demolish(selected);
+            else if (FocusRoom is { } room) Demolish(new Target { kind = TargetKind.Ambiente, room = room });
             selected = null;
+            roomFocus = 0;
             SceneView.RepaintAll();
         }
 
@@ -608,6 +631,7 @@ namespace CityCatalog.Editor
         private static void Cancel()
         {
             if (tool == HouseBuildTool.Muebles && furnitureAsset != null) { furnitureAsset = null; ClearPieceGhost(); }
+            else if (roomFocus != 0 && grabbed == null && pushSide == null) roomFocus = 0;
             else if (grabbed == null && selected == null && dragCell == null && wallStart == null) SetTool(HouseBuildTool.Mano);
             if (grabbed != null) dirty = true;
             ResetInteraction();
@@ -639,8 +663,66 @@ namespace CityCatalog.Editor
         [Shortcut("Ciudad/Construcción/Muebles", typeof(HouseBuildShortcuts), KeyCode.Alpha8)]
         private static void ToolFurniture() => SetTool(HouseBuildTool.Muebles);
 
+        [Shortcut("Ciudad/Construcción/Cuentagotas", typeof(HouseBuildShortcuts), KeyCode.Alpha9)]
+        private static void ToolEyedropper() => SetTool(HouseBuildTool.Cuentagotas);
+
+        // Las mismas letras que el modo construcción de los Sims 4. La E sigue girando la cámara, así que el cuentagotas usa la I.
+        [Shortcut("Ciudad/Construcción/Ambiente (Sims)", typeof(HouseBuildShortcuts), KeyCode.P)]
+        private static void ToolRoomLetter() => SetTool(HouseBuildTool.Ambiente);
+
+        [Shortcut("Ciudad/Construcción/Muro (Sims)", typeof(HouseBuildShortcuts), KeyCode.B)]
+        private static void ToolWallLetter() => SetTool(HouseBuildTool.Muro);
+
+        [Shortcut("Ciudad/Construcción/Mano (Sims)", typeof(HouseBuildShortcuts), KeyCode.H)]
+        private static void ToolHandLetter() => SetTool(HouseBuildTool.Mano);
+
+        [Shortcut("Ciudad/Construcción/Mazo (Sims)", typeof(HouseBuildShortcuts), KeyCode.K)]
+        private static void ToolHammerLetter() => SetTool(HouseBuildTool.Mazo);
+
+        [Shortcut("Ciudad/Construcción/Pintura (Sims)", typeof(HouseBuildShortcuts), KeyCode.R)]
+        private static void ToolPaintLetter() => SetTool(HouseBuildTool.Pintura);
+
+        [Shortcut("Ciudad/Construcción/Muebles (letra)", typeof(HouseBuildShortcuts), KeyCode.M)]
+        private static void ToolFurnitureLetter() => SetTool(HouseBuildTool.Muebles);
+
+        [Shortcut("Ciudad/Construcción/Cuentagotas (letra)", typeof(HouseBuildShortcuts), KeyCode.I)]
+        private static void ToolEyedropperLetter() => SetTool(HouseBuildTool.Cuentagotas);
+
+        [Shortcut("Ciudad/Construcción/Grilla", typeof(HouseBuildShortcuts), KeyCode.G)]
+        private static void ToggleGrid()
+        {
+            showGrid = !showGrid;
+            SceneView.RepaintAll();
+        }
+
+        [Shortcut("Ciudad/Construcción/Vista cenital", typeof(HouseBuildShortcuts), KeyCode.T)]
+        private static void ToggleTopView()
+        {
+            var view = SceneView.lastActiveSceneView;
+            if (view == null) return;
+            if (topView)
+            {
+                view.orthographic = savedOrthographic;
+                view.LookAt(view.pivot, savedRotation, view.size);
+            }
+            else
+            {
+                (savedRotation, savedOrthographic) = (view.rotation, view.orthographic);
+                view.orthographic = true;
+                view.LookAt(view.pivot, anchorRotation * Quaternion.Euler(90, 0, 0), view.size);
+            }
+            topView = !topView;
+        }
+
         private static void Rotate(float degrees)
         {
+            if (tool is HouseBuildTool.Ambiente or HouseBuildTool.Mano && FocusRoom != null &&
+                (selected == null || selected.kind == TargetKind.Ambiente))
+            {
+                RotateRoom(degrees > 0);
+                SceneView.RepaintAll();
+                return;
+            }
             switch (tool)
             {
                 case HouseBuildTool.Muebles:

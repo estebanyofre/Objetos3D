@@ -47,7 +47,7 @@ Los cortes fechados de este archivo documentan el estado histórico de cada lote
 | **PR-G2** Servicios, envolvente y equipamiento de edificio | 104, 105, 109, 110, 112–114, 116–134, 136, 137, 139–145, 148, 149, 160 (38) | Procedural (`tools/building_services.py`) | **Exportado y revisado (paso 23)** |
 | **PR-H1** Cercos, servicios domiciliarios, techos y plantas | 166–168, 170–174, 178, 180, 181, 184–188, 190–192, 194–196 (22) | Procedural (`tools/neighborhood.py`) con hojas en atlas LeafSet y recorte alfa | **Exportado y revisado (paso 24)**. 180 y 195 (descartados de PH-1) se hicieron aquí |
 | **PR-H2** Patio, pileta, mascotas, residuos y seguridad | 200–204, 206–221, 229, 231–234, 237 (27) | Procedural (`tools/neighborhood.py`) | **Exportado y revisado (paso 25)**. 233 (descartado de PH-1) se hizo aquí |
-| **PR-I** Edificios completos | 161–165, 241–269 (34) | Procedural (`tools/buildings.py`) | **Exportado y revisado (paso 37)** |
+| **PR-I** Edificios completos | 161–165, 241–269 (34) | Procedural (`tools/buildings.py` + `tools/facade.py`) | **Exportado y revisado (paso 37); fachadas con vanos reales (paso 44)** |
 | **PR-J** Vehículos | 222–228, 275–288, 299, 313, 314, 371–379 (33) | Procedural (`tools/vehicles.py`) | **Exportado y revisado (paso 36)** |
 | **PR-K1** Parque: portal, senderos, puentes, servicios y miradores | 401, 404, 405, 407–410, 412–423 (19) | Procedural (`tools/park.py`) | **Exportado y revisado (paso 26)**. 410 (descartado de PH-1) se hizo aquí |
 | **PR-K2** Parque: arte, jardín, agua, fauna y casetas | 426–436, 440–449 (21) | Procedural (`tools/park.py`) | **Exportado y revisado (paso 29)** |

@@ -40,6 +40,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 39 | 2026-11-08 | Importación en Unity de los 159 IDs nuevos; inventario completo | HDRP 570 y URP 570 prefabs, 0 con problemas |
 | 40 | 2026-11-08 | Texturas de los `.blend` por ruta relativa en todo el catálogo | 32,16 GB → 0,40 GB; D: de 16 a 45 GB libres |
 | 41 | 2026-11-08 | Catálogo exportable como paquete UPM de Unity (URP y HDRP) | Instalado en un proyecto URP vacío: 570 prefabs cargados, 0 scripts faltantes, 0 materiales faltantes, 0 shaders con error y 0 mallas faltantes |
+| 44 | 2026-11-08 | Fachadas con vanos reales en los 34 edificios del lote PR-I | Blender sin problemas; HDRP 570 prefabs, 0 con problemas y física OK; URP pendiente (editor abierto) |
 
 ---
 
@@ -1125,3 +1126,36 @@ Pedido del usuario: "terminar de generar los modelos". Se produjeron todos los I
 - **Evidencia:** `HouseJointCapture.Run` en HDRP generó 11 capturas en `evidencias/paso-43-uniones/`. Muestran la esquina de la azotea con pintura, el zócalo, la esquina cóncava, la faja, el frontón y el parapeto contra la planta alta.
   - Quedan algunos puntos de luz aislados en el borde superior del módulo `city-482`, que es una malla del catálogo.
   - `.gitignore` excluye `Catalogo/registro/*`, así que las capturas quedan solo en local.
+
+## Paso 44. Fachadas con vanos reales en los edificios del lote PR-I — 2026-11-08
+
+- **Pedido del usuario:** las fachadas se veían falsas, las ventanas parecían puestas por arriba y los cristales no se veían bien. Pidió más realismo, con un nivel AAA o superior, y mantener los edificios como envolventes.
+- **Causa:** `buildings.py` armaba cada edificio como una caja maciza y pegaba encima, a 5 mm del muro, una caja de vidrio con cuatro listones de marco. No había vano, mocheta ni profundidad, y a través del vidrio se veía el ladrillo (evidencia del paso 37, `city-163-cerca.png`).
+- **Nuevo módulo `tools/facade.py`:**
+  - `Shell`: muros como malla con huecos reales, sin booleanos. Mochetas del espesor del muro (0,20 a 0,50 m) con la terminación exterior hasta el marco y revoque interior detrás. Cambios de material por altura (basamentos), molduras y losas vistas que se interrumpen en los vanos, y pilastras en los paños ciegos.
+  - Vanos: ventana (corrediza o de abrir, con banderola automática por encima de 2 m), puerta-balcón, vidriera con parantes y puertas vidriadas con barrales, puerta de madera con tableros, portón seccional (cerrado con visores o levantado), muro cortina con antepechos opacos por losa y banda de policarbonato.
+  - Detalles: alféizar de piedra con pendiente y goterón, antepecho interior, dintel de hormigón, moldura clásica con cornisa, persiana de enrollar con guías y tablillas a alturas variadas, rejas, postigos de librillo, manijas y tiradores.
+  - Detrás de cada vidrio hay un ambiente cerrado: piso, cielorraso, paredes, zócalo, luminaria encendida o apagada, y muebles y textiles según el uso. Hay diez tipos: vivienda, hotel, oficina, hospital, aula, local, hall, biblioteca, restaurante y depósito. Los ambientes se ajustan para no superponerse entre vanos vecinos ni en las esquinas.
+  - `glass_pavilion`: hall vidriado con entrepisos, barandas de vidrio y puertas, para la universidad (245) y el cine (254).
+  - Las piezas se acumulan por grupo y material, sin cientos de objetos. Los muros, el vidrio, los interiores y las persianas no se deciman (`lod_keep`). Las carpinterías y molduras pierden el chaflán desde LOD1 (`lod_flat`), y herrajes, muebles y equipos no pasan a LOD2 (`lod_drop`).
+- **Materiales nuevos en `pbr.PLAIN`:** vidrio float de fachada y vidrio de control solar, transparentes y casi espejados. También pinturas interiores, cielorraso, luminaria apagada, estor y policarbonato. Se agregaron a la lista de materiales sin textura de `CityCatalogValidation.cs`.
+- **`buildings.py` reescrito** sobre el módulo, con los mismos IDs, escala y elementos exteriores. Cada edificio tiene su lenguaje:
+  - Casa (161): carpintería de madera con postigos verdes y zócalo de piedra.
+  - Dúplex (162) y edificio de departamentos (163): persianas de PVC, balcones con baranda de herrería o vidrio, condensadoras de aire acondicionado y caños de lluvia.
+  - Municipalidad (241), estación (249) y museo (252): molduras de travertino o revoque y ventanas de abrir con banderola.
+  - Hospital (242): parasoles horizontales.
+  - Clínica (243), banco (261), aeropuerto (251) y shopping (258): muro cortina.
+  - Hotel (264): balcones vidriados y lobby.
+  - Natatorio (257): la bóveda pasa a ser de policarbonato traslúcido, porque a través de un vidrio se habría visto la losa.
+  - Carport (165), estadio (255), cajero (262) y estacionamiento (269) no tienen fachada con vanos: se reconstruyeron sin cambios de diseño.
+- **Unity:** colisión por malla para los edificios que faltaban en `MeshCollision`. Con las piezas agrupadas, la caja de cada grupo tapaba la vereda bajo balcones y marquesinas.
+- **Resultados:**
+  - Blender: 34 de 34 exportados (`.blend`, FBX con LOD0–LOD2, miniatura) y GLB web. Ejemplos de triángulos LOD0/1/2: 163 → 119 876 / 42 924 / 37 235; 242 → 194 632 / 74 240 / 63 221; 264 → 245 732 / 93 554 / 75 167.
+  - HDRP: `ImportPrefabs`, `Validate` y `ValidatePhysics` para los 34 IDs. 570 prefabs con 0 problemas; los 34 con LOD 3/3, mapas completos y colisión por malla.
+  - URP: no se reimportó porque el proyecto estaba abierto en el editor de otra sesión. Queda en "pendiente de reimportar".
+- **Evidencia:** `evidencias/paso-44-fachadas/`. Contiene 90 renders con cielo físico de los 30 edificios con fachada (vista general, peatón a 1,7 m y primer plano de una ventana, generados con `tools/render_buildings.py`), los logs y `validacion-HDRP.json` y `fisica-HDRP.csv`. No se versiona.
+- **Calidad:** los 34 quedan en "Pasa" técnico (AAA en Blender y U1 en HDRP). La revisión humana y la aprobación siguen pendientes.
+- **Próximo paso:**
+  - Reimportar en URP con el editor cerrado: `CITY_ASSET_IDS` con los 34 IDs, `ImportPrefabs`, `Validate` y `ValidatePhysics`.
+  - Hacer el recorrido U2.
+  - Mejoras posibles: suciedad y chorreaduras bajo los alféizares (necesita un shader de detalle en Unity), techos de tejas con relieve en la casa y plantas en los halls.

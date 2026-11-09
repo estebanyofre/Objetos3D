@@ -160,6 +160,18 @@ PLAIN = {
     "brasas":      dict(name="Brasas", color=(1.0, .32, .06), roughness=.8, emission=4.0),
     "cafe":        dict(name="Café", color=(.035, .016, .008), roughness=.04),
     "agua":        dict(name="Agua", color=(.85, .92, .93), roughness=.02, transmission=1.0, alpha=.25),
+    # Paso 44: fachadas con vanos reales e interiores falsos detrás del vidrio (tools/facade.py).
+    "vidrio_fachada":       dict(name="Vidrio float de fachada", color=(.86, .92, .90), roughness=.015, transmission=1.0, alpha=.20),
+    "vidrio_control_solar": dict(name="Vidrio de control solar", color=(.46, .58, .62), roughness=.02, transmission=1.0, alpha=.42),
+    "policarbonato":        dict(name="Policarbonato alveolar opalino", color=(.78, .80, .80), roughness=.35),
+    "interior_blanco":      dict(name="Pintura interior blanca", color=(.62, .61, .58), roughness=.85),
+    "interior_calido":      dict(name="Pintura interior marfil", color=(.60, .52, .40), roughness=.85),
+    "interior_gris":        dict(name="Pintura interior gris perla", color=(.42, .43, .43), roughness=.85),
+    "interior_verde":       dict(name="Pintura interior verde agua", color=(.45, .56, .50), roughness=.85),
+    "interior_zocalo":      dict(name="Zócalo interior de madera pintada", color=(.30, .28, .26), roughness=.6),
+    "cielorraso":           dict(name="Cielorraso de yeso", color=(.70, .70, .68), roughness=.9),
+    "cielorraso_luminaria": dict(name="Luminaria apagada", color=(.55, .56, .57), roughness=.35),
+    "estor":                dict(name="Tela de estor screen", color=(.50, .48, .44), roughness=.95),
 }
 MAPS = ("BaseColor", "Normal", "Roughness", "Metallic", "AO", "MaskMap", "MetallicSmoothness")
 
@@ -531,6 +543,14 @@ def _lod_copy(obj, level):
     copy.matrix_parent_inverse = obj.matrix_parent_inverse.copy()
     copy.name = obj.name.rsplit("_LOD0", 1)[0] + f"_LOD{level}"
     bevels = [m for m in copy.modifiers if m.type == "BEVEL"]
+    if obj.get("lod_keep"):
+        return copy  # fachadas con huecos (paso 44): planas y de pocos polígonos, el decimado abre grietas
+    if obj.get("lod_flat"):
+        # Carpinterías y molduras de fachada (paso 44): cajas con chaflán; desde LOD1 se quita el chaflán.
+        for m in bevels:
+            copy.modifiers.remove(m)
+        _mark_sharp(copy.data)
+        return copy
     if obj.get("foliage"):
         _thin_foliage(copy.data, level)
         return copy
@@ -568,7 +588,8 @@ def finalize_scene(seed=0, lods=True):
     if lods:
         for obj in meshes:
             obj.name = obj.name + "_LOD0"
-            copies += [_lod_copy(obj, 1), _lod_copy(obj, 2)]
+            # lod_drop = 2: piezas chicas (herrajes, muebles interiores) que no llegan al LOD2.
+            copies += [_lod_copy(obj, level) for level in (1, 2) if level < obj.get("lod_drop", 3)]
     for obj in meshes + copies:
         _bake_modifiers(obj)
         if not obj.get("keep_uv"):

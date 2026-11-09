@@ -35,7 +35,8 @@ unity/*/Assets/City/Generated.meta
 # Vista local del catálogo (la regenera tools/prepare_catalog.py o catalog.save).
 Catalogo/catalogo-local.js
 Catalogo/modelos-locales/
-Catalogo/labels
-Catalogo/labels/*
+# Etiquetas y evidencias pesadas del registro (se quedan en disco, no se suben).
+# Los documentos del registro (*.md de primer nivel) sí se versionan: AGENTS.md los usa.
+Catalogo/labels/
 Catalogo/registro/*
-!Catalogo/registro/CONSTRUCTOR-DE-CASAS.md
+!Catalogo/registro/*.md

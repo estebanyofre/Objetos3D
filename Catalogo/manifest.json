@@ -126,7 +126,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa",
+        "Puertas"
+      ]
     },
     {
       "id": "city-002",
@@ -246,7 +250,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-003",
@@ -398,7 +405,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-004",
@@ -537,7 +547,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa",
+        "Puertas"
+      ]
     },
     {
       "id": "city-005",
@@ -689,7 +703,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-006",
@@ -807,7 +824,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-007",
@@ -991,7 +1011,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-008",
@@ -1147,7 +1170,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-009",
@@ -1399,7 +1425,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-010",
@@ -1587,7 +1616,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-011",
@@ -1680,7 +1712,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-012",
@@ -1837,7 +1872,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa",
+        "Iluminación"
+      ]
     },
     {
       "id": "city-013",
@@ -1972,7 +2011,11 @@
         "LOD1": 1508,
         "LOD2": 1232
       },
-      "web": "assets/city-013/web.glb"
+      "web": "assets/city-013/web.glb",
+      "tags": [
+        "Casa",
+        "Iluminación"
+      ]
     },
     {
       "id": "city-014",
@@ -2085,7 +2128,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-015",
@@ -2209,7 +2255,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-016",
@@ -2333,7 +2382,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-017",
@@ -2511,7 +2563,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa",
+        "Ventanas"
+      ]
     },
     {
       "id": "city-018",
@@ -2604,7 +2660,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-019",
@@ -2728,7 +2787,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-020",
@@ -2820,7 +2882,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-021",
@@ -2965,7 +3030,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa",
+        "Ventanas"
+      ]
     },
     {
       "id": "city-022",
@@ -3064,7 +3133,11 @@
           "summary": "Las grapas de amure se soldaron al dorso del marco y entran al muro.",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Casa",
+        "Ventanas"
+      ]
     },
     {
       "id": "city-023",
@@ -3157,7 +3230,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-024",
@@ -3313,7 +3389,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-025",
@@ -3469,7 +3548,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-026",
@@ -3742,7 +3824,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-027",
@@ -3972,7 +4057,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-028",
@@ -4160,7 +4248,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-029",
@@ -4347,7 +4438,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-030",
@@ -4440,7 +4534,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-031",
@@ -4533,7 +4630,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-032",
@@ -4626,7 +4726,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-033",
@@ -4835,7 +4938,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-034",
@@ -4991,7 +5097,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-035",
@@ -5116,7 +5225,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-036",
@@ -5240,7 +5352,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-037",
@@ -5386,7 +5501,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-038",
@@ -5500,7 +5618,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-039",
@@ -5625,7 +5746,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa",
+        "Interiores",
+        "Plantas"
+      ]
     },
     {
       "id": "city-040",
@@ -5718,7 +5844,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa",
+        "Plantas"
+      ]
     },
     {
       "id": "city-041",
@@ -5873,7 +6003,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-042",
@@ -6060,7 +6193,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-043",
@@ -6153,7 +6289,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-044",
@@ -6246,7 +6385,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-045",
@@ -6455,7 +6597,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa",
+        "Iluminación"
+      ]
     },
     {
       "id": "city-046",
@@ -6643,7 +6789,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-047",
@@ -6991,7 +7140,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-048",
@@ -7296,7 +7448,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-049",
@@ -7516,7 +7671,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-050",
@@ -7714,7 +7872,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-051",
@@ -7870,7 +8031,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-052",
@@ -7994,7 +8158,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-053",
@@ -8214,7 +8381,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-054",
@@ -8402,7 +8572,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-055",
@@ -8568,7 +8741,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-056",
@@ -8766,7 +8942,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-057",
@@ -8943,7 +9122,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-058",
@@ -9120,7 +9302,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-059",
@@ -9213,7 +9398,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-060",
@@ -9369,7 +9557,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-061",
@@ -9599,7 +9790,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-062",
@@ -9819,7 +10013,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-063",
@@ -10039,7 +10236,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-064",
@@ -10226,7 +10426,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-065",
@@ -10319,7 +10522,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa",
+        "Iluminación"
+      ]
     },
     {
       "id": "city-066",
@@ -10508,7 +10715,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-067",
@@ -10729,7 +10939,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-068",
@@ -10822,7 +11035,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-069",
@@ -11042,7 +11258,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-070",
@@ -11315,7 +11534,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-071",
@@ -11440,7 +11662,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-072",
@@ -11628,7 +11853,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-073",
@@ -11752,7 +11980,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-074",
@@ -11876,7 +12107,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-075",
@@ -12000,7 +12234,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-076",
@@ -12220,7 +12457,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-077",
@@ -12386,7 +12626,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-078",
@@ -12531,7 +12774,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-079",
@@ -12836,7 +13082,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-080",
@@ -13173,7 +13422,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Casa"
+      ]
     },
     {
       "id": "city-081",
@@ -13286,7 +13538,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio",
+        "Puertas"
+      ]
     },
     {
       "id": "city-082",
@@ -13537,7 +13793,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-083",
@@ -13821,7 +14080,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-084",
@@ -14030,7 +14292,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio",
+        "Señalización"
+      ]
     },
     {
       "id": "city-085",
@@ -14218,7 +14484,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-086",
@@ -14374,7 +14643,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-087",
@@ -14551,7 +14823,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-088",
@@ -14845,7 +15120,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-089",
@@ -15086,7 +15364,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-090",
@@ -15210,7 +15491,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-091",
@@ -15302,7 +15586,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-092",
@@ -15394,7 +15681,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-093",
@@ -15550,7 +15840,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-094",
@@ -15841,7 +16134,10 @@
           "summary": "La plataforma quedó estacionada al pie de la escalera (antes la atravesaba); el riel baja en horizontal y las barras de seguridad pivotan desde el carro.",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-095",
@@ -15997,7 +16293,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio",
+        "Señalización"
+      ]
     },
     {
       "id": "city-096",
@@ -16131,7 +16431,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio",
+        "Iluminación"
+      ]
     },
     {
       "id": "city-097",
@@ -16415,7 +16719,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-098",
@@ -16663,7 +16970,10 @@
           "summary": "Manguera chata continua plegada en serpentina, conectada a una válvula angular con alimentación desde arriba; la lanza cuelga de su gancho.",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-099",
@@ -16819,7 +17129,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-100",
@@ -17007,7 +17320,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-101",
@@ -17152,7 +17468,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-102",
@@ -17318,7 +17637,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-103",
@@ -17612,7 +17934,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-104",
@@ -17768,7 +18093,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-105",
@@ -17924,7 +18252,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-106",
@@ -18049,7 +18380,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-107",
@@ -18174,7 +18508,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-108",
@@ -18267,7 +18604,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-109",
@@ -18518,7 +18858,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-110",
@@ -18841,7 +19184,10 @@
           "summary": "El bastidor tiene parantes; las barras de cobre apoyan en aisladores sobre travesaños y el cartel cuelga del bastidor.",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-111",
@@ -18955,7 +19301,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-112",
@@ -19175,7 +19524,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-113",
@@ -19395,7 +19747,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-114",
@@ -19679,7 +20034,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-115",
@@ -19772,7 +20130,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-116",
@@ -19896,7 +20257,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-117",
@@ -20084,7 +20448,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-118",
@@ -20293,7 +20660,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-119",
@@ -20449,7 +20819,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio",
+        "Calle"
+      ]
     },
     {
       "id": "city-120",
@@ -20605,7 +20979,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-121",
@@ -20761,7 +21138,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-122",
@@ -20913,7 +21293,12 @@
           "summary": "El zócalo de hormigón es un brocal hueco de 10 cm alrededor del vano; el marco de aluminio también es un aro.",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Edificio",
+        "Ventanas",
+        "Iluminación"
+      ]
     },
     {
       "id": "city-123",
@@ -21058,7 +21443,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-124",
@@ -21203,7 +21591,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-125",
@@ -21359,7 +21750,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-126",
@@ -21451,7 +21845,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-127",
@@ -21575,7 +21972,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-128",
@@ -21667,7 +22067,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-129",
@@ -21823,7 +22226,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-130",
@@ -21947,7 +22353,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-131",
@@ -22135,7 +22544,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-132",
@@ -22312,7 +22724,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-133",
@@ -22532,7 +22947,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio",
+        "Puertas"
+      ]
     },
     {
       "id": "city-134",
@@ -22624,7 +23043,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio",
+        "Puertas"
+      ]
     },
     {
       "id": "city-135",
@@ -22780,7 +23203,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio",
+        "Señalización"
+      ]
     },
     {
       "id": "city-136",
@@ -23000,7 +23427,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-137",
@@ -23273,7 +23703,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-138",
@@ -23366,7 +23799,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio",
+        "Residuos"
+      ]
     },
     {
       "id": "city-139",
@@ -23710,7 +24147,11 @@
           "summary": "Rediseñada como compactadora vertical (enfardadora): cabezal de prensa con cilindro, puerta de carga con mirilla, puerta de expulsión con trabas, tablero y grupo hidráulico.",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Edificio",
+        "Residuos"
+      ]
     },
     {
       "id": "city-140",
@@ -24118,7 +24559,10 @@
           "summary": "La bolsa de residuos entra por un aro abierto con el borde doblado; ya no atraviesa el bastidor.",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-141",
@@ -24313,7 +24757,10 @@
           "summary": "Se quitó el cable naranja.",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-142",
@@ -24479,7 +24926,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-143",
@@ -24635,7 +25085,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-144",
@@ -24791,7 +25244,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-145",
@@ -24979,7 +25435,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-146",
@@ -25103,7 +25562,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio",
+        "Bancos"
+      ]
     },
     {
       "id": "city-147",
@@ -25196,7 +25659,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-148",
@@ -25671,7 +26137,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-149",
@@ -25859,7 +26328,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-150",
@@ -26175,7 +26647,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-151",
@@ -26607,7 +27082,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-152",
@@ -26869,7 +27347,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-153",
@@ -27131,7 +27612,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-154",
@@ -27383,7 +27867,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-155",
@@ -27528,7 +28015,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-156",
@@ -27726,7 +28216,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-157",
@@ -27851,7 +28344,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-158",
@@ -28071,7 +28567,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-159",
@@ -28355,7 +28854,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio"
+      ]
     },
     {
       "id": "city-160",
@@ -28575,7 +29077,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Edificio",
+        "Señalización"
+      ]
     },
     {
       "id": "city-161",
@@ -29605,7 +30111,11 @@
         "LOD1": 36074,
         "LOD2": 18547
       },
-      "web": "assets/city-161/web.glb"
+      "web": "assets/city-161/web.glb",
+      "tags": [
+        "Casa",
+        "Barrio"
+      ]
     },
     {
       "id": "city-162",
@@ -30507,7 +31017,10 @@
         "LOD1": 10702,
         "LOD2": 7342
       },
-      "web": "assets/city-162/web.glb"
+      "web": "assets/city-162/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-163",
@@ -31441,7 +31954,10 @@
         "LOD1": 43118,
         "LOD2": 37235
       },
-      "web": "assets/city-163/web.glb"
+      "web": "assets/city-163/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-164",
@@ -32002,7 +32518,10 @@
         "LOD1": 996,
         "LOD2": 836
       },
-      "web": "assets/city-164/web.glb"
+      "web": "assets/city-164/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-165",
@@ -32146,7 +32665,10 @@
         "LOD1": 836,
         "LOD2": 228
       },
-      "web": "assets/city-165/web.glb"
+      "web": "assets/city-165/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-166",
@@ -32430,7 +32952,11 @@
         "LOD1": 7240,
         "LOD2": 3052
       },
-      "web": "assets/city-166/web.glb"
+      "web": "assets/city-166/web.glb",
+      "tags": [
+        "Barrio",
+        "Puertas"
+      ]
     },
     {
       "id": "city-167",
@@ -32650,7 +33176,11 @@
         "LOD1": 11034,
         "LOD2": 5174
       },
-      "web": "assets/city-167/web.glb"
+      "web": "assets/city-167/web.glb",
+      "tags": [
+        "Barrio",
+        "Puertas"
+      ]
     },
     {
       "id": "city-168",
@@ -32806,7 +33336,10 @@
         "LOD1": 14558,
         "LOD2": 6506
       },
-      "web": "assets/city-168/web.glb"
+      "web": "assets/city-168/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-169",
@@ -32938,7 +33471,10 @@
           "summary": "La malla usa la opacidad real de Poly Haven (wire_alpha): lo que se veía negro ahora es transparente.",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-170",
@@ -33094,7 +33630,10 @@
         "LOD1": 392,
         "LOD2": 124
       },
-      "web": "assets/city-170/web.glb"
+      "web": "assets/city-170/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-171",
@@ -33314,7 +33853,10 @@
         "LOD1": 688,
         "LOD2": 228
       },
-      "web": "assets/city-171/web.glb"
+      "web": "assets/city-171/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-172",
@@ -33757,7 +34299,11 @@
         "LOD1": 10672,
         "LOD2": 5844
       },
-      "web": "assets/city-172/web.glb"
+      "web": "assets/city-172/web.glb",
+      "tags": [
+        "Barrio",
+        "Iluminación"
+      ]
     },
     {
       "id": "city-173",
@@ -34231,7 +34777,10 @@
         "LOD1": 13588,
         "LOD2": 7320
       },
-      "web": "assets/city-173/web.glb"
+      "web": "assets/city-173/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-174",
@@ -34451,7 +35000,10 @@
         "LOD1": 4096,
         "LOD2": 2117
       },
-      "web": "assets/city-174/web.glb"
+      "web": "assets/city-174/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-175",
@@ -34607,7 +35159,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio",
+        "Señalización"
+      ]
     },
     {
       "id": "city-176",
@@ -34858,7 +35414,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio",
+        "Calle",
+        "Señalización"
+      ]
     },
     {
       "id": "city-177",
@@ -35121,7 +35682,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio",
+        "Iluminación"
+      ]
     },
     {
       "id": "city-178",
@@ -35383,7 +35948,11 @@
         "LOD1": 5766,
         "LOD2": 3080
       },
-      "web": "assets/city-178/web.glb"
+      "web": "assets/city-178/web.glb",
+      "tags": [
+        "Barrio",
+        "Iluminación"
+      ]
     },
     {
       "id": "city-179",
@@ -35508,7 +36077,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-180",
@@ -35664,7 +36236,10 @@
         "LOD1": 8540,
         "LOD2": 4657
       },
-      "web": "assets/city-180/web.glb"
+      "web": "assets/city-180/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-181",
@@ -35852,7 +36427,10 @@
         "LOD1": 6894,
         "LOD2": 3541
       },
-      "web": "assets/city-181/web.glb"
+      "web": "assets/city-181/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-182",
@@ -35945,7 +36523,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-183",
@@ -36070,7 +36651,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-184",
@@ -36226,7 +36810,10 @@
         "LOD1": 6710,
         "LOD2": 3319
       },
-      "web": "assets/city-184/web.glb"
+      "web": "assets/city-184/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-185",
@@ -36446,7 +37033,10 @@
         "LOD1": 4738,
         "LOD2": 2615
       },
-      "web": "assets/city-185/web.glb"
+      "web": "assets/city-185/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-186",
@@ -36730,7 +37320,10 @@
         "LOD1": 11106,
         "LOD2": 6111
       },
-      "web": "assets/city-186/web.glb"
+      "web": "assets/city-186/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-187",
@@ -36886,7 +37479,10 @@
         "LOD1": 5502,
         "LOD2": 2390
       },
-      "web": "assets/city-187/web.glb"
+      "web": "assets/city-187/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-188",
@@ -37042,7 +37638,10 @@
         "LOD1": 10930,
         "LOD2": 4770
       },
-      "web": "assets/city-188/web.glb"
+      "web": "assets/city-188/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-189",
@@ -37135,7 +37734,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-190",
@@ -37291,7 +37893,11 @@
         "LOD1": 1760,
         "LOD2": 932
       },
-      "web": "assets/city-190/web.glb"
+      "web": "assets/city-190/web.glb",
+      "tags": [
+        "Barrio",
+        "Calle"
+      ]
     },
     {
       "id": "city-191",
@@ -37447,7 +38053,10 @@
         "LOD1": 9042,
         "LOD2": 4158
       },
-      "web": "assets/city-191/web.glb"
+      "web": "assets/city-191/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-192",
@@ -37731,7 +38340,12 @@
         "LOD1": 30255,
         "LOD2": 13235
       },
-      "web": "assets/city-192/web.glb"
+      "web": "assets/city-192/web.glb",
+      "tags": [
+        "Barrio",
+        "Calle",
+        "Plantas"
+      ]
     },
     {
       "id": "city-193",
@@ -37953,7 +38567,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio",
+        "Calle",
+        "Plantas"
+      ]
     },
     {
       "id": "city-194",
@@ -38141,7 +38760,11 @@
         "LOD1": 13156,
         "LOD2": 6384
       },
-      "web": "assets/city-194/web.glb"
+      "web": "assets/city-194/web.glb",
+      "tags": [
+        "Barrio",
+        "Plantas"
+      ]
     },
     {
       "id": "city-195",
@@ -38329,7 +38952,11 @@
         "LOD1": 15071,
         "LOD2": 6686
       },
-      "web": "assets/city-195/web.glb"
+      "web": "assets/city-195/web.glb",
+      "tags": [
+        "Barrio",
+        "Plantas"
+      ]
     },
     {
       "id": "city-196",
@@ -38517,7 +39144,11 @@
         "LOD1": 23036,
         "LOD2": 10054
       },
-      "web": "assets/city-196/web.glb"
+      "web": "assets/city-196/web.glb",
+      "tags": [
+        "Barrio",
+        "Plantas"
+      ]
     },
     {
       "id": "city-197",
@@ -38610,7 +39241,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio",
+        "Plantas"
+      ]
     },
     {
       "id": "city-198",
@@ -38703,7 +39338,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio",
+        "Jardinería"
+      ]
     },
     {
       "id": "city-199",
@@ -38796,7 +39435,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio",
+        "Jardinería"
+      ]
     },
     {
       "id": "city-200",
@@ -39154,7 +39797,10 @@
         "LOD1": 4572,
         "LOD2": 3180
       },
-      "web": "assets/city-200/web.glb"
+      "web": "assets/city-200/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-201",
@@ -39459,7 +40105,10 @@
         "LOD1": 6162,
         "LOD2": 4584
       },
-      "web": "assets/city-201/web.glb"
+      "web": "assets/city-201/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-202",
@@ -39647,7 +40296,10 @@
         "LOD1": 7776,
         "LOD2": 4432
       },
-      "web": "assets/city-202/web.glb"
+      "web": "assets/city-202/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-203",
@@ -39984,7 +40636,10 @@
         "LOD1": 8054,
         "LOD2": 3820
       },
-      "web": "assets/city-203/web.glb"
+      "web": "assets/city-203/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-204",
@@ -40307,7 +40962,10 @@
         "LOD1": 3566,
         "LOD2": 2034
       },
-      "web": "assets/city-204/web.glb"
+      "web": "assets/city-204/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-205",
@@ -40432,7 +41090,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-206",
@@ -40588,7 +41249,10 @@
         "LOD1": 3580,
         "LOD2": 2844
       },
-      "web": "assets/city-206/web.glb"
+      "web": "assets/city-206/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-207",
@@ -40776,7 +41440,10 @@
         "LOD1": 3688,
         "LOD2": 2042
       },
-      "web": "assets/city-207/web.glb"
+      "web": "assets/city-207/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-208",
@@ -40996,7 +41663,10 @@
         "LOD1": 4946,
         "LOD2": 2934
       },
-      "web": "assets/city-208/web.glb"
+      "web": "assets/city-208/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-209",
@@ -41120,7 +41790,10 @@
         "LOD1": 2402,
         "LOD2": 952
       },
-      "web": "assets/city-209/web.glb"
+      "web": "assets/city-209/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-210",
@@ -41276,7 +41949,10 @@
         "LOD1": 7878,
         "LOD2": 3952
       },
-      "web": "assets/city-210/web.glb"
+      "web": "assets/city-210/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-211",
@@ -41496,7 +42172,11 @@
         "LOD1": 3334,
         "LOD2": 1366
       },
-      "web": "assets/city-211/web.glb"
+      "web": "assets/city-211/web.glb",
+      "tags": [
+        "Barrio",
+        "Juegos infantiles"
+      ]
     },
     {
       "id": "city-212",
@@ -41716,7 +42396,10 @@
         "LOD1": 3257,
         "LOD2": 1488
       },
-      "web": "assets/city-212/web.glb"
+      "web": "assets/city-212/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-213",
@@ -41893,7 +42576,10 @@
         "LOD1": 2932,
         "LOD2": 1376
       },
-      "web": "assets/city-213/web.glb"
+      "web": "assets/city-213/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-214",
@@ -42027,7 +42713,10 @@
         "LOD1": 1648,
         "LOD2": 1458
       },
-      "web": "assets/city-214/web.glb"
+      "web": "assets/city-214/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-215",
@@ -42215,7 +42904,10 @@
         "LOD1": 13540,
         "LOD2": 6272
       },
-      "web": "assets/city-215/web.glb"
+      "web": "assets/city-215/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-216",
@@ -42339,7 +43031,10 @@
         "LOD1": 3628,
         "LOD2": 1896
       },
-      "web": "assets/city-216/web.glb"
+      "web": "assets/city-216/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-217",
@@ -42655,7 +43350,10 @@
         "LOD1": 6212,
         "LOD2": 3058
       },
-      "web": "assets/city-217/web.glb"
+      "web": "assets/city-217/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-218",
@@ -42843,7 +43541,11 @@
         "LOD1": 7236,
         "LOD2": 3288
       },
-      "web": "assets/city-218/web.glb"
+      "web": "assets/city-218/web.glb",
+      "tags": [
+        "Barrio",
+        "Residuos"
+      ]
     },
     {
       "id": "city-219",
@@ -43095,7 +43797,11 @@
         "LOD1": 11512,
         "LOD2": 5036
       },
-      "web": "assets/city-219/web.glb"
+      "web": "assets/city-219/web.glb",
+      "tags": [
+        "Barrio",
+        "Residuos"
+      ]
     },
     {
       "id": "city-220",
@@ -43219,7 +43925,12 @@
         "LOD1": 2368,
         "LOD2": 1082
       },
-      "web": "assets/city-220/web.glb"
+      "web": "assets/city-220/web.glb",
+      "tags": [
+        "Barrio",
+        "Jardinería",
+        "Residuos"
+      ]
     },
     {
       "id": "city-221",
@@ -43439,7 +44150,11 @@
         "LOD1": 7111,
         "LOD2": 3167
       },
-      "web": "assets/city-221/web.glb"
+      "web": "assets/city-221/web.glb",
+      "tags": [
+        "Barrio",
+        "Plantas"
+      ]
     },
     {
       "id": "city-222",
@@ -43692,7 +44407,11 @@
         "LOD1": 9456,
         "LOD2": 4816
       },
-      "web": "assets/city-222/web.glb"
+      "web": "assets/city-222/web.glb",
+      "tags": [
+        "Barrio",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-223",
@@ -43913,7 +44632,11 @@
         "LOD1": 1976,
         "LOD2": 1528
       },
-      "web": "assets/city-223/web.glb"
+      "web": "assets/city-223/web.glb",
+      "tags": [
+        "Barrio",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-224",
@@ -44134,7 +44857,11 @@
         "LOD1": 4220,
         "LOD2": 2446
       },
-      "web": "assets/city-224/web.glb"
+      "web": "assets/city-224/web.glb",
+      "tags": [
+        "Barrio",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-225",
@@ -44557,7 +45284,11 @@
         "LOD1": 9550,
         "LOD2": 6243
       },
-      "web": "assets/city-225/web.glb"
+      "web": "assets/city-225/web.glb",
+      "tags": [
+        "Barrio",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-226",
@@ -44948,7 +45679,11 @@
         "LOD1": 8760,
         "LOD2": 3770
       },
-      "web": "assets/city-226/web.glb"
+      "web": "assets/city-226/web.glb",
+      "tags": [
+        "Barrio",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-227",
@@ -45275,7 +46010,11 @@
         "LOD1": 12398,
         "LOD2": 5946
       },
-      "web": "assets/city-227/web.glb"
+      "web": "assets/city-227/web.glb",
+      "tags": [
+        "Barrio",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-228",
@@ -45613,7 +46352,11 @@
         "LOD1": 4864,
         "LOD2": 2511
       },
-      "web": "assets/city-228/web.glb"
+      "web": "assets/city-228/web.glb",
+      "tags": [
+        "Barrio",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-229",
@@ -45833,7 +46576,10 @@
         "LOD1": 10696,
         "LOD2": 5234
       },
-      "web": "assets/city-229/web.glb"
+      "web": "assets/city-229/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-230",
@@ -46021,7 +46767,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio",
+        "Señalización"
+      ]
     },
     {
       "id": "city-231",
@@ -46514,7 +47264,10 @@
         "LOD1": 6310,
         "LOD2": 3428
       },
-      "web": "assets/city-231/web.glb"
+      "web": "assets/city-231/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-232",
@@ -46862,7 +47615,10 @@
         "LOD1": 2870,
         "LOD2": 1362
       },
-      "web": "assets/city-232/web.glb"
+      "web": "assets/city-232/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-233",
@@ -47231,7 +47987,10 @@
         "LOD1": 6578,
         "LOD2": 2844
       },
-      "web": "assets/city-233/web.glb"
+      "web": "assets/city-233/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-234",
@@ -47387,7 +48146,11 @@
         "LOD1": 1292,
         "LOD2": 1260
       },
-      "web": "assets/city-234/web.glb"
+      "web": "assets/city-234/web.glb",
+      "tags": [
+        "Barrio",
+        "Calle"
+      ]
     },
     {
       "id": "city-235",
@@ -47479,7 +48242,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio",
+        "Calle"
+      ]
     },
     {
       "id": "city-236",
@@ -47603,7 +48370,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio",
+        "Calle"
+      ]
     },
     {
       "id": "city-237",
@@ -47791,7 +48562,10 @@
         "LOD1": 2088,
         "LOD2": 1604
       },
-      "web": "assets/city-237/web.glb"
+      "web": "assets/city-237/web.glb",
+      "tags": [
+        "Barrio"
+      ]
     },
     {
       "id": "city-238",
@@ -47979,7 +48753,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio",
+        "Señalización"
+      ]
     },
     {
       "id": "city-239",
@@ -48167,7 +48945,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio",
+        "Calle",
+        "Señalización"
+      ]
     },
     {
       "id": "city-240",
@@ -48291,7 +49074,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Barrio",
+        "Calle"
+      ]
     },
     {
       "id": "city-241",
@@ -49139,7 +49926,10 @@
         "LOD1": 35340,
         "LOD2": 28289
       },
-      "web": "assets/city-241/web.glb"
+      "web": "assets/city-241/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-242",
@@ -50019,7 +50809,10 @@
         "LOD1": 74758,
         "LOD2": 63221
       },
-      "web": "assets/city-242/web.glb"
+      "web": "assets/city-242/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-243",
@@ -50941,7 +51734,10 @@
         "LOD1": 29964,
         "LOD2": 23524
       },
-      "web": "assets/city-243/web.glb"
+      "web": "assets/city-243/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-244",
@@ -51864,7 +52660,10 @@
         "LOD1": 40156,
         "LOD2": 22736
       },
-      "web": "assets/city-244/web.glb"
+      "web": "assets/city-244/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-245",
@@ -52787,7 +53586,10 @@
         "LOD1": 57104,
         "LOD2": 36131
       },
-      "web": "assets/city-245/web.glb"
+      "web": "assets/city-245/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-246",
@@ -53455,7 +54257,10 @@
         "LOD1": 25786,
         "LOD2": 14545
       },
-      "web": "assets/city-246/web.glb"
+      "web": "assets/city-246/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-247",
@@ -54367,7 +55172,10 @@
         "LOD1": 25994,
         "LOD2": 19613
       },
-      "web": "assets/city-247/web.glb"
+      "web": "assets/city-247/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-248",
@@ -55109,7 +55917,10 @@
         "LOD1": 26858,
         "LOD2": 19590
       },
-      "web": "assets/city-248/web.glb"
+      "web": "assets/city-248/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-249",
@@ -55777,7 +56588,10 @@
         "LOD1": 21502,
         "LOD2": 17185
       },
-      "web": "assets/city-249/web.glb"
+      "web": "assets/city-249/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-250",
@@ -56657,7 +57471,10 @@
         "LOD1": 9156,
         "LOD2": 6381
       },
-      "web": "assets/city-250/web.glb"
+      "web": "assets/city-250/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-251",
@@ -57494,7 +58311,10 @@
         "LOD1": 15028,
         "LOD2": 10634
       },
-      "web": "assets/city-251/web.glb"
+      "web": "assets/city-251/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-252",
@@ -58034,7 +58854,10 @@
         "LOD1": 22358,
         "LOD2": 18686
       },
-      "web": "assets/city-252/web.glb"
+      "web": "assets/city-252/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-253",
@@ -58839,7 +59662,10 @@
         "LOD1": 25692,
         "LOD2": 15611
       },
-      "web": "assets/city-253/web.glb"
+      "web": "assets/city-253/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-254",
@@ -59655,7 +60481,10 @@
         "LOD1": 24390,
         "LOD2": 12031
       },
-      "web": "assets/city-254/web.glb"
+      "web": "assets/city-254/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-255",
@@ -59991,7 +60820,10 @@
         "LOD1": 2792,
         "LOD2": 1330
       },
-      "web": "assets/city-255/web.glb"
+      "web": "assets/city-255/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-256",
@@ -60690,7 +61522,10 @@
         "LOD1": 7332,
         "LOD2": 4054
       },
-      "web": "assets/city-256/web.glb"
+      "web": "assets/city-256/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-257",
@@ -61251,7 +62086,10 @@
         "LOD1": 12614,
         "LOD2": 9540
       },
-      "web": "assets/city-257/web.glb"
+      "web": "assets/city-257/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-258",
@@ -62100,7 +62938,10 @@
         "LOD1": 14424,
         "LOD2": 5547
       },
-      "web": "assets/city-258/web.glb"
+      "web": "assets/city-258/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-259",
@@ -62885,7 +63726,10 @@
         "LOD1": 6994,
         "LOD2": 3493
       },
-      "web": "assets/city-259/web.glb"
+      "web": "assets/city-259/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-260",
@@ -63585,7 +64429,10 @@
         "LOD1": 3708,
         "LOD2": 1989
       },
-      "web": "assets/city-260/web.glb"
+      "web": "assets/city-260/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-261",
@@ -64337,7 +65184,10 @@
         "LOD1": 5482,
         "LOD2": 2712
       },
-      "web": "assets/city-261/web.glb"
+      "web": "assets/city-261/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-262",
@@ -64641,7 +65491,10 @@
         "LOD1": 4962,
         "LOD2": 2123
       },
-      "web": "assets/city-262/web.glb"
+      "web": "assets/city-262/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-263",
@@ -65532,7 +66385,10 @@
         "LOD1": 21396,
         "LOD2": 15948
       },
-      "web": "assets/city-263/web.glb"
+      "web": "assets/city-263/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-264",
@@ -66529,7 +67385,10 @@
         "LOD1": 93946,
         "LOD2": 75167
       },
-      "web": "assets/city-264/web.glb"
+      "web": "assets/city-264/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-265",
@@ -67367,7 +68226,10 @@
         "LOD1": 10852,
         "LOD2": 6562
       },
-      "web": "assets/city-265/web.glb"
+      "web": "assets/city-265/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-266",
@@ -68141,7 +69003,10 @@
         "LOD1": 3364,
         "LOD2": 2120
       },
-      "web": "assets/city-266/web.glb"
+      "web": "assets/city-266/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-267",
@@ -69011,7 +69876,10 @@
         "LOD1": 117986,
         "LOD2": 60398
       },
-      "web": "assets/city-267/web.glb"
+      "web": "assets/city-267/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-268",
@@ -69721,7 +70589,10 @@
         "LOD1": 3842,
         "LOD2": 2298
       },
-      "web": "assets/city-268/web.glb"
+      "web": "assets/city-268/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-269",
@@ -69972,7 +70843,10 @@
         "LOD1": 7192,
         "LOD2": 2744
       },
-      "web": "assets/city-269/web.glb"
+      "web": "assets/city-269/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-270",
@@ -70267,7 +71141,11 @@
         "LOD1": 7174,
         "LOD2": 3129
       },
-      "web": "assets/city-270/web.glb"
+      "web": "assets/city-270/web.glb",
+      "tags": [
+        "Ciudad",
+        "Calle"
+      ]
     },
     {
       "id": "city-271",
@@ -70594,7 +71472,10 @@
         "LOD1": 8688,
         "LOD2": 4971
       },
-      "web": "assets/city-271/web.glb"
+      "web": "assets/city-271/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-272",
@@ -70996,7 +71877,10 @@
         "LOD1": 33736,
         "LOD2": 17550
       },
-      "web": "assets/city-272/web.glb"
+      "web": "assets/city-272/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-273",
@@ -71300,7 +72184,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ciudad",
+        "Calle"
+      ]
     },
     {
       "id": "city-274",
@@ -71627,7 +72515,11 @@
         "LOD1": 5902,
         "LOD2": 2550
       },
-      "web": "assets/city-274/web.glb"
+      "web": "assets/city-274/web.glb",
+      "tags": [
+        "Ciudad",
+        "Calle"
+      ]
     },
     {
       "id": "city-275",
@@ -71975,7 +72867,11 @@
         "LOD1": 11852,
         "LOD2": 5564
       },
-      "web": "assets/city-275/web.glb"
+      "web": "assets/city-275/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-276",
@@ -72355,7 +73251,11 @@
         "LOD1": 19700,
         "LOD2": 9011
       },
-      "web": "assets/city-276/web.glb"
+      "web": "assets/city-276/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-277",
@@ -72767,7 +73667,11 @@
         "LOD1": 13096,
         "LOD2": 5798
       },
-      "web": "assets/city-277/web.glb"
+      "web": "assets/city-277/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-278",
@@ -73147,7 +74051,11 @@
         "LOD1": 17220,
         "LOD2": 7470
       },
-      "web": "assets/city-278/web.glb"
+      "web": "assets/city-278/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-279",
@@ -73655,7 +74563,11 @@
         "LOD1": 22630,
         "LOD2": 10126
       },
-      "web": "assets/city-279/web.glb"
+      "web": "assets/city-279/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-280",
@@ -74035,7 +74947,11 @@
         "LOD1": 13280,
         "LOD2": 6421
       },
-      "web": "assets/city-280/web.glb"
+      "web": "assets/city-280/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-281",
@@ -74511,7 +75427,12 @@
         "LOD1": 29472,
         "LOD2": 13990
       },
-      "web": "assets/city-281/web.glb"
+      "web": "assets/city-281/web.glb",
+      "tags": [
+        "Ciudad",
+        "Residuos",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-282",
@@ -74987,7 +75908,11 @@
         "LOD1": 21920,
         "LOD2": 10078
       },
-      "web": "assets/city-282/web.glb"
+      "web": "assets/city-282/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-283",
@@ -75495,7 +76420,11 @@
         "LOD1": 21292,
         "LOD2": 10218
       },
-      "web": "assets/city-283/web.glb"
+      "web": "assets/city-283/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-284",
@@ -75971,7 +76900,11 @@
         "LOD1": 15884,
         "LOD2": 7602
       },
-      "web": "assets/city-284/web.glb"
+      "web": "assets/city-284/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-285",
@@ -76192,7 +77125,11 @@
         "LOD1": 5928,
         "LOD2": 2648
       },
-      "web": "assets/city-285/web.glb"
+      "web": "assets/city-285/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-286",
@@ -76445,7 +77382,11 @@
         "LOD1": 5220,
         "LOD2": 2204
       },
-      "web": "assets/city-286/web.glb"
+      "web": "assets/city-286/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-287",
@@ -76921,7 +77862,11 @@
         "LOD1": 18752,
         "LOD2": 8906
       },
-      "web": "assets/city-287/web.glb"
+      "web": "assets/city-287/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-288",
@@ -77163,7 +78108,11 @@
         "LOD1": 3436,
         "LOD2": 1632
       },
-      "web": "assets/city-288/web.glb"
+      "web": "assets/city-288/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-289",
@@ -77469,7 +78418,11 @@
         "LOD1": 38388,
         "LOD2": 17049
       },
-      "web": "assets/city-289/web.glb"
+      "web": "assets/city-289/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-290",
@@ -77711,7 +78664,10 @@
         "LOD1": 19852,
         "LOD2": 9337
       },
-      "web": "assets/city-290/web.glb"
+      "web": "assets/city-290/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-291",
@@ -77836,7 +78792,10 @@
         "LOD1": 4972,
         "LOD2": 1748
       },
-      "web": "assets/city-291/web.glb"
+      "web": "assets/city-291/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-292",
@@ -78057,7 +79016,10 @@
         "LOD1": 3160,
         "LOD2": 1924
       },
-      "web": "assets/city-292/web.glb"
+      "web": "assets/city-292/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-293",
@@ -78246,7 +79208,10 @@
         "LOD1": 4106,
         "LOD2": 2207
       },
-      "web": "assets/city-293/web.glb"
+      "web": "assets/city-293/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-294",
@@ -78488,7 +79453,10 @@
         "LOD1": 3716,
         "LOD2": 1632
       },
-      "web": "assets/city-294/web.glb"
+      "web": "assets/city-294/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-295",
@@ -78858,7 +79826,10 @@
         "LOD1": 8414,
         "LOD2": 3589
       },
-      "web": "assets/city-295/web.glb"
+      "web": "assets/city-295/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-296",
@@ -79047,7 +80018,11 @@
         "LOD1": 8886,
         "LOD2": 3893
       },
-      "web": "assets/city-296/web.glb"
+      "web": "assets/city-296/web.glb",
+      "tags": [
+        "Ciudad",
+        "Señalización"
+      ]
     },
     {
       "id": "city-297",
@@ -79332,7 +80307,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-298",
@@ -79679,7 +80657,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ciudad",
+        "Plantas"
+      ]
     },
     {
       "id": "city-299",
@@ -80091,7 +81073,11 @@
         "LOD1": 21904,
         "LOD2": 10596
       },
-      "web": "assets/city-299/web.glb"
+      "web": "assets/city-299/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-300",
@@ -80408,7 +81394,10 @@
         "LOD1": 5682,
         "LOD2": 3914
       },
-      "web": "assets/city-300/web.glb"
+      "web": "assets/city-300/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-301",
@@ -80565,7 +81554,11 @@
         "LOD1": 14008,
         "LOD2": 6329
       },
-      "web": "assets/city-301/web.glb"
+      "web": "assets/city-301/web.glb",
+      "tags": [
+        "Ciudad",
+        "Plaza"
+      ]
     },
     {
       "id": "city-302",
@@ -80722,7 +81715,11 @@
         "LOD1": 5594,
         "LOD2": 2535
       },
-      "web": "assets/city-302/web.glb"
+      "web": "assets/city-302/web.glb",
+      "tags": [
+        "Ciudad",
+        "Plaza"
+      ]
     },
     {
       "id": "city-303",
@@ -80879,7 +81876,11 @@
         "LOD1": 4442,
         "LOD2": 1945
       },
-      "web": "assets/city-303/web.glb"
+      "web": "assets/city-303/web.glb",
+      "tags": [
+        "Ciudad",
+        "Plaza"
+      ]
     },
     {
       "id": "city-304",
@@ -81025,7 +82026,11 @@
         "LOD1": 4896,
         "LOD2": 2736
       },
-      "web": "assets/city-304/web.glb"
+      "web": "assets/city-304/web.glb",
+      "tags": [
+        "Ciudad",
+        "Plaza"
+      ]
     },
     {
       "id": "city-305",
@@ -81363,7 +82368,10 @@
         "LOD1": 6084,
         "LOD2": 3172
       },
-      "web": "assets/city-305/web.glb"
+      "web": "assets/city-305/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-306",
@@ -81551,7 +82559,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ciudad",
+        "Señalización"
+      ]
     },
     {
       "id": "city-307",
@@ -81696,7 +82708,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ciudad",
+        "Señalización"
+      ]
     },
     {
       "id": "city-308",
@@ -81917,7 +82933,10 @@
         "LOD1": 2750,
         "LOD2": 1717
       },
-      "web": "assets/city-308/web.glb"
+      "web": "assets/city-308/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-309",
@@ -82223,7 +83242,10 @@
         "LOD1": 5904,
         "LOD2": 2629
       },
-      "web": "assets/city-309/web.glb"
+      "web": "assets/city-309/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-310",
@@ -82486,7 +83508,11 @@
         "LOD1": 4554,
         "LOD2": 2096
       },
-      "web": "assets/city-310/web.glb"
+      "web": "assets/city-310/web.glb",
+      "tags": [
+        "Ciudad",
+        "Calle"
+      ]
     },
     {
       "id": "city-311",
@@ -82813,7 +83839,10 @@
         "LOD1": 5766,
         "LOD2": 3441
       },
-      "web": "assets/city-311/web.glb"
+      "web": "assets/city-311/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-312",
@@ -83119,7 +84148,10 @@
         "LOD1": 2128,
         "LOD2": 1344
       },
-      "web": "assets/city-312/web.glb"
+      "web": "assets/city-312/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-313",
@@ -83500,7 +84532,11 @@
         "LOD1": 6120,
         "LOD2": 2666
       },
-      "web": "assets/city-313/web.glb"
+      "web": "assets/city-313/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-314",
@@ -83742,7 +84778,11 @@
         "LOD1": 11828,
         "LOD2": 4886
       },
-      "web": "assets/city-314/web.glb"
+      "web": "assets/city-314/web.glb",
+      "tags": [
+        "Ciudad",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-315",
@@ -83931,7 +84971,10 @@
         "LOD1": 16588,
         "LOD2": 7248
       },
-      "web": "assets/city-315/web.glb"
+      "web": "assets/city-315/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-316",
@@ -84088,7 +85131,10 @@
         "LOD1": 1588,
         "LOD2": 698
       },
-      "web": "assets/city-316/web.glb"
+      "web": "assets/city-316/web.glb",
+      "tags": [
+        "Ciudad"
+      ]
     },
     {
       "id": "city-317",
@@ -84277,7 +85323,11 @@
         "LOD1": 4328,
         "LOD2": 1384
       },
-      "web": "assets/city-317/web.glb"
+      "web": "assets/city-317/web.glb",
+      "tags": [
+        "Ciudad",
+        "Calle"
+      ]
     },
     {
       "id": "city-318",
@@ -84444,7 +85494,11 @@
         "LOD1": 12320,
         "LOD2": 4628
       },
-      "web": "assets/city-318/web.glb"
+      "web": "assets/city-318/web.glb",
+      "tags": [
+        "Ciudad",
+        "Calle"
+      ]
     },
     {
       "id": "city-319",
@@ -84686,7 +85740,11 @@
         "LOD1": 4468,
         "LOD2": 1980
       },
-      "web": "assets/city-319/web.glb"
+      "web": "assets/city-319/web.glb",
+      "tags": [
+        "Ciudad",
+        "Calle"
+      ]
     },
     {
       "id": "city-320",
@@ -84960,7 +86018,11 @@
         "LOD1": 7372,
         "LOD2": 3214
       },
-      "web": "assets/city-320/web.glb"
+      "web": "assets/city-320/web.glb",
+      "tags": [
+        "Ciudad",
+        "Calle"
+      ]
     },
     {
       "id": "city-321",
@@ -85052,7 +86114,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-322",
@@ -85176,7 +86242,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-323",
@@ -85364,7 +86434,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-324",
@@ -85488,7 +86562,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-325",
@@ -85612,7 +86690,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-326",
@@ -85736,7 +86818,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-327",
@@ -85860,7 +86946,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-328",
@@ -85984,7 +87074,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-329",
@@ -86108,7 +87202,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-330",
@@ -86232,7 +87330,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-331",
@@ -86356,7 +87458,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-332",
@@ -86480,7 +87586,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-333",
@@ -86625,7 +87735,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-334",
@@ -86813,7 +87927,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-335",
@@ -86969,7 +88087,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-336",
@@ -87125,7 +88247,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-337",
@@ -87217,7 +88343,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-338",
@@ -87310,7 +88440,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-339",
@@ -87487,7 +88621,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-340",
@@ -87718,7 +88856,11 @@
         "LOD1": 1224,
         "LOD2": 536
       },
-      "web": "assets/city-340/web.glb"
+      "web": "assets/city-340/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-341",
@@ -87949,7 +89091,11 @@
         "LOD1": 2196,
         "LOD2": 964
       },
-      "web": "assets/city-341/web.glb"
+      "web": "assets/city-341/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-342",
@@ -88180,7 +89326,11 @@
         "LOD1": 4400,
         "LOD2": 1932
       },
-      "web": "assets/city-342/web.glb"
+      "web": "assets/city-342/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-343",
@@ -88496,7 +89646,11 @@
         "LOD1": 5860,
         "LOD2": 2975
       },
-      "web": "assets/city-343/web.glb"
+      "web": "assets/city-343/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-344",
@@ -88717,7 +89871,11 @@
         "LOD1": 4728,
         "LOD2": 2041
       },
-      "web": "assets/city-344/web.glb"
+      "web": "assets/city-344/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-345",
@@ -88937,7 +90095,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-346",
@@ -89125,7 +90288,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-347",
@@ -89313,7 +90481,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-348",
@@ -89501,7 +90674,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-349",
@@ -89689,7 +90867,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-350",
@@ -89877,7 +91060,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-351",
@@ -90065,7 +91253,13 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-352",
@@ -90253,7 +91447,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-353",
@@ -90441,7 +91640,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-354",
@@ -90629,7 +91833,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-355",
@@ -90913,7 +92122,12 @@
         "LOD1": 21736,
         "LOD2": 9540
       },
-      "web": "assets/city-355/web.glb"
+      "web": "assets/city-355/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-356",
@@ -91197,7 +92411,12 @@
         "LOD1": 2972,
         "LOD2": 1668
       },
-      "web": "assets/city-356/web.glb"
+      "web": "assets/city-356/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-357",
@@ -91343,7 +92562,12 @@
         "LOD1": 3252,
         "LOD2": 1436
       },
-      "web": "assets/city-357/web.glb"
+      "web": "assets/city-357/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-358",
@@ -91617,7 +92841,12 @@
         "LOD1": 10668,
         "LOD2": 4873
       },
-      "web": "assets/city-358/web.glb"
+      "web": "assets/city-358/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-359",
@@ -91763,7 +92992,11 @@
         "LOD1": 1152,
         "LOD2": 336
       },
-      "web": "assets/city-359/web.glb"
+      "web": "assets/city-359/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-360",
@@ -91952,7 +93185,11 @@
         "LOD1": 4688,
         "LOD2": 4464
       },
-      "web": "assets/city-360/web.glb"
+      "web": "assets/city-360/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-361",
@@ -92045,7 +93282,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-362",
@@ -92319,7 +93560,11 @@
         "LOD1": 5048,
         "LOD2": 2187
       },
-      "web": "assets/city-362/web.glb"
+      "web": "assets/city-362/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-363",
@@ -92550,7 +93795,12 @@
         "LOD1": 3940,
         "LOD2": 1718
       },
-      "web": "assets/city-363/web.glb"
+      "web": "assets/city-363/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Puertas"
+      ]
     },
     {
       "id": "city-364",
@@ -92909,7 +94159,11 @@
         "LOD1": 2744,
         "LOD2": 1144
       },
-      "web": "assets/city-364/web.glb"
+      "web": "assets/city-364/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-365",
@@ -93130,7 +94384,11 @@
         "LOD1": 4170,
         "LOD2": 1753
       },
-      "web": "assets/city-365/web.glb"
+      "web": "assets/city-365/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-366",
@@ -93319,7 +94577,12 @@
         "LOD1": 6844,
         "LOD2": 3091
       },
-      "web": "assets/city-366/web.glb"
+      "web": "assets/city-366/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-367",
@@ -93604,7 +94867,11 @@
         "LOD1": 2036,
         "LOD2": 1776
       },
-      "web": "assets/city-367/web.glb"
+      "web": "assets/city-367/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-368",
@@ -93825,7 +95092,11 @@
         "LOD1": 2136,
         "LOD2": 1896
       },
-      "web": "assets/city-368/web.glb"
+      "web": "assets/city-368/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-369",
@@ -93950,7 +95221,11 @@
         "LOD1": 1598,
         "LOD2": 984
       },
-      "web": "assets/city-369/web.glb"
+      "web": "assets/city-369/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-370",
@@ -94256,7 +95531,11 @@
         "LOD1": 9082,
         "LOD2": 4017
       },
-      "web": "assets/city-370/web.glb"
+      "web": "assets/city-370/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-371",
@@ -94530,7 +95809,12 @@
         "LOD1": 2340,
         "LOD2": 1764
       },
-      "web": "assets/city-371/web.glb"
+      "web": "assets/city-371/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-372",
@@ -94974,7 +96258,12 @@
         "LOD1": 11462,
         "LOD2": 7061
       },
-      "web": "assets/city-372/web.glb"
+      "web": "assets/city-372/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-373",
@@ -95301,7 +96590,12 @@
         "LOD1": 16614,
         "LOD2": 7665
       },
-      "web": "assets/city-373/web.glb"
+      "web": "assets/city-373/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-374",
@@ -95554,7 +96848,12 @@
         "LOD1": 8428,
         "LOD2": 4618
       },
-      "web": "assets/city-374/web.glb"
+      "web": "assets/city-374/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-375",
@@ -95839,7 +97138,12 @@
         "LOD1": 12706,
         "LOD2": 5834
       },
-      "web": "assets/city-375/web.glb"
+      "web": "assets/city-375/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-376",
@@ -96304,7 +97608,12 @@
         "LOD1": 12434,
         "LOD2": 7595
       },
-      "web": "assets/city-376/web.glb"
+      "web": "assets/city-376/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-377",
@@ -96780,7 +98089,12 @@
         "LOD1": 27854,
         "LOD2": 12568
       },
-      "web": "assets/city-377/web.glb"
+      "web": "assets/city-377/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-378",
@@ -97256,7 +98570,12 @@
         "LOD1": 28048,
         "LOD2": 12608
       },
-      "web": "assets/city-378/web.glb"
+      "web": "assets/city-378/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-379",
@@ -97636,7 +98955,12 @@
         "LOD1": 9210,
         "LOD2": 4370
       },
-      "web": "assets/city-379/web.glb"
+      "web": "assets/city-379/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Vehículos"
+      ]
     },
     {
       "id": "city-380",
@@ -97825,7 +99149,11 @@
         "LOD1": 2988,
         "LOD2": 2668
       },
-      "web": "assets/city-380/web.glb"
+      "web": "assets/city-380/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-381",
@@ -98014,7 +99342,11 @@
         "LOD1": 19396,
         "LOD2": 8452
       },
-      "web": "assets/city-381/web.glb"
+      "web": "assets/city-381/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-382",
@@ -98320,7 +99652,11 @@
         "LOD1": 3682,
         "LOD2": 1747
       },
-      "web": "assets/city-382/web.glb"
+      "web": "assets/city-382/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-383",
@@ -98413,7 +99749,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-384",
@@ -98576,7 +99916,11 @@
           "summary": "La calzada tiene el hueco del marco y debajo hay una cámara de hormigón: la rejilla ya no queda superpuesta al asfalto.",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-385",
@@ -98707,7 +100051,11 @@
           "summary": "La boca del cordón está abierta hacia una cámara hueca bajo la vereda (antes era un bloque negro superpuesto); la rejilla de la cuneta va en su vano, 2 mm bajo el borde, sin caras coplanares que titilen.",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-386",
@@ -98831,7 +100179,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-387",
@@ -99019,7 +100371,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-388",
@@ -99112,7 +100468,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-389",
@@ -99236,7 +100596,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-390",
@@ -99329,7 +100693,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-391",
@@ -99550,7 +100918,11 @@
         "LOD1": 5482,
         "LOD2": 2378
       },
-      "web": "assets/city-391/web.glb"
+      "web": "assets/city-391/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-392",
@@ -99792,7 +101164,11 @@
         "LOD1": 4522,
         "LOD2": 2457
       },
-      "web": "assets/city-392/web.glb"
+      "web": "assets/city-392/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-393",
@@ -100077,7 +101453,11 @@
         "LOD1": 3440,
         "LOD2": 1521
       },
-      "web": "assets/city-393/web.glb"
+      "web": "assets/city-393/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-394",
@@ -100362,7 +101742,11 @@
         "LOD1": 6590,
         "LOD2": 3151
       },
-      "web": "assets/city-394/web.glb"
+      "web": "assets/city-394/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-395",
@@ -100572,7 +101956,12 @@
         "LOD1": 12936,
         "LOD2": 5740
       },
-      "web": "assets/city-395/web.glb"
+      "web": "assets/city-395/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-396",
@@ -100803,7 +102192,11 @@
         "LOD1": 878,
         "LOD2": 384
       },
-      "web": "assets/city-396/web.glb"
+      "web": "assets/city-396/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-397",
@@ -101098,7 +102491,11 @@
         "LOD1": 10050,
         "LOD2": 4397
       },
-      "web": "assets/city-397/web.glb"
+      "web": "assets/city-397/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-398",
@@ -101436,7 +102833,12 @@
         "LOD1": 5316,
         "LOD2": 2692
       },
-      "web": "assets/city-398/web.glb"
+      "web": "assets/city-398/web.glb",
+      "tags": [
+        "Calle",
+        "Avenida",
+        "Señalización"
+      ]
     },
     {
       "id": "city-399",
@@ -101592,7 +102994,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-400",
@@ -101780,7 +103186,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Calle",
+        "Avenida"
+      ]
     },
     {
       "id": "city-401",
@@ -102010,7 +103420,10 @@
         "LOD1": 10754,
         "LOD2": 5551
       },
-      "web": "assets/city-401/web.glb"
+      "web": "assets/city-401/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-402",
@@ -102198,7 +103611,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Parque",
+        "Señalización"
+      ]
     },
     {
       "id": "city-403",
@@ -102322,7 +103739,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Parque",
+        "Señalización"
+      ]
     },
     {
       "id": "city-404",
@@ -102478,7 +103899,10 @@
         "LOD1": 7338,
         "LOD2": 3110
       },
-      "web": "assets/city-404/web.glb"
+      "web": "assets/city-404/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-405",
@@ -102634,7 +104058,10 @@
         "LOD1": 3384,
         "LOD2": 1438
       },
-      "web": "assets/city-405/web.glb"
+      "web": "assets/city-405/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-406",
@@ -102759,7 +104186,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-407",
@@ -102883,7 +104313,10 @@
         "LOD1": 5616,
         "LOD2": 3864
       },
-      "web": "assets/city-407/web.glb"
+      "web": "assets/city-407/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-408",
@@ -103103,7 +104536,10 @@
         "LOD1": 1524,
         "LOD2": 532
       },
-      "web": "assets/city-408/web.glb"
+      "web": "assets/city-408/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-409",
@@ -103259,7 +104695,10 @@
         "LOD1": 2288,
         "LOD2": 1866
       },
-      "web": "assets/city-409/web.glb"
+      "web": "assets/city-409/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-410",
@@ -103447,7 +104886,11 @@
         "LOD1": 2868,
         "LOD2": 1662
       },
-      "web": "assets/city-410/web.glb"
+      "web": "assets/city-410/web.glb",
+      "tags": [
+        "Parque",
+        "Bancos"
+      ]
     },
     {
       "id": "city-411",
@@ -103572,7 +105015,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-412",
@@ -103781,7 +105227,10 @@
         "LOD1": 4264,
         "LOD2": 1884
       },
-      "web": "assets/city-412/web.glb"
+      "web": "assets/city-412/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-413",
@@ -103937,7 +105386,11 @@
         "LOD1": 3628,
         "LOD2": 2036
       },
-      "web": "assets/city-413/web.glb"
+      "web": "assets/city-413/web.glb",
+      "tags": [
+        "Parque",
+        "Residuos"
+      ]
     },
     {
       "id": "city-414",
@@ -104125,7 +105578,11 @@
         "LOD1": 10698,
         "LOD2": 4819
       },
-      "web": "assets/city-414/web.glb"
+      "web": "assets/city-414/web.glb",
+      "tags": [
+        "Parque",
+        "Residuos"
+      ]
     },
     {
       "id": "city-415",
@@ -104345,7 +105802,10 @@
         "LOD1": 4688,
         "LOD2": 3230
       },
-      "web": "assets/city-415/web.glb"
+      "web": "assets/city-415/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-416",
@@ -104618,7 +106078,10 @@
         "LOD1": 8788,
         "LOD2": 4097
       },
-      "web": "assets/city-416/web.glb"
+      "web": "assets/city-416/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-417",
@@ -104955,7 +106418,10 @@
         "LOD1": 9292,
         "LOD2": 5008
       },
-      "web": "assets/city-417/web.glb"
+      "web": "assets/city-417/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-418",
@@ -105207,7 +106673,10 @@
         "LOD1": 4636,
         "LOD2": 2640
       },
-      "web": "assets/city-418/web.glb"
+      "web": "assets/city-418/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-419",
@@ -105427,7 +106896,11 @@
         "LOD1": 24282,
         "LOD2": 10858
       },
-      "web": "assets/city-419/web.glb"
+      "web": "assets/city-419/web.glb",
+      "tags": [
+        "Parque",
+        "Plantas"
+      ]
     },
     {
       "id": "city-420",
@@ -105615,7 +107088,10 @@
         "LOD1": 8412,
         "LOD2": 3515
       },
-      "web": "assets/city-420/web.glb"
+      "web": "assets/city-420/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-421",
@@ -105771,7 +107247,10 @@
         "LOD1": 6224,
         "LOD2": 2671
       },
-      "web": "assets/city-421/web.glb"
+      "web": "assets/city-421/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-422",
@@ -105934,7 +107413,10 @@
         "LOD1": 7976,
         "LOD2": 3312
       },
-      "web": "assets/city-422/web.glb"
+      "web": "assets/city-422/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-423",
@@ -106214,7 +107696,10 @@
         "LOD1": 4784,
         "LOD2": 3038
       },
-      "web": "assets/city-423/web.glb"
+      "web": "assets/city-423/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-424",
@@ -106338,7 +107823,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Parque",
+        "Plantas",
+        "Señalización"
+      ]
     },
     {
       "id": "city-425",
@@ -106494,7 +107984,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Parque",
+        "Señalización"
+      ]
     },
     {
       "id": "city-426",
@@ -106683,7 +108177,10 @@
         "LOD1": 8692,
         "LOD2": 3805
       },
-      "web": "assets/city-426/web.glb"
+      "web": "assets/city-426/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-427",
@@ -106840,7 +108337,10 @@
         "LOD1": 6622,
         "LOD2": 3141
       },
-      "web": "assets/city-427/web.glb"
+      "web": "assets/city-427/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-428",
@@ -107093,7 +108593,11 @@
         "LOD1": 9166,
         "LOD2": 3830
       },
-      "web": "assets/city-428/web.glb"
+      "web": "assets/city-428/web.glb",
+      "tags": [
+        "Parque",
+        "Plantas"
+      ]
     },
     {
       "id": "city-429",
@@ -107416,7 +108920,11 @@
         "LOD1": 44436,
         "LOD2": 19586
       },
-      "web": "assets/city-429/web.glb"
+      "web": "assets/city-429/web.glb",
+      "tags": [
+        "Parque",
+        "Plantas"
+      ]
     },
     {
       "id": "city-430",
@@ -107733,7 +109241,11 @@
         "LOD1": 25992,
         "LOD2": 11844
       },
-      "web": "assets/city-430/web.glb"
+      "web": "assets/city-430/web.glb",
+      "tags": [
+        "Parque",
+        "Plantas"
+      ]
     },
     {
       "id": "city-431",
@@ -108039,7 +109551,10 @@
         "LOD1": 8922,
         "LOD2": 4206
       },
-      "web": "assets/city-431/web.glb"
+      "web": "assets/city-431/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-432",
@@ -108249,7 +109764,11 @@
         "LOD1": 1480,
         "LOD2": 736
       },
-      "web": "assets/city-432/web.glb"
+      "web": "assets/city-432/web.glb",
+      "tags": [
+        "Parque",
+        "Plantas"
+      ]
     },
     {
       "id": "city-433",
@@ -108459,7 +109978,10 @@
         "LOD1": 8766,
         "LOD2": 5106
       },
-      "web": "assets/city-433/web.glb"
+      "web": "assets/city-433/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-434",
@@ -108605,7 +110127,10 @@
         "LOD1": 4744,
         "LOD2": 2260
       },
-      "web": "assets/city-434/web.glb"
+      "web": "assets/city-434/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-435",
@@ -108783,7 +110308,10 @@
         "LOD1": 5156,
         "LOD2": 3452
       },
-      "web": "assets/city-435/web.glb"
+      "web": "assets/city-435/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-436",
@@ -108940,7 +110468,10 @@
         "LOD1": 3636,
         "LOD2": 1578
       },
-      "web": "assets/city-436/web.glb"
+      "web": "assets/city-436/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-437",
@@ -109033,7 +110564,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Parque",
+        "Plantas"
+      ]
     },
     {
       "id": "city-438",
@@ -109126,7 +110661,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-439",
@@ -109219,7 +110757,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-440",
@@ -109344,7 +110885,10 @@
         "LOD1": 590,
         "LOD2": 254
       },
-      "web": "assets/city-440/web.glb"
+      "web": "assets/city-440/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-441",
@@ -109603,7 +111147,10 @@
         "LOD1": 11056,
         "LOD2": 4922
       },
-      "web": "assets/city-441/web.glb"
+      "web": "assets/city-441/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-442",
@@ -109888,7 +111435,10 @@
         "LOD1": 7226,
         "LOD2": 3092
       },
-      "web": "assets/city-442/web.glb"
+      "web": "assets/city-442/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-443",
@@ -110098,7 +111648,10 @@
         "LOD1": 1478,
         "LOD2": 792
       },
-      "web": "assets/city-443/web.glb"
+      "web": "assets/city-443/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-444",
@@ -110276,7 +111829,10 @@
         "LOD1": 2052,
         "LOD2": 2052
       },
-      "web": "assets/city-444/web.glb"
+      "web": "assets/city-444/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-445",
@@ -110390,7 +111946,10 @@
         "LOD1": 1344,
         "LOD2": 1092
       },
-      "web": "assets/city-445/web.glb"
+      "web": "assets/city-445/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-446",
@@ -110728,7 +112287,10 @@
         "LOD1": 10080,
         "LOD2": 4306
       },
-      "web": "assets/city-446/web.glb"
+      "web": "assets/city-446/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-447",
@@ -110917,7 +112479,11 @@
         "LOD1": 7924,
         "LOD2": 3612
       },
-      "web": "assets/city-447/web.glb"
+      "web": "assets/city-447/web.glb",
+      "tags": [
+        "Parque",
+        "Jardinería"
+      ]
     },
     {
       "id": "city-448",
@@ -111170,7 +112736,11 @@
         "LOD1": 3964,
         "LOD2": 3366
       },
-      "web": "assets/city-448/web.glb"
+      "web": "assets/city-448/web.glb",
+      "tags": [
+        "Parque",
+        "Jardinería"
+      ]
     },
     {
       "id": "city-449",
@@ -111391,7 +112961,11 @@
         "LOD1": 3196,
         "LOD2": 2876
       },
-      "web": "assets/city-449/web.glb"
+      "web": "assets/city-449/web.glb",
+      "tags": [
+        "Parque",
+        "Jardinería"
+      ]
     },
     {
       "id": "city-450",
@@ -111484,7 +113058,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Parque",
+        "Jardinería"
+      ]
     },
     {
       "id": "city-451",
@@ -111641,7 +113219,11 @@
         "LOD1": 1568,
         "LOD2": 1472
       },
-      "web": "assets/city-451/web.glb"
+      "web": "assets/city-451/web.glb",
+      "tags": [
+        "Parque",
+        "Jardinería"
+      ]
     },
     {
       "id": "city-452",
@@ -111766,7 +113348,11 @@
         "LOD1": 612,
         "LOD2": 516
       },
-      "web": "assets/city-452/web.glb"
+      "web": "assets/city-452/web.glb",
+      "tags": [
+        "Parque",
+        "Jardinería"
+      ]
     },
     {
       "id": "city-453",
@@ -111923,7 +113509,11 @@
         "LOD1": 1468,
         "LOD2": 1292
       },
-      "web": "assets/city-453/web.glb"
+      "web": "assets/city-453/web.glb",
+      "tags": [
+        "Parque",
+        "Jardinería"
+      ]
     },
     {
       "id": "city-454",
@@ -112176,7 +113766,11 @@
         "LOD1": 3920,
         "LOD2": 2806
       },
-      "web": "assets/city-454/web.glb"
+      "web": "assets/city-454/web.glb",
+      "tags": [
+        "Parque",
+        "Jardinería"
+      ]
     },
     {
       "id": "city-455",
@@ -112365,7 +113959,11 @@
         "LOD1": 1736,
         "LOD2": 1482
       },
-      "web": "assets/city-455/web.glb"
+      "web": "assets/city-455/web.glb",
+      "tags": [
+        "Parque",
+        "Jardinería"
+      ]
     },
     {
       "id": "city-456",
@@ -112458,7 +114056,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Parque",
+        "Jardinería"
+      ]
     },
     {
       "id": "city-457",
@@ -112711,7 +114313,12 @@
         "LOD1": 21710,
         "LOD2": 10294
       },
-      "web": "assets/city-457/web.glb"
+      "web": "assets/city-457/web.glb",
+      "tags": [
+        "Parque",
+        "Jardinería",
+        "Residuos"
+      ]
     },
     {
       "id": "city-458",
@@ -112996,7 +114603,10 @@
         "LOD1": 6422,
         "LOD2": 3495
       },
-      "web": "assets/city-458/web.glb"
+      "web": "assets/city-458/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-459",
@@ -113302,7 +114912,11 @@
         "LOD1": 9136,
         "LOD2": 4427
       },
-      "web": "assets/city-459/web.glb"
+      "web": "assets/city-459/web.glb",
+      "tags": [
+        "Parque",
+        "Jardinería"
+      ]
     },
     {
       "id": "city-460",
@@ -113523,7 +115137,11 @@
         "LOD1": 9136,
         "LOD2": 4282
       },
-      "web": "assets/city-460/web.glb"
+      "web": "assets/city-460/web.glb",
+      "tags": [
+        "Parque",
+        "Jardinería"
+      ]
     },
     {
       "id": "city-461",
@@ -113669,7 +115287,11 @@
         "LOD1": 2168,
         "LOD2": 1464
       },
-      "web": "assets/city-461/web.glb"
+      "web": "assets/city-461/web.glb",
+      "tags": [
+        "Parque",
+        "Iluminación"
+      ]
     },
     {
       "id": "city-462",
@@ -113879,7 +115501,11 @@
         "LOD1": 768,
         "LOD2": 736
       },
-      "web": "assets/city-462/web.glb"
+      "web": "assets/city-462/web.glb",
+      "tags": [
+        "Parque",
+        "Iluminación"
+      ]
     },
     {
       "id": "city-463",
@@ -114025,7 +115651,11 @@
         "LOD1": 1766,
         "LOD2": 776
       },
-      "web": "assets/city-463/web.glb"
+      "web": "assets/city-463/web.glb",
+      "tags": [
+        "Parque",
+        "Iluminación"
+      ]
     },
     {
       "id": "city-464",
@@ -114256,7 +115886,11 @@
         "LOD1": 3449,
         "LOD2": 1986
       },
-      "web": "assets/city-464/web.glb"
+      "web": "assets/city-464/web.glb",
+      "tags": [
+        "Parque",
+        "Iluminación"
+      ]
     },
     {
       "id": "city-465",
@@ -114477,7 +116111,10 @@
         "LOD1": 1004,
         "LOD2": 876
       },
-      "web": "assets/city-465/web.glb"
+      "web": "assets/city-465/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-466",
@@ -114698,7 +116335,10 @@
         "LOD1": 1166,
         "LOD2": 660
       },
-      "web": "assets/city-466/web.glb"
+      "web": "assets/city-466/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-467",
@@ -114951,7 +116591,10 @@
         "LOD1": 9074,
         "LOD2": 4052
       },
-      "web": "assets/city-467/web.glb"
+      "web": "assets/city-467/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-468",
@@ -115172,7 +116815,10 @@
         "LOD1": 9144,
         "LOD2": 5005
       },
-      "web": "assets/city-468/web.glb"
+      "web": "assets/city-468/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-469",
@@ -115425,7 +117071,10 @@
         "LOD1": 3672,
         "LOD2": 2614
       },
-      "web": "assets/city-469/web.glb"
+      "web": "assets/city-469/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-470",
@@ -115646,7 +117295,10 @@
         "LOD1": 3420,
         "LOD2": 2304
       },
-      "web": "assets/city-470/web.glb"
+      "web": "assets/city-470/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-471",
@@ -115899,7 +117551,10 @@
         "LOD1": 3782,
         "LOD2": 1973
       },
-      "web": "assets/city-471/web.glb"
+      "web": "assets/city-471/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-472",
@@ -116120,7 +117775,10 @@
         "LOD1": 7622,
         "LOD2": 3679
       },
-      "web": "assets/city-472/web.glb"
+      "web": "assets/city-472/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-473",
@@ -116341,7 +117999,10 @@
         "LOD1": 10322,
         "LOD2": 5197
       },
-      "web": "assets/city-473/web.glb"
+      "web": "assets/city-473/web.glb",
+      "tags": [
+        "Parque"
+      ]
     },
     {
       "id": "city-474",
@@ -116498,7 +118159,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Parque",
+        "Juegos infantiles"
+      ]
     },
     {
       "id": "city-475",
@@ -116719,7 +118384,11 @@
         "LOD1": 2932,
         "LOD2": 2198
       },
-      "web": "assets/city-475/web.glb"
+      "web": "assets/city-475/web.glb",
+      "tags": [
+        "Parque",
+        "Juegos infantiles"
+      ]
     },
     {
       "id": "city-476",
@@ -116908,7 +118577,11 @@
         "LOD1": 2468,
         "LOD2": 2244
       },
-      "web": "assets/city-476/web.glb"
+      "web": "assets/city-476/web.glb",
+      "tags": [
+        "Parque",
+        "Juegos infantiles"
+      ]
     },
     {
       "id": "city-477",
@@ -117163,7 +118836,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Parque",
+        "Juegos infantiles"
+      ]
     },
     {
       "id": "city-478",
@@ -117384,7 +119061,11 @@
         "LOD1": 2894,
         "LOD2": 1666
       },
-      "web": "assets/city-478/web.glb"
+      "web": "assets/city-478/web.glb",
+      "tags": [
+        "Parque",
+        "Juegos infantiles"
+      ]
     },
     {
       "id": "city-479",
@@ -117573,7 +119254,11 @@
         "LOD1": 3036,
         "LOD2": 1640
       },
-      "web": "assets/city-479/web.glb"
+      "web": "assets/city-479/web.glb",
+      "tags": [
+        "Parque",
+        "Juegos infantiles"
+      ]
     },
     {
       "id": "city-480",
@@ -117890,7 +119575,11 @@
         "LOD1": 2882,
         "LOD2": 1988
       },
-      "web": "assets/city-480/web.glb"
+      "web": "assets/city-480/web.glb",
+      "tags": [
+        "Parque",
+        "Juegos infantiles"
+      ]
     },
     {
       "id": "city-481",
@@ -118013,7 +119702,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Modular"
+      ]
     },
     {
       "id": "city-482",
@@ -118136,7 +119828,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Modular"
+      ]
     },
     {
       "id": "city-483",
@@ -118291,7 +119986,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Modular"
+      ]
     },
     {
       "id": "city-484",
@@ -118414,7 +120112,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Puertas",
+        "Modular"
+      ]
     },
     {
       "id": "city-485",
@@ -118537,7 +120239,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas",
+        "Modular"
+      ]
     },
     {
       "id": "city-486",
@@ -118660,7 +120366,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores",
+        "Modular"
+      ]
     },
     {
       "id": "city-487",
@@ -118784,7 +120494,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Modular"
+      ]
     },
     {
       "id": "city-488",
@@ -118876,7 +120589,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Modular"
+      ]
     },
     {
       "id": "city-489",
@@ -118968,7 +120684,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Modular"
+      ]
     },
     {
       "id": "city-490",
@@ -119092,7 +120811,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Modular"
+      ]
     },
     {
       "id": "city-491",
@@ -119216,7 +120938,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Modular"
+      ]
     },
     {
       "id": "city-492",
@@ -119361,7 +121086,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores",
+        "Modular"
+      ]
     },
     {
       "id": "city-493",
@@ -119485,7 +121214,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Modular"
+      ]
     },
     {
       "id": "city-494",
@@ -119609,7 +121341,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores",
+        "Modular"
+      ]
     },
     {
       "id": "city-495",
@@ -119786,7 +121522,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas",
+        "Señalización",
+        "Modular"
+      ]
     },
     {
       "id": "city-496",
@@ -120273,7 +122014,11 @@
         "LOD1": 20310,
         "LOD2": 9103
       },
-      "web": "assets/city-496/web.glb"
+      "web": "assets/city-496/web.glb",
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-497",
@@ -120707,7 +122452,11 @@
         "LOD1": 101168,
         "LOD2": 45158
       },
-      "web": "assets/city-497/web.glb"
+      "web": "assets/city-497/web.glb",
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-498",
@@ -120832,7 +122581,11 @@
         "LOD1": 6198,
         "LOD2": 4002
       },
-      "web": "assets/city-498/web.glb"
+      "web": "assets/city-498/web.glb",
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-499",
@@ -121138,7 +122891,11 @@
         "LOD1": 3196,
         "LOD2": 1330
       },
-      "web": "assets/city-499/web.glb"
+      "web": "assets/city-499/web.glb",
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-500",
@@ -121412,7 +123169,11 @@
         "LOD1": 11192,
         "LOD2": 4932
       },
-      "web": "assets/city-500/web.glb"
+      "web": "assets/city-500/web.glb",
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-501",
@@ -121867,7 +123628,11 @@
         "LOD1": 13892,
         "LOD2": 10206
       },
-      "web": "assets/city-501/web.glb"
+      "web": "assets/city-501/web.glb",
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-502",
@@ -121992,7 +123757,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-503",
@@ -122266,7 +124035,11 @@
         "LOD1": 17172,
         "LOD2": 7583
       },
-      "web": "assets/city-503/web.glb"
+      "web": "assets/city-503/web.glb",
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-504",
@@ -122551,7 +124324,11 @@
         "LOD1": 7392,
         "LOD2": 3646
       },
-      "web": "assets/city-504/web.glb"
+      "web": "assets/city-504/web.glb",
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-505",
@@ -122868,7 +124645,11 @@
         "LOD1": 15080,
         "LOD2": 7220
       },
-      "web": "assets/city-505/web.glb"
+      "web": "assets/city-505/web.glb",
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-506",
@@ -123206,7 +124987,11 @@
         "LOD1": 4366,
         "LOD2": 2469
       },
-      "web": "assets/city-506/web.glb"
+      "web": "assets/city-506/web.glb",
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-507",
@@ -123459,7 +125244,11 @@
         "LOD1": 4678,
         "LOD2": 1976
       },
-      "web": "assets/city-507/web.glb"
+      "web": "assets/city-507/web.glb",
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-508",
@@ -123701,7 +125490,11 @@
         "LOD1": 3630,
         "LOD2": 1998
       },
-      "web": "assets/city-508/web.glb"
+      "web": "assets/city-508/web.glb",
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-509",
@@ -123954,7 +125747,11 @@
         "LOD1": 3436,
         "LOD2": 2062
       },
-      "web": "assets/city-509/web.glb"
+      "web": "assets/city-509/web.glb",
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-510",
@@ -124239,7 +126036,11 @@
         "LOD1": 22708,
         "LOD2": 9881
       },
-      "web": "assets/city-510/web.glb"
+      "web": "assets/city-510/web.glb",
+      "tags": [
+        "Comercio",
+        "Interiores"
+      ]
     },
     {
       "id": "city-511",
@@ -124427,7 +126228,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-512",
@@ -124743,7 +126547,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-513",
@@ -125091,7 +126898,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-514",
@@ -125407,7 +127217,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-515",
@@ -125627,7 +127440,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-516",
@@ -125847,7 +127663,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-517",
@@ -126109,7 +127928,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-518",
@@ -126361,7 +128183,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-519",
@@ -126549,7 +128374,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-520",
@@ -126907,7 +128735,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-521",
@@ -127191,7 +129022,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-522",
@@ -127407,7 +129241,10 @@
           "summary": "La tapa apoya en el cuerpo y baja hacia el orador, con el tope de papel de ese lado; el micrófono sale del lado alto y apunta al orador.",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-523",
@@ -127585,7 +129422,10 @@
       "humanReview": {
         "status": "sin_observaciones",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-524",
@@ -127837,7 +129677,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-525",
@@ -128079,7 +129922,10 @@
         "LOD1": 5238,
         "LOD2": 3147
       },
-      "web": "assets/city-525/web.glb"
+      "web": "assets/city-525/web.glb",
+      "tags": [
+        "Interiores"
+      ]
     },
     {
       "id": "city-526",
@@ -128364,7 +130210,10 @@
         "LOD1": 7418,
         "LOD2": 4825
       },
-      "web": "assets/city-526/web.glb"
+      "web": "assets/city-526/web.glb",
+      "tags": [
+        "Mobiliario urbano"
+      ]
     },
     {
       "id": "city-527",
@@ -128702,7 +130551,10 @@
         "LOD1": 2042,
         "LOD2": 1256
       },
-      "web": "assets/city-527/web.glb"
+      "web": "assets/city-527/web.glb",
+      "tags": [
+        "Mobiliario urbano"
+      ]
     },
     {
       "id": "city-528",
@@ -128987,7 +130839,10 @@
         "LOD1": 8568,
         "LOD2": 3732
       },
-      "web": "assets/city-528/web.glb"
+      "web": "assets/city-528/web.glb",
+      "tags": [
+        "Mobiliario urbano"
+      ]
     },
     {
       "id": "city-529",
@@ -129314,7 +131169,10 @@
         "LOD1": 4984,
         "LOD2": 3122
       },
-      "web": "assets/city-529/web.glb"
+      "web": "assets/city-529/web.glb",
+      "tags": [
+        "Mobiliario urbano"
+      ]
     },
     {
       "id": "city-530",
@@ -129599,7 +131457,10 @@
         "LOD1": 18226,
         "LOD2": 7902
       },
-      "web": "assets/city-530/web.glb"
+      "web": "assets/city-530/web.glb",
+      "tags": [
+        "Mobiliario urbano"
+      ]
     },
     {
       "id": "city-531",
@@ -129948,7 +131809,10 @@
         "LOD1": 19248,
         "LOD2": 9364
       },
-      "web": "assets/city-531/web.glb"
+      "web": "assets/city-531/web.glb",
+      "tags": [
+        "Mobiliario urbano"
+      ]
     },
     {
       "id": "city-532",
@@ -130254,7 +132118,10 @@
         "LOD1": 11656,
         "LOD2": 5083
       },
-      "web": "assets/city-532/web.glb"
+      "web": "assets/city-532/web.glb",
+      "tags": [
+        "Mobiliario urbano"
+      ]
     },
     {
       "id": "city-533",
@@ -130539,7 +132406,11 @@
         "LOD1": 8244,
         "LOD2": 3842
       },
-      "web": "assets/city-533/web.glb"
+      "web": "assets/city-533/web.glb",
+      "tags": [
+        "Calle",
+        "Mobiliario urbano"
+      ]
     },
     {
       "id": "city-534",
@@ -130824,7 +132695,11 @@
         "LOD1": 7162,
         "LOD2": 3422
       },
-      "web": "assets/city-534/web.glb"
+      "web": "assets/city-534/web.glb",
+      "tags": [
+        "Mobiliario urbano",
+        "Residuos"
+      ]
     },
     {
       "id": "city-535",
@@ -131066,7 +132941,10 @@
         "LOD1": 1916,
         "LOD2": 1116
       },
-      "web": "assets/city-535/web.glb"
+      "web": "assets/city-535/web.glb",
+      "tags": [
+        "Mobiliario urbano"
+      ]
     },
     {
       "id": "city-536",
@@ -131351,7 +133229,10 @@
         "LOD1": 4316,
         "LOD2": 1975
       },
-      "web": "assets/city-536/web.glb"
+      "web": "assets/city-536/web.glb",
+      "tags": [
+        "Mobiliario urbano"
+      ]
     },
     {
       "id": "city-537",
@@ -131476,7 +133357,10 @@
         "LOD1": 2436,
         "LOD2": 1860
       },
-      "web": "assets/city-537/web.glb"
+      "web": "assets/city-537/web.glb",
+      "tags": [
+        "Mobiliario urbano"
+      ]
     },
     {
       "id": "city-538",
@@ -131761,7 +133645,11 @@
         "LOD1": 1900,
         "LOD2": 604
       },
-      "web": "assets/city-538/web.glb"
+      "web": "assets/city-538/web.glb",
+      "tags": [
+        "Plaza",
+        "Mobiliario urbano"
+      ]
     },
     {
       "id": "city-539",
@@ -132003,7 +133891,10 @@
         "LOD1": 4592,
         "LOD2": 1914
       },
-      "web": "assets/city-539/web.glb"
+      "web": "assets/city-539/web.glb",
+      "tags": [
+        "Mobiliario urbano"
+      ]
     },
     {
       "id": "city-540",
@@ -132096,7 +133987,10 @@
         "LOD1": 6344,
         "LOD2": 2788
       },
-      "web": "assets/city-540/web.glb"
+      "web": "assets/city-540/web.glb",
+      "tags": [
+        "Mobiliario urbano"
+      ]
     },
     {
       "id": "city-541",
@@ -132226,7 +134120,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Puertas"
+      ]
     },
     {
       "id": "city-542",
@@ -132362,7 +134259,10 @@
           "summary": "La palanca de la manija apunta hacia las bisagras (estaba girada 180°).",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Puertas"
+      ]
     },
     {
       "id": "city-543",
@@ -132513,7 +134413,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Puertas"
+      ]
     },
     {
       "id": "city-544",
@@ -132671,7 +134574,10 @@
           "summary": "Manijas hacia las bisagras en las dos hojas; el visor 3D anima las dos hojas juntas.",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Puertas"
+      ]
     },
     {
       "id": "city-545",
@@ -132808,7 +134714,10 @@
           "summary": "Manijas hacia las bisagras en las dos hojas; el visor 3D anima las dos hojas juntas.",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Puertas"
+      ]
     },
     {
       "id": "city-546",
@@ -132938,7 +134847,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Puertas"
+      ]
     },
     {
       "id": "city-547",
@@ -133068,7 +134980,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Puertas"
+      ]
     },
     {
       "id": "city-548",
@@ -133204,7 +135119,10 @@
           "summary": "La palanca de la manija apunta hacia las bisagras (estaba girada 180°).",
           "previousStatus": "requiere_revision"
         }
-      }
+      },
+      "tags": [
+        "Puertas"
+      ]
     },
     {
       "id": "city-549",
@@ -133334,7 +135252,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Puertas"
+      ]
     },
     {
       "id": "city-550",
@@ -133486,7 +135407,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Puertas"
+      ]
     },
     {
       "id": "city-551",
@@ -133666,7 +135590,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas"
+      ]
     },
     {
       "id": "city-552",
@@ -133846,7 +135773,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas"
+      ]
     },
     {
       "id": "city-553",
@@ -134026,7 +135956,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas"
+      ]
     },
     {
       "id": "city-554",
@@ -134206,7 +136139,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas"
+      ]
     },
     {
       "id": "city-555",
@@ -134386,7 +136322,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas"
+      ]
     },
     {
       "id": "city-556",
@@ -134566,7 +136505,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas"
+      ]
     },
     {
       "id": "city-557",
@@ -134746,7 +136688,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas"
+      ]
     },
     {
       "id": "city-558",
@@ -134926,7 +136871,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas"
+      ]
     },
     {
       "id": "city-559",
@@ -135106,7 +137054,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas"
+      ]
     },
     {
       "id": "city-560",
@@ -135286,7 +137237,10 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas"
+      ]
     },
     {
       "id": "city-561",
@@ -135466,7 +137420,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas",
+        "Ventanales"
+      ]
     },
     {
       "id": "city-562",
@@ -135646,7 +137604,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas",
+        "Ventanales"
+      ]
     },
     {
       "id": "city-563",
@@ -135826,7 +137788,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas",
+        "Ventanales"
+      ]
     },
     {
       "id": "city-564",
@@ -136006,7 +137972,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas",
+        "Ventanales"
+      ]
     },
     {
       "id": "city-565",
@@ -136186,7 +138156,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas",
+        "Ventanales"
+      ]
     },
     {
       "id": "city-566",
@@ -136366,7 +138340,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas",
+        "Ventanales"
+      ]
     },
     {
       "id": "city-567",
@@ -136546,7 +138524,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas",
+        "Ventanales"
+      ]
     },
     {
       "id": "city-568",
@@ -136726,7 +138708,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas",
+        "Ventanales"
+      ]
     },
     {
       "id": "city-569",
@@ -136906,7 +138892,12 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Puertas",
+        "Ventanas",
+        "Ventanales"
+      ]
     },
     {
       "id": "city-570",
@@ -137054,7 +139045,11 @@
       "humanReview": {
         "status": "pendiente",
         "comment": ""
-      }
+      },
+      "tags": [
+        "Ventanas",
+        "Ventanales"
+      ]
     }
   ]
 }

@@ -24,7 +24,7 @@
 </p>
 <section class="filters" aria-label="Filtros del catálogo">
   <label>Buscar
-    <input id="query" type="search" placeholder="Nombre, ID o categoría">
+    <input id="query" type="search" placeholder="Nombre, ID, categoría o etiqueta">
   </label>
   <label>Modelos
     <select id="stage">
@@ -43,6 +43,12 @@
     </select>
   </label>
   <button id="refresh" type="button">Recargar catálogo</button>
+</section>
+<section class="tag-cloud" aria-label="Filtrar por categoría">
+  <p><strong>Categorías</strong>
+    <button id="clear-tags" type="button" hidden>Limpiar selección</button>
+  </p>
+  <div id="tags"></div>
 </section>
 <p id="results" role="status"></p>
 <p id="saved" role="status"></p>

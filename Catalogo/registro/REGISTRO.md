@@ -44,6 +44,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 45 | 2026-11-09 | Revisión AAAA de los 34 edificios: desgaste con calcos, tejas reales y correcciones | Blender sin problemas; URP y HDRP 570 prefabs, 0 con problemas, física 34/34 |
 | 46 | 2026-11-09 | Modo construcción de casas al estilo de los Sims 4: flechas para empujar muros, giro de ambientes, cuentagotas, pintura arrastrando y atajos con letras | URP: 46 de 46 comprobaciones del modo construcción; la prueba con ratón queda pendiente |
 | 47 | 2026-11-09 | Paquete UPM 1.1.0 (URP) con el constructor de casas | Instalado en un proyecto URP vacío: 570 prefabs sin faltantes; constructor 70 + 46 comprobaciones OK, casas publicadas en `Assets/Ciudad/Casas` |
+| 48 | 2026-11-10 | Etiquetas múltiples y filtros por categoría en el catálogo web | 570/570 fichas etiquetadas con vocabulario cerrado; filtros combinables y búsqueda por etiqueta; 13 pruebas de filtrado OK; estructura del manifest documentada |
 
 ---
 
@@ -1259,3 +1260,23 @@ Pedido del usuario: "terminar de generar los modelos". Se produjeron todos los I
     - `CityLibraryCheck.Run`: 570 prefabs, 0 scripts, materiales y mallas faltantes, 0 shaders con error.
     - `HouseVerification.Run`: las mismas 70 + 46 comprobaciones OK, sin errores de compilación. Las dos casas de prueba quedaron en `Assets/Ciudad/Casas` y el paquete no se modificó.
 - **Pendiente:** la prueba con ratón y teclado del modo construcción sigue pendiente, también dentro del paquete. El editor HDRP abierto recibe el código nuevo al tomar foco.
+
+## Paso 48. Etiquetas múltiples y filtros por categoría — 2026-11-10
+
+- **Pedido del usuario:** "necesito modificar el catalogo para que las piesas tengan clasificaciones como por ejemplo, casa, plaza, calles, ventanas , puertas , plantas, bancos, etc. Que cada objeto tenga mas de una clasificacion o categoria y que desde el index.html se pueda filtrar y buscar." Decisions: chips multiselección con lógica OR, etiquetas manejadas solo por script/manifest (sin cambios en el servidor), y lista plana de etiquetas.
+- **Estructura registrada:** [ESTRUCTURA-MANIFEST.md](ESTRUCTURA-MANIFEST.md) documenta todos los campos de una ficha, sus subobjetos (`approvals`, `humanReview`, `quality`, `variant`, `materialProfiles`), el vocabulario de `tags` y un ejemplo mínimo para crear objetos nuevos.
+- **Clasificación** (`tools/classify_assets.py`, nuevo):
+  - Cada asset conserva su `category` (que usan las herramientas de Unity) y recibe `tags`: 1 a 4 etiquetas de un vocabulario cerrado de 23 (contexto: Casa, Barrio, Edificio, Ciudad, Comercio, Interiores, Parque, Plaza, Calle, Avenida; elemento: Puertas, Ventanas, Ventanales, Plantas, Jardinería, Bancos, Mobiliario urbano, Iluminación, Señalización, Residuos, Vehículos, Juegos infantiles, Modular).
+  - Determinista: etiquetas base por familia + palabras clave del nombre sin acentos, con excepciones para falsos positivos (por ejemplo, "Banco de baterías" no es Banco; "Carril exclusivo para colectivos" no es Vehículos; "Manguera contra incendios" no es Jardinería).
+  - `--dry-run` muestra el resumen sin escribir; la corrida real actualiza `manifest.json` y `catalogo-local.js`. Resumen: [resumen-etiquetas.txt](evidencias/paso-48-etiquetas/resumen-etiquetas.txt). 570/570 fichas etiquetadas; Calle 99, Casa 81, Vehículos 35, Señalización 34, Plantas 17, Bancos 2, Plaza 5, entre otras.
+  - Al escribir el manifest conserva el fin de línea original (CRLF) para no reescribir el archivo entero.
+- **Interfaz web** (`index.html`, `catalogo.js`, `catalogo.css`):
+  - Cada ficha muestra sus etiquetas como chips clickeables que activan el filtro.
+  - Nueva nube "Categorías" con contador por etiqueta y botón "Limpiar selección"; se puede combinar varias etiquetas (OR) con el buscador de texto y los filtros de modelos y revisión.
+  - El buscador ahora matchea etiquetas; el placeholder pasa a "Nombre, ID, categoría o etiqueta".
+  - `populate()` valida que `tags` sea un array de strings si existe (tolera manifiestos viejos).
+- **Verificación:**
+  - `python -B tools/test_serve_catalog.py`: 4 tests OK (el servidor no cambió).
+  - Lógica de filtrado probada con un DOM simulado en Node 24: 13 pruebas OK (carga, conteo inicial, chips, filtro por una etiqueta, OR de dos, búsqueda por ID combinada con etiquetas, limpiar, deseleccionar, validación de etiquetas inválidas): [prueba-filtros-etiquetas.log](evidencias/paso-48-etiquetas/prueba-filtros-etiquetas.log) con el script en [prueba-etiquetas.js](evidencias/paso-48-etiquetas/prueba-etiquetas.js) (`node prueba-etiquetas.js <raíz del repo>`).
+  - Unity no requiere cambios: `JsonUtility` ignora el campo nuevo y los lectores siguen usando `category`.
+- **Pendiente:** revisión visual de los chips en el navegador (abrir `ver-catalogo.cmd`); ajustar a mano las etiquetas de fichas puntuales si la clasificación automática no convence.

@@ -21,6 +21,8 @@ let requestedReview = new URLSearchParams(location.search).get('objeto');
 let viewerLibrary;
 let modelRequest;
 let modelBlobUrl;
+let activeTags = new Set();
+let cloudChips = new Map();
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -100,6 +102,18 @@ function makeCard(asset) {
   }
   const body = node('div');
   body.append(node('small', `${asset.id} · ${asset.category} · ${asset.status}`), node('h2', asset.name));
+  if (asset.tags?.length) {
+    const tags = node('p', null, 'tags');
+    for (const tag of asset.tags) {
+      const chip = node('button', tag, 'tag-chip');
+      chip.type = 'button';
+      chip.dataset.tag = tag;
+      chip.setAttribute('aria-pressed', String(activeTags.has(tag)));
+      chip.addEventListener('click', () => toggleTag(tag));
+      tags.append(chip);
+    }
+    body.append(tags);
+  }
   if (asset.description) body.append(node('p', asset.description));
   if (asset.quality && asset.fbx) {
     const q = asset.quality;
@@ -154,8 +168,9 @@ function applyFilters() {
   for (const asset of inventory) {
     const entry = cards.get(asset.id);
     const pending = !asset.fbx;
+    const matchesTags = !activeTags.size || (asset.tags ?? []).some((tag) => activeTags.has(tag));
     entry.card.hidden = (stage === 'pending' && !pending) || (stage === 'available' && pending) ||
-      (filter !== 'all' && revision(asset).humanReview.status !== filter) || !entry.search.includes(query);
+      (filter !== 'all' && revision(asset).humanReview.status !== filter) || !matchesTags || !entry.search.includes(query);
     if (!entry.card.hidden) visible++;
   }
   $('results').textContent = `${visible} ${visible === 1 ? 'ficha encontrada' : 'fichas encontradas'}`;
@@ -169,8 +184,52 @@ function cacheCard(asset, card) {
   cards.set(asset.id, { card, search: fold(card.textContent) });
 }
 
+function buildTagCloud() {
+  const container = $('tags');
+  const counts = new Map();
+  for (const asset of inventory) for (const tag of asset.tags ?? []) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  container.replaceChildren();
+  cloudChips.clear();
+  for (const tag of [...counts.keys()].sort((a, b) => a.localeCompare(b, 'es'))) {
+    const chip = node('button', tag, 'tag-chip');
+    chip.type = 'button';
+    chip.dataset.tag = tag;
+    chip.setAttribute('aria-pressed', String(activeTags.has(tag)));
+    chip.append(node('span', String(counts.get(tag)), 'count'));
+    chip.addEventListener('click', () => toggleTag(tag));
+    cloudChips.set(tag, chip);
+    container.append(chip);
+  }
+  syncTagButtons();
+}
+
+function toggleTag(tag) {
+  if (activeTags.has(tag)) activeTags.delete(tag);
+  else activeTags.add(tag);
+  syncTagButtons();
+  applyFilters();
+}
+
+function clearTags() {
+  activeTags.clear();
+  syncTagButtons();
+  applyFilters();
+}
+
+function syncTagButtons() {
+  for (const [tag, chip] of cloudChips) chip.setAttribute('aria-pressed', String(activeTags.has(tag)));
+  for (const chip of document.querySelectorAll('#cards .tag-chip')) {
+    chip.setAttribute('aria-pressed', String(activeTags.has(chip.dataset.tag)));
+  }
+  $('clear-tags').hidden = activeTags.size === 0;
+}
+
+function validTags(asset) {
+  return !('tags' in asset) || (Array.isArray(asset.tags) && asset.tags.every((tag) => typeof tag === 'string' && tag.trim()));
+}
+
 function populate(manifest) {
-  if (!Array.isArray(manifest?.assets) || !manifest.assets.every((a) => /^city-\d{3,}$/.test(a?.id) && typeof a.name === 'string') ||
+  if (!Array.isArray(manifest?.assets) || !manifest.assets.every((a) => /^city-\d{3,}$/.test(a?.id) && typeof a.name === 'string' && validTags(a)) ||
     new Set(manifest.assets.map((a) => a.id)).size !== manifest.assets.length) {
     throw new Error('manifest.json no contiene un inventario válido.');
   }
@@ -183,6 +242,7 @@ function populate(manifest) {
     fragment.append(card);
   }
   $('cards').replaceChildren(fragment);
+  buildTagCloud();
   applyFilters();
 }
 
@@ -363,6 +423,7 @@ for (const id of ['aaa', 'realism']) {
 }
 for (const [id, event] of [['query', 'input'], ['stage', 'change'], ['review-filter', 'change']]) $(id).addEventListener(event, applyFilters);
 $('refresh').addEventListener('click', load);
+$('clear-tags').addEventListener('click', clearTags);
 $('close-viewer').addEventListener('click', () => $('viewer').close());
 $('viewer').addEventListener('close', clearModel);
 $('model').addEventListener('load', () => { $('viewer-status').textContent = ''; });

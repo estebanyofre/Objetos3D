@@ -7,6 +7,15 @@ h2 { margin: .65rem 0; font-size: 1.15rem; }
 nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.25rem; }
 .filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; }
 .filters label:first-child { flex: 1 1 16rem; }
+.tag-cloud { margin: 1.25rem 0 .5rem; }
+.tag-cloud p { display: flex; align-items: center; gap: .6rem; margin: 0 0 .45rem; }
+.tag-cloud p button { font-size: .85rem; padding: .2rem .55rem; }
+#tags { display: flex; flex-wrap: wrap; gap: .35rem; }
+.tag-chip { border: 1px solid #5b6c7d; border-radius: 999px; background: #26313c; padding: .2rem .6rem; font-size: .85rem; }
+.tag-chip .count { display: inline-block; margin-left: .45rem; padding: 0 .4rem; border-radius: 999px; background: #ffffff1c; opacity: .85; }
+.tag-chip[aria-pressed="true"] .count { background: #ffffff33; }
+.tag-chip[aria-pressed="true"] { background: #2b6086; border-color: #9cdbff; }
+.tags { margin-top: .45rem; }
 label { display: grid; gap: .3rem; }
 input, select, button, textarea { font: inherit; color: inherit; background: #26313c; border: 1px solid #5b6c7d; border-radius: 5px; padding: .5rem .65rem; }
 button { cursor: pointer; }

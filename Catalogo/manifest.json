@@ -139050,6 +139050,3834 @@
         "Ventanas",
         "Ventanales"
       ]
+    },
+    {
+      "id": "city-571",
+      "name": "Monstera",
+      "category": "Casa",
+      "tags": [
+        "Casa",
+        "Interiores",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Monstera deliciosa, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        1.793,
+        1.819,
+        1.701
+      ],
+      "materials": [
+        "Corteza de arbusto",
+        "Follaje · Monstera",
+        "Ramaje interior en sombra",
+        "Teja cerámica de terracota",
+        "Tierra negra de jardín"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-571/model.blend",
+      "fbx": "assets/city-571/model.fbx",
+      "thumbnail": "assets/city-571/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza de arbusto",
+          "slug": "corteza",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza/corteza_BaseColor.png",
+            "normal": "textures/corteza/corteza_Normal.png",
+            "roughness": "textures/corteza/corteza_Roughness.png",
+            "metallic": "textures/corteza/corteza_Metallic.png",
+            "aO": "textures/corteza/corteza_AO.png",
+            "maskMap": "textures/corteza/corteza_MaskMap.png",
+            "metallicSmoothness": "textures/corteza/corteza_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Monstera",
+          "slug": "follaje_571",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_571/follaje_571_BaseColor.png",
+            "normal": "textures/follaje_571/follaje_571_Normal.png",
+            "roughness": "textures/follaje_571/follaje_571_Roughness.png",
+            "metallic": "textures/follaje_571/follaje_571_Metallic.png",
+            "aO": "textures/follaje_571/follaje_571_AO.png",
+            "maskMap": "textures/follaje_571/follaje_571_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_571/follaje_571_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Ramaje interior en sombra",
+          "slug": "follaje_sombra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/follaje_sombra/follaje_sombra_BaseColor.png",
+            "normal": "textures/follaje_sombra/follaje_sombra_Normal.png",
+            "roughness": "textures/follaje_sombra/follaje_sombra_Roughness.png",
+            "metallic": "textures/follaje_sombra/follaje_sombra_Metallic.png",
+            "aO": "textures/follaje_sombra/follaje_sombra_AO.png",
+            "maskMap": "textures/follaje_sombra/follaje_sombra_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_sombra/follaje_sombra_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Teja cerámica de terracota",
+          "slug": "terracota",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/terracota/terracota_BaseColor.png",
+            "normal": "textures/terracota/terracota_Normal.png",
+            "roughness": "textures/terracota/terracota_Roughness.png",
+            "metallic": "textures/terracota/terracota_Metallic.png",
+            "aO": "textures/terracota/terracota_AO.png",
+            "maskMap": "textures/terracota/terracota_MaskMap.png",
+            "metallicSmoothness": "textures/terracota/terracota_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Tierra negra de jardín",
+          "slug": "tierra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/tierra/tierra_BaseColor.png",
+            "normal": "textures/tierra/tierra_Normal.png",
+            "roughness": "textures/tierra/tierra_Roughness.png",
+            "metallic": "textures/tierra/tierra_Metallic.png",
+            "aO": "textures/tierra/tierra_AO.png",
+            "maskMap": "textures/tierra/tierra_MaskMap.png",
+            "metallicSmoothness": "textures/tierra/tierra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 3308,
+      "triangleCountByLod": {
+        "LOD0": 3308,
+        "LOD1": 1466,
+        "LOD2": 764
+      },
+      "web": "assets/city-571/web.glb"
+    },
+    {
+      "id": "city-572",
+      "name": "Sansevieria",
+      "category": "Casa",
+      "tags": [
+        "Casa",
+        "Interiores",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Dracaena trifasciata 'Laurentii', modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        1.021,
+        1.028,
+        1.092
+      ],
+      "materials": [
+        "Cerámica sanitaria esmaltada blanca",
+        "Follaje · Sansevieria",
+        "Tierra negra de jardín"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-572/model.blend",
+      "fbx": "assets/city-572/model.fbx",
+      "thumbnail": "assets/city-572/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Cerámica sanitaria esmaltada blanca",
+          "slug": "ceramica_sanitaria",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/ceramica_sanitaria/ceramica_sanitaria_BaseColor.png",
+            "normal": "textures/ceramica_sanitaria/ceramica_sanitaria_Normal.png",
+            "roughness": "textures/ceramica_sanitaria/ceramica_sanitaria_Roughness.png",
+            "metallic": "textures/ceramica_sanitaria/ceramica_sanitaria_Metallic.png",
+            "aO": "textures/ceramica_sanitaria/ceramica_sanitaria_AO.png",
+            "maskMap": "textures/ceramica_sanitaria/ceramica_sanitaria_MaskMap.png",
+            "metallicSmoothness": "textures/ceramica_sanitaria/ceramica_sanitaria_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Sansevieria",
+          "slug": "follaje_572",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_572/follaje_572_BaseColor.png",
+            "normal": "textures/follaje_572/follaje_572_Normal.png",
+            "roughness": "textures/follaje_572/follaje_572_Roughness.png",
+            "metallic": "textures/follaje_572/follaje_572_Metallic.png",
+            "aO": "textures/follaje_572/follaje_572_AO.png",
+            "maskMap": "textures/follaje_572/follaje_572_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_572/follaje_572_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Tierra negra de jardín",
+          "slug": "tierra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/tierra/tierra_BaseColor.png",
+            "normal": "textures/tierra/tierra_Normal.png",
+            "roughness": "textures/tierra/tierra_Roughness.png",
+            "metallic": "textures/tierra/tierra_Metallic.png",
+            "aO": "textures/tierra/tierra_AO.png",
+            "maskMap": "textures/tierra/tierra_MaskMap.png",
+            "metallicSmoothness": "textures/tierra/tierra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 2620,
+      "triangleCountByLod": {
+        "LOD0": 2620,
+        "LOD1": 988,
+        "LOD2": 358
+      },
+      "web": "assets/city-572/web.glb"
+    },
+    {
+      "id": "city-573",
+      "name": "Ficus lira",
+      "category": "Casa",
+      "tags": [
+        "Casa",
+        "Interiores",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Ficus lyrata, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        1.247,
+        1.216,
+        1.92
+      ],
+      "materials": [
+        "Corteza de arbusto",
+        "Follaje · Ficus lira",
+        "Ramaje interior en sombra",
+        "Terrazo de granulado mixto",
+        "Tierra negra de jardín"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-573/model.blend",
+      "fbx": "assets/city-573/model.fbx",
+      "thumbnail": "assets/city-573/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza de arbusto",
+          "slug": "corteza",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza/corteza_BaseColor.png",
+            "normal": "textures/corteza/corteza_Normal.png",
+            "roughness": "textures/corteza/corteza_Roughness.png",
+            "metallic": "textures/corteza/corteza_Metallic.png",
+            "aO": "textures/corteza/corteza_AO.png",
+            "maskMap": "textures/corteza/corteza_MaskMap.png",
+            "metallicSmoothness": "textures/corteza/corteza_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Ficus lira",
+          "slug": "follaje_573",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_573/follaje_573_BaseColor.png",
+            "normal": "textures/follaje_573/follaje_573_Normal.png",
+            "roughness": "textures/follaje_573/follaje_573_Roughness.png",
+            "metallic": "textures/follaje_573/follaje_573_Metallic.png",
+            "aO": "textures/follaje_573/follaje_573_AO.png",
+            "maskMap": "textures/follaje_573/follaje_573_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_573/follaje_573_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Ramaje interior en sombra",
+          "slug": "follaje_sombra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/follaje_sombra/follaje_sombra_BaseColor.png",
+            "normal": "textures/follaje_sombra/follaje_sombra_Normal.png",
+            "roughness": "textures/follaje_sombra/follaje_sombra_Roughness.png",
+            "metallic": "textures/follaje_sombra/follaje_sombra_Metallic.png",
+            "aO": "textures/follaje_sombra/follaje_sombra_AO.png",
+            "maskMap": "textures/follaje_sombra/follaje_sombra_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_sombra/follaje_sombra_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Terrazo de granulado mixto",
+          "slug": "terrazo",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/terrazo/terrazo_BaseColor.png",
+            "normal": "textures/terrazo/terrazo_Normal.png",
+            "roughness": "textures/terrazo/terrazo_Roughness.png",
+            "metallic": "textures/terrazo/terrazo_Metallic.png",
+            "aO": "textures/terrazo/terrazo_AO.png",
+            "maskMap": "textures/terrazo/terrazo_MaskMap.png",
+            "metallicSmoothness": "textures/terrazo/terrazo_MetallicSmoothness.png"
+          },
+          "texelDensity": 2560,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Tierra negra de jardín",
+          "slug": "tierra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/tierra/tierra_BaseColor.png",
+            "normal": "textures/tierra/tierra_Normal.png",
+            "roughness": "textures/tierra/tierra_Roughness.png",
+            "metallic": "textures/tierra/tierra_Metallic.png",
+            "aO": "textures/tierra/tierra_AO.png",
+            "maskMap": "textures/tierra/tierra_MaskMap.png",
+            "metallicSmoothness": "textures/tierra/tierra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 3596,
+      "triangleCountByLod": {
+        "LOD0": 3596,
+        "LOD1": 1526,
+        "LOD2": 756
+      },
+      "web": "assets/city-573/web.glb"
+    },
+    {
+      "id": "city-574",
+      "name": "Zamioculca",
+      "category": "Casa",
+      "tags": [
+        "Casa",
+        "Interiores",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Zamioculcas zamiifolia, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        0.727,
+        0.708,
+        0.832
+      ],
+      "materials": [
+        "Follaje · Zamioculca",
+        "Ramaje interior en sombra",
+        "Teja cerámica de terracota",
+        "Tierra negra de jardín"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-574/model.blend",
+      "fbx": "assets/city-574/model.fbx",
+      "thumbnail": "assets/city-574/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Follaje · Zamioculca",
+          "slug": "follaje_574",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_574/follaje_574_BaseColor.png",
+            "normal": "textures/follaje_574/follaje_574_Normal.png",
+            "roughness": "textures/follaje_574/follaje_574_Roughness.png",
+            "metallic": "textures/follaje_574/follaje_574_Metallic.png",
+            "aO": "textures/follaje_574/follaje_574_AO.png",
+            "maskMap": "textures/follaje_574/follaje_574_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_574/follaje_574_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Ramaje interior en sombra",
+          "slug": "follaje_sombra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/follaje_sombra/follaje_sombra_BaseColor.png",
+            "normal": "textures/follaje_sombra/follaje_sombra_Normal.png",
+            "roughness": "textures/follaje_sombra/follaje_sombra_Roughness.png",
+            "metallic": "textures/follaje_sombra/follaje_sombra_Metallic.png",
+            "aO": "textures/follaje_sombra/follaje_sombra_AO.png",
+            "maskMap": "textures/follaje_sombra/follaje_sombra_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_sombra/follaje_sombra_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Teja cerámica de terracota",
+          "slug": "terracota",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/terracota/terracota_BaseColor.png",
+            "normal": "textures/terracota/terracota_Normal.png",
+            "roughness": "textures/terracota/terracota_Roughness.png",
+            "metallic": "textures/terracota/terracota_Metallic.png",
+            "aO": "textures/terracota/terracota_AO.png",
+            "maskMap": "textures/terracota/terracota_MaskMap.png",
+            "metallicSmoothness": "textures/terracota/terracota_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Tierra negra de jardín",
+          "slug": "tierra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/tierra/tierra_BaseColor.png",
+            "normal": "textures/tierra/tierra_Normal.png",
+            "roughness": "textures/tierra/tierra_Roughness.png",
+            "metallic": "textures/tierra/tierra_Metallic.png",
+            "aO": "textures/tierra/tierra_AO.png",
+            "maskMap": "textures/tierra/tierra_MaskMap.png",
+            "metallicSmoothness": "textures/tierra/tierra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 9340,
+      "triangleCountByLod": {
+        "LOD0": 9340,
+        "LOD1": 2788,
+        "LOD2": 660
+      },
+      "web": "assets/city-574/web.glb"
+    },
+    {
+      "id": "city-575",
+      "name": "Helecho de Boston",
+      "category": "Casa",
+      "tags": [
+        "Casa",
+        "Interiores",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Nephrolepis exaltata, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        1.812,
+        1.803,
+        0.706
+      ],
+      "materials": [
+        "Follaje · Helecho de Boston",
+        "Ramaje interior en sombra",
+        "Teja cerámica de terracota",
+        "Tierra negra de jardín"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-575/model.blend",
+      "fbx": "assets/city-575/model.fbx",
+      "thumbnail": "assets/city-575/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Follaje · Helecho de Boston",
+          "slug": "follaje_575",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_575/follaje_575_BaseColor.png",
+            "normal": "textures/follaje_575/follaje_575_Normal.png",
+            "roughness": "textures/follaje_575/follaje_575_Roughness.png",
+            "metallic": "textures/follaje_575/follaje_575_Metallic.png",
+            "aO": "textures/follaje_575/follaje_575_AO.png",
+            "maskMap": "textures/follaje_575/follaje_575_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_575/follaje_575_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Ramaje interior en sombra",
+          "slug": "follaje_sombra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/follaje_sombra/follaje_sombra_BaseColor.png",
+            "normal": "textures/follaje_sombra/follaje_sombra_Normal.png",
+            "roughness": "textures/follaje_sombra/follaje_sombra_Roughness.png",
+            "metallic": "textures/follaje_sombra/follaje_sombra_Metallic.png",
+            "aO": "textures/follaje_sombra/follaje_sombra_AO.png",
+            "maskMap": "textures/follaje_sombra/follaje_sombra_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_sombra/follaje_sombra_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Teja cerámica de terracota",
+          "slug": "terracota",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/terracota/terracota_BaseColor.png",
+            "normal": "textures/terracota/terracota_Normal.png",
+            "roughness": "textures/terracota/terracota_Roughness.png",
+            "metallic": "textures/terracota/terracota_Metallic.png",
+            "aO": "textures/terracota/terracota_AO.png",
+            "maskMap": "textures/terracota/terracota_MaskMap.png",
+            "metallicSmoothness": "textures/terracota/terracota_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Tierra negra de jardín",
+          "slug": "tierra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/tierra/tierra_BaseColor.png",
+            "normal": "textures/tierra/tierra_Normal.png",
+            "roughness": "textures/tierra/tierra_Roughness.png",
+            "metallic": "textures/tierra/tierra_Metallic.png",
+            "aO": "textures/tierra/tierra_AO.png",
+            "maskMap": "textures/tierra/tierra_MaskMap.png",
+            "metallicSmoothness": "textures/tierra/tierra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 14140,
+      "triangleCountByLod": {
+        "LOD0": 14140,
+        "LOD1": 1468,
+        "LOD2": 398
+      },
+      "web": "assets/city-575/web.glb"
+    },
+    {
+      "id": "city-576",
+      "name": "Potus colgante",
+      "category": "Casa",
+      "tags": [
+        "Casa",
+        "Interiores",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Epipremnum aureum, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        0.7,
+        0.708,
+        0.893
+      ],
+      "materials": [
+        "Cerámica sanitaria esmaltada blanca",
+        "Follaje · Potus colgante",
+        "Ramaje interior en sombra",
+        "Tierra negra de jardín"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-576/model.blend",
+      "fbx": "assets/city-576/model.fbx",
+      "thumbnail": "assets/city-576/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Variegación irregular revisada en el ejemplar elevado. Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Cerámica sanitaria esmaltada blanca",
+          "slug": "ceramica_sanitaria",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/ceramica_sanitaria/ceramica_sanitaria_BaseColor.png",
+            "normal": "textures/ceramica_sanitaria/ceramica_sanitaria_Normal.png",
+            "roughness": "textures/ceramica_sanitaria/ceramica_sanitaria_Roughness.png",
+            "metallic": "textures/ceramica_sanitaria/ceramica_sanitaria_Metallic.png",
+            "aO": "textures/ceramica_sanitaria/ceramica_sanitaria_AO.png",
+            "maskMap": "textures/ceramica_sanitaria/ceramica_sanitaria_MaskMap.png",
+            "metallicSmoothness": "textures/ceramica_sanitaria/ceramica_sanitaria_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Potus colgante",
+          "slug": "follaje_576",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_576/follaje_576_BaseColor.png",
+            "normal": "textures/follaje_576/follaje_576_Normal.png",
+            "roughness": "textures/follaje_576/follaje_576_Roughness.png",
+            "metallic": "textures/follaje_576/follaje_576_Metallic.png",
+            "aO": "textures/follaje_576/follaje_576_AO.png",
+            "maskMap": "textures/follaje_576/follaje_576_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_576/follaje_576_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Ramaje interior en sombra",
+          "slug": "follaje_sombra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/follaje_sombra/follaje_sombra_BaseColor.png",
+            "normal": "textures/follaje_sombra/follaje_sombra_Normal.png",
+            "roughness": "textures/follaje_sombra/follaje_sombra_Roughness.png",
+            "metallic": "textures/follaje_sombra/follaje_sombra_Metallic.png",
+            "aO": "textures/follaje_sombra/follaje_sombra_AO.png",
+            "maskMap": "textures/follaje_sombra/follaje_sombra_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_sombra/follaje_sombra_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Tierra negra de jardín",
+          "slug": "tierra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/tierra/tierra_BaseColor.png",
+            "normal": "textures/tierra/tierra_Normal.png",
+            "roughness": "textures/tierra/tierra_Roughness.png",
+            "metallic": "textures/tierra/tierra_Metallic.png",
+            "aO": "textures/tierra/tierra_AO.png",
+            "maskMap": "textures/tierra/tierra_MaskMap.png",
+            "metallicSmoothness": "textures/tierra/tierra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 7820,
+      "triangleCountByLod": {
+        "LOD0": 7820,
+        "LOD1": 2774,
+        "LOD2": 1088
+      },
+      "web": "assets/city-576/web.glb"
+    },
+    {
+      "id": "city-577",
+      "name": "Tipa",
+      "category": "Parque",
+      "tags": [
+        "Parque",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Tipuana tipu, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        10.241,
+        9.036,
+        10.802
+      ],
+      "materials": [
+        "Corteza de arbusto",
+        "Follaje · Tipa"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-577/model.blend",
+      "fbx": "assets/city-577/model.fbx",
+      "thumbnail": "assets/city-577/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza de arbusto",
+          "slug": "corteza",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza/corteza_BaseColor.png",
+            "normal": "textures/corteza/corteza_Normal.png",
+            "roughness": "textures/corteza/corteza_Roughness.png",
+            "metallic": "textures/corteza/corteza_Metallic.png",
+            "aO": "textures/corteza/corteza_AO.png",
+            "maskMap": "textures/corteza/corteza_MaskMap.png",
+            "metallicSmoothness": "textures/corteza/corteza_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Tipa",
+          "slug": "follaje_577",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_577/follaje_577_BaseColor.png",
+            "normal": "textures/follaje_577/follaje_577_Normal.png",
+            "roughness": "textures/follaje_577/follaje_577_Roughness.png",
+            "metallic": "textures/follaje_577/follaje_577_Metallic.png",
+            "aO": "textures/follaje_577/follaje_577_AO.png",
+            "maskMap": "textures/follaje_577/follaje_577_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_577/follaje_577_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 32610,
+      "triangleCountByLod": {
+        "LOD0": 32610,
+        "LOD1": 3846,
+        "LOD2": 2034
+      },
+      "web": "assets/city-577/web.glb"
+    },
+    {
+      "id": "city-578",
+      "name": "Plátano de sombra",
+      "category": "Parque",
+      "tags": [
+        "Parque",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Platanus × hispanica, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        8.226,
+        8.312,
+        12.281
+      ],
+      "materials": [
+        "Corteza exfoliante de plátano",
+        "Follaje · Plátano de sombra"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-578/model.blend",
+      "fbx": "assets/city-578/model.fbx",
+      "thumbnail": "assets/city-578/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza exfoliante de plátano",
+          "slug": "corteza_platano",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza_platano/corteza_platano_BaseColor.png",
+            "normal": "textures/corteza_platano/corteza_platano_Normal.png",
+            "roughness": "textures/corteza_platano/corteza_platano_Roughness.png",
+            "metallic": "textures/corteza_platano/corteza_platano_Metallic.png",
+            "aO": "textures/corteza_platano/corteza_platano_AO.png",
+            "maskMap": "textures/corteza_platano/corteza_platano_MaskMap.png",
+            "metallicSmoothness": "textures/corteza_platano/corteza_platano_MetallicSmoothness.png"
+          },
+          "texelDensity": 2276,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Plátano de sombra",
+          "slug": "follaje_578",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_578/follaje_578_BaseColor.png",
+            "normal": "textures/follaje_578/follaje_578_Normal.png",
+            "roughness": "textures/follaje_578/follaje_578_Roughness.png",
+            "metallic": "textures/follaje_578/follaje_578_Metallic.png",
+            "aO": "textures/follaje_578/follaje_578_AO.png",
+            "maskMap": "textures/follaje_578/follaje_578_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_578/follaje_578_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 35378,
+      "triangleCountByLod": {
+        "LOD0": 35378,
+        "LOD1": 3846,
+        "LOD2": 2034
+      },
+      "web": "assets/city-578/web.glb"
+    },
+    {
+      "id": "city-579",
+      "name": "Liquidámbar otoñal",
+      "category": "Parque",
+      "tags": [
+        "Parque",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Liquidambar styraciflua, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        5.638,
+        5.139,
+        9.371
+      ],
+      "materials": [
+        "Corteza de arbusto",
+        "Follaje · Liquidámbar otoñal"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-579/model.blend",
+      "fbx": "assets/city-579/model.fbx",
+      "thumbnail": "assets/city-579/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza de arbusto",
+          "slug": "corteza",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza/corteza_BaseColor.png",
+            "normal": "textures/corteza/corteza_Normal.png",
+            "roughness": "textures/corteza/corteza_Roughness.png",
+            "metallic": "textures/corteza/corteza_Metallic.png",
+            "aO": "textures/corteza/corteza_AO.png",
+            "maskMap": "textures/corteza/corteza_MaskMap.png",
+            "metallicSmoothness": "textures/corteza/corteza_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Liquidámbar otoñal",
+          "slug": "follaje_579",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_579/follaje_579_BaseColor.png",
+            "normal": "textures/follaje_579/follaje_579_Normal.png",
+            "roughness": "textures/follaje_579/follaje_579_Roughness.png",
+            "metallic": "textures/follaje_579/follaje_579_Metallic.png",
+            "aO": "textures/follaje_579/follaje_579_AO.png",
+            "maskMap": "textures/follaje_579/follaje_579_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_579/follaje_579_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 36696,
+      "triangleCountByLod": {
+        "LOD0": 36696,
+        "LOD1": 5016,
+        "LOD2": 2670
+      },
+      "web": "assets/city-579/web.glb"
+    },
+    {
+      "id": "city-580",
+      "name": "Ceibo en flor",
+      "category": "Parque",
+      "tags": [
+        "Parque",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Erythrina crista-galli, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        6.647,
+        7.803,
+        6.66
+      ],
+      "materials": [
+        "Corteza de arbusto",
+        "Follaje · Ceibo en flor"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-580/model.blend",
+      "fbx": "assets/city-580/model.fbx",
+      "thumbnail": "assets/city-580/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza de arbusto",
+          "slug": "corteza",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza/corteza_BaseColor.png",
+            "normal": "textures/corteza/corteza_Normal.png",
+            "roughness": "textures/corteza/corteza_Roughness.png",
+            "metallic": "textures/corteza/corteza_Metallic.png",
+            "aO": "textures/corteza/corteza_AO.png",
+            "maskMap": "textures/corteza/corteza_MaskMap.png",
+            "metallicSmoothness": "textures/corteza/corteza_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Ceibo en flor",
+          "slug": "follaje_580",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_580/follaje_580_BaseColor.png",
+            "normal": "textures/follaje_580/follaje_580_Normal.png",
+            "roughness": "textures/follaje_580/follaje_580_Roughness.png",
+            "metallic": "textures/follaje_580/follaje_580_Metallic.png",
+            "aO": "textures/follaje_580/follaje_580_AO.png",
+            "maskMap": "textures/follaje_580/follaje_580_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_580/follaje_580_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 28670,
+      "triangleCountByLod": {
+        "LOD0": 28670,
+        "LOD1": 4266,
+        "LOD2": 2454
+      },
+      "web": "assets/city-580/web.glb"
+    },
+    {
+      "id": "city-581",
+      "name": "Palo borracho rosado en flor",
+      "category": "Parque",
+      "tags": [
+        "Parque",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Ceiba speciosa, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        7.316,
+        7.319,
+        9.499
+      ],
+      "materials": [
+        "Corteza verde de palo borracho",
+        "Follaje · Palo borracho rosado en flor"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-581/model.blend",
+      "fbx": "assets/city-581/model.fbx",
+      "thumbnail": "assets/city-581/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza verde de palo borracho",
+          "slug": "corteza_ceiba",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza_ceiba/corteza_ceiba_BaseColor.png",
+            "normal": "textures/corteza_ceiba/corteza_ceiba_Normal.png",
+            "roughness": "textures/corteza_ceiba/corteza_ceiba_Roughness.png",
+            "metallic": "textures/corteza_ceiba/corteza_ceiba_Metallic.png",
+            "aO": "textures/corteza_ceiba/corteza_ceiba_AO.png",
+            "maskMap": "textures/corteza_ceiba/corteza_ceiba_MaskMap.png",
+            "metallicSmoothness": "textures/corteza_ceiba/corteza_ceiba_MetallicSmoothness.png"
+          },
+          "texelDensity": 4551,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Follaje · Palo borracho rosado en flor",
+          "slug": "follaje_581",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_581/follaje_581_BaseColor.png",
+            "normal": "textures/follaje_581/follaje_581_Normal.png",
+            "roughness": "textures/follaje_581/follaje_581_Roughness.png",
+            "metallic": "textures/follaje_581/follaje_581_Metallic.png",
+            "aO": "textures/follaje_581/follaje_581_AO.png",
+            "maskMap": "textures/follaje_581/follaje_581_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_581/follaje_581_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 32090,
+      "triangleCountByLod": {
+        "LOD0": 32090,
+        "LOD1": 5148,
+        "LOD2": 2436
+      },
+      "web": "assets/city-581/web.glb"
+    },
+    {
+      "id": "city-582",
+      "name": "Palmera pindó",
+      "category": "Parque",
+      "tags": [
+        "Parque",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Syagrus romanzoffiana, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        8.48,
+        8.735,
+        11.798
+      ],
+      "materials": [
+        "Anillos de palmera pindó",
+        "Follaje · Palmera pindó",
+        "Ramaje interior en sombra"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-582/model.blend",
+      "fbx": "assets/city-582/model.fbx",
+      "thumbnail": "assets/city-582/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Anillos de palmera pindó",
+          "slug": "corteza_pindo",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza_pindo/corteza_pindo_BaseColor.png",
+            "normal": "textures/corteza_pindo/corteza_pindo_Normal.png",
+            "roughness": "textures/corteza_pindo/corteza_pindo_Roughness.png",
+            "metallic": "textures/corteza_pindo/corteza_pindo_Metallic.png",
+            "aO": "textures/corteza_pindo/corteza_pindo_AO.png",
+            "maskMap": "textures/corteza_pindo/corteza_pindo_MaskMap.png",
+            "metallicSmoothness": "textures/corteza_pindo/corteza_pindo_MetallicSmoothness.png"
+          },
+          "texelDensity": 2560,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Palmera pindó",
+          "slug": "follaje_582",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_582/follaje_582_BaseColor.png",
+            "normal": "textures/follaje_582/follaje_582_Normal.png",
+            "roughness": "textures/follaje_582/follaje_582_Roughness.png",
+            "metallic": "textures/follaje_582/follaje_582_Metallic.png",
+            "aO": "textures/follaje_582/follaje_582_AO.png",
+            "maskMap": "textures/follaje_582/follaje_582_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_582/follaje_582_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Ramaje interior en sombra",
+          "slug": "follaje_sombra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/follaje_sombra/follaje_sombra_BaseColor.png",
+            "normal": "textures/follaje_sombra/follaje_sombra_Normal.png",
+            "roughness": "textures/follaje_sombra/follaje_sombra_Roughness.png",
+            "metallic": "textures/follaje_sombra/follaje_sombra_Metallic.png",
+            "aO": "textures/follaje_sombra/follaje_sombra_AO.png",
+            "maskMap": "textures/follaje_sombra/follaje_sombra_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_sombra/follaje_sombra_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 19896,
+      "triangleCountByLod": {
+        "LOD0": 19896,
+        "LOD1": 624,
+        "LOD2": 186
+      },
+      "web": "assets/city-582/web.glb"
+    },
+    {
+      "id": "city-583",
+      "name": "Estrelicia blanca",
+      "category": "Casa",
+      "tags": [
+        "Casa",
+        "Interiores",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Strelitzia nicolai, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        2.059,
+        1.086,
+        2.335
+      ],
+      "materials": [
+        "Follaje · Estrelicia blanca",
+        "Hormigón claro",
+        "Ramaje interior en sombra",
+        "Tierra negra de jardín"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-583/model.blend",
+      "fbx": "assets/city-583/model.fbx",
+      "thumbnail": "assets/city-583/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Follaje · Estrelicia blanca",
+          "slug": "follaje_583",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_583/follaje_583_BaseColor.png",
+            "normal": "textures/follaje_583/follaje_583_Normal.png",
+            "roughness": "textures/follaje_583/follaje_583_Roughness.png",
+            "metallic": "textures/follaje_583/follaje_583_Metallic.png",
+            "aO": "textures/follaje_583/follaje_583_AO.png",
+            "maskMap": "textures/follaje_583/follaje_583_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_583/follaje_583_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Hormigón claro",
+          "slug": "hormigon",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/hormigon/hormigon_BaseColor.png",
+            "normal": "textures/hormigon/hormigon_Normal.png",
+            "roughness": "textures/hormigon/hormigon_Roughness.png",
+            "metallic": "textures/hormigon/hormigon_Metallic.png",
+            "aO": "textures/hormigon/hormigon_AO.png",
+            "maskMap": "textures/hormigon/hormigon_MaskMap.png",
+            "metallicSmoothness": "textures/hormigon/hormigon_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            2048
+          ]
+        },
+        {
+          "name": "Ramaje interior en sombra",
+          "slug": "follaje_sombra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/follaje_sombra/follaje_sombra_BaseColor.png",
+            "normal": "textures/follaje_sombra/follaje_sombra_Normal.png",
+            "roughness": "textures/follaje_sombra/follaje_sombra_Roughness.png",
+            "metallic": "textures/follaje_sombra/follaje_sombra_Metallic.png",
+            "aO": "textures/follaje_sombra/follaje_sombra_AO.png",
+            "maskMap": "textures/follaje_sombra/follaje_sombra_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_sombra/follaje_sombra_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Tierra negra de jardín",
+          "slug": "tierra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/tierra/tierra_BaseColor.png",
+            "normal": "textures/tierra/tierra_Normal.png",
+            "roughness": "textures/tierra/tierra_Roughness.png",
+            "metallic": "textures/tierra/tierra_Metallic.png",
+            "aO": "textures/tierra/tierra_AO.png",
+            "maskMap": "textures/tierra/tierra_MaskMap.png",
+            "metallicSmoothness": "textures/tierra/tierra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 2588,
+      "triangleCountByLod": {
+        "LOD0": 2588,
+        "LOD1": 1136,
+        "LOD2": 558
+      },
+      "web": "assets/city-583/web.glb"
+    },
+    {
+      "id": "city-584",
+      "name": "Calatea orbifolia",
+      "category": "Casa",
+      "tags": [
+        "Casa",
+        "Interiores",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Goeppertia orbifolia, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        1.528,
+        1.494,
+        0.74
+      ],
+      "materials": [
+        "Cerámica sanitaria esmaltada blanca",
+        "Follaje · Calatea orbifolia",
+        "Ramaje interior en sombra",
+        "Tierra negra de jardín"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-584/model.blend",
+      "fbx": "assets/city-584/model.fbx",
+      "thumbnail": "assets/city-584/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Cerámica sanitaria esmaltada blanca",
+          "slug": "ceramica_sanitaria",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/ceramica_sanitaria/ceramica_sanitaria_BaseColor.png",
+            "normal": "textures/ceramica_sanitaria/ceramica_sanitaria_Normal.png",
+            "roughness": "textures/ceramica_sanitaria/ceramica_sanitaria_Roughness.png",
+            "metallic": "textures/ceramica_sanitaria/ceramica_sanitaria_Metallic.png",
+            "aO": "textures/ceramica_sanitaria/ceramica_sanitaria_AO.png",
+            "maskMap": "textures/ceramica_sanitaria/ceramica_sanitaria_MaskMap.png",
+            "metallicSmoothness": "textures/ceramica_sanitaria/ceramica_sanitaria_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Calatea orbifolia",
+          "slug": "follaje_584",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_584/follaje_584_BaseColor.png",
+            "normal": "textures/follaje_584/follaje_584_Normal.png",
+            "roughness": "textures/follaje_584/follaje_584_Roughness.png",
+            "metallic": "textures/follaje_584/follaje_584_Metallic.png",
+            "aO": "textures/follaje_584/follaje_584_AO.png",
+            "maskMap": "textures/follaje_584/follaje_584_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_584/follaje_584_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Ramaje interior en sombra",
+          "slug": "follaje_sombra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/follaje_sombra/follaje_sombra_BaseColor.png",
+            "normal": "textures/follaje_sombra/follaje_sombra_Normal.png",
+            "roughness": "textures/follaje_sombra/follaje_sombra_Roughness.png",
+            "metallic": "textures/follaje_sombra/follaje_sombra_Metallic.png",
+            "aO": "textures/follaje_sombra/follaje_sombra_AO.png",
+            "maskMap": "textures/follaje_sombra/follaje_sombra_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_sombra/follaje_sombra_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Tierra negra de jardín",
+          "slug": "tierra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/tierra/tierra_BaseColor.png",
+            "normal": "textures/tierra/tierra_Normal.png",
+            "roughness": "textures/tierra/tierra_Roughness.png",
+            "metallic": "textures/tierra/tierra_Metallic.png",
+            "aO": "textures/tierra/tierra_AO.png",
+            "maskMap": "textures/tierra/tierra_MaskMap.png",
+            "metallicSmoothness": "textures/tierra/tierra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 3164,
+      "triangleCountByLod": {
+        "LOD0": 3164,
+        "LOD1": 1352,
+        "LOD2": 662
+      },
+      "web": "assets/city-584/web.glb"
+    },
+    {
+      "id": "city-585",
+      "name": "Espatifilo",
+      "category": "Casa",
+      "tags": [
+        "Casa",
+        "Interiores",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Spathiphyllum wallisii, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        1.123,
+        1.163,
+        0.863
+      ],
+      "materials": [
+        "Corteza de arbusto",
+        "Follaje · Espatifilo",
+        "Ramaje interior en sombra",
+        "Terrazo de granulado mixto",
+        "Tierra negra de jardín"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-585/model.blend",
+      "fbx": "assets/city-585/model.fbx",
+      "thumbnail": "assets/city-585/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza de arbusto",
+          "slug": "corteza",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza/corteza_BaseColor.png",
+            "normal": "textures/corteza/corteza_Normal.png",
+            "roughness": "textures/corteza/corteza_Roughness.png",
+            "metallic": "textures/corteza/corteza_Metallic.png",
+            "aO": "textures/corteza/corteza_AO.png",
+            "maskMap": "textures/corteza/corteza_MaskMap.png",
+            "metallicSmoothness": "textures/corteza/corteza_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Espatifilo",
+          "slug": "follaje_585",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_585/follaje_585_BaseColor.png",
+            "normal": "textures/follaje_585/follaje_585_Normal.png",
+            "roughness": "textures/follaje_585/follaje_585_Roughness.png",
+            "metallic": "textures/follaje_585/follaje_585_Metallic.png",
+            "aO": "textures/follaje_585/follaje_585_AO.png",
+            "maskMap": "textures/follaje_585/follaje_585_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_585/follaje_585_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Ramaje interior en sombra",
+          "slug": "follaje_sombra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/follaje_sombra/follaje_sombra_BaseColor.png",
+            "normal": "textures/follaje_sombra/follaje_sombra_Normal.png",
+            "roughness": "textures/follaje_sombra/follaje_sombra_Roughness.png",
+            "metallic": "textures/follaje_sombra/follaje_sombra_Metallic.png",
+            "aO": "textures/follaje_sombra/follaje_sombra_AO.png",
+            "maskMap": "textures/follaje_sombra/follaje_sombra_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_sombra/follaje_sombra_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Terrazo de granulado mixto",
+          "slug": "terrazo",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/terrazo/terrazo_BaseColor.png",
+            "normal": "textures/terrazo/terrazo_Normal.png",
+            "roughness": "textures/terrazo/terrazo_Roughness.png",
+            "metallic": "textures/terrazo/terrazo_Metallic.png",
+            "aO": "textures/terrazo/terrazo_AO.png",
+            "maskMap": "textures/terrazo/terrazo_MaskMap.png",
+            "metallicSmoothness": "textures/terrazo/terrazo_MetallicSmoothness.png"
+          },
+          "texelDensity": 2560,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Tierra negra de jardín",
+          "slug": "tierra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/tierra/tierra_BaseColor.png",
+            "normal": "textures/tierra/tierra_Normal.png",
+            "roughness": "textures/tierra/tierra_Roughness.png",
+            "metallic": "textures/tierra/tierra_Metallic.png",
+            "aO": "textures/tierra/tierra_AO.png",
+            "maskMap": "textures/tierra/tierra_MaskMap.png",
+            "metallicSmoothness": "textures/tierra/tierra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 4668,
+      "triangleCountByLod": {
+        "LOD0": 4668,
+        "LOD1": 1956,
+        "LOD2": 988
+      },
+      "web": "assets/city-585/web.glb"
+    },
+    {
+      "id": "city-586",
+      "name": "Anturio rojo",
+      "category": "Casa",
+      "tags": [
+        "Casa",
+        "Interiores",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Anthurium andraeanum, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        1.129,
+        1.193,
+        0.801
+      ],
+      "materials": [
+        "Corteza de arbusto",
+        "Follaje · Anturio rojo",
+        "Ramaje interior en sombra",
+        "Teja cerámica de terracota",
+        "Tierra negra de jardín"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-586/model.blend",
+      "fbx": "assets/city-586/model.fbx",
+      "thumbnail": "assets/city-586/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza de arbusto",
+          "slug": "corteza",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza/corteza_BaseColor.png",
+            "normal": "textures/corteza/corteza_Normal.png",
+            "roughness": "textures/corteza/corteza_Roughness.png",
+            "metallic": "textures/corteza/corteza_Metallic.png",
+            "aO": "textures/corteza/corteza_AO.png",
+            "maskMap": "textures/corteza/corteza_MaskMap.png",
+            "metallicSmoothness": "textures/corteza/corteza_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Anturio rojo",
+          "slug": "follaje_586",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_586/follaje_586_BaseColor.png",
+            "normal": "textures/follaje_586/follaje_586_Normal.png",
+            "roughness": "textures/follaje_586/follaje_586_Roughness.png",
+            "metallic": "textures/follaje_586/follaje_586_Metallic.png",
+            "aO": "textures/follaje_586/follaje_586_AO.png",
+            "maskMap": "textures/follaje_586/follaje_586_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_586/follaje_586_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Ramaje interior en sombra",
+          "slug": "follaje_sombra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/follaje_sombra/follaje_sombra_BaseColor.png",
+            "normal": "textures/follaje_sombra/follaje_sombra_Normal.png",
+            "roughness": "textures/follaje_sombra/follaje_sombra_Roughness.png",
+            "metallic": "textures/follaje_sombra/follaje_sombra_Metallic.png",
+            "aO": "textures/follaje_sombra/follaje_sombra_AO.png",
+            "maskMap": "textures/follaje_sombra/follaje_sombra_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_sombra/follaje_sombra_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Teja cerámica de terracota",
+          "slug": "terracota",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/terracota/terracota_BaseColor.png",
+            "normal": "textures/terracota/terracota_Normal.png",
+            "roughness": "textures/terracota/terracota_Roughness.png",
+            "metallic": "textures/terracota/terracota_Metallic.png",
+            "aO": "textures/terracota/terracota_AO.png",
+            "maskMap": "textures/terracota/terracota_MaskMap.png",
+            "metallicSmoothness": "textures/terracota/terracota_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Tierra negra de jardín",
+          "slug": "tierra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/tierra/tierra_BaseColor.png",
+            "normal": "textures/tierra/tierra_Normal.png",
+            "roughness": "textures/tierra/tierra_Roughness.png",
+            "metallic": "textures/tierra/tierra_Metallic.png",
+            "aO": "textures/tierra/tierra_AO.png",
+            "maskMap": "textures/tierra/tierra_MaskMap.png",
+            "metallicSmoothness": "textures/tierra/tierra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 3804,
+      "triangleCountByLod": {
+        "LOD0": 3804,
+        "LOD1": 1632,
+        "LOD2": 832
+      },
+      "web": "assets/city-586/web.glb"
+    },
+    {
+      "id": "city-587",
+      "name": "Cinta",
+      "category": "Casa",
+      "tags": [
+        "Casa",
+        "Interiores",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Chlorophytum comosum 'Vittatum', modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        1.274,
+        1.418,
+        0.482
+      ],
+      "materials": [
+        "Cerámica sanitaria esmaltada blanca",
+        "Follaje · Cinta",
+        "Tierra negra de jardín"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-587/model.blend",
+      "fbx": "assets/city-587/model.fbx",
+      "thumbnail": "assets/city-587/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Cerámica sanitaria esmaltada blanca",
+          "slug": "ceramica_sanitaria",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/ceramica_sanitaria/ceramica_sanitaria_BaseColor.png",
+            "normal": "textures/ceramica_sanitaria/ceramica_sanitaria_Normal.png",
+            "roughness": "textures/ceramica_sanitaria/ceramica_sanitaria_Roughness.png",
+            "metallic": "textures/ceramica_sanitaria/ceramica_sanitaria_Metallic.png",
+            "aO": "textures/ceramica_sanitaria/ceramica_sanitaria_AO.png",
+            "maskMap": "textures/ceramica_sanitaria/ceramica_sanitaria_MaskMap.png",
+            "metallicSmoothness": "textures/ceramica_sanitaria/ceramica_sanitaria_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Cinta",
+          "slug": "follaje_587",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_587/follaje_587_BaseColor.png",
+            "normal": "textures/follaje_587/follaje_587_Normal.png",
+            "roughness": "textures/follaje_587/follaje_587_Roughness.png",
+            "metallic": "textures/follaje_587/follaje_587_Metallic.png",
+            "aO": "textures/follaje_587/follaje_587_AO.png",
+            "maskMap": "textures/follaje_587/follaje_587_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_587/follaje_587_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Tierra negra de jardín",
+          "slug": "tierra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/tierra/tierra_BaseColor.png",
+            "normal": "textures/tierra/tierra_Normal.png",
+            "roughness": "textures/tierra/tierra_Roughness.png",
+            "metallic": "textures/tierra/tierra_Metallic.png",
+            "aO": "textures/tierra/tierra_AO.png",
+            "maskMap": "textures/tierra/tierra_MaskMap.png",
+            "metallicSmoothness": "textures/tierra/tierra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 4412,
+      "triangleCountByLod": {
+        "LOD0": 4412,
+        "LOD1": 1436,
+        "LOD2": 396
+      },
+      "web": "assets/city-587/web.glb"
+    },
+    {
+      "id": "city-588",
+      "name": "Aspidistra",
+      "category": "Casa",
+      "tags": [
+        "Casa",
+        "Interiores",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Aspidistra elatior, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        1.23,
+        1.218,
+        0.733
+      ],
+      "materials": [
+        "Follaje · Aspidistra",
+        "Ramaje interior en sombra",
+        "Teja cerámica de terracota",
+        "Tierra negra de jardín"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-588/model.blend",
+      "fbx": "assets/city-588/model.fbx",
+      "thumbnail": "assets/city-588/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Follaje · Aspidistra",
+          "slug": "follaje_588",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_588/follaje_588_BaseColor.png",
+            "normal": "textures/follaje_588/follaje_588_Normal.png",
+            "roughness": "textures/follaje_588/follaje_588_Roughness.png",
+            "metallic": "textures/follaje_588/follaje_588_Metallic.png",
+            "aO": "textures/follaje_588/follaje_588_AO.png",
+            "maskMap": "textures/follaje_588/follaje_588_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_588/follaje_588_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Ramaje interior en sombra",
+          "slug": "follaje_sombra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/follaje_sombra/follaje_sombra_BaseColor.png",
+            "normal": "textures/follaje_sombra/follaje_sombra_Normal.png",
+            "roughness": "textures/follaje_sombra/follaje_sombra_Roughness.png",
+            "metallic": "textures/follaje_sombra/follaje_sombra_Metallic.png",
+            "aO": "textures/follaje_sombra/follaje_sombra_AO.png",
+            "maskMap": "textures/follaje_sombra/follaje_sombra_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_sombra/follaje_sombra_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Teja cerámica de terracota",
+          "slug": "terracota",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/terracota/terracota_BaseColor.png",
+            "normal": "textures/terracota/terracota_Normal.png",
+            "roughness": "textures/terracota/terracota_Roughness.png",
+            "metallic": "textures/terracota/terracota_Metallic.png",
+            "aO": "textures/terracota/terracota_AO.png",
+            "maskMap": "textures/terracota/terracota_MaskMap.png",
+            "metallicSmoothness": "textures/terracota/terracota_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Tierra negra de jardín",
+          "slug": "tierra",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/tierra/tierra_BaseColor.png",
+            "normal": "textures/tierra/tierra_Normal.png",
+            "roughness": "textures/tierra/tierra_Roughness.png",
+            "metallic": "textures/tierra/tierra_Metallic.png",
+            "aO": "textures/tierra/tierra_AO.png",
+            "maskMap": "textures/tierra/tierra_MaskMap.png",
+            "metallicSmoothness": "textures/tierra/tierra_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 3836,
+      "triangleCountByLod": {
+        "LOD0": 3836,
+        "LOD1": 1604,
+        "LOD2": 782
+      },
+      "web": "assets/city-588/web.glb"
+    },
+    {
+      "id": "city-589",
+      "name": "Lapacho rosado en flor",
+      "category": "Parque",
+      "tags": [
+        "Parque",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Handroanthus impetiginosus, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        6.178,
+        6.153,
+        9.021
+      ],
+      "materials": [
+        "Corteza de arbusto",
+        "Follaje · Lapacho rosado en flor"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-589/model.blend",
+      "fbx": "assets/city-589/model.fbx",
+      "thumbnail": "assets/city-589/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza de arbusto",
+          "slug": "corteza",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza/corteza_BaseColor.png",
+            "normal": "textures/corteza/corteza_Normal.png",
+            "roughness": "textures/corteza/corteza_Roughness.png",
+            "metallic": "textures/corteza/corteza_Metallic.png",
+            "aO": "textures/corteza/corteza_AO.png",
+            "maskMap": "textures/corteza/corteza_MaskMap.png",
+            "metallicSmoothness": "textures/corteza/corteza_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Lapacho rosado en flor",
+          "slug": "follaje_589",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_589/follaje_589_BaseColor.png",
+            "normal": "textures/follaje_589/follaje_589_Normal.png",
+            "roughness": "textures/follaje_589/follaje_589_Roughness.png",
+            "metallic": "textures/follaje_589/follaje_589_Metallic.png",
+            "aO": "textures/follaje_589/follaje_589_AO.png",
+            "maskMap": "textures/follaje_589/follaje_589_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_589/follaje_589_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 19794,
+      "triangleCountByLod": {
+        "LOD0": 19794,
+        "LOD1": 2754,
+        "LOD2": 1446
+      },
+      "web": "assets/city-589/web.glb"
+    },
+    {
+      "id": "city-590",
+      "name": "Sauce criollo",
+      "category": "Parque",
+      "tags": [
+        "Parque",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Salix humboldtiana, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        5.762,
+        6.223,
+        9.326
+      ],
+      "materials": [
+        "Corteza de arbusto",
+        "Follaje · Sauce criollo"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-590/model.blend",
+      "fbx": "assets/city-590/model.fbx",
+      "thumbnail": "assets/city-590/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza de arbusto",
+          "slug": "corteza",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza/corteza_BaseColor.png",
+            "normal": "textures/corteza/corteza_Normal.png",
+            "roughness": "textures/corteza/corteza_Roughness.png",
+            "metallic": "textures/corteza/corteza_Metallic.png",
+            "aO": "textures/corteza/corteza_AO.png",
+            "maskMap": "textures/corteza/corteza_MaskMap.png",
+            "metallicSmoothness": "textures/corteza/corteza_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Sauce criollo",
+          "slug": "follaje_590",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_590/follaje_590_BaseColor.png",
+            "normal": "textures/follaje_590/follaje_590_Normal.png",
+            "roughness": "textures/follaje_590/follaje_590_Roughness.png",
+            "metallic": "textures/follaje_590/follaje_590_Metallic.png",
+            "aO": "textures/follaje_590/follaje_590_AO.png",
+            "maskMap": "textures/follaje_590/follaje_590_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_590/follaje_590_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 38370,
+      "triangleCountByLod": {
+        "LOD0": 38370,
+        "LOD1": 3846,
+        "LOD2": 2034
+      },
+      "web": "assets/city-590/web.glb"
+    },
+    {
+      "id": "city-591",
+      "name": "Ciprés calvo",
+      "category": "Parque",
+      "tags": [
+        "Parque",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Taxodium distichum, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        6.228,
+        5.619,
+        12.0
+      ],
+      "materials": [
+        "Corteza de arbusto",
+        "Follaje · Ciprés calvo"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-591/model.blend",
+      "fbx": "assets/city-591/model.fbx",
+      "thumbnail": "assets/city-591/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza de arbusto",
+          "slug": "corteza",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza/corteza_BaseColor.png",
+            "normal": "textures/corteza/corteza_Normal.png",
+            "roughness": "textures/corteza/corteza_Roughness.png",
+            "metallic": "textures/corteza/corteza_Metallic.png",
+            "aO": "textures/corteza/corteza_AO.png",
+            "maskMap": "textures/corteza/corteza_MaskMap.png",
+            "metallicSmoothness": "textures/corteza/corteza_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Ciprés calvo",
+          "slug": "follaje_591",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_591/follaje_591_BaseColor.png",
+            "normal": "textures/follaje_591/follaje_591_Normal.png",
+            "roughness": "textures/follaje_591/follaje_591_Roughness.png",
+            "metallic": "textures/follaje_591/follaje_591_Metallic.png",
+            "aO": "textures/follaje_591/follaje_591_AO.png",
+            "maskMap": "textures/follaje_591/follaje_591_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_591/follaje_591_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 37370,
+      "triangleCountByLod": {
+        "LOD0": 37370,
+        "LOD1": 5946,
+        "LOD2": 3050
+      },
+      "web": "assets/city-591/web.glb"
+    },
+    {
+      "id": "city-592",
+      "name": "Timbó",
+      "category": "Parque",
+      "tags": [
+        "Parque",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Enterolobium contortisiliquum, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        11.517,
+        12.873,
+        11.601
+      ],
+      "materials": [
+        "Corteza de arbusto",
+        "Follaje · Timbó"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-592/model.blend",
+      "fbx": "assets/city-592/model.fbx",
+      "thumbnail": "assets/city-592/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza de arbusto",
+          "slug": "corteza",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza/corteza_BaseColor.png",
+            "normal": "textures/corteza/corteza_Normal.png",
+            "roughness": "textures/corteza/corteza_Roughness.png",
+            "metallic": "textures/corteza/corteza_Metallic.png",
+            "aO": "textures/corteza/corteza_AO.png",
+            "maskMap": "textures/corteza/corteza_MaskMap.png",
+            "metallicSmoothness": "textures/corteza/corteza_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Timbó",
+          "slug": "follaje_592",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_592/follaje_592_BaseColor.png",
+            "normal": "textures/follaje_592/follaje_592_Normal.png",
+            "roughness": "textures/follaje_592/follaje_592_Roughness.png",
+            "metallic": "textures/follaje_592/follaje_592_Metallic.png",
+            "aO": "textures/follaje_592/follaje_592_AO.png",
+            "maskMap": "textures/follaje_592/follaje_592_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_592/follaje_592_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 33406,
+      "triangleCountByLod": {
+        "LOD0": 33406,
+        "LOD1": 3846,
+        "LOD2": 2034
+      },
+      "web": "assets/city-592/web.glb"
+    },
+    {
+      "id": "city-593",
+      "name": "Crespón en flor",
+      "category": "Parque",
+      "tags": [
+        "Parque",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Lagerstroemia indica, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        3.782,
+        3.633,
+        5.433
+      ],
+      "materials": [
+        "Corteza lisa de crespón",
+        "Follaje · Crespón en flor"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-593/model.blend",
+      "fbx": "assets/city-593/model.fbx",
+      "thumbnail": "assets/city-593/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza lisa de crespón",
+          "slug": "corteza_crespon",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza_crespon/corteza_crespon_BaseColor.png",
+            "normal": "textures/corteza_crespon/corteza_crespon_Normal.png",
+            "roughness": "textures/corteza_crespon/corteza_crespon_Roughness.png",
+            "metallic": "textures/corteza_crespon/corteza_crespon_Metallic.png",
+            "aO": "textures/corteza_crespon/corteza_crespon_AO.png",
+            "maskMap": "textures/corteza_crespon/corteza_crespon_MaskMap.png",
+            "metallicSmoothness": "textures/corteza_crespon/corteza_crespon_MetallicSmoothness.png"
+          },
+          "texelDensity": 3151,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Crespón en flor",
+          "slug": "follaje_593",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_593/follaje_593_BaseColor.png",
+            "normal": "textures/follaje_593/follaje_593_Normal.png",
+            "roughness": "textures/follaje_593/follaje_593_Roughness.png",
+            "metallic": "textures/follaje_593/follaje_593_Metallic.png",
+            "aO": "textures/follaje_593/follaje_593_AO.png",
+            "maskMap": "textures/follaje_593/follaje_593_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_593/follaje_593_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 24092,
+      "triangleCountByLod": {
+        "LOD0": 24092,
+        "LOD1": 2956,
+        "LOD2": 1678
+      },
+      "web": "assets/city-593/web.glb"
+    },
+    {
+      "id": "city-594",
+      "name": "Fresno americano",
+      "category": "Parque",
+      "tags": [
+        "Parque",
+        "Plantas",
+        "Vegetación"
+      ],
+      "description": "Fraxinus pennsylvanica, modelado a escala real con tres niveles de detalle.",
+      "sourceId": null,
+      "type": "prop",
+      "source": "Ampliación local de vegetación",
+      "interactive": false,
+      "status": "exportado",
+      "dimensions": [
+        7.386,
+        7.641,
+        11.298
+      ],
+      "materials": [
+        "Corteza de arbusto",
+        "Follaje · Fresno americano"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-594/model.blend",
+      "fbx": "assets/city-594/model.fbx",
+      "thumbnail": "assets/city-594/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "hdrp": "importado y validado (U1 y recorrido automatizado U2, paso 49)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Vegetación para juego, revisión de arte pendiente",
+        "reviewed": true,
+        "review": "FBX reimportado, densidad de texel medida, render cercano y general, visor local y recorrido FPS en URP y HDRP",
+        "date": "2026-11-10",
+        "result": "No demostrado",
+        "notes": "Tres LOD, mapas PBR y colisión validados. Falta el dictamen artístico de acabado AAAA a distancia FPS."
+      },
+      "materialProfiles": [
+        {
+          "name": "Corteza de arbusto",
+          "slug": "corteza",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/corteza/corteza_BaseColor.png",
+            "normal": "textures/corteza/corteza_Normal.png",
+            "roughness": "textures/corteza/corteza_Roughness.png",
+            "metallic": "textures/corteza/corteza_Metallic.png",
+            "aO": "textures/corteza/corteza_AO.png",
+            "maskMap": "textures/corteza/corteza_MaskMap.png",
+            "metallicSmoothness": "textures/corteza/corteza_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Follaje · Fresno americano",
+          "slug": "follaje_594",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": true,
+          "transparent": false,
+          "alphaClip": true,
+          "textures": {
+            "baseColor": "textures/follaje_594/follaje_594_BaseColor.png",
+            "normal": "textures/follaje_594/follaje_594_Normal.png",
+            "roughness": "textures/follaje_594/follaje_594_Roughness.png",
+            "metallic": "textures/follaje_594/follaje_594_Metallic.png",
+            "aO": "textures/follaje_594/follaje_594_AO.png",
+            "maskMap": "textures/follaje_594/follaje_594_MaskMap.png",
+            "metallicSmoothness": "textures/follaje_594/follaje_594_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 30314,
+      "triangleCountByLod": {
+        "LOD0": 30314,
+        "LOD1": 3846,
+        "LOD2": 2034
+      },
+      "web": "assets/city-594/web.glb"
     }
   ]
 }

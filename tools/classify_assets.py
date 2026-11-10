@@ -12,10 +12,13 @@ Uso:
 
 import argparse
 import json
+import sys
 import unicodedata
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from prepare_catalog import write_snapshot, write_text
+import vegetation_specs
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "Catalogo"
@@ -25,7 +28,7 @@ MANIFEST = CATALOG / "manifest.json"
 TAG_ORDER = [
     "Casa", "Barrio", "Edificio", "Ciudad", "Comercio", "Interiores",
     "Parque", "Plaza", "Calle", "Avenida", "Puertas", "Ventanas",
-    "Ventanales", "Plantas", "Jardinería", "Bancos", "Mobiliario urbano",
+    "Ventanales", "Plantas", "Vegetación", "Jardinería", "Bancos", "Mobiliario urbano",
     "Iluminación", "Señalización", "Residuos", "Vehículos",
     "Juegos infantiles", "Modular",
 ]
@@ -96,6 +99,9 @@ def fold(text):
 
 
 def tags_for(asset):
+    suffix = asset.get("id", "").removeprefix("city-")
+    if suffix.isdecimal() and int(suffix) in vegetation_specs.SPECS:
+        return vegetation_specs.tags(int(suffix))
     name = fold(asset["name"])
     tags = list(BASE_BY_CATEGORY.get(asset.get("category", ""), []))
     for tag, stems in KEYWORD_RULES:

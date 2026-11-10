@@ -168,6 +168,7 @@ def build(asset):
     import avenue
     import street
     import commerce
+    import vegetation_specs
     number = int(asset["id"].split("-")[1])
     entryway = import_module(ENTRYWAY_BUILDERS[number]) if number in ENTRYWAY_BUILDERS else None
     if entryway:
@@ -211,6 +212,8 @@ def build(asset):
     elif number in trees.BUILDERS:
         trees.build(number)
         asset["description"] = trees.DESCRIPTIONS[number]
+    elif number in vegetation_specs.SPECS:
+        import_module("vegetation").build(number)
     elif number in park.BUILDERS:
         park.build(number)
         asset["description"] = park.DESCRIPTIONS[number]
@@ -245,7 +248,7 @@ def build(asset):
     else:
         architecture.build(number)
     import pbr
-    pbr.finalize_scene(seed=number)
+    pbr.finalize_scene(seed=number, lods=number not in vegetation_specs.SPECS)
     scene.frame_set(1)
     bpy.context.view_layer.update()
     meshes = [obj for obj in scene.objects if obj.type=="MESH"]
@@ -322,7 +325,7 @@ def build(asset):
         asset[field] = (out/file).relative_to(CATALOG).as_posix()
     asset.update(status="exportado",dimensions=[round(x,3) for x in maximum-minimum],
         materials=materials,lod=["LOD0","LOD1","LOD2"],animations=["Ciclo 1–60"] if asset["interactive"] else [],
-        type="variante arquitectónica" if variant else "modular" if number >= 481 else "prop",
+        type="variante arquitectónica" if variant else "modular" if 481 <= number <= 540 else "prop",
         urp="pendiente de reimportar",hdrp="pendiente de reimportar",
         quality=dict(UNREVIEWED))  # una exportación nueva invalida la revisión anterior
 
@@ -336,10 +339,14 @@ def main():
     parser.add_argument("--force",action="store_true")
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else sys.argv[1:])
     sys.path.insert(0,str(Path(__file__).resolve().parent))
+    import vegetation_specs
+
     manifest_file = CATALOG/"manifest.json"
     manifest = json.loads(manifest_file.read_text(encoding="utf-8")) if manifest_file.exists() else initialize(args.source)
     if args.openings or any(number in numbers for number in args.id or [] for numbers, _, _, _ in OPENING_FAMILIES):
         register_openings(manifest)
+    if any(number in vegetation_specs.SPECS for number in args.id or []):
+        vegetation_specs.register(manifest)
     save(manifest)
     selection = PILOT if args.pilot else set(args.id or [])
     if args.openings:

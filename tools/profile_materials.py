@@ -9,6 +9,9 @@ import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog import CATALOG, json, save
 import pbr
+import vegetation_materials
+
+vegetation_materials.register()
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--id", type=int, action="append")

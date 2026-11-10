@@ -18,14 +18,16 @@ namespace CityCatalog.Editor
         private static string F(float v) => v.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture);
 
         [MenuItem("Ciudad/Validar física del catálogo")]
-        public static void ValidatePhysics()
+        public static void ValidatePhysics() => ValidatePhysicsSelection(null);
+
+        internal static void ValidatePhysicsSelection(HashSet<string> ids)
         {
             string catalogDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../Catalogo"));
             var catalog = JsonUtility.FromJson<Catalog>(File.ReadAllText(Path.Combine(catalogDir, "manifest.json")));
             var problems = new List<string>();
             var report = new List<string> { "id;estado;cajas;mallas;capsulas;masaKg;resultado" };
             int available = 0, pushable = 0, pending = 0;
-            foreach (var entry in catalog.assets)
+            foreach (var entry in catalog.assets.Where(entry => ids == null || ids.Contains(entry.id)))
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{Root}/Prefabs/{entry.id}.prefab");
                 bool exported = File.Exists(Path.Combine(catalogDir, "assets", entry.id, "model.fbx"));
@@ -75,14 +77,17 @@ namespace CityCatalog.Editor
         }
 
         [MenuItem("Ciudad/Validar prefabs")]
-        public static void Validate()
+        public static void Validate() => ValidateSelection(null);
+
+        internal static void ValidateSelection(HashSet<string> ids)
         {
             string pipeline = GraphicsSettings.defaultRenderPipeline != null && GraphicsSettings.defaultRenderPipeline.GetType().Name.Contains("HD") ? "HDRP" : "URP";
             string[] texProps = pipeline == "HDRP" ? new[] { "_BaseColorMap", "_NormalMap", "_MaskMap" } : new[] { "_BaseMap", "_BumpMap", "_MetallicGlossMap", "_OcclusionMap" };
             var sb = new StringBuilder();
             sb.Append("{\"pipeline\":\"").Append(pipeline).Append("\",\"unity\":\"").Append(Application.unityVersion).Append("\",\"prefabs\":[");
             int problems = 0;
-            var paths = Directory.GetFiles(Root + "/Prefabs", "*.prefab").OrderBy(p => p).ToArray();
+            var paths = Directory.GetFiles(Root + "/Prefabs", "*.prefab")
+                .Where(path => ids == null || ids.Contains(Path.GetFileNameWithoutExtension(path))).OrderBy(p => p).ToArray();
             for (int i = 0; i < paths.Length; i++)
             {
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(paths[i].Replace('\\', '/'));

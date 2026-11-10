@@ -139,7 +139,7 @@ namespace CityCatalog.Editor
                 renderer.sharedMaterials = renderer.sharedMaterials.Select(m => ConvertMaterial(m, entry)).ToArray();
             }
             CityCatalogPhysics.Configure(root, entry);
-            ConfigureLods(root);
+            ConfigureLods(root, CityCatalogPhysics.IsVegetation(entry));
             if (entry.interactive)
             {
                 AnimationClip clip = AssetDatabase.LoadAllAssetsAtPath(modelPath).OfType<AnimationClip>()
@@ -185,7 +185,7 @@ namespace CityCatalog.Editor
         private static bool IsHdrp => GraphicsSettings.defaultRenderPipeline != null && GraphicsSettings.defaultRenderPipeline.GetType().Name.Contains("HD");
         private static readonly System.Collections.Generic.HashSet<string> processed = new System.Collections.Generic.HashSet<string>();
 
-        private static void ConfigureLods(GameObject root)
+        private static void ConfigureLods(GameObject root, bool vegetation)
         {
             var renderers = root.GetComponentsInChildren<MeshRenderer>();
             // Calcos de suciedad de fachada (paso 45): translúcidos a 6 mm del muro; sin sombra propia ni sondas.
@@ -199,11 +199,17 @@ namespace CityCatalog.Editor
             if (lod0.Length == 0) return;
             var group = root.GetComponent<LODGroup>();
             if (group == null) group = root.AddComponent<LODGroup>();
-            group.SetLODs(new[] { new LOD(0.45f, lod0), new LOD(0.15f, Level(1)), new LOD(0.02f, Level(2)) });
+            var lods = new[] { new LOD(0.45f, lod0), new LOD(0.15f, Level(1)), new LOD(0.02f, Level(2)) };
+            if (vegetation)
+            {
+                group.fadeMode = LODFadeMode.CrossFade;
+                for (int i = 0; i < lods.Length; i++) lods[i].fadeTransitionWidth = 0.10f;
+            }
+            group.SetLODs(lods);
             group.RecalculateBounds();
         }
 
-        private static Texture2D ImportTexture(string relative, bool color, bool normal)
+        private static Texture2D ImportTexture(string relative, bool color, bool normal, bool preserveAlpha = false)
         {
             if (string.IsNullOrEmpty(relative)) return null;
             string source = Path.Combine(CatalogDir, relative);
@@ -215,7 +221,8 @@ namespace CityCatalog.Editor
             var importer = (TextureImporter)AssetImporter.GetAtPath(target);
             var type = normal ? TextureImporterType.NormalMap : TextureImporterType.Default;
             if (importer.textureType != type || importer.sRGBTexture != color || importer.maxTextureSize != 4096 ||
-                !importer.mipmapEnabled || importer.anisoLevel != 8 || importer.textureCompression != TextureImporterCompression.CompressedHQ)
+                !importer.mipmapEnabled || importer.anisoLevel != 8 || importer.textureCompression != TextureImporterCompression.CompressedHQ ||
+                (preserveAlpha && (!importer.mipMapsPreserveCoverage || importer.alphaTestReferenceValue != 0.5f)))
             {
                 importer.textureType = type;
                 importer.sRGBTexture = color;
@@ -223,6 +230,11 @@ namespace CityCatalog.Editor
                 importer.mipmapEnabled = true;
                 importer.anisoLevel = 8;
                 importer.textureCompression = TextureImporterCompression.CompressedHQ;
+                if (preserveAlpha)
+                {
+                    importer.mipMapsPreserveCoverage = true;
+                    importer.alphaTestReferenceValue = 0.5f;
+                }
                 importer.SaveAndReimport();
             }
             return AssetDatabase.LoadAssetAtPath<Texture2D>(target);
@@ -251,7 +263,8 @@ namespace CityCatalog.Editor
             var color = profile.color?.Length >= 4 ? new Color(profile.color[0], profile.color[1], profile.color[2], profile.color[3]) : Color.white;
             if (profile.textured && profile.textures != null)
             {
-                var baseMap = ImportTexture(profile.textures.baseColor, true, false);
+                var baseMap = ImportTexture(profile.textures.baseColor, true, false,
+                    profile.alphaClip && CityCatalogPhysics.IsVegetation(entry));
                 var normalMap = ImportTexture(profile.textures.normal, false, true);
                 if (IsHdrp)
                 {

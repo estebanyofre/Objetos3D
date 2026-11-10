@@ -7,6 +7,9 @@ import bpy
 from mathutils import Vector
 
 root = Path(__file__).resolve().parent.parent / "Catalogo"
+sys.path.insert(0, str(root.parent / "tools"))
+from vegetation_specs import PLANTS, TREES
+
 parser = argparse.ArgumentParser()
 parser.add_argument("--id", type=int, action="append")
 parser.add_argument("--output", type=Path, default=root/"validacion-blender.json")
@@ -20,7 +23,6 @@ assert len(assets) >= 540 and len(assets) == len({a["id"] for a in assets})
 
 def dimensions(meshes):
     # Vértices reales en mundo (misma medida que catalog.build desde el paso 26).
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
     from measure_dimensions import world_bounds
     lo, hi = world_bounds(meshes, bpy.context.evaluated_depsgraph_get())
     return [float(v) for v in hi - lo]
@@ -28,6 +30,27 @@ def dimensions(meshes):
 
 def changed(a, b):
     return any(abs(a[r][c]-b[r][c]) > 1e-4 for r in range(4) for c in range(4))
+
+
+def vegetation_lods(meshes, number):
+    from measure_dimensions import world_bounds
+    triangle_counts = {}
+    limits = (30_000, 15_000, 6_000) if number in PLANTS else (60_000, 30_000, 12_000)
+    support = "Maceta" if number in PLANTS else "Tronco"
+    depsgraph = bpy.context.evaluated_depsgraph_get()
+    for level, limit in enumerate(limits):
+        suffix = f"LOD{level}"
+        subset = [obj for obj in meshes if obj.name.endswith("_" + suffix)]
+        base, = [obj for obj in subset if obj.name == f"{support}_{suffix}"]
+        lo, hi = world_bounds([base], depsgraph)
+        assert abs(lo[2]) < .025 and lo[0] <= 0 <= hi[0] and lo[1] <= 0 <= hi[1], (number, suffix, lo, hi)
+        for obj in subset:
+            obj.data.calc_loop_triangles()
+        count = sum(len(obj.data.loop_triangles) for obj in subset)
+        assert 0 < count <= limit, (number, suffix, count)
+        triangle_counts[suffix] = count
+    assert triangle_counts["LOD0"] > triangle_counts["LOD1"] > triangle_counts["LOD2"], (number, triangle_counts)
+    return triangle_counts
 
 
 report = []
@@ -49,6 +72,9 @@ for asset in assets:
     size = [round(value,3) for value in dimensions(meshes)]
     assert max(abs(a-b) for a,b in zip(size,asset["dimensions"])) < .025, (asset["id"],size,asset["dimensions"])
     row = {"id":asset["id"],"meshes":len(meshes),"sizeMeters":size,"animatedNodes":0}
+    number = int(asset["id"].split("-")[1])
+    if number in PLANTS or number in TREES:
+        row["trianglesByLod"] = vegetation_lods(meshes, number)
     expected = asset.get("variant", {}).get("leafWidths", [])
     leaves = sorted((o for o in scene.objects if o.get("city_leaf")), key=lambda obj: obj.name)
     if expected:

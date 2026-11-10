@@ -45,7 +45,7 @@ no rompe los pipelines.
 Máximo 4 por ficha. Se ordenan con el orden canónico de
 `tools/classify_assets.py` (`TAG_ORDER`). Contexto (dónde se usa): **Casa, Barrio,
 Edificio, Ciudad, Comercio, Interiores, Parque, Plaza, Calle, Avenida**. Elemento
-(qué es): **Puertas, Ventanas, Ventanales, Plantas, Jardinería, Bancos, Mobiliario
+(qué es): **Puertas, Ventanas, Ventanales, Plantas, Vegetación, Jardinería, Bancos, Mobiliario
 urbano, Iluminación, Señalización, Residuos, Vehículos, Juegos infantiles, Modular**.
 Agregar una etiqueta nueva requiere sumarla a `TAG_ORDER` y a las reglas del script.
 

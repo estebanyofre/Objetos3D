@@ -17,6 +17,7 @@ from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pbr
+from vegetation_specs import PLANTS, TREES
 
 ROOT = Path(__file__).resolve().parent.parent / "Catalogo"
 # Punto de interés del primer plano (coordenadas de mundo, m): lo que un jugador mira de cerca.
@@ -242,6 +243,11 @@ for asset_id in args[1:]:
     floor_mat.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .8
     floor.data.materials.append(floor_mat)
     setup(scene)
+    number = int(asset_id.split("-")[1])
+    if number in PLANTS or number in TREES:
+        scene.render.resolution_x, scene.render.resolution_y = 1120, 700
+        scene.cycles.samples = 40
+        scene.cycles.transparent_max_bounces = 16
     # Vista general: la esfera que envuelve el objeto entra completa en el encuadre vertical (lente 35 mm, 16:10).
     radius = max(size.length / 2, .25)
     fov = 2 * math.atan(18 / 35 / 1.6)
@@ -252,7 +258,13 @@ for asset_id in args[1:]:
     bpy.ops.render.render(write_still=True)
     # Primer plano en primera persona: ojos a 1,65 m, a 0,9 m por delante del punto de interés.
     focus = Vector(FOCUS.get(asset_id, (center.x, lo.y, center.z)))
-    if asset_id in CLOSE:
+    if number in TREES:
+        radius = TREES[number].trunk
+        camera(scene, (.42, -radius - 1.0, 1.65), (0, -radius * .7, 1.51))
+    elif number in PLANTS:
+        focus = Vector((center.x, center.y - size.y * .15, hi.z - size.z * .31))
+        camera(scene, (focus.x + .40, focus.y - .78, 1.65), focus)
+    elif asset_id in CLOSE:
         camera(scene, Vector(CLOSE[asset_id][0]), Vector(CLOSE[asset_id][1]))
     else:
         camera(scene, Vector((focus.x + .35, focus.y - .9, 1.65)), focus)

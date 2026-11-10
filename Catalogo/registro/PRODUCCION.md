@@ -1,4 +1,4 @@
-# Plan de producción de los 540 assets (documento de traspaso)
+# Plan de producción del catálogo (documento de traspaso)
 
 Este archivo conserva el plan por familias y los hitos de producción. Para retomar el trabajo, empezá por [CONTINUAR.md](CONTINUAR.md) y contrastá el [inventario verificado](INVENTARIO-VERIFICADO.md) con el manifiesto. El detalle con evidencia de cada paso está en [REGISTRO.md](REGISTRO.md).
 
@@ -13,6 +13,7 @@ Los cortes fechados de este archivo documentan el estado histórico de cada lote
 
 - El inventario real tiene **540 entradas** (`prompt.md`), más **30 variantes** de puertas y ventanas (city-541 a city-570) agregadas por otra sesión en `tools/door_variants.py`, `window_variants.py` y `picture_window_variants.py`.
 - El dictamen crítico mencionado por el usuario es [DICTAMEN-AAA.md](evidencias/paso-13-auditoria/DICTAMEN-AAA.md) (pasos 13 y 14).
+- El lote de vegetación del 10 de noviembre agrega 24 ejemplares, del 571 al 594. El generador `tools/vegetation.py` usa las especies y escalas de `tools/vegetation_specs.py` y crea los atlas propios con `tools/vegetation_materials.py`. [Registro del paso 49](REGISTRO.md#paso-49-vegetación-para-primera-persona--2026-11-10)
 
 ## Herramientas: plugins y CLI
 

@@ -65,3 +65,21 @@ try {
 La validación técnica examina todos los prefabs presentes en cada proyecto. Verificá que el informe incluye los IDs del lote y revisá `conProblemas`, incluso si Unity termina con código 0. Para U2, abrí cada proyecto, entrá a Play Mode y registrá lo que probaste, incluido el comportamiento de las colisiones, las interacciones y los cambios de LOD. Usá [CRITERIOS-AAA.md](../Catalogo/registro/CRITERIOS-AAA.md) para decidir el cierre.
 
 Si se interrumpe una importación, registrá el último ID y verificá qué prefabs llegaron a guardarse. Revisá el espacio disponible, la licencia, los errores del log y si hay otro editor abierto antes de reintentar. Limitá el reintento a los IDs afectados. Para importar todo mientras haya previsualizaciones en disco, armá `CITY_ASSET_IDS` a partir de los FBX registrados en el manifiesto.
+
+### Recorrido de vegetación
+
+Con el proyecto cerrado, usá `-batchmode -force-d3d11 -profiler-enable
+-executeMethod CityCatalog.Editor.CityVegetationVerification.Run`
+con GPU disponible. El verificador entra en Play Mode y cierra el editor al terminar. Admite
+`CITY_ASSET_IDS` para limitar la selección y `CITY_EVIDENCIA` para elegir la carpeta. Sin selección
+importa el lote 571–594.
+
+El recorrido comprueba las colisiones de maceta y tronco con la cápsula del jugador, registra los
+umbrales de LOD y captura los ejemplares desde la cámara FPS. El perfil registra 90 fotogramas
+a 1920 × 1080 después de 150 fotogramas de calentamiento, con cuatro copias de cada modelo
+y una cuadra de referencia. Revisá los PNG y los CSV de cada pipeline.
+
+Para repetir solo la medición con la escena ya generada, usá `-batchmode
+-executeMethod CityCatalog.Editor.CityVegetationVerification.Profile`. El CSV separa
+el tiempo de GPU de fotograma del tiempo de GPU de cámara cuando Unity ofrece ambas
+métricas.

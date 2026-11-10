@@ -1,6 +1,6 @@
 # Continuar el catálogo 3D de Ciudad FPS
 
-Este es el punto de entrada para una persona o un LLM que retoma el proyecto. El objetivo es entregar una ciudad contemporánea transitable con assets realistas de calidad AAA para primera persona. El inventario tiene 540 IDs de producción y 30 variantes de aberturas. Cada objeto publicado debe poder inspeccionarse en el catálogo local y probarse en Unity URP y HDRP.
+Este es el punto de entrada para una persona o un LLM que retoma el proyecto. El objetivo es entregar una ciudad contemporánea transitable con assets realistas de calidad AAA para primera persona. El inventario tiene 540 IDs de producción, 30 variantes de aberturas y 24 modelos de vegetación. Cada objeto publicado debe poder inspeccionarse en el catálogo local y probarse en Unity URP y HDRP.
 
 ## Qué leer según la tarea
 
@@ -20,12 +20,12 @@ Este es el punto de entrada para una persona o un LLM que retoma el proyecto. El
 2. Anotá en `REGISTRO.md` el alcance del lote, sus IDs y el objetivo de calidad. Reutilizá el generador de la familia si existe y coordiná el trabajo si otra sesión ya toca esos IDs. Conservá el manifiesto y los archivos de Unity como recursos compartidos. Las pruebas sobre un mismo ID escriben en la misma carpeta.
 3. Completá las etapas del [flujo de assets](FLUJO-DE-ASSETS.md). Si una etapa falla, dejá el ID, el problema y la siguiente acción. Registrá los resultados de URP y HDRP por separado.
 
-## Próximas tareas al corte del 8 de noviembre de 2026 (paso 39)
+## Próximas tareas al corte del 10 de noviembre de 2026 (paso 49)
 
-El inventario está completo: 570 de 570 fichas construidas, con GLB y prefabs en HDRP y URP. Los pasos 32 a 39 produjeron los últimos 158 IDs y rehicieron el jacarandá (193). Ver el [inventario verificado](INVENTARIO-VERIFICADO.md) y el REGISTRO.
+El inventario tiene 594 fichas construidas con GLB y prefabs en HDRP y URP. Los pasos 32 a 39 completaron el inventario original y rehicieron el jacarandá (193). El paso 49 amplió el catálogo con 12 plantas de interior y 12 árboles (571–594). Ver el [inventario verificado](INVENTARIO-VERIFICADO.md) y el [registro de producción](REGISTRO.md#paso-49-vegetación-para-primera-persona--2026-11-10).
 
 - **Revisión humana.**
-  - Las 159 fichas nuevas están en "pendiente" y hay 13 en "corregido".
+  - Las 24 fichas de vegetación quedan pendientes de revisión artística y aprobación.
   - Cuando la producción atiende una observación, usá `tools/record_corrections.py` (ajustá `DATE`, `STEP` y `FIXES`).
 - **Validación jugable U2** en ambos proyectos con un conjunto representativo. Sin U2 no hay aprobados.
 - **Constructor de casas:** los pasos 42 y 43 agregaron el modo construcción en escena y cerraron las uniones de muros, cubierta y losas. Retomá por la protección de borradores y publicación y la prueba manual de la Scene view. [Estado y mejoras pendientes](CONSTRUCTOR-DE-CASAS.md#estado-y-mejoras-pendientes).
@@ -41,7 +41,7 @@ El inventario está completo: 570 de 570 fichas construidas, con GLB y prefabs e
 - **Mejoras posibles:** interiores de edificios, interiores de vehículos y luces reales en guirnaldas y faroles.
 - **Generadores por familia:**
   - `commerce.py`, `street.py`, `avenue.py`, `cityworks.py`.
-  - `vehicles.py`, `buildings.py`, `trees.py`.
+  - `vehicles.py`, `buildings.py`, `trees.py`, `vegetation.py`.
   - `park.py`, `neighborhood.py`, `building*.py`, `furniture.py`, `household.py`.
 
 ## Qué dejar al cerrar una sesión

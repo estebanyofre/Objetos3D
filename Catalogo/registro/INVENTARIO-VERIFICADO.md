@@ -1,8 +1,8 @@
-# Inventario verificado al 8 de noviembre de 2026 (paso 39)
+# Inventario verificado al 10 de noviembre de 2026 (paso 49)
 
 Este corte cruza el [manifiesto](../manifest.json), los archivos locales de cada objeto y los prefabs de los dos proyectos de Unity. Se genera con `python -I tools/inventory_report.py`. [ESTADO.md](../ESTADO.md) enumera los objetos construidos por nombre, con su dictamen y sus observaciones. Para fichas pendientes y revisiones humanas, usá el [catálogo](../index.html) o el manifiesto.
 
-El inventario está completo: las 570 fichas están construidas, con GLB y prefabs en HDRP y URP. Los pasos 32 a 39 produjeron los últimos 158 IDs (lotes PR-L1 a PR-L4, PR-J y PR-I) y rehicieron el jacarandá (193) en forma procedural.
+Las 594 fichas están construidas, con GLB y prefabs en HDRP y URP. Los pasos 32 a 39 completaron las 570 fichas anteriores y rehicieron el jacarandá (193). El paso 49 añadió 24 modelos de vegetación con tres LOD por ejemplar.
 
 ## Cobertura por categoría
 
@@ -11,27 +11,28 @@ El inventario está completo: las 570 fichas están construidas, con GLB y prefa
 | Arquitectura modular | 15 | 15 | 15 | 0 | 15 | 15 | 481–495 |
 | Avenida | 80 | 80 | 80 | 0 | 80 | 80 | 321–400 |
 | Barrio | 80 | 80 | 80 | 0 | 80 | 80 | 161–240 |
-| Casa | 80 | 80 | 80 | 0 | 80 | 80 | 001–080 |
+| Casa | 92 | 92 | 92 | 0 | 92 | 92 | 001–080, 571–576, 583–588 |
 | Ciudad | 80 | 80 | 80 | 0 | 80 | 80 | 241–320 |
 | Comercio | 15 | 15 | 15 | 0 | 15 | 15 | 496–510 |
 | Edificio | 80 | 80 | 80 | 0 | 80 | 80 | 081–160 |
 | Interiores públicos | 15 | 15 | 15 | 0 | 15 | 15 | 511–525 |
 | Mobiliario urbano | 15 | 15 | 15 | 0 | 15 | 15 | 526–540 |
-| Parque | 80 | 80 | 80 | 0 | 80 | 80 | 401–480 |
+| Parque | 92 | 92 | 92 | 0 | 92 | 92 | 401–480, 577–582, 589–594 |
 | Puertas | 10 | 10 | 10 | 0 | 10 | 10 | 541–550 |
 | Ventanales | 10 | 10 | 10 | 0 | 10 | 10 | 561–570 |
 | Ventanas | 10 | 10 | 10 | 0 | 10 | 10 | 551–560 |
-| **Total** | **570** | **570** | **570** | **0** | **570** | **570** | |
+| **Total** | **594** | **594** | **594** | **0** | **594** | **594** | |
 
 Los IDs de la tabla usan el prefijo `city-`. **Construido** significa que hay .blend, FBX y miniatura registrados y no vacíos. **Con GLB** añade la vista web registrada (y su copia en `modelos-locales/`). **Prefab** indica presencia del archivo generado en `unity/<pipeline>/Assets/City/Generated/Prefabs/`. Las comprobaciones en motor y la aprobación se registran aparte.
 
 ## Qué está validado
 
-- **Blender y calidad.** 513 **Pasa**, 21 **No demostrado** (piloto) y 36 **Sin revisar** (002–007 y 541–570). Ninguna ficha queda en **No pasa**: city-193 se rehízo en el paso 38.
+- **Blender y calidad.** 513 **Pasa**, 45 **No demostrado** (piloto y vegetación) y 36 **Sin revisar** (002–007 y 541–570). El jacarandá 193 se rehízo en el paso 38.
 - **Medidas.** `catalog.build` y `verify_fbx` miden sobre los vértices reales (`tools/measure_dimensions.py`).
 - **HDRP.** [Validación del paso 39](evidencias/paso-39-unity/validacion-HDRP.json): 570 prefabs, 0 con problemas.
 - **URP.** [Validación del paso 39](evidencias/paso-39-unity/validacion-URP.json): 570 prefabs, 0 con problemas.
-- **Estado por asset.** `tools/record_engine_status.py` actualiza los campos `urp` y `hdrp` del manifiesto con la validación más reciente: 570 y 570 "importado y validado (U1, paso 39)".
+- **Vegetación.** Los 24 prefabs del paso 49 pasaron U1 y el recorrido automatizado U2 en ambos pipelines. Las fichas registran el resultado técnico y quedan pendientes de dictamen artístico y aprobación. [URP](evidencias/vegetacion-571-594/validacion-URP.json) · [HDRP](evidencias/vegetacion-571-594/validacion-HDRP.json)
+- **Estado por asset.** Los campos `urp` y `hdrp` del manifiesto guardan la validación de cada ficha.
 - **Física.** `CityCatalogPhysics.cs` asigna masa a los objetos sueltos y colisión por malla a los que tienen arcos, rampas o pasos. En los pasos 32 a 37 se agregaron 19 masas y 25 piezas con colisión por malla.
 - **Archivos .blend.** Guardan las texturas por ruta relativa a `Catalogo/textures` y `descargas/`, sin empaquetarlas. Los nuevos lo hacen desde el paso 32 y los anteriores se convirtieron en el paso 40 con `tools/unpack_blends.py`: los 570 suman 0,4 GB.
 - **Aprobaciones.** 0 aprobaciones manuales de AAA y de Realismo. Para cerrar un objeto, comprobá U1 y el recorrido U2 en ambos pipelines.

@@ -129,10 +129,19 @@ namespace CityCatalog.Editor
         internal static bool IsLowerLod(string name) =>
             name.EndsWith("_LOD1", StringComparison.Ordinal) || name.EndsWith("_LOD2", StringComparison.Ordinal);
 
+        internal static bool IsVegetation(Entry entry) =>
+            entry.id.StartsWith("city-", StringComparison.Ordinal) &&
+            int.TryParse(entry.id.Substring(5), out int number) && number >= 571 && number <= 594;
+
         internal static void Configure(GameObject root, Entry entry)
         {
             var filters = root.GetComponentsInChildren<MeshFilter>()
                 .Where(f => f.sharedMesh != null && f.TryGetComponent<MeshRenderer>(out _) && !IsLowerLod(f.name)).ToArray();
+            if (IsVegetation(entry))
+            {
+                ConfigureVegetation(root, filters);
+                return;
+            }
             if (entry.id == "city-193")
             {
                 // La sección del tronco a 70 cm excluye las raíces extendidas y la copa.
@@ -159,6 +168,26 @@ namespace CityCatalog.Editor
             body.mass = mass;
             body.interpolation = RigidbodyInterpolation.Interpolate;
             body.collisionDetectionMode = CollisionDetectionMode.ContinuousSpeculative;
+        }
+
+        private static void ConfigureVegetation(GameObject root, MeshFilter[] filters)
+        {
+            var pot = filters.SingleOrDefault(filter => filter.name == "Maceta_LOD0");
+            if (pot != null)
+            {
+                var bounds = pot.sharedMesh.bounds;
+                var box = pot.gameObject.AddComponent<BoxCollider>();
+                box.center = bounds.center;
+                box.size = bounds.size;
+                return;
+            }
+
+            var trunk = filters.Single(filter => filter.name == "Tronco_LOD0");
+            var section = SliceBounds(root, new[] { trunk }, 0.05f, 1.25f);
+            var capsule = root.AddComponent<CapsuleCollider>();
+            capsule.radius = Mathf.Min(section.extents.x, section.extents.z);
+            capsule.height = Mathf.Max(capsule.radius * 2, Mathf.Min(2.2f, trunk.sharedMesh.bounds.size.y));
+            capsule.center = new Vector3(section.center.x, capsule.height * .5f, section.center.z);
         }
 
         private static void ConfigurePieces(Entry entry, MeshFilter[] filters)

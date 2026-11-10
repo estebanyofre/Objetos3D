@@ -103,14 +103,14 @@ namespace CityCatalog.Editor
 
         // Cielo de la sala (paso 20): sin cielo, los metales pulidos (inoxidable, cromo) reflejan negro en HDRP.
         // Se arma por reflexión para que el mismo código compile en URP, donde no existen estos tipos.
-        private static void Sky()
+        internal static void Sky(string profileName = "SalaCielo")
         {
             if (!Hdrp) return;
             const string asm = ", Unity.RenderPipelines.HighDefinition.Runtime";
             var visualType = System.Type.GetType("UnityEngine.Rendering.HighDefinition.VisualEnvironment" + asm);
             var gradientType = System.Type.GetType("UnityEngine.Rendering.HighDefinition.GradientSky" + asm);
             if (visualType == null || gradientType == null) { Debug.LogWarning("Ciudad: no se encontraron los tipos de cielo de HDRP."); return; }
-            string path = Root + "/SalaCielo.asset";
+            string path = Root + "/" + profileName + ".asset";
             AssetDatabase.DeleteAsset(path);
             var profile = ScriptableObject.CreateInstance<VolumeProfile>();
             AssetDatabase.CreateAsset(profile, path);

@@ -3125,8 +3125,8 @@
         "realism": "pendiente"
       },
       "humanReview": {
-        "status": "corregido",
-        "comment": "Los Ganchos de la reja estan separados de la reja",
+        "status": "sin_observaciones",
+        "comment": "",
         "correction": {
           "date": "2026-11-08",
           "step": 28,
@@ -16126,8 +16126,8 @@
         "realism": "pendiente"
       },
       "humanReview": {
-        "status": "corregido",
-        "comment": "hay problemas con esta plataforma las barras de seguridad estan flotando, la plataforma atravieza la escalera",
+        "status": "sin_observaciones",
+        "comment": "",
         "correction": {
           "date": "2026-11-08",
           "step": 28,
@@ -16962,8 +16962,8 @@
         "realism": "pendiente"
       },
       "humanReview": {
-        "status": "corregido",
-        "comment": "La manguera no es continua, los elementos dela griferia estan todos cortados y sueltos..\nesto se puede resolver con texturas no hace falta que este dibujado en 3d",
+        "status": "sin_observaciones",
+        "comment": "",
         "correction": {
           "date": "2026-11-08",
           "step": 28,
@@ -19176,8 +19176,8 @@
         "realism": "pendiente"
       },
       "humanReview": {
-        "status": "corregido",
-        "comment": "el cartel esta en el aire , la plataforma y la barra del techo estan volando",
+        "status": "sin_observaciones",
+        "comment": "",
         "correction": {
           "date": "2026-11-08",
           "step": 28,
@@ -21285,8 +21285,8 @@
         "realism": "pendiente"
       },
       "humanReview": {
-        "status": "corregido",
-        "comment": "La parte de cemento tendria que esta hueca",
+        "status": "sin_observaciones",
+        "comment": "",
         "correction": {
           "date": "2026-11-08",
           "step": 31,
@@ -77170,8 +77170,8 @@
         "realism": "pendiente"
       },
       "humanReview": {
-        "status": "pendiente",
-        "comment": ""
+        "status": "requiere_revision",
+        "comment": "la pala esta ma hecha. revisar y contrastar cin la realidad"
       },
       "quality": {
         "level": "AAA en Blender",
@@ -80708,8 +80708,8 @@
         "realism": "pendiente"
       },
       "humanReview": {
-        "status": "pendiente",
-        "comment": ""
+        "status": "requiere_revision",
+        "comment": "No parece muy real. poner mas enpeño"
       },
       "quality": {
         "level": "AAA en Blender",
@@ -96636,8 +96636,8 @@
         "realism": "pendiente"
       },
       "humanReview": {
-        "status": "pendiente",
-        "comment": ""
+        "status": "requiere_revision",
+        "comment": "la parte de carga esta en el manubrio. eso esta mal revisar con la realidad y corregir"
       },
       "quality": {
         "level": "AAA en Blender",
@@ -132452,8 +132452,8 @@
         "realism": "pendiente"
       },
       "humanReview": {
-        "status": "pendiente",
-        "comment": ""
+        "status": "requiere_revision",
+        "comment": "para un palo por frente del cartel de reciduos"
       },
       "quality": {
         "level": "AAA en Blender",

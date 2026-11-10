@@ -20,7 +20,7 @@ Este es el punto de entrada para una persona o un LLM que retoma el proyecto. El
 2. Anotá en `REGISTRO.md` el alcance del lote, sus IDs y el objetivo de calidad. Reutilizá el generador de la familia si existe y coordiná el trabajo si otra sesión ya toca esos IDs. Conservá el manifiesto y los archivos de Unity como recursos compartidos. Las pruebas sobre un mismo ID escriben en la misma carpeta.
 3. Completá las etapas del [flujo de assets](FLUJO-DE-ASSETS.md). Si una etapa falla, dejá el ID, el problema y la siguiente acción. Registrá los resultados de URP y HDRP por separado.
 
-## Próximas tareas al corte del 10 de noviembre de 2026 (paso 49)
+## Próximas tareas al corte del 10 de noviembre de 2026 (paso 50)
 
 El inventario tiene 594 fichas construidas con GLB y prefabs en HDRP y URP. Los pasos 32 a 39 completaron el inventario original y rehicieron el jacarandá (193). El paso 49 amplió el catálogo con 12 plantas de interior y 12 árboles (571–594). Ver el [inventario verificado](INVENTARIO-VERIFICADO.md) y el [registro de producción](REGISTRO.md#paso-49-vegetación-para-primera-persona--2026-11-10).
 
@@ -34,7 +34,7 @@ El inventario tiene 594 fichas construidas con GLB y prefabs en HDRP y URP. Los 
   - `tools/unpack_blends.py` vuelve a aplicarlo si algún `.blend` queda empaquetado.
   - Antes de lotes grandes, revisá el espacio libre en D:.
 - **Biblioteca exportable:**
-  - Para regenerar los paquetes UPM después de reimportar en Unity, corré `python tools/export_unity_package.py URP` y `… HDRP`. Se escriben en `dist/upm/`.
+  - Para regenerar los paquetes UPM después de reimportar en Unity, corré `python tools/export_unity_package.py URP` y `… HDRP`. Se escriben en `dist/upm/`. La 1.2.0 de URP (594 prefabs, con vegetación) se generó el 10 de noviembre; la HDRP quedó en 1.1.0.
   - Se instalan con *Add package from disk*.
   - Desde la versión 1.1.0 (paso 47) incluyen el constructor de casas en `Editor/Casas`. Las casas se publican en `Assets/Ciudad/Casas` del proyecto que instala el paquete.
   - Antes de publicar una versión, ajustá `--version` y el CHANGELOG.

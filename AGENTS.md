@@ -7,6 +7,13 @@
 - Build or publish an asset using the [production workflow](Catalogo/registro/FLUJO-DE-ASSETS.md) and [AAA criteria](Catalogo/registro/CRITERIOS-AAA.md).
 - Import and validate both pipelines using the [Unity guide](unity/README.md). Trace past work in the [production log](Catalogo/registro/REGISTRO.md).
 
+## Asset Quality and Interactivity
+
+- Target AAAA-grade realism for games on every asset: photoreal PBR, real-world scale (1 unit = 1 m), beveled geometry, and attached `LOD0`–`LOD2`. Treat the [AAA criteria](Catalogo/registro/CRITERIOS-AAA.md) thresholds as minimums, not the ceiling.
+- An asset is not done until it imports and validates in **both** URP and HDRP (controls U1/U2). One pipeline passing is not approval.
+- Animatable objects get a simple runtime script matched to the object type: doors and windows toggle open/close, fans toggle on/off, lights toggle on/off and change color. Add the behavior when the object supports it.
+- Keep those behaviors wrappable: expose state changes as public methods (pattern: `Toggle()` in `unity/Shared/Assets/City/Runtime/CityInteraction.cs`) with no input or scene lookup inside the component. `CityPlayer` supplies the E-key; game-generated scripts can call the same methods. Wire new behavior types in the importer (`Editor/CityCatalogTools.cs`) so `CityCatalogValidation.cs` checks them like `CityInteraction`.
+
 ## Project Structure
 
 - `Catalogo/` contains the local web catalog. `manifest.json` is the source of truth for stable `city-###` asset IDs, model paths, and reviews. Web models use the `web` field, for example `assets/city-001/web.glb`.

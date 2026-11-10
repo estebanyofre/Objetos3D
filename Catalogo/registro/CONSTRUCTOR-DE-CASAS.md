@@ -69,13 +69,14 @@ Si **Generar casa** aparece deshabilitado, revisá los avisos debajo del botón.
   - **Frontón:** el de ladrillo es macizo hasta la cara del revestimiento.
   - **Juntas:** las secciones de muro se solapan 3 mm para que la luz no se filtre por las juntas.
 - El ensamble usa módulos `city-481` a `city-485`, puertas `city-001`, ventanas `city-017` y muebles esenciales del catálogo. La escalera interior sigue el diseño de `city-486` con una geometría calculada para 3,25 m entre pisos. Cada cochera recibe un vano propio y una instancia animada de `city-167` que usa la interacción FPS del proyecto.
-- Cada entrega se guarda bajo `Assets/City/Generated/Casas` con `Casa.prefab`, `Recorrido.unity`, `Plano.json` y las mallas y animaciones necesarias. Unity conserva las referencias a los prefabs y materiales del catálogo. Usá **Guardar JSON** si querés llevar el plano a otro proyecto o guardar un borrador antes de generar.
+- Cada entrega se guarda bajo `Assets/City/Generated/Casas` (en un proyecto que usa el paquete UPM, bajo `Assets/Ciudad/Casas`) con `Casa.prefab`, `Recorrido.unity`, `Plano.json` y las mallas y animaciones necesarias. Unity conserva las referencias a los prefabs y materiales del catálogo. Usá **Guardar JSON** si querés llevar el plano a otro proyecto o guardar un borrador antes de generar.
 - El esquema JSON versión 3 conserva el ID de catálogo, la posición y la altura de cada marco. También guarda el material de piso de cada ambiente (`floorMaterial`), la pintura de cada cara de muro (`paints`) y los muebles colocados a mano (`props`, con posición, giro y altura). Se pueden seguir abriendo los planos de versión 1 y 2. Los materiales y muebles fuera de la paleta del editor se rechazan. Los niveles y las celdas se guardan con índices desde cero. La coordenada Z crece hacia el norte.
 
 ## Cómo se organiza el código
 
 - `HousePlan` mantiene el esquema del plano, las reglas de apoyo y circulación y el encaje de aberturas. También resuelve las operaciones de ambiente del modo construcción (`PushWall`, `RotateRoom`, `RemoveWalls` y `ChangeKind`), así que se pueden probar sin la Scene view. `HouseOpeningAsset` define las medidas del marco y `HouseDecor` reúne los acabados y muebles disponibles.
 - `HouseSession` comparte el borrador y el historial de edición entre `HouseWindow` y la herramienta de escena. `HouseSceneTool` integra el modo con la Scene view y `HouseBuildMode` administra la casa en vivo, los controles y la interacción.
+- `HousePaths` resuelve las rutas: en los proyectos de origen el catálogo está en `Assets/City/Generated`; dentro del paquete UPM (`tools/export_unity_package.py`) lee `Packages/<paquete>/Content` y publica en `Assets/Ciudad/Casas`, porque el paquete puede ser de solo lectura.
 - `HouseBuild` ensambla prefabs, mallas, colisiones y terminaciones. La vista de edición usa el mismo ensamble que la publicación. Los archivos editables se guardan junto al prefab y al recorrido, en una carpeta por entrega.
 
 ## Verificación

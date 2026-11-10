@@ -186,8 +186,8 @@ namespace CityCatalog.Editor
                 root.GetComponentsInChildren<Transform>(true).All(item => (item.gameObject.hideFlags & HideFlags.DontSave) == HideFlags.DontSave),
                 "la casa en vivo se arma en la escena sin guardarse");
 
-            var marble = AssetDatabase.LoadAssetAtPath<Material>("Assets/City/Generated/Materials/marmol.mat");
-            var green = AssetDatabase.LoadAssetAtPath<Material>("Assets/City/Generated/Materials/pintura_verde.mat");
+            var marble = AssetDatabase.LoadAssetAtPath<Material>(HousePaths.Material("marmol"));
+            var green = AssetDatabase.LoadAssetAtPath<Material>(HousePaths.Material("pintura_verde"));
             var tile = root.GetComponentsInChildren<Transform>(true).First(item => item.name == "city-481 · Piso (1, 0)");
             Check(tile.GetComponentsInChildren<MeshRenderer>(true).Any(item => item.sharedMaterials.Contains(marble)), "pintura de piso por ambiente");
             var layers = HouseBuildMode.LiveWalls[paint].GetComponentsInChildren<MeshRenderer>(true).Where(item => item.name == "Pintura").ToArray();

@@ -254,7 +254,7 @@ namespace CityCatalog.Editor
         private static Texture2D Thumbnail(string id)
         {
             if (!Thumbnails.TryGetValue(id, out var texture) || texture == null)
-                Thumbnails[id] = texture = AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/City/Generated/Thumbnails/{id}.png");
+                Thumbnails[id] = texture = AssetDatabase.LoadAssetAtPath<Texture2D>(HousePaths.Thumbnail(id));
             return texture;
         }
 
@@ -262,7 +262,7 @@ namespace CityCatalog.Editor
         {
             if (string.IsNullOrEmpty(slug)) return null;
             if (!Materials.TryGetValue(slug, out var material) || material == null)
-                Materials[slug] = material = AssetDatabase.LoadAssetAtPath<Material>($"Assets/City/Generated/Materials/{slug}.mat");
+                Materials[slug] = material = AssetDatabase.LoadAssetAtPath<Material>(HousePaths.Material(slug));
             return material == null ? null : AssetPreview.GetAssetPreview(material) ?? AssetPreview.GetMiniThumbnail(material);
         }
 

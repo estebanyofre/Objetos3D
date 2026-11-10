@@ -21,7 +21,7 @@ namespace CityCatalog.Editor
         private const string LiveName = "Casa · modo construcción";
         private const string GhostName = "Casa · previsualización";
         private const string PieceGhostName = "Mueble · previsualización";
-        private const string Houses = "Assets/City/Generated/Casas/";
+        private static string Houses => HousePaths.Outputs + "/";
         private const float LowWall = .12f;
         private const float Snap = .25f;
 

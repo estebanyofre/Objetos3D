@@ -4,7 +4,8 @@ Uso: python tools/export_unity_package.py URP|HDRP [--out dist/upm] [--version 1
 
 Copia desde unity/<pipeline>/Assets/City/Generated el contenido que usan los prefabs (con sus .meta, para conservar
 los GUID y por lo tanto las referencias), el código de juego (Runtime) con su ensamblado, la ventana de biblioteca
-(unity/Shared/Package/Editor) y la sala de exhibición como ejemplo opcional. Antes de escribir comprueba que ningún
+(unity/Shared/Package/Editor), el constructor de casas (Editor/Casas, desde unity/Shared/Assets/City/Editor) y la sala
+de exhibición como ejemplo opcional. Antes de escribir comprueba que ningún
 GUID referenciado apunte fuera del paquete, salvo los recursos internos de Unity y del pipeline.
 
 Resultado: <out>/com.objetos3d.ciudad.<pipeline>/ con package.json. Se instala desde Package Manager con
@@ -23,6 +24,11 @@ GUID = re.compile(rb"guid: ([0-9a-f]{32})")
 YAML = {".prefab", ".mat", ".controller", ".unity", ".asset", ".anim", ".overrideController"}
 CONTENT = ["Prefabs", "Models", "Materials", "textures", "Controllers", "Thumbnails"]
 NAMESPACE = uuid.UUID("6b1f3c2e-5a4d-4e7b-9c1a-0d2f3e4a5b6c")
+# Herramientas internas del constructor que no viajan en el paquete (capturas de evidencia del registro).
+HOUSE_SKIP = {"HouseJointCapture.cs"}
+ASMDEF_META = "AssemblyDefinitionImporter:\n  externalObjects: {}\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n"
+SCRIPT_META = ("MonoImporter:\n  externalObjects: {}\n  serializedVersion: 2\n  defaultReferences: []\n  executionOrder: 0\n"
+               "  icon: {instanceID: 0}\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n")
 PIPELINES = {
     "URP": dict(package="com.unity.render-pipelines.universal", version="17.6.0", label="URP (Universal Render Pipeline)"),
     "HDRP": dict(package="com.unity.render-pipelines.high-definition", version="17.6.0", label="HDRP (High Definition Render Pipeline)"),
@@ -80,7 +86,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pipeline", choices=sorted(PIPELINES))
     ap.add_argument("--out", default=str(ROOT / "dist" / "upm"))
-    ap.add_argument("--version", default="1.0.0")
+    ap.add_argument("--version", default="1.1.0")
     a = ap.parse_args()
     info = PIPELINES[a.pipeline]
     project = ROOT / "unity" / a.pipeline
@@ -126,6 +132,24 @@ def main():
     (dst / "Editor" / "CityCatalog.Library.Editor.asmdef").write_text(json.dumps(asm, indent=4), encoding="utf-8")
     write_meta(dst / "Editor" / "CityCatalog.Library.Editor.asmdef", stable_guid(name + "/editor.asmdef"), extra="AssemblyDefinitionImporter:\n  externalObjects: {}\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n")
 
+    # Constructor de casas: el mismo código de los proyectos de origen. HousePaths detecta que corre dentro de un
+    # paquete, lee el catálogo de Content y publica las casas en Assets/Ciudad/Casas del proyecto.
+    houses = dst / "Editor" / "Casas"
+    houses.mkdir()
+    shared = ROOT / "unity" / "Shared" / "Assets" / "City" / "Editor"
+    for f in sorted(shared.glob("House*.cs")) + [shared / "CasaVacia.unity"]:
+        if f.name in HOUSE_SKIP:
+            continue
+        shutil.copy2(f, houses / f.name)
+        original = src / "Editor" / (f.name + ".meta")
+        if original.exists():
+            shutil.copy2(original, houses / (f.name + ".meta"))
+        else:
+            write_meta(houses / f.name, stable_guid(name + "/casas/" + f.name), extra=SCRIPT_META)
+    asm = {"name": "CityCatalog.Houses.Editor", "rootNamespace": "CityCatalog.Editor", "references": ["CityCatalog.Runtime"], "includePlatforms": ["Editor"], "autoReferenced": False}
+    (houses / "CityCatalog.Houses.Editor.asmdef").write_text(json.dumps(asm, indent=4), encoding="utf-8")
+    write_meta(houses / "CityCatalog.Houses.Editor.asmdef", stable_guid(name + "/casas.asmdef"), extra=ASMDEF_META)
+
     # Comprobación de referencias: todo GUID usado debe estar en el paquete, en el pipeline o ser interno de Unity.
     own = guids_of(dst)
     pipeline = package_guids(project, info["package"]) | package_guids(project, "com.unity.render-pipelines.core")
@@ -149,7 +173,7 @@ def main():
         "displayName": f"Ciudad · objetos 3D ({a.pipeline})",
         "description": f"Biblioteca de {count} objetos urbanos y domésticos a escala real para {info['label']}: prefabs con LOD0–LOD2, "
                        "colisiones, masas y animaciones de apertura, materiales PBR y miniaturas. Ventana Ciudad > Biblioteca de objetos "
-                       "para buscar y colocar. Texturas CC0 (ambientCG, Poly Haven) y modelado propio.",
+                       "para buscar y colocar, y constructor de casas (Ciudad > Constructor de casas y modo construcción en la escena). Texturas CC0 (ambientCG, Poly Haven) y modelado propio.",
         "unity": "6000.0",
         "keywords": ["city", "ciudad", "props", "urban", "pbr", a.pipeline.lower()],
         "author": {"name": "Objetos3D"},
@@ -169,11 +193,22 @@ def main():
 3. Abrí **Ciudad > Biblioteca de objetos**. Clic selecciona el prefab, doble clic lo coloca en la escena y también se puede arrastrar.
 4. Opcional: en el Package Manager, pestaña *Samples*, importá **Sala de exhibición**.
 
+## Constructor de casas
+
+- **Ciudad > Constructor de casas** abre el plano por ambientes sobre una grilla de 4 m.
+- **Ciudad > Modo construcción en la escena** edita la casa en la Scene view, al estilo del modo construcción de los Sims:
+  - herramientas con atajos de letra: ambiente (P), muro (B), abertura (H), escalera (K), mano (M), mazo, pintura (R), muebles y cuentagotas (I);
+  - flechas en los lados del ambiente para agrandarlo o achicarlo, giro de 90°, Ctrl con muro para borrar, pintura arrastrando;
+  - cámara con WASD, Q/E y Z/X, vista cenital (T), grilla (G) y plantas con RePág/AvPág.
+- **Publicar casa** guarda `Casa.prefab`, `Recorrido.unity` (con jugador FPS) y `Plano.json` en `Assets/Ciudad/Casas/<nombre>`. Esa carpeta es del proyecto: el paquete no se modifica.
+- Comprobación por CLI: `-executeMethod CityCatalog.Editor.HouseVerification.Run` (deja dos casas de prueba en `Assets/Ciudad/Casas`).
+
 ## Contenido
 
 - `Content/Prefabs`: {count} prefabs (`city-###.prefab`) con LOD0–LOD2, colisión, masa (objetos sueltos) y animación (puertas, ventanas y tapas).
 - `Content/Models`, `Materials`, `textures`, `Controllers`: modelos FBX, materiales del pipeline, texturas PBR y controladores de animación.
 - `Content/Thumbnails` y `Content/manifest.json`: miniaturas y fichas (nombre, categoría, descripción, medidas, materiales).
+- `Editor/Casas`: constructor de casas (ensamblado `CityCatalog.Houses.Editor`, solo editor).
 - `Runtime`: `CityInteraction` (abrir y cerrar con E) y `CityPlayer` (jugador en primera persona de prueba). Usan el *Input Manager* clásico; con el *Input System* nuevo activá **Active Input Handling: Both**.
 
 ## Notas
@@ -183,7 +218,9 @@ def main():
 - Texturas fotoescaneadas CC0 de ambientCG y Poly Haven; leyendas y cartelería genéricas, sin marcas reales.
 """
     (dst / "README.md").write_text(readme, encoding="utf-8")
-    (dst / "CHANGELOG.md").write_text(f"# Cambios\n\n## {a.version}\n\n- Primera versión: {count} prefabs, ventana de biblioteca y sala de exhibición de ejemplo.\n", encoding="utf-8")
+    (dst / "CHANGELOG.md").write_text(f"# Cambios\n\n## {a.version}\n\n- Constructor de casas: ventana por ambientes y modo construcción en la escena al estilo de los Sims. "
+        f"Las casas se publican en Assets/Ciudad/Casas.\n- {count} prefabs con los edificios del lote PR-I rehechos.\n\n"
+        "## 1.0.0\n\n- Primera versión: biblioteca de prefabs, ventana de biblioteca y sala de exhibición de ejemplo.\n", encoding="utf-8")
     (dst / "Third Party Notices.md").write_text("Texturas: ambientCG (CC0 1.0) y Poly Haven (CC0 1.0). Modelos de Poly Haven (CC0 1.0) en las fichas cuyo origen lo indica en Content/manifest.json. El resto es modelado procedural propio.\n", encoding="utf-8")
     for f in ("README.md", "CHANGELOG.md", "Third Party Notices.md"):
         write_meta(dst / f, stable_guid(name + "/" + f), extra="TextScriptImporter:\n  externalObjects: {}\n  userData: \n  assetBundleName: \n  assetBundleVariant: \n")

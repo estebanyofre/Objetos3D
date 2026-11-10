@@ -14,9 +14,8 @@ namespace CityCatalog.Editor
 {
     internal sealed class HouseBuild : IDisposable
     {
-        private const string Catalog = "Assets/City/Generated";
-        private const string Outputs = Catalog + "/Casas";
-        private const string SceneTemplate = "Assets/City/Editor/CasaVacia.unity";
+        private static string Outputs => HousePaths.Outputs;
+        private static string SceneTemplate => HousePaths.SceneTemplate;
         private const float WallHeight = 3f;
         // Medidas de las uniones: medio espesor del muro, parapeto de la azotea, albardilla y zócalo bajo el piso.
         private const float HalfWall = .125f;
@@ -52,7 +51,7 @@ namespace CityCatalog.Editor
             SceneManager.MoveGameObjectToScene(Root, scene);
         }
 
-        public static GameObject Prefab(string id) => AssetDatabase.LoadAssetAtPath<GameObject>($"{Catalog}/Prefabs/{id}.prefab");
+        public static GameObject Prefab(string id) => AssetDatabase.LoadAssetAtPath<GameObject>(HousePaths.Prefab(id));
 
         public static string PlanPathForScene(string scenePath)
         {
@@ -65,7 +64,7 @@ namespace CityCatalog.Editor
 
         private Material Material(string slug)
         {
-            var material = AssetDatabase.LoadAssetAtPath<Material>($"{Catalog}/Materials/{slug}.mat");
+            var material = AssetDatabase.LoadAssetAtPath<Material>(HousePaths.Material(slug));
             if (material == null) Error($"Falta el material {slug} del catálogo.");
             return material;
         }
@@ -714,7 +713,7 @@ namespace CityCatalog.Editor
         {
             var errors = plan.Validate();
             if (errors.Count > 0) throw new InvalidOperationException(string.Join("\n", errors));
-            if (!AssetDatabase.IsValidFolder(Outputs)) AssetDatabase.CreateFolder(Catalog, "Casas");
+            HousePaths.EnsureFolder(Outputs);
             string name = string.Concat((plan.name ?? "").Select(c => char.IsLetterOrDigit(c) || c is '-' or '_' ? c : '_')).Trim('_');
             string path = AssetDatabase.GenerateUniqueAssetPath(Outputs + "/" + (name.Length == 0 ? "Casa" : name.Substring(0, Math.Min(name.Length, 40))));
             if (string.IsNullOrEmpty(AssetDatabase.CreateFolder(Outputs, Path.GetFileName(path))))
@@ -785,7 +784,7 @@ namespace CityCatalog.Editor
             terrain.name = "Terreno de recorrido";
             terrain.transform.position = new Vector3(plan.width * 2, -.185f, plan.depth * 2);
             terrain.transform.localScale = new Vector3(plan.width * 4 + 12, .3f, plan.depth * 4 + 12);
-            terrain.GetComponent<MeshRenderer>().sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>($"{Catalog}/Materials/hormigon.mat");
+            terrain.GetComponent<MeshRenderer>().sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(HousePaths.Material("hormigon"));
 
             var entry = plan.openings.Single(item => item.kind == HouseOpening.Entrada);
             var inward = entry.edge.Normal * (HousePlan.Owner(plan.Cells(0), entry.edge.Positive) != 0 ? 1 : -1);

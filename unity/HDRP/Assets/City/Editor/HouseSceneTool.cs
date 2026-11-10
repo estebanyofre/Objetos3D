@@ -17,7 +17,7 @@ namespace CityCatalog.Editor
             get
             {
                 if (icon != null) return icon;
-                var image = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/City/Generated/Thumbnails/city-482.png");
+                var image = AssetDatabase.LoadAssetAtPath<Texture2D>(HousePaths.Thumbnail("city-482"));
                 icon = image != null ? new GUIContent(image, "Construcción de casa · modo de los Sims")
                     : new GUIContent("Casa", "Construcción de casa · modo de los Sims");
                 return icon;

@@ -36,6 +36,7 @@ El inventario está completo: 570 de 570 fichas construidas, con GLB y prefabs e
 - **Biblioteca exportable:**
   - Para regenerar los paquetes UPM después de reimportar en Unity, corré `python tools/export_unity_package.py URP` y `… HDRP`. Se escriben en `dist/upm/`.
   - Se instalan con *Add package from disk*.
+  - Desde la versión 1.1.0 (paso 47) incluyen el constructor de casas en `Editor/Casas`. Las casas se publican en `Assets/Ciudad/Casas` del proyecto que instala el paquete.
   - Antes de publicar una versión, ajustá `--version` y el CHANGELOG.
 - **Mejoras posibles:** interiores de edificios, interiores de vehículos y luces reales en guirnaldas y faroles.
 - **Generadores por familia:**

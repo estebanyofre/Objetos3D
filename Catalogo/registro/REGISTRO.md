@@ -43,6 +43,7 @@ Cada paso tiene fecha, qué se hizo, cómo se hizo (script o comando), resultado
 | 44 | 2026-11-08 | Fachadas con vanos reales en los 34 edificios del lote PR-I | Blender sin problemas; HDRP 570 prefabs, 0 con problemas y física OK; URP pendiente (editor abierto) |
 | 45 | 2026-11-09 | Revisión AAAA de los 34 edificios: desgaste con calcos, tejas reales y correcciones | Blender sin problemas; URP y HDRP 570 prefabs, 0 con problemas, física 34/34 |
 | 46 | 2026-11-09 | Modo construcción de casas al estilo de los Sims 4: flechas para empujar muros, giro de ambientes, cuentagotas, pintura arrastrando y atajos con letras | URP: 46 de 46 comprobaciones del modo construcción; la prueba con ratón queda pendiente |
+| 47 | 2026-11-09 | Paquete UPM 1.1.0 (URP) con el constructor de casas | Instalado en un proyecto URP vacío: 570 prefabs sin faltantes; constructor 70 + 46 comprobaciones OK, casas publicadas en `Assets/Ciudad/Casas` |
 
 ---
 
@@ -1242,3 +1243,19 @@ Pedido del usuario: "terminar de generar los modelos". Se produjeron todos los I
     - Letras P, B, H, K, R, M e I, T para la vista cenital y G para la grilla.
 - **Resultados:** en URP, `HouseBuildModeVerification.Run` en batchmode pasó 46 de 46 comprobaciones: las 33 anteriores y 13 nuevas para empujar y tirar, el vecino, los límites, el giro con muebles, aberturas y pintura, la cochera, el cambio de uso y los muros en línea. El código se copió también al proyecto HDRP.
 - **Pendiente:** probar con ratón y teclado en la Scene view de los dos pipelines las flechas, el cuentagotas, la pintura arrastrando y los atajos con letras.
+
+## Paso 47. Paquete UPM con el constructor de casas — 2026-11-09
+
+- **Pedido del usuario:** generar la exportación para llevarla a otro proyecto. Eligió la biblioteca más el constructor de casas, para URP.
+- **Rutas del constructor:** `HousePaths` reemplaza las rutas fijas a `Assets/City/Generated` de `HouseBuild`, `HouseBuildMode`, `HouseBuildModeView`, `HouseSceneTool`, `HouseVisualEditor` y `HouseBuildModeVerification`.
+  - Con `PackageInfo.FindForAssembly` detecta si el código corre dentro de un paquete.
+  - En el paquete lee prefabs, materiales y miniaturas de `Packages/<paquete>/Content`, abre la plantilla `Editor/Casas/CasaVacia.unity` y publica en `Assets/Ciudad/Casas` (crea las carpetas que falten).
+  - En `unity/URP` y `unity/HDRP` las rutas no cambian.
+- **Exportador:** `tools/export_unity_package.py` copia el constructor a `Editor/Casas` con su ensamblado `CityCatalog.Houses.Editor` (referencia a `CityCatalog.Runtime`, solo editor). Deja afuera `HouseJointCapture`, que es una captura de evidencia del registro. La versión por defecto pasa a 1.1.0 y el README documenta el constructor.
+- **Paquete:** `dist/upm/com.objetos3d.ciudad.urp` 1.1.0, 570 prefabs, 5,33 GB, 3934 GUID propios y 0 referencias externas. El paquete HDRP no se regeneró.
+- **Verificación:**
+  - Proyecto de origen URP: `HouseVerification.Run` con 70 comprobaciones del constructor y 46 del modo construcción OK, sin errores.
+  - Proyecto URP vacío (`Unity -createProject`, URP 17.6.0 asignado, paquete con `file:`):
+    - `CityLibraryCheck.Run`: 570 prefabs, 0 scripts, materiales y mallas faltantes, 0 shaders con error.
+    - `HouseVerification.Run`: las mismas 70 + 46 comprobaciones OK, sin errores de compilación. Las dos casas de prueba quedaron en `Assets/Ciudad/Casas` y el paquete no se modificó.
+- **Pendiente:** la prueba con ratón y teclado del modo construcción sigue pendiente, también dentro del paquete. El editor HDRP abierto recibe el código nuevo al tomar foco.

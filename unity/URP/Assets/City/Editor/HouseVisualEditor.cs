@@ -135,7 +135,7 @@ namespace CityCatalog.Editor
             foreach (var asset in HouseOpeningAsset.All.Where(item => item.Family == family))
             {
                 EditorGUILayout.BeginVertical(GUILayout.Width(128));
-                var thumb = AssetDatabase.LoadAssetAtPath<Texture2D>($"Assets/City/Generated/Thumbnails/{asset.Id}.png");
+                var thumb = AssetDatabase.LoadAssetAtPath<Texture2D>(HousePaths.Thumbnail(asset.Id));
                 var content = new GUIContent(thumb == null ? asset.Id : "", thumb, $"{asset.Name} · {asset.Width:0.##} × {asset.Height:0.##} m");
                 if (GUILayout.Toggle(paletteAsset == asset, content, "Button", GUILayout.Width(126), GUILayout.Height(63)) && paletteAsset != asset)
                     PickAsset(asset);

@@ -25,6 +25,7 @@
 - `ver-catalogo.cmd` opens the editable catalog on loopback. Directly opening `Catalogo/index.html` loads the generated view for browsing. After manually editing the manifest, run `python tools/prepare_catalog.py` to refresh that view.
 - `blender -b --factory-startup --python-exit-code 1 --python tools/catalog.py -- --id 481 --force` rebuilds one asset. Run `tools/export_web.py` through Blender with `-- --id 481` to refresh its GLB and local viewer files.
 - In PowerShell, run `./unity/Preparar.ps1` to sync shared code. Use **Ciudad > Importar prefabs del catálogo** to refresh prefabs while preserving the scene.
+- `crear-paquete-urp.cmd [version]` exports the URP catalog package to `dist/upm/com.objetos3d.ciudad.urp` for use in other projects (`python tools/export_unity_package.py HDRP` does the same for HDRP). Update the version and the CHANGELOG text in that script before exporting a new release. Never install the package into `unity/URP` or `unity/HDRP`: they share GUIDs with `Assets/City/Generated`.
 
 ## Style and Asset Conventions
 

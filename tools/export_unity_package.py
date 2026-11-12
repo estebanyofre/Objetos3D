@@ -86,7 +86,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pipeline", choices=sorted(PIPELINES))
     ap.add_argument("--out", default=str(ROOT / "dist" / "upm"))
-    ap.add_argument("--version", default="1.2.0")
+    ap.add_argument("--version", default="1.3.0")
     a = ap.parse_args()
     info = PIPELINES[a.pipeline]
     project = ROOT / "unity" / a.pipeline
@@ -218,7 +218,9 @@ def main():
 - Texturas fotoescaneadas CC0 de ambientCG y Poly Haven; leyendas y cartelería genéricas, sin marcas reales.
 """
     (dst / "README.md").write_text(readme, encoding="utf-8")
-    (dst / "CHANGELOG.md").write_text(f"# Cambios\n\n## {a.version}\n\n- {count} prefabs: se agregan los 24 modelos de vegetación (571–594) con colisión de tronco o maceta.\n\n"
+    (dst / "CHANGELOG.md").write_text(f"# Cambios\n\n## {a.version}\n\n- {count} prefabs: se agregan los 60 objetos de ambientación urbana (595–654): "
+        "bolsas y acumulaciones, impresos, hojarasca, residuos, musgos, muros con grafitis y accesorios de cervecería.\n\n"
+        "## 1.2.0\n\n- 594 prefabs: se agregan los 24 modelos de vegetación (571–594) con colisión de tronco o maceta.\n\n"
         "## 1.1.0\n\n- Constructor de casas: ventana por ambientes y modo construcción en la escena al estilo de los Sims. "
         "Las casas se publican en Assets/Ciudad/Casas.\n- 570 prefabs con los edificios del lote PR-I rehechos.\n\n"
         "## 1.0.0\n\n- Primera versión: biblioteca de prefabs, ventana de biblioteca y sala de exhibición de ejemplo.\n", encoding="utf-8")

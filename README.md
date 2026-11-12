@@ -46,3 +46,7 @@ El dictamen técnico previo sigue en `quality`; las decisiones manuales se guard
 ## Unity
 
 Los proyectos de referencia y los pasos para ejecutar la importación están en [unity/README.md](unity/README.md). El importador crea un material por cada material de la biblioteca, con sus mapas, y lo comparte entre assets. También crea un `LODGroup` con los tres niveles, colisiones simples solo en LOD0 y UV2 para lightmaps.
+
+## Llevar la biblioteca a otro proyecto
+
+Ejecutá `crear-paquete-urp.cmd` (acepta versión opcional: `crear-paquete-urp.cmd 1.4.0`) y se genera `dist/upm/com.objetos3d.ciudad.urp`, el paquete UPM con toda la biblioteca lista para un proyecto URP distinto. En el otro proyecto: **Window > Package Manager > + > Add package from disk**, eligiendo el `package.json` de esa carpeta. Incluye los prefabs con LOD, colisiones, masas y animaciones, los materiales PBR, la ventana **Ciudad > Biblioteca de objetos**, el constructor de casas y la sala de exhibición como muestra opcional. Regenerá el paquete después de reimportar prefabs y, para una versión nueva, ajustá el número y el texto del CHANGELOG en `tools/export_unity_package.py`. No lo instales en `unity/URP` ni `unity/HDRP`: comparten GUID con `Assets/City/Generated`. La versión HDRP se exporta con `python tools/export_unity_package.py HDRP`.

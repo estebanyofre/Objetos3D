@@ -1307,3 +1307,13 @@ Pedido del usuario: "terminar de generar los modelos". Se produjeron todos los I
 - **Producción en curso:** `tools/environment_specs.py`, `tools/environment.py`, `tools/download_environment.ps1` y `tools/environment_prints.ps1`. Fuentes fotoescaneadas CC0 de Poly Haven; impresos y grafismos ficticios originales. Descargas con MD5 y procedencia en `evidencias/ambiente-595-654/fuentes.json`.
 - **Integración prevista:** los papeles, la hojarasca, el musgo y la microbasura son decoración sin colisión para no trabar al jugador. Las piezas voluminosas conservan colisión y los props sueltos llevan masa cuando corresponde. Debe verificarse esta política en ambos pipelines.
 - **Estado:** construcción y revisión por familia en curso. Sin aprobación artística ni afirmación de calidad AAAA hasta contrastar las imágenes y completar las comprobaciones de Blender, web, URP y HDRP. Los cambios manuales previos en `manifest.json` se conservan.
+
+## Paso 52. Paquete UPM 1.3.0 (URP) y script de exportación - 2026-11-12
+
+- **Pedido del usuario:** un comando para generar directamente el paquete URP cuando haga falta una versión nueva.
+- **Script:** `crear-paquete-urp.cmd [versión]` en la raíz, junto a `ver-catalogo.cmd`. Detecta Python igual que ese script, llama `tools/export_unity_package.py URP --version <versión>` (por defecto 1.3.0) y muestra la ruta del paquete, los pasos de instalación y la advertencia de GUID compartidos.
+- **Exportador:** la versión por defecto pasa a 1.3.0 y el CHANGELOG generado describe el lote de ambientación urbana (595–654); la 1.2.0 (vegetación) queda como entrada histórica.
+- **Paquete:** `dist/upm/com.objetos3d.ciudad.urp` 1.3.0, 654 prefabs, 6,56 GB, 4458 GUID propios y 0 referencias externas (control del exportador). El paquete HDRP sigue en 1.1.0 (570 prefabs).
+- **Documentación:** el comando quedó mencionado en `AGENTS.md` (Development Commands), `README.md` (sección "Llevar la biblioteca a otro proyecto") y `CONTINUAR.md` (Biblioteca exportable).
+- **Instalación:** Package Manager > + > Add package from disk, eligiendo el `package.json` de la carpeta del paquete. No instalarlo en `unity/URP` ni `unity/HDRP`: comparten GUID con `Assets/City/Generated`.
+- **Pendiente:** repetir en un proyecto URP vacío la comprobación de referencias de la 1.1.0 (paso 47) con los 654 prefabs.

@@ -34,7 +34,7 @@ El inventario tiene 594 fichas construidas con GLB y prefabs en HDRP y URP. Los 
   - `tools/unpack_blends.py` vuelve a aplicarlo si algún `.blend` queda empaquetado.
   - Antes de lotes grandes, revisá el espacio libre en D:.
 - **Biblioteca exportable:**
-  - Para regenerar los paquetes UPM después de reimportar en Unity, corré `python tools/export_unity_package.py URP` y `… HDRP`. Se escriben en `dist/upm/`. La 1.2.0 de URP (594 prefabs, con vegetación) se generó el 10 de noviembre; la HDRP quedó en 1.1.0.
+  - Para regenerar el paquete URP después de reimportar en Unity, ejecutá `crear-paquete-urp.cmd [versión]` desde la raíz (equivale a `python tools/export_unity_package.py URP`; la HDRP con `… HDRP`). Se escriben en `dist/upm/`. Antes de exportar una versión nueva, ajustá el número y el texto del CHANGELOG en `tools/export_unity_package.py`. La 1.2.0 de URP (594 prefabs, con vegetación) se generó el 10 de noviembre; la HDRP quedó en 1.1.0.
   - Se instalan con *Add package from disk*.
   - Desde la versión 1.1.0 (paso 47) incluyen el constructor de casas en `Editor/Casas`. Las casas se publican en `Assets/Ciudad/Casas` del proyecto que instala el paquete.
   - Antes de publicar una versión, ajustá `--version` y el CHANGELOG.

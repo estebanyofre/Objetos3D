@@ -19,6 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from prepare_catalog import write_snapshot, write_text
 import vegetation_specs
+import environment_specs
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "Catalogo"
@@ -30,7 +31,7 @@ TAG_ORDER = [
     "Parque", "Plaza", "Calle", "Avenida", "Puertas", "Ventanas",
     "Ventanales", "Plantas", "Vegetación", "Jardinería", "Bancos", "Mobiliario urbano",
     "Iluminación", "Señalización", "Residuos", "Vehículos",
-    "Juegos infantiles", "Modular",
+    "Juegos infantiles", "Modular", "Ambientación", "Suciedad",
 ]
 
 # Etiquetas de contexto que recibe cada asset según su familia actual.
@@ -100,6 +101,8 @@ def fold(text):
 
 def tags_for(asset):
     suffix = asset.get("id", "").removeprefix("city-")
+    if suffix.isdecimal() and int(suffix) in environment_specs.SPECS:
+        return environment_specs.tags(int(suffix))
     if suffix.isdecimal() and int(suffix) in vegetation_specs.SPECS:
         return vegetation_specs.tags(int(suffix))
     name = fold(asset["name"])

@@ -110,7 +110,7 @@ def save(manifest):
         asset["approvals"] = saved.get("approvals", asset.get("approvals", {"aaa": "pendiente", "realism": "pendiente"}))
         asset["humanReview"] = saved.get("humanReview", asset.get("humanReview", {"status": "pendiente", "comment": ""}))
     temp = target.with_suffix(".tmp")
-    temp.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    temp.write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n",encoding="utf-8",newline="\n")
     temp.replace(target)
     write_snapshot(CATALOG, manifest)
     assets = manifest["assets"]
@@ -169,6 +169,7 @@ def build(asset):
     import street
     import commerce
     import vegetation_specs
+    import environment_specs
     number = int(asset["id"].split("-")[1])
     entryway = import_module(ENTRYWAY_BUILDERS[number]) if number in ENTRYWAY_BUILDERS else None
     if entryway:
@@ -214,6 +215,9 @@ def build(asset):
         asset["description"] = trees.DESCRIPTIONS[number]
     elif number in vegetation_specs.SPECS:
         import_module("vegetation").build(number)
+    elif number in environment_specs.SPECS:
+        import_module("environment").build(number)
+        asset["description"] = environment_specs.description(number)
     elif number in park.BUILDERS:
         park.build(number)
         asset["description"] = park.DESCRIPTIONS[number]
@@ -325,7 +329,7 @@ def build(asset):
         asset[field] = (out/file).relative_to(CATALOG).as_posix()
     asset.update(status="exportado",dimensions=[round(x,3) for x in maximum-minimum],
         materials=materials,lod=["LOD0","LOD1","LOD2"],animations=["Ciclo 1–60"] if asset["interactive"] else [],
-        type="variante arquitectónica" if variant else "modular" if 481 <= number <= 540 else "prop",
+        type="variante arquitectónica" if variant else "modular" if 481 <= number <= 540 or 641 <= number <= 646 else "prop",
         urp="pendiente de reimportar",hdrp="pendiente de reimportar",
         quality=dict(UNREVIEWED))  # una exportación nueva invalida la revisión anterior
 
@@ -340,6 +344,7 @@ def main():
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else sys.argv[1:])
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     import vegetation_specs
+    import environment_specs
 
     manifest_file = CATALOG/"manifest.json"
     manifest = json.loads(manifest_file.read_text(encoding="utf-8")) if manifest_file.exists() else initialize(args.source)
@@ -347,6 +352,8 @@ def main():
         register_openings(manifest)
     if any(number in vegetation_specs.SPECS for number in args.id or []):
         vegetation_specs.register(manifest)
+    if any(number in environment_specs.SPECS for number in args.id or []):
+        environment_specs.register(manifest)
     save(manifest)
     selection = PILOT if args.pilot else set(args.id or [])
     if args.openings:

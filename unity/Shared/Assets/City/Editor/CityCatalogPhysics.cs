@@ -104,6 +104,16 @@ namespace CityCatalog.Editor
             ["city-374"] = 45f,    // Bicicleta de carga
             ["city-375"] = 70f,    // Triciclo de reparto
             ["city-376"] = 220f,   // Motocicleta policial
+            ["city-595"] = 6f,     // Bolsa de residuos
+            ["city-596"] = 4f,
+            ["city-597"] = 2f,
+            ["city-625"] = .6f,    // Caja de cartón
+            ["city-647"] = 12f,    // Barril cervecero vacío
+            ["city-648"] = 5f,     // Cajón con botellas
+            ["city-649"] = 18f,    // Mesa alta
+            ["city-650"] = 6f,     // Banqueta
+            ["city-651"] = .4f,    // Bandeja con vasos
+            ["city-653"] = .3f,    // Cenicero
         };
 
         // Conserva pendientes, arcos y pasos libres en las piezas cuya caja taparía el paso.
@@ -133,8 +143,14 @@ namespace CityCatalog.Editor
             entry.id.StartsWith("city-", StringComparison.Ordinal) &&
             int.TryParse(entry.id.Substring(5), out int number) && number >= 571 && number <= 594;
 
+        // Papeles, hojarasca, musgo y microbasura no deben trabar al jugador.
+        internal static bool IsSurfaceDressing(string id) =>
+            id.StartsWith("city-", StringComparison.Ordinal) && int.TryParse(id.Split(' ')[0].Substring(5), out int number) &&
+            ((number >= 603 && number <= 624) || (number >= 629 && number <= 640) || number == 652);
+
         internal static void Configure(GameObject root, Entry entry)
         {
+            if (IsSurfaceDressing(entry.id)) return;
             var filters = root.GetComponentsInChildren<MeshFilter>()
                 .Where(f => f.sharedMesh != null && f.TryGetComponent<MeshRenderer>(out _) && !IsLowerLod(f.name)).ToArray();
             if (IsVegetation(entry))

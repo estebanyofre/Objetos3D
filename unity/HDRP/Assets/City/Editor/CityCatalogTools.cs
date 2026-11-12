@@ -139,7 +139,7 @@ namespace CityCatalog.Editor
                 renderer.sharedMaterials = renderer.sharedMaterials.Select(m => ConvertMaterial(m, entry)).ToArray();
             }
             CityCatalogPhysics.Configure(root, entry);
-            ConfigureLods(root, CityCatalogPhysics.IsVegetation(entry));
+            ConfigureLods(root, CityCatalogPhysics.IsVegetation(entry) || CityCatalogPhysics.IsSurfaceDressing(entry.id));
             if (entry.interactive)
             {
                 AnimationClip clip = AssetDatabase.LoadAllAssetsAtPath(modelPath).OfType<AnimationClip>()
@@ -185,7 +185,7 @@ namespace CityCatalog.Editor
         private static bool IsHdrp => GraphicsSettings.defaultRenderPipeline != null && GraphicsSettings.defaultRenderPipeline.GetType().Name.Contains("HD");
         private static readonly System.Collections.Generic.HashSet<string> processed = new System.Collections.Generic.HashSet<string>();
 
-        private static void ConfigureLods(GameObject root, bool vegetation)
+        private static void ConfigureLods(GameObject root, bool crossFade)
         {
             var renderers = root.GetComponentsInChildren<MeshRenderer>();
             // Calcos de suciedad de fachada (paso 45): translúcidos a 6 mm del muro; sin sombra propia ni sondas.
@@ -200,7 +200,7 @@ namespace CityCatalog.Editor
             var group = root.GetComponent<LODGroup>();
             if (group == null) group = root.AddComponent<LODGroup>();
             var lods = new[] { new LOD(0.45f, lod0), new LOD(0.15f, Level(1)), new LOD(0.02f, Level(2)) };
-            if (vegetation)
+            if (crossFade)
             {
                 group.fadeMode = LODFadeMode.CrossFade;
                 for (int i = 0; i < lods.Length; i++) lods[i].fadeTransitionWidth = 0.10f;
@@ -264,7 +264,7 @@ namespace CityCatalog.Editor
             if (profile.textured && profile.textures != null)
             {
                 var baseMap = ImportTexture(profile.textures.baseColor, true, false,
-                    profile.alphaClip && CityCatalogPhysics.IsVegetation(entry));
+                    profile.alphaClip && (CityCatalogPhysics.IsVegetation(entry) || CityCatalogPhysics.IsSurfaceDressing(entry.id)));
                 var normalMap = ImportTexture(profile.textures.normal, false, true);
                 if (IsHdrp)
                 {

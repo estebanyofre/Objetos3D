@@ -1299,3 +1299,11 @@ Pedido del usuario: "terminar de generar los modelos". Se produjeron todos los I
 - **Paquete:** `dist/upm/com.objetos3d.ciudad.urp` 1.2.0, 594 prefabs, 5,71 GB, 4174 GUID propios y 0 referencias externas (control del exportador). Incluye la ventana Ciudad > Biblioteca de objetos, el constructor de casas y la sala de exhibición como muestra opcional. El paquete HDRP sigue en 1.1.0 (570 prefabs).
 - **Instalación:** Package Manager > + > Add package from disk, eligiendo el `package.json` de la carpeta del paquete. No instalarlo en `unity/URP` ni `unity/HDRP`: comparten GUID con `Assets/City/Generated`.
 - **Pendiente:** repetir en un proyecto URP vacío la comprobación de referencias de la 1.1.0 (paso 47) con los 594 prefabs.
+
+## Paso 51. Ambientación urbana y suciedad — 2026-11-10
+
+- **Pedido:** producir al menos 50 objetos de suciedad y ambientación con objetivo de realismo AAAA: bolsas, impresos tirados, hojarasca, residuos, musgo, grafitis y patios cerveceros.
+- **Alcance reservado:** 60 IDs nuevos, city-595–654. Ocho bolsas y acumulaciones (595–602), doce impresos (603–614), diez composiciones de hojarasca (615–624), ocho residuos (625–632), ocho musgos (633–640), seis muros con grafitis (641–646) y ocho accesorios de cervecería (647–654).
+- **Producción en curso:** `tools/environment_specs.py`, `tools/environment.py`, `tools/download_environment.ps1` y `tools/environment_prints.ps1`. Fuentes fotoescaneadas CC0 de Poly Haven; impresos y grafismos ficticios originales. Descargas con MD5 y procedencia en `evidencias/ambiente-595-654/fuentes.json`.
+- **Integración prevista:** los papeles, la hojarasca, el musgo y la microbasura son decoración sin colisión para no trabar al jugador. Las piezas voluminosas conservan colisión y los props sueltos llevan masa cuando corresponde. Debe verificarse esta política en ambos pipelines.
+- **Estado:** construcción y revisión por familia en curso. Sin aprobación artística ni afirmación de calidad AAAA hasta contrastar las imágenes y completar las comprobaciones de Blender, web, URP y HDRP. Los cambios manuales previos en `manifest.json` se conservan.

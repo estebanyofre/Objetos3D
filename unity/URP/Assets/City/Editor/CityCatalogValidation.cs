@@ -61,9 +61,11 @@ namespace CityCatalog.Editor
                         CapsuleCollider capsule => capsule.radius > 0f && capsule.height >= capsule.radius * 2f,
                         _ => false,
                     }));
+                if (CityCatalogPhysics.IsSurfaceDressing(entry.id))
+                    collidersOk = colliders.Length == 0 && bodies.Length == 0;
                 if (!bodyOk || !collidersOk)
                     problems.Add($"{entry.id}: colisión válida={collidersOk}, masa y Rigidbody válidos={bodyOk}");
-                report.Add(string.Join(";", entry.id, body != null ? "empujable" : "fijo",
+                report.Add(string.Join(";", entry.id, CityCatalogPhysics.IsSurfaceDressing(entry.id) ? "decoración sin colisión" : body != null ? "empujable" : "fijo",
                     colliders.OfType<BoxCollider>().Count(), colliders.OfType<MeshCollider>().Count(), colliders.OfType<CapsuleCollider>().Count(),
                     body != null ? body.mass.ToString("0.###", CultureInfo.InvariantCulture) : "",
                     bodyOk && collidersOk ? "ok" : "error"));
@@ -103,7 +105,8 @@ namespace CityCatalog.Editor
                 bool animator = prefab.GetComponent<Animator>() != null;
                 bool interaction = prefab.GetComponent<CityInteraction>() != null;
                 var bounds = renderers.Select(r => r.bounds).Aggregate((a, b) => { a.Encapsulate(b); return a; });
-                bool ok = perLevel.Length == 3 && perLevel.All(n => n > 0) && missing.Length == 0 && colliders > 0 && animator == interaction;
+                bool collisionOk = CityCatalogPhysics.IsSurfaceDressing(prefab.name) ? colliders == 0 : colliders > 0;
+                bool ok = perLevel.Length == 3 && perLevel.All(n => n > 0) && missing.Length == 0 && collisionOk && animator == interaction;
                 if (!ok) problems++;
                 sb.Append(i == 0 ? "" : ",").Append("{\"prefab\":\"").Append(Path.GetFileNameWithoutExtension(paths[i]))
                   .Append("\",\"renderers\":").Append(renderers.Length)

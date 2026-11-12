@@ -4,6 +4,7 @@ Uso: blender -b --factory-startup --python tools/labels.py
 Genera Catalogo/labels/<id>.png (1024 × 256) para cada asset exportado. Se usa Workbench (render plano, rápido).
 """
 import json
+import argparse
 import sys
 import time
 from pathlib import Path
@@ -17,6 +18,9 @@ OUT = CATALOG / "labels"
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--id", type=int, action="append")
+    args = parser.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
     OUT.mkdir(exist_ok=True)
     manifest = json.loads((CATALOG / "manifest.json").read_text(encoding="utf-8"))
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -50,6 +54,8 @@ def main():
 
     count = 0
     for asset in manifest["assets"]:
+        if args.id and int(asset["id"].split("-")[1]) not in args.id:
+            continue
         if not asset.get("fbx"):
             continue
         for obj in [o for o in scene.objects if o.type == "FONT"]:

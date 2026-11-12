@@ -47,7 +47,7 @@ Máximo 4 por ficha. Se ordenan con el orden canónico de
 Edificio, Ciudad, Comercio, Interiores, Parque, Plaza, Calle, Avenida**. Elemento
 (qué es): **Puertas, Ventanas, Ventanales, Plantas, Vegetación, Jardinería, Bancos, Mobiliario
 urbano, Iluminación, Señalización, Residuos, Vehículos, Juegos infantiles, Modular**.
-Agregar una etiqueta nueva requiere sumarla a `TAG_ORDER` y a las reglas del script.
+El lote de ambientación suma **Ambientación** y **Suciedad**. Agregar una etiqueta nueva requiere sumarla a `TAG_ORDER` y a las reglas del script.
 
 ## Subobjetos
 

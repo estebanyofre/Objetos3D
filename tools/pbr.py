@@ -150,6 +150,7 @@ for _meta in sorted(TEXTURES.glob("*/material.json")):
 PLAIN = {
     "vidrio":      dict(name="Vidrio float incoloro", color=(.92, .95, .95), roughness=.03, transmission=1.0, alpha=.18),
     "vidrio_gris": dict(name="Vidrio laminado gris azulado", color=(.55, .65, .68), roughness=.05, transmission=1.0, alpha=.28),
+    "vidrio_ambar": dict(name="Vidrio ámbar de botella retornable", color=(.23,.085,.022), roughness=.08, transmission=.94, alpha=.42),
     "difusor":     dict(name="Difusor de policarbonato", color=(1.0, .86, .62), roughness=.35, emission=6.0),
     "difusor_frio": dict(name="Difusor LED blanco frío", color=(.92, .96, 1.0), roughness=.35, emission=4.0),
     "led_verde":   dict(name="LED verde", color=(.10, 1.0, .25), roughness=.3, emission=8.0),

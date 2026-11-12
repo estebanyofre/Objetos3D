@@ -15,6 +15,12 @@ Los cortes fechados de este archivo documentan el estado histórico de cada lote
 - El dictamen crítico mencionado por el usuario es [DICTAMEN-AAA.md](evidencias/paso-13-auditoria/DICTAMEN-AAA.md) (pasos 13 y 14).
 - El lote de vegetación del 10 de noviembre agrega 24 ejemplares, del 571 al 594. El generador `tools/vegetation.py` usa las especies y escalas de `tools/vegetation_specs.py` y crea los atlas propios con `tools/vegetation_materials.py`. [Registro del paso 49](REGISTRO.md#paso-49-vegetación-para-primera-persona--2026-11-10)
 
+## Ambientación urbana, city-595–654
+
+El lote agrega bolsas y acumulaciones, papeles sueltos, hojarasca, residuos, musgo, muros con grafitis y accesorios para patios cerveceros. La lista de IDs y las descripciones se mantienen en `tools/environment_specs.py`. El filtro **Suciedad** reúne las 60 fichas en el catálogo.
+
+Para reconstruirlo en Windows, con la biblioteca PBR del proyecto preparada, ejecutá `./tools/download_environment.ps1` para obtener los fotoescaneos y mapas CC0 y `./tools/environment_prints.ps1` para los impresos. `./tools/produce_environment.ps1` genera los modelos, prepara el visor, guarda los renders y ejecuta la validación de ambos proyectos de Unity. Usá `-Stage Build`, `Prepare`, `Review`, `URP` o `HDRP` para repetir una etapa. `-ChangedIds` limita las reconstrucciones y exportaciones a los IDs corregidos. El ensayo de Unity genera `PatioCervecero.unity` en cada proyecto.
+
 ## Herramientas: plugins y CLI
 
 | Herramienta | Estado comprobado el 2026-11-07 | Uso |

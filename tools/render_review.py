@@ -244,7 +244,7 @@ for asset_id in args[1:]:
     floor.data.materials.append(floor_mat)
     setup(scene)
     number = int(asset_id.split("-")[1])
-    if number in PLANTS or number in TREES:
+    if number in PLANTS or number in TREES or 595 <= number <= 654:
         scene.render.resolution_x, scene.render.resolution_y = 1120, 700
         scene.cycles.samples = 40
         scene.cycles.transparent_max_bounces = 16
@@ -264,6 +264,9 @@ for asset_id in args[1:]:
     elif number in PLANTS:
         focus = Vector((center.x, center.y - size.y * .15, hi.z - size.z * .31))
         camera(scene, (focus.x + .40, focus.y - .78, 1.65), focus)
+    elif 595 <= number <= 654 and not 641 <= number <= 646:
+        reach = max(.18,min(.8,max(size.x,size.y)*.65))
+        camera(scene, center+Vector((reach*.35,-reach,reach*.9)),center)
     elif asset_id in CLOSE:
         camera(scene, Vector(CLOSE[asset_id][0]), Vector(CLOSE[asset_id][1]))
     else:

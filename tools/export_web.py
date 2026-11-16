@@ -27,9 +27,10 @@ def export(asset, res):
     target = CATALOG / "assets" / asset["id"] / "web.glb"
     # Una sola animación con todas las piezas móviles: el visor reproduce la primera, y en Blender 5.2 el modo
     # "SCENE" todavía separa una animación por objeto (en las puertas dobles solo se abría una hoja). Paso 28.
-    animation = {"export_animation_mode": "ACTIVE_ACTIONS"} if asset["interactive"] else {}
+    animated = asset["interactive"] and asset.get("interaction") != "linterna"
+    animation = {"export_animation_mode": "ACTIVE_ACTIONS"} if animated else {}
     bpy.ops.export_scene.gltf(filepath=str(target), export_format="GLB", export_image_format="WEBP",
-                              export_image_quality=82, export_apply=True, export_animations=asset["interactive"],
+                              export_image_quality=82, export_apply=True, export_animations=animated,
                               export_cameras=False, export_lights=False, **animation)
     relative = target.relative_to(CATALOG).as_posix()
     prepare_model(CATALOG, relative)

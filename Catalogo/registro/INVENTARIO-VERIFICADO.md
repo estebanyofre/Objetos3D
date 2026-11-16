@@ -1,33 +1,37 @@
-# Inventario verificado al 10 de noviembre de 2026 (paso 49)
+# Inventario verificado al 16 de noviembre de 2026 (paso 53)
 
 Este corte cruza el [manifiesto](../manifest.json), los archivos locales de cada objeto y los prefabs de los dos proyectos de Unity. Se genera con `python -I tools/inventory_report.py`. [ESTADO.md](../ESTADO.md) enumera los objetos construidos por nombre, con su dictamen y sus observaciones. Para fichas pendientes y revisiones humanas, usá el [catálogo](../index.html) o el manifiesto.
 
-Las 594 fichas están construidas, con GLB y prefabs en HDRP y URP. Los pasos 32 a 39 completaron las 570 fichas anteriores y rehicieron el jacarandá (193). El paso 49 añadió 24 modelos de vegetación con tres LOD por ejemplar.
+El corte incorpora al inventario anterior la ambientación urbana 595–654 y la familia Náutica y costa 655–670.
 
 ## Cobertura por categoría
 
+SHA-256 del manifiesto en este corte: `492abb8a081b17a02dae66079a48db64889f5b1b8016458a900ff8cb1c38ca17`.
+
 | Categoría | Fichas | Construidos | Con GLB | Pendientes | Prefab HDRP | Prefab URP | IDs construidos |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Arquitectura modular | 15 | 15 | 15 | 0 | 15 | 15 | 481–495 |
+| Arquitectura modular | 21 | 21 | 21 | 0 | 21 | 21 | 481–495, 641–646 |
 | Avenida | 80 | 80 | 80 | 0 | 80 | 80 | 321–400 |
 | Barrio | 80 | 80 | 80 | 0 | 80 | 80 | 161–240 |
 | Casa | 92 | 92 | 92 | 0 | 92 | 92 | 001–080, 571–576, 583–588 |
-| Ciudad | 80 | 80 | 80 | 0 | 80 | 80 | 241–320 |
-| Comercio | 15 | 15 | 15 | 0 | 15 | 15 | 496–510 |
+| Ciudad | 108 | 108 | 108 | 0 | 108 | 108 | 241–320, 595–614, 625–632 |
+| Comercio | 23 | 23 | 23 | 0 | 23 | 23 | 496–510, 647–654 |
 | Edificio | 80 | 80 | 80 | 0 | 80 | 80 | 081–160 |
 | Interiores públicos | 15 | 15 | 15 | 0 | 15 | 15 | 511–525 |
 | Mobiliario urbano | 15 | 15 | 15 | 0 | 15 | 15 | 526–540 |
-| Parque | 92 | 92 | 92 | 0 | 92 | 92 | 401–480, 577–582, 589–594 |
+| Náutica y costa | 16 | 16 | 16 | 0 | 16 | 16 | 655–670 |
+| Parque | 110 | 110 | 110 | 0 | 110 | 110 | 401–480, 577–582, 589–594, 615–624, 633–640 |
 | Puertas | 10 | 10 | 10 | 0 | 10 | 10 | 541–550 |
 | Ventanales | 10 | 10 | 10 | 0 | 10 | 10 | 561–570 |
 | Ventanas | 10 | 10 | 10 | 0 | 10 | 10 | 551–560 |
-| **Total** | **594** | **594** | **594** | **0** | **594** | **594** | |
+| **Total** | **670** | **670** | **670** | **0** | **670** | **670** | |
 
 Los IDs de la tabla usan el prefijo `city-`. **Construido** significa que hay .blend, FBX y miniatura registrados y no vacíos. **Con GLB** añade la vista web registrada (y su copia en `modelos-locales/`). **Prefab** indica presencia del archivo generado en `unity/<pipeline>/Assets/City/Generated/Prefabs/`. Las comprobaciones en motor y la aprobación se registran aparte.
 
 ## Qué está validado
 
-- **Blender y calidad.** 513 **Pasa**, 45 **No demostrado** (piloto y vegetación) y 36 **Sin revisar** (002–007 y 541–570). El jacarandá 193 se rehízo en el paso 38.
+- **Blender y calidad.** 513 **Pasa**, 61 **No demostrado** y 96 **Sin revisar**. El jacarandá 193 se rehízo en el paso 38.
+- **Náutica y costa.** Los 16 modelos 655–670 tienen GLB, pasaron U1 y el recorrido automatizado de marina en URP y HDRP. La evidencia artística de AAAA queda pendiente. [Paso 53](REGISTRO.md#paso-53-náutica-y-costa-city-655670--2026-11-16)
 - **Medidas.** `catalog.build` y `verify_fbx` miden sobre los vértices reales (`tools/measure_dimensions.py`).
 - **HDRP.** [Validación del paso 39](evidencias/paso-39-unity/validacion-HDRP.json): 570 prefabs, 0 con problemas.
 - **URP.** [Validación del paso 39](evidencias/paso-39-unity/validacion-URP.json): 570 prefabs, 0 con problemas.
@@ -43,6 +47,22 @@ Los IDs de la tabla usan el prefijo `city-`. **Construido** significa que hay .b
 - **Construidos sin prefab HDRP (0).** ninguno.
 - **Construidos sin prefab URP (0).** ninguno.
 - **FBX en fichas pendientes (0).** ninguno.
+
+Calidad: {'No demostrado': 61, 'Sin revisar': 96, 'Pasa': 513}
+Revisión humana: {'pendiente': 641, 'sin_observaciones': 17, 'corregido': 7, 'requiere_revision': 5}
+| city-140 | Carrito de limpieza | corregido |
+| city-169 | Alambrado tejido | corregido |
+| city-173 | Medidor de gas domiciliario | corregido |
+| city-286 | Retroexcavadora | requiere_revision |
+| city-299 | Food truck | requiere_revision |
+| city-374 | Bicicleta de carga | requiere_revision |
+| city-384 | Rejilla pluvial urbana | corregido |
+| city-385 | Boca de tormenta | corregido |
+| city-429 | Macizo de flores | corregido |
+| city-441 | Hotel de insectos | corregido |
+| city-534 | Contenedor soterrado de residuos | requiere_revision |
+| city-626 | Cartones acumulados | requiere_revision |
+
 
 ## Revisión humana
 

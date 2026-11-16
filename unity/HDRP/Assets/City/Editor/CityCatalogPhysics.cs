@@ -114,6 +114,34 @@ namespace CityCatalog.Editor
             ["city-650"] = 6f,     // Banqueta
             ["city-651"] = .4f,    // Bandeja con vasos
             ["city-653"] = .3f,    // Cenicero
+            ["city-007"] = 9f,     // Zapatero vacío
+            ["city-010"] = 12f,    // Consola de recibidor
+            ["city-146"] = 28f,    // Banco de espera
+            ["city-152"] = 3f,     // Switch de red
+            ["city-153"] = 1.2f,   // Router empresarial
+            ["city-198"] = 3f,     // Manguera de jardín enrollada
+            ["city-205"] = 15f,    // Mesa de jardín
+            ["city-218"] = 6f,     // Cesto domiciliario vacío
+            ["city-290"] = 12f,    // Valla de obra portátil
+            ["city-366"] = 5f,     // Banderola con base
+            ["city-519"] = 3f,     // Divisor acústico de escritorio
+            ["city-571"] = 9f,     // Monstera con tierra y maceta
+            ["city-572"] = 7f,     // Sansevieria con tierra y maceta
+            ["city-573"] = 16f,    // Ficus lira con tierra y maceta
+            ["city-574"] = 7f,     // Zamioculca con tierra y maceta
+            ["city-575"] = 5f,     // Helecho con tierra y maceta
+            ["city-583"] = 14f,    // Estrelicia con tierra y maceta
+            ["city-584"] = 5f,     // Calatea con tierra y maceta
+            ["city-585"] = 5f,     // Espatifilo con tierra y maceta
+            ["city-586"] = 4f,     // Anturio con tierra y maceta
+            ["city-587"] = 3f,     // Cinta con tierra y maceta
+            ["city-588"] = 8f,     // Aspidistra con tierra y maceta
+            ["city-610"] = .65f,   // Pila de revistas
+            ["city-629"] = .010f,  // Vaso descartable aplastado
+            ["city-630"] = .015f,  // Lata vacía aplastada
+            ["city-665"] = 2f,     // Defensa inflable
+            ["city-669"] = .85f,   // Pala simple de madera
+            ["city-670"] = 1.05f,  // Pala doble desmontable
         };
 
         // Conserva pendientes, arcos y pasos libres en las piezas cuya caja taparía el paso.
@@ -132,6 +160,7 @@ namespace CityCatalog.Editor
             "city-162", "city-163", "city-164", "city-242", "city-243", "city-245", "city-246", "city-247",
             "city-248", "city-254", "city-256", "city-257", "city-259", "city-260", "city-261", "city-263",
             "city-265", "city-266", "city-268",
+            "city-655", "city-656", "city-657", "city-658", "city-663", "city-666", "city-667", "city-668",
         };
 
         internal static float MassKg(Entry entry) => Masses.TryGetValue(entry.id, out float mass) ? mass : 0f;
@@ -143,10 +172,13 @@ namespace CityCatalog.Editor
             entry.id.StartsWith("city-", StringComparison.Ordinal) &&
             int.TryParse(entry.id.Substring(5), out int number) && number >= 571 && number <= 594;
 
-        // Papeles, hojarasca, musgo y microbasura no deben trabar al jugador.
-        internal static bool IsSurfaceDressing(string id) =>
+        // Mantener el tratamiento visual de la ambientación aunque algunas piezas tengan física.
+        internal static bool UsesDressingRendering(string id) =>
             id.StartsWith("city-", StringComparison.Ordinal) && int.TryParse(id.Split(' ')[0].Substring(5), out int number) &&
             ((number >= 603 && number <= 624) || (number >= 629 && number <= 640) || number == 652);
+
+        internal static bool IsSurfaceDressing(string id) =>
+            UsesDressingRendering(id) && !Masses.ContainsKey(id.Split(' ')[0]);
 
         internal static void Configure(GameObject root, Entry entry)
         {
@@ -156,9 +188,8 @@ namespace CityCatalog.Editor
             if (IsVegetation(entry))
             {
                 ConfigureVegetation(root, filters);
-                return;
             }
-            if (entry.id == "city-193")
+            else if (entry.id == "city-193")
             {
                 // La sección del tronco a 70 cm excluye las raíces extendidas y la copa.
                 Bounds trunk = SliceBounds(root, filters, 0.55f, 0.85f);
@@ -168,7 +199,7 @@ namespace CityCatalog.Editor
                 capsule.height = 2.5f;
                 return;
             }
-            if (entry.id == "city-039")
+            else if (entry.id == "city-039")
             {
                 // La maceta sostiene el objeto; la copa no forma una caja sólida.
                 Bounds pot = SliceBounds(root, filters, -0.01f, 0.25f);
@@ -209,11 +240,13 @@ namespace CityCatalog.Editor
         private static void ConfigurePieces(Entry entry, MeshFilter[] filters)
         {
             bool meshCollision = MeshCollision.Contains(entry.id);
+            bool nautical = entry.category == "Náutica y costa";
             var pieces = filters.Where(f => !f.name.StartsWith("Planta", StringComparison.OrdinalIgnoreCase) &&
                 !f.name.StartsWith("Tierra", StringComparison.OrdinalIgnoreCase) &&
                 !f.name.StartsWith("Suciedad", StringComparison.Ordinal) &&
                 !f.name.Contains("leaf", StringComparison.OrdinalIgnoreCase) &&
                 !f.name.Contains("leaves", StringComparison.OrdinalIgnoreCase) &&
+                (!nautical || !NauticalDetail(f.name)) &&
                 f.GetComponent<MeshRenderer>().bounds.size.magnitude >= 0.03f).ToArray();
             // Las piezas diminutas y las plantas también necesitan colisión; usar su pieza principal.
             if (pieces.Length == 0 && filters.Length > 0)
@@ -223,7 +256,15 @@ namespace CityCatalog.Editor
             foreach (var piece in pieces)
             {
                 var mesh = piece.sharedMesh;
-                if (meshCollision)
+                if (meshCollision && (!nautical ||
+                    piece.name.StartsWith("Casco", StringComparison.Ordinal) ||
+                    piece.name.StartsWith("Cubierta", StringComparison.Ordinal) ||
+                    piece.name.StartsWith("Flotador", StringComparison.Ordinal) ||
+                    piece.name.StartsWith("Cuerpo", StringComparison.Ordinal) ||
+                    piece.name.StartsWith("Coronamiento", StringComparison.Ordinal) ||
+                    piece.name.StartsWith("Bloque irregular", StringComparison.Ordinal) ||
+                    piece.name.StartsWith("Filtro", StringComparison.Ordinal) ||
+                    piece.name.StartsWith("Collar", StringComparison.Ordinal)))
                 {
                     piece.gameObject.AddComponent<MeshCollider>().sharedMesh = mesh;
                     continue;
@@ -236,6 +277,15 @@ namespace CityCatalog.Editor
                     MinimumSize(scale.x), MinimumSize(scale.y), MinimumSize(scale.z)));
             }
         }
+
+        private static bool NauticalDetail(string name) =>
+            name.StartsWith("Borde de bañera", StringComparison.Ordinal) ||
+            name.StartsWith("Junta de tambucho", StringComparison.Ordinal) ||
+            name.StartsWith("Borda", StringComparison.Ordinal) ||
+            name.StartsWith("Guardamancebo", StringComparison.Ordinal) ||
+            name.StartsWith("Jarcia", StringComparison.Ordinal) ||
+            name.StartsWith("Defensa longitudinal", StringComparison.Ordinal) ||
+            name.StartsWith("Franja", StringComparison.Ordinal);
 
         private static Bounds SliceBounds(GameObject root, MeshFilter[] filters, float minHeight, float maxHeight)
         {

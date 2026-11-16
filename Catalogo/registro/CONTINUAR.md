@@ -20,6 +20,10 @@ Este es el punto de entrada para una persona o un LLM que retoma el proyecto. El
 2. Anotá en `REGISTRO.md` el alcance del lote, sus IDs y el objetivo de calidad. Reutilizá el generador de la familia si existe y coordiná el trabajo si otra sesión ya toca esos IDs. Conservá el manifiesto y los archivos de Unity como recursos compartidos. Las pruebas sobre un mismo ID escriben en la misma carpeta.
 3. Completá las etapas del [flujo de assets](FLUJO-DE-ASSETS.md). Si una etapa falla, dejá el ID, el problema y la siguiente acción. Registrá los resultados de URP y HDRP por separado.
 
+## Ampliación náutica del 16 de noviembre de 2026
+
+El lote 655–670 incorpora kayak, canoa, semirrígida, velero, boyas, muelle flotante, costa modular y accesorios. Los modelos y la escena de prueba se reconstruyen con el flujo de [Náutica y costa](NAUTICA-Y-COSTA.md). Para conocer la cobertura actual de Blender, web y Unity, consultá el [inventario verificado](INVENTARIO-VERIFICADO.md) y la entrada del lote en [REGISTRO.md](REGISTRO.md).
+
 ## Próximas tareas al corte del 10 de noviembre de 2026 (paso 50)
 
 El inventario tiene 594 fichas construidas con GLB y prefabs en HDRP y URP. Los pasos 32 a 39 completaron el inventario original y rehicieron el jacarandá (193). El paso 49 amplió el catálogo con 12 plantas de interior y 12 árboles (571–594). Ver el [inventario verificado](INVENTARIO-VERIFICADO.md) y el [registro de producción](REGISTRO.md#paso-49-vegetación-para-primera-persona--2026-11-10).

@@ -187,7 +187,7 @@ namespace CityCatalog.Editor
                     File.WriteAllLines(Path.Combine(Evidence, "recorrido.csv"), results);
                 }
                 subjects.SetActive(false);
-                var block = Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                var block = Object.FindObjectsByType<Transform>(FindObjectsInactive.Include)
                     .Single(item => item.name == "Manzana");
                 block.gameObject.SetActive(true);
                 QualitySettings.vSyncCount = 0;
@@ -219,7 +219,12 @@ namespace CityCatalog.Editor
                 Mathf.Approximately(levels[1].screenRelativeTransitionHeight, .15f) &&
                 Mathf.Approximately(levels[2].screenRelativeTransitionHeight, .02f), "LOD incorrectos " + id);
             var colliders = item.GetComponentsInChildren<Collider>();
-            Require(colliders.Length == 1 && item.GetComponentInChildren<Rigidbody>() == null, "colisión incorrecta " + id);
+            var body = item.GetComponent<Rigidbody>();
+            float mass = CityCatalogPhysics.MassKg(new Entry { id = id });
+            Require(colliders.Length == 1 && (mass == 0f ? body == null :
+                body != null && !body.isKinematic && Mathf.Approximately(body.mass, mass)), "colisión incorrecta " + id);
+            // Aislar el ensayo de forma del collider del ensayo de empuje.
+            if (body != null) body.isKinematic = true;
             var bounds = colliders[0].bounds;
             Walk(bounds.center.x, bounds.min.z - 1);
             Require(player.transform.position.z < bounds.center.z, "la cápsula atraviesa " + id);

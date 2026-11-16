@@ -5,7 +5,7 @@ El constructor arma viviendas para Ciudad FPS a partir de un plano editable y de
 ## Preparación
 
 1. Desde la raíz del repositorio, ejecutá `./unity/Preparar.ps1` para sincronizar el código y la plantilla de recorrido.
-2. Abrí el proyecto URP o HDRP con Unity 6000.6.7f1 y ejecutá **Ciudad → Importar prefabs del catálogo** si faltan objetos o materiales.
+2. Abrí el proyecto URP o HDRP con Unity 6000.6.9f1 y ejecutá **Ciudad → Importar prefabs del catálogo** si faltan objetos o materiales.
 3. Abrí **Ciudad → Modo construcción en la escena** para editar con ratón y teclado en la Scene view. Abrí **Ciudad → Constructor de casas** para definir el programa, revisar el plano 2D o cargar y guardar JSON. Ambas vistas comparten el borrador y la misma especificación JSON se puede usar en los dos pipelines.
 
 ## Editar una casa existente

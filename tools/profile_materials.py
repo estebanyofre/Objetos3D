@@ -9,8 +9,10 @@ import bpy
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from catalog import CATALOG, json, save
 import pbr
+import nautical
 import vegetation_materials
 
+nautical.register_materials()
 vegetation_materials.register()
 
 parser = argparse.ArgumentParser()

@@ -104,9 +104,16 @@ namespace CityCatalog.Editor
                 int colliders = prefab.GetComponentsInChildren<Collider>(true).Length;
                 bool animator = prefab.GetComponent<Animator>() != null;
                 bool interaction = prefab.GetComponent<CityInteraction>() != null;
+                string id = Path.GetFileNameWithoutExtension(paths[i]);
+                var beacon = prefab.GetComponent<CityBeacon>();
+                bool beaconOk = id is "city-659" or "city-660" ? beacon != null && beacon.IsConfigured : beacon == null;
+                bool openingOk = id is "city-655" or "city-658" ? animator && interaction : animator == interaction;
+                bool boardingOk = id is not ("city-655" or "city-656") ||
+                    prefab.GetComponentsInChildren<Transform>().Any(child => child.name == "BoardingPoint");
                 var bounds = renderers.Select(r => r.bounds).Aggregate((a, b) => { a.Encapsulate(b); return a; });
                 bool collisionOk = CityCatalogPhysics.IsSurfaceDressing(prefab.name) ? colliders == 0 : colliders > 0;
-                bool ok = perLevel.Length == 3 && perLevel.All(n => n > 0) && missing.Length == 0 && collisionOk && animator == interaction;
+                bool ok = perLevel.Length == 3 && perLevel.All(n => n > 0) && missing.Length == 0 &&
+                    collisionOk && openingOk && beaconOk && boardingOk;
                 if (!ok) problems++;
                 sb.Append(i == 0 ? "" : ",").Append("{\"prefab\":\"").Append(Path.GetFileNameWithoutExtension(paths[i]))
                   .Append("\",\"renderers\":").Append(renderers.Length)
@@ -117,6 +124,7 @@ namespace CityCatalog.Editor
                   .Append(",\"colisionadores\":").Append(colliders)
                   .Append(",\"animator\":").Append(animator ? "true" : "false")
                   .Append(",\"interaccion\":").Append(interaction ? "true" : "false")
+                  .Append(",\"linterna\":").Append(beacon != null ? "true" : "false")
                   .Append(",\"medidas\":[").Append(bounds.size.x.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture)).Append(",")
                   .Append(bounds.size.y.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture)).Append(",")
                   .Append(bounds.size.z.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture)).Append("]")

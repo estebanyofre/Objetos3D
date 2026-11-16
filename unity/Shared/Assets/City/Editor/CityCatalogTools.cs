@@ -12,7 +12,7 @@ namespace CityCatalog.Editor
     [Serializable] public sealed class Catalog { public Entry[] assets; }
     [Serializable] public sealed class Entry
     {
-        public string id, name, category, description, status, fbx, thumbnail;
+        public string id, name, category, description, status, fbx, thumbnail, interaction;
         public bool interactive;
         public int triangleCount;
         public MaterialProfile[] materialProfiles;
@@ -139,8 +139,36 @@ namespace CityCatalog.Editor
                 renderer.sharedMaterials = renderer.sharedMaterials.Select(m => ConvertMaterial(m, entry)).ToArray();
             }
             CityCatalogPhysics.Configure(root, entry);
-            ConfigureLods(root, CityCatalogPhysics.IsVegetation(entry) || CityCatalogPhysics.IsSurfaceDressing(entry.id));
-            if (entry.interactive)
+            ConfigureLods(root, CityCatalogPhysics.IsVegetation(entry) || CityCatalogPhysics.UsesDressingRendering(entry.id));
+            if (entry.interaction == "linterna")
+            {
+                var lenses = root.GetComponentsInChildren<MeshRenderer>()
+                    .Where(renderer => renderer.name.StartsWith("LinternaLente_LOD", StringComparison.Ordinal)).ToArray();
+                var color = entry.id == "city-659" ? new Color(.08f, 1f, .23f) : new Color(1f, .048f, .022f);
+                string lensPath = Root + "/Materials/" + entry.id + "-linterna.mat";
+                if (lenses.Length != 3) throw new InvalidDataException("Faltan lentes por LOD: " + entry.id);
+                var lens = AssetDatabase.LoadAssetAtPath<Material>(lensPath);
+                if (lens == null)
+                {
+                    lens = new Material(lenses[0].sharedMaterial);
+                    AssetDatabase.CreateAsset(lens, lensPath);
+                }
+                lens.CopyPropertiesFromMaterial(lenses[0].sharedMaterial);
+                if (IsHdrp)
+                {
+                    lens.SetColor("_EmissiveColor", color * 250f);
+                    lens.SetColor("_EmissiveColorLDR", color);
+                }
+                else
+                {
+                    lens.SetColor("_EmissionColor", color * 2.5f);
+                    lens.EnableKeyword("_EMISSION");
+                }
+                EditorUtility.SetDirty(lens);
+                foreach (var renderer in lenses) renderer.sharedMaterial = lens;
+                root.AddComponent<CityBeacon>().Configure(lenses, color);
+            }
+            else if (entry.interactive)
             {
                 AnimationClip clip = AssetDatabase.LoadAllAssetsAtPath(modelPath).OfType<AnimationClip>()
                     .Where(c => !c.name.StartsWith("__preview__", StringComparison.Ordinal)).OrderByDescending(c => c.length).FirstOrDefault();
@@ -264,7 +292,7 @@ namespace CityCatalog.Editor
             if (profile.textured && profile.textures != null)
             {
                 var baseMap = ImportTexture(profile.textures.baseColor, true, false,
-                    profile.alphaClip && (CityCatalogPhysics.IsVegetation(entry) || CityCatalogPhysics.IsSurfaceDressing(entry.id)));
+                    profile.alphaClip && (CityCatalogPhysics.IsVegetation(entry) || CityCatalogPhysics.UsesDressingRendering(entry.id)));
                 var normalMap = ImportTexture(profile.textures.normal, false, true);
                 if (IsHdrp)
                 {

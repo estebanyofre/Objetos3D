@@ -125535,8 +125535,8 @@
         "realism": "pendiente"
       },
       "humanReview": {
-        "status": "pendiente",
-        "comment": ""
+        "status": "requiere_revision",
+        "comment": "revisar no es exactamente asi la maquina , buscar algun plano"
       },
       "quality": {
         "level": "AAA en Blender",
@@ -132986,8 +132986,8 @@
         "realism": "pendiente"
       },
       "humanReview": {
-        "status": "pendiente",
-        "comment": ""
+        "status": "requiere_revision",
+        "comment": "hay objetos que estan volando sin ningun apoyo"
       },
       "quality": {
         "level": "AAA en Blender",
@@ -149827,6 +149827,2938 @@
         "LOD2": 14969
       },
       "web": "assets/city-654/web.glb"
+    },
+    {
+      "id": "city-655",
+      "name": "Kayak recreativo",
+      "description": "Kayak cerrado de 3,81 m con bañera, asiento y tambucho articulado.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Embarcaciones"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "prop",
+      "interactive": true,
+      "interaction": "apertura",
+      "status": "exportado",
+      "dimensions": [
+        3.81,
+        0.788,
+        0.507
+      ],
+      "materials": [
+        "Acero inoxidable cepillado",
+        "Caucho negro",
+        "Plástico negro satinado",
+        "Polietileno náutico ámbar"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [
+        "Ciclo 1–60"
+      ],
+      "blend": "assets/city-655/model.blend",
+      "fbx": "assets/city-655/model.fbx",
+      "thumbnail": "assets/city-655/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por refinar la abrasión localizada del casco y el desgaste de la bañera.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-655-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-655-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero inoxidable cepillado",
+          "slug": "acero_cepillado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_cepillado/acero_cepillado_BaseColor.png",
+            "normal": "textures/acero_cepillado/acero_cepillado_Normal.png",
+            "roughness": "textures/acero_cepillado/acero_cepillado_Roughness.png",
+            "metallic": "textures/acero_cepillado/acero_cepillado_Metallic.png",
+            "aO": "textures/acero_cepillado/acero_cepillado_AO.png",
+            "maskMap": "textures/acero_cepillado/acero_cepillado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_cepillado/acero_cepillado_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Caucho negro",
+          "slug": "caucho",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/caucho/caucho_BaseColor.png",
+            "normal": "textures/caucho/caucho_Normal.png",
+            "roughness": "textures/caucho/caucho_Roughness.png",
+            "metallic": "textures/caucho/caucho_Metallic.png",
+            "aO": "textures/caucho/caucho_AO.png",
+            "maskMap": "textures/caucho/caucho_MaskMap.png",
+            "metallicSmoothness": "textures/caucho/caucho_MetallicSmoothness.png"
+          },
+          "texelDensity": 2731,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico negro satinado",
+          "slug": "plastico_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_negro/plastico_negro_BaseColor.png",
+            "normal": "textures/plastico_negro/plastico_negro_Normal.png",
+            "roughness": "textures/plastico_negro/plastico_negro_Roughness.png",
+            "metallic": "textures/plastico_negro/plastico_negro_Metallic.png",
+            "aO": "textures/plastico_negro/plastico_negro_AO.png",
+            "maskMap": "textures/plastico_negro/plastico_negro_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_negro/plastico_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Polietileno náutico ámbar",
+          "slug": "mar_kayak",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_kayak/mar_kayak_BaseColor.png",
+            "normal": "textures/mar_kayak/mar_kayak_Normal.png",
+            "roughness": "textures/mar_kayak/mar_kayak_Roughness.png",
+            "metallic": "textures/mar_kayak/mar_kayak_Metallic.png",
+            "aO": "textures/mar_kayak/mar_kayak_AO.png",
+            "maskMap": "textures/mar_kayak/mar_kayak_MaskMap.png",
+            "metallicSmoothness": "textures/mar_kayak/mar_kayak_MetallicSmoothness.png"
+          },
+          "texelDensity": 8192,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "triangleCount": 35012,
+      "triangleCountByLod": {
+        "LOD0": 35012,
+        "LOD1": 19182,
+        "LOD2": 9946
+      },
+      "web": "assets/city-655/web.glb"
+    },
+    {
+      "id": "city-656",
+      "name": "Canoa de dos plazas",
+      "description": "Canoa abierta de 4,80 m con dos asientos, travesaño y bordas.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Embarcaciones"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "prop",
+      "interactive": false,
+      "interaction": "",
+      "status": "exportado",
+      "dimensions": [
+        4.808,
+        0.903,
+        0.558
+      ],
+      "materials": [
+        "Lino grafito",
+        "Plástico negro satinado",
+        "Polietileno náutico verde",
+        "Roble natural"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-656/model.blend",
+      "fbx": "assets/city-656/model.fbx",
+      "thumbnail": "assets/city-656/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por refinar el desgaste del casco y de las zonas de apoyo.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-656-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-656-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Lino grafito",
+          "slug": "lino_grafito",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/lino_grafito/lino_grafito_BaseColor.png",
+            "normal": "textures/lino_grafito/lino_grafito_Normal.png",
+            "roughness": "textures/lino_grafito/lino_grafito_Roughness.png",
+            "metallic": "textures/lino_grafito/lino_grafito_Metallic.png",
+            "aO": "textures/lino_grafito/lino_grafito_AO.png",
+            "maskMap": "textures/lino_grafito/lino_grafito_MaskMap.png",
+            "metallicSmoothness": "textures/lino_grafito/lino_grafito_MetallicSmoothness.png"
+          },
+          "texelDensity": 5120,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico negro satinado",
+          "slug": "plastico_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_negro/plastico_negro_BaseColor.png",
+            "normal": "textures/plastico_negro/plastico_negro_Normal.png",
+            "roughness": "textures/plastico_negro/plastico_negro_Roughness.png",
+            "metallic": "textures/plastico_negro/plastico_negro_Metallic.png",
+            "aO": "textures/plastico_negro/plastico_negro_AO.png",
+            "maskMap": "textures/plastico_negro/plastico_negro_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_negro/plastico_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Polietileno náutico verde",
+          "slug": "mar_canoa",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_canoa/mar_canoa_BaseColor.png",
+            "normal": "textures/mar_canoa/mar_canoa_Normal.png",
+            "roughness": "textures/mar_canoa/mar_canoa_Roughness.png",
+            "metallic": "textures/mar_canoa/mar_canoa_Metallic.png",
+            "aO": "textures/mar_canoa/mar_canoa_AO.png",
+            "maskMap": "textures/mar_canoa/mar_canoa_MaskMap.png",
+            "metallicSmoothness": "textures/mar_canoa/mar_canoa_MetallicSmoothness.png"
+          },
+          "texelDensity": 8192,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Roble natural",
+          "slug": "roble_natural",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/roble_natural/roble_natural_BaseColor.png",
+            "normal": "textures/roble_natural/roble_natural_Normal.png",
+            "roughness": "textures/roble_natural/roble_natural_Roughness.png",
+            "metallic": "textures/roble_natural/roble_natural_Metallic.png",
+            "aO": "textures/roble_natural/roble_natural_AO.png",
+            "maskMap": "textures/roble_natural/roble_natural_MaskMap.png",
+            "metallicSmoothness": "textures/roble_natural/roble_natural_MetallicSmoothness.png"
+          },
+          "texelDensity": 5120,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "triangleCount": 25692,
+      "triangleCountByLod": {
+        "LOD0": 25692,
+        "LOD1": 11272,
+        "LOD2": 4730
+      },
+      "web": "assets/city-656/web.glb"
+    },
+    {
+      "id": "city-657",
+      "name": "Lancha semirrígida",
+      "description": "Lancha de 3,40 m con flotadores, consola y motor fuera de borda.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Embarcaciones"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "prop",
+      "interactive": false,
+      "interaction": "",
+      "status": "exportado",
+      "dimensions": [
+        3.382,
+        1.716,
+        1.209
+      ],
+      "materials": [
+        "Aluminio marino cepillado",
+        "Caucho negro",
+        "Gelcoat marfil",
+        "Plástico blanco texturado",
+        "Plástico negro satinado",
+        "Tejido engomado de flotador",
+        "Vidrio templado negro"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-657/model.blend",
+      "fbx": "assets/city-657/model.fbx",
+      "thumbnail": "assets/city-657/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "requiere_revision",
+        "comment": "hay cosas flotando, hacer una revisada"
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por refinar el acabado de la consola, el fueraborda y las costuras del collar.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-657-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-657-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Aluminio marino cepillado",
+          "slug": "mar_aluminio",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_aluminio/mar_aluminio_BaseColor.png",
+            "normal": "textures/mar_aluminio/mar_aluminio_Normal.png",
+            "roughness": "textures/mar_aluminio/mar_aluminio_Roughness.png",
+            "metallic": "textures/mar_aluminio/mar_aluminio_Metallic.png",
+            "aO": "textures/mar_aluminio/mar_aluminio_AO.png",
+            "maskMap": "textures/mar_aluminio/mar_aluminio_MaskMap.png",
+            "metallicSmoothness": "textures/mar_aluminio/mar_aluminio_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Caucho negro",
+          "slug": "caucho",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/caucho/caucho_BaseColor.png",
+            "normal": "textures/caucho/caucho_Normal.png",
+            "roughness": "textures/caucho/caucho_Roughness.png",
+            "metallic": "textures/caucho/caucho_Metallic.png",
+            "aO": "textures/caucho/caucho_AO.png",
+            "maskMap": "textures/caucho/caucho_MaskMap.png",
+            "metallicSmoothness": "textures/caucho/caucho_MetallicSmoothness.png"
+          },
+          "texelDensity": 2731,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Gelcoat marfil",
+          "slug": "mar_gelcoat",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_gelcoat/mar_gelcoat_BaseColor.png",
+            "normal": "textures/mar_gelcoat/mar_gelcoat_Normal.png",
+            "roughness": "textures/mar_gelcoat/mar_gelcoat_Roughness.png",
+            "metallic": "textures/mar_gelcoat/mar_gelcoat_Metallic.png",
+            "aO": "textures/mar_gelcoat/mar_gelcoat_AO.png",
+            "maskMap": "textures/mar_gelcoat/mar_gelcoat_MaskMap.png",
+            "metallicSmoothness": "textures/mar_gelcoat/mar_gelcoat_MetallicSmoothness.png"
+          },
+          "texelDensity": 8192,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Plástico blanco texturado",
+          "slug": "plastico_blanco",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_blanco/plastico_blanco_BaseColor.png",
+            "normal": "textures/plastico_blanco/plastico_blanco_Normal.png",
+            "roughness": "textures/plastico_blanco/plastico_blanco_Roughness.png",
+            "metallic": "textures/plastico_blanco/plastico_blanco_Metallic.png",
+            "aO": "textures/plastico_blanco/plastico_blanco_AO.png",
+            "maskMap": "textures/plastico_blanco/plastico_blanco_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_blanco/plastico_blanco_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico negro satinado",
+          "slug": "plastico_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_negro/plastico_negro_BaseColor.png",
+            "normal": "textures/plastico_negro/plastico_negro_Normal.png",
+            "roughness": "textures/plastico_negro/plastico_negro_Roughness.png",
+            "metallic": "textures/plastico_negro/plastico_negro_Metallic.png",
+            "aO": "textures/plastico_negro/plastico_negro_AO.png",
+            "maskMap": "textures/plastico_negro/plastico_negro_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_negro/plastico_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Tejido engomado de flotador",
+          "slug": "mar_tubo",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_tubo/mar_tubo_BaseColor.png",
+            "normal": "textures/mar_tubo/mar_tubo_Normal.png",
+            "roughness": "textures/mar_tubo/mar_tubo_Roughness.png",
+            "metallic": "textures/mar_tubo/mar_tubo_Metallic.png",
+            "aO": "textures/mar_tubo/mar_tubo_AO.png",
+            "maskMap": "textures/mar_tubo/mar_tubo_MaskMap.png",
+            "metallicSmoothness": "textures/mar_tubo/mar_tubo_MetallicSmoothness.png"
+          },
+          "texelDensity": 5461,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Vidrio templado negro",
+          "slug": "vidrio_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/vidrio_negro/vidrio_negro_BaseColor.png",
+            "normal": "textures/vidrio_negro/vidrio_negro_Normal.png",
+            "roughness": "textures/vidrio_negro/vidrio_negro_Roughness.png",
+            "metallic": "textures/vidrio_negro/vidrio_negro_Metallic.png",
+            "aO": "textures/vidrio_negro/vidrio_negro_AO.png",
+            "maskMap": "textures/vidrio_negro/vidrio_negro_MaskMap.png",
+            "metallicSmoothness": "textures/vidrio_negro/vidrio_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 25844,
+      "triangleCountByLod": {
+        "LOD0": 25844,
+        "LOD1": 13264,
+        "LOD2": 6898
+      },
+      "web": "assets/city-657/web.glb"
+    },
+    {
+      "id": "city-658",
+      "name": "Velero costero compacto",
+      "description": "Velero de amarre de 7,29 m con aparejo, bañera y escotilla articulada.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Embarcaciones"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "prop",
+      "interactive": true,
+      "interaction": "apertura",
+      "status": "exportado",
+      "dimensions": [
+        7.291,
+        2.503,
+        9.692
+      ],
+      "materials": [
+        "Acero inoxidable cepillado",
+        "Aluminio marino cepillado",
+        "Gelcoat marfil",
+        "Lona acrílica azul marino",
+        "Madera exterior tratada",
+        "Plástico negro satinado",
+        "Roble natural",
+        "Vidrio templado negro"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [
+        "Ciclo 1–60"
+      ],
+      "blend": "assets/city-658/model.blend",
+      "fbx": "assets/city-658/model.fbx",
+      "thumbnail": "assets/city-658/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por refinar el detalle cercano del aparejo, el acceso y el interior de cabina.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-658-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-658-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero inoxidable cepillado",
+          "slug": "acero_cepillado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_cepillado/acero_cepillado_BaseColor.png",
+            "normal": "textures/acero_cepillado/acero_cepillado_Normal.png",
+            "roughness": "textures/acero_cepillado/acero_cepillado_Roughness.png",
+            "metallic": "textures/acero_cepillado/acero_cepillado_Metallic.png",
+            "aO": "textures/acero_cepillado/acero_cepillado_AO.png",
+            "maskMap": "textures/acero_cepillado/acero_cepillado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_cepillado/acero_cepillado_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Aluminio marino cepillado",
+          "slug": "mar_aluminio",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_aluminio/mar_aluminio_BaseColor.png",
+            "normal": "textures/mar_aluminio/mar_aluminio_Normal.png",
+            "roughness": "textures/mar_aluminio/mar_aluminio_Roughness.png",
+            "metallic": "textures/mar_aluminio/mar_aluminio_Metallic.png",
+            "aO": "textures/mar_aluminio/mar_aluminio_AO.png",
+            "maskMap": "textures/mar_aluminio/mar_aluminio_MaskMap.png",
+            "metallicSmoothness": "textures/mar_aluminio/mar_aluminio_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Gelcoat marfil",
+          "slug": "mar_gelcoat",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_gelcoat/mar_gelcoat_BaseColor.png",
+            "normal": "textures/mar_gelcoat/mar_gelcoat_Normal.png",
+            "roughness": "textures/mar_gelcoat/mar_gelcoat_Roughness.png",
+            "metallic": "textures/mar_gelcoat/mar_gelcoat_Metallic.png",
+            "aO": "textures/mar_gelcoat/mar_gelcoat_AO.png",
+            "maskMap": "textures/mar_gelcoat/mar_gelcoat_MaskMap.png",
+            "metallicSmoothness": "textures/mar_gelcoat/mar_gelcoat_MetallicSmoothness.png"
+          },
+          "texelDensity": 8192,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Lona acrílica azul marino",
+          "slug": "lona_azul",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/lona_azul/lona_azul_BaseColor.png",
+            "normal": "textures/lona_azul/lona_azul_Normal.png",
+            "roughness": "textures/lona_azul/lona_azul_Roughness.png",
+            "metallic": "textures/lona_azul/lona_azul_Metallic.png",
+            "aO": "textures/lona_azul/lona_azul_AO.png",
+            "maskMap": "textures/lona_azul/lona_azul_MaskMap.png",
+            "metallicSmoothness": "textures/lona_azul/lona_azul_MetallicSmoothness.png"
+          },
+          "texelDensity": 5120,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Madera exterior tratada",
+          "slug": "madera_exterior",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/madera_exterior/madera_exterior_BaseColor.png",
+            "normal": "textures/madera_exterior/madera_exterior_Normal.png",
+            "roughness": "textures/madera_exterior/madera_exterior_Roughness.png",
+            "metallic": "textures/madera_exterior/madera_exterior_Metallic.png",
+            "aO": "textures/madera_exterior/madera_exterior_AO.png",
+            "maskMap": "textures/madera_exterior/madera_exterior_MaskMap.png",
+            "metallicSmoothness": "textures/madera_exterior/madera_exterior_MetallicSmoothness.png"
+          },
+          "texelDensity": 2560,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico negro satinado",
+          "slug": "plastico_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_negro/plastico_negro_BaseColor.png",
+            "normal": "textures/plastico_negro/plastico_negro_Normal.png",
+            "roughness": "textures/plastico_negro/plastico_negro_Roughness.png",
+            "metallic": "textures/plastico_negro/plastico_negro_Metallic.png",
+            "aO": "textures/plastico_negro/plastico_negro_AO.png",
+            "maskMap": "textures/plastico_negro/plastico_negro_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_negro/plastico_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Roble natural",
+          "slug": "roble_natural",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/roble_natural/roble_natural_BaseColor.png",
+            "normal": "textures/roble_natural/roble_natural_Normal.png",
+            "roughness": "textures/roble_natural/roble_natural_Roughness.png",
+            "metallic": "textures/roble_natural/roble_natural_Metallic.png",
+            "aO": "textures/roble_natural/roble_natural_AO.png",
+            "maskMap": "textures/roble_natural/roble_natural_MaskMap.png",
+            "metallicSmoothness": "textures/roble_natural/roble_natural_MetallicSmoothness.png"
+          },
+          "texelDensity": 5120,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Vidrio templado negro",
+          "slug": "vidrio_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/vidrio_negro/vidrio_negro_BaseColor.png",
+            "normal": "textures/vidrio_negro/vidrio_negro_Normal.png",
+            "roughness": "textures/vidrio_negro/vidrio_negro_Roughness.png",
+            "metallic": "textures/vidrio_negro/vidrio_negro_Metallic.png",
+            "aO": "textures/vidrio_negro/vidrio_negro_AO.png",
+            "maskMap": "textures/vidrio_negro/vidrio_negro_MaskMap.png",
+            "metallicSmoothness": "textures/vidrio_negro/vidrio_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 23400,
+      "triangleCountByLod": {
+        "LOD0": 23400,
+        "LOD1": 14452,
+        "LOD2": 8102
+      },
+      "web": "assets/city-658/web.glb"
+    },
+    {
+      "id": "city-659",
+      "name": "Boya lateral de babor",
+      "description": "Boya verde de IALA B con marca cilíndrica y linterna.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Marina"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "prop",
+      "interactive": true,
+      "interaction": "linterna",
+      "status": "exportado",
+      "dimensions": [
+        1.252,
+        1.252,
+        2.357
+      ],
+      "materials": [
+        "Acero inoxidable cepillado",
+        "Plástico negro satinado",
+        "Polietileno de baliza verde"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-659/model.blend",
+      "fbx": "assets/city-659/model.fbx",
+      "thumbnail": "assets/city-659/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por refinar el desgaste de herrajes y la exposición salobre del flotador.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-659-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-659-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero inoxidable cepillado",
+          "slug": "acero_cepillado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_cepillado/acero_cepillado_BaseColor.png",
+            "normal": "textures/acero_cepillado/acero_cepillado_Normal.png",
+            "roughness": "textures/acero_cepillado/acero_cepillado_Roughness.png",
+            "metallic": "textures/acero_cepillado/acero_cepillado_Metallic.png",
+            "aO": "textures/acero_cepillado/acero_cepillado_AO.png",
+            "maskMap": "textures/acero_cepillado/acero_cepillado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_cepillado/acero_cepillado_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico negro satinado",
+          "slug": "plastico_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_negro/plastico_negro_BaseColor.png",
+            "normal": "textures/plastico_negro/plastico_negro_Normal.png",
+            "roughness": "textures/plastico_negro/plastico_negro_Roughness.png",
+            "metallic": "textures/plastico_negro/plastico_negro_Metallic.png",
+            "aO": "textures/plastico_negro/plastico_negro_AO.png",
+            "maskMap": "textures/plastico_negro/plastico_negro_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_negro/plastico_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Polietileno de baliza verde",
+          "slug": "mar_boya_verde",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_boya_verde/mar_boya_verde_BaseColor.png",
+            "normal": "textures/mar_boya_verde/mar_boya_verde_Normal.png",
+            "roughness": "textures/mar_boya_verde/mar_boya_verde_Roughness.png",
+            "metallic": "textures/mar_boya_verde/mar_boya_verde_Metallic.png",
+            "aO": "textures/mar_boya_verde/mar_boya_verde_AO.png",
+            "maskMap": "textures/mar_boya_verde/mar_boya_verde_MaskMap.png",
+            "metallicSmoothness": "textures/mar_boya_verde/mar_boya_verde_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 59256,
+      "triangleCountByLod": {
+        "LOD0": 59256,
+        "LOD1": 30552,
+        "LOD2": 6608
+      },
+      "web": "assets/city-659/web.glb"
+    },
+    {
+      "id": "city-660",
+      "name": "Boya lateral de estribor",
+      "description": "Boya roja de IALA B con marca cónica y linterna.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Marina"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "prop",
+      "interactive": true,
+      "interaction": "linterna",
+      "status": "exportado",
+      "dimensions": [
+        1.252,
+        1.252,
+        2.357
+      ],
+      "materials": [
+        "Acero inoxidable cepillado",
+        "Plástico negro satinado",
+        "Polietileno de baliza rojo"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-660/model.blend",
+      "fbx": "assets/city-660/model.fbx",
+      "thumbnail": "assets/city-660/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por refinar el desgaste de herrajes y la exposición salobre del flotador.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-660-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-660-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero inoxidable cepillado",
+          "slug": "acero_cepillado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_cepillado/acero_cepillado_BaseColor.png",
+            "normal": "textures/acero_cepillado/acero_cepillado_Normal.png",
+            "roughness": "textures/acero_cepillado/acero_cepillado_Roughness.png",
+            "metallic": "textures/acero_cepillado/acero_cepillado_Metallic.png",
+            "aO": "textures/acero_cepillado/acero_cepillado_AO.png",
+            "maskMap": "textures/acero_cepillado/acero_cepillado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_cepillado/acero_cepillado_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico negro satinado",
+          "slug": "plastico_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_negro/plastico_negro_BaseColor.png",
+            "normal": "textures/plastico_negro/plastico_negro_Normal.png",
+            "roughness": "textures/plastico_negro/plastico_negro_Roughness.png",
+            "metallic": "textures/plastico_negro/plastico_negro_Metallic.png",
+            "aO": "textures/plastico_negro/plastico_negro_AO.png",
+            "maskMap": "textures/plastico_negro/plastico_negro_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_negro/plastico_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Polietileno de baliza rojo",
+          "slug": "mar_boya_roja",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_boya_roja/mar_boya_roja_BaseColor.png",
+            "normal": "textures/mar_boya_roja/mar_boya_roja_Normal.png",
+            "roughness": "textures/mar_boya_roja/mar_boya_roja_Roughness.png",
+            "metallic": "textures/mar_boya_roja/mar_boya_roja_Metallic.png",
+            "aO": "textures/mar_boya_roja/mar_boya_roja_AO.png",
+            "maskMap": "textures/mar_boya_roja/mar_boya_roja_MaskMap.png",
+            "metallicSmoothness": "textures/mar_boya_roja/mar_boya_roja_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 59256,
+      "triangleCountByLod": {
+        "LOD0": 59256,
+        "LOD1": 30552,
+        "LOD2": 6608
+      },
+      "web": "assets/city-660/web.glb"
+    },
+    {
+      "id": "city-661",
+      "name": "Pontón de hormigón",
+      "description": "Pontón flotante de 9,95 m con defensas y uniones en los extremos.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Marina"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "modular",
+      "interactive": false,
+      "interaction": "",
+      "status": "exportado",
+      "dimensions": [
+        9.95,
+        2.652,
+        1.008
+      ],
+      "materials": [
+        "Acero galvanizado",
+        "Hormigón claro",
+        "Hormigón con verdín salobre",
+        "Hormigón de vereda",
+        "Madera exterior tratada"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-661/model.blend",
+      "fbx": "assets/city-661/model.fbx",
+      "thumbnail": "assets/city-661/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por revisar la variación de salpicaduras y juntas a lo largo del muelle.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-661-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-661-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero galvanizado",
+          "slug": "acero_galvanizado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_galvanizado/acero_galvanizado_BaseColor.png",
+            "normal": "textures/acero_galvanizado/acero_galvanizado_Normal.png",
+            "roughness": "textures/acero_galvanizado/acero_galvanizado_Roughness.png",
+            "metallic": "textures/acero_galvanizado/acero_galvanizado_Metallic.png",
+            "aO": "textures/acero_galvanizado/acero_galvanizado_AO.png",
+            "maskMap": "textures/acero_galvanizado/acero_galvanizado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_galvanizado/acero_galvanizado_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Hormigón claro",
+          "slug": "hormigon",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/hormigon/hormigon_BaseColor.png",
+            "normal": "textures/hormigon/hormigon_Normal.png",
+            "roughness": "textures/hormigon/hormigon_Roughness.png",
+            "metallic": "textures/hormigon/hormigon_Metallic.png",
+            "aO": "textures/hormigon/hormigon_AO.png",
+            "maskMap": "textures/hormigon/hormigon_MaskMap.png",
+            "metallicSmoothness": "textures/hormigon/hormigon_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            2048
+          ]
+        },
+        {
+          "name": "Hormigón con verdín salobre",
+          "slug": "mar_mojado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_mojado/mar_mojado_BaseColor.png",
+            "normal": "textures/mar_mojado/mar_mojado_Normal.png",
+            "roughness": "textures/mar_mojado/mar_mojado_Roughness.png",
+            "metallic": "textures/mar_mojado/mar_mojado_Metallic.png",
+            "aO": "textures/mar_mojado/mar_mojado_AO.png",
+            "maskMap": "textures/mar_mojado/mar_mojado_MaskMap.png",
+            "metallicSmoothness": "textures/mar_mojado/mar_mojado_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            2048
+          ]
+        },
+        {
+          "name": "Hormigón de vereda",
+          "slug": "hormigon_vereda",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/hormigon_vereda/hormigon_vereda_BaseColor.png",
+            "normal": "textures/hormigon_vereda/hormigon_vereda_Normal.png",
+            "roughness": "textures/hormigon_vereda/hormigon_vereda_Roughness.png",
+            "metallic": "textures/hormigon_vereda/hormigon_vereda_Metallic.png",
+            "aO": "textures/hormigon_vereda/hormigon_vereda_AO.png",
+            "maskMap": "textures/hormigon_vereda/hormigon_vereda_MaskMap.png",
+            "metallicSmoothness": "textures/hormigon_vereda/hormigon_vereda_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Madera exterior tratada",
+          "slug": "madera_exterior",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/madera_exterior/madera_exterior_BaseColor.png",
+            "normal": "textures/madera_exterior/madera_exterior_Normal.png",
+            "roughness": "textures/madera_exterior/madera_exterior_Roughness.png",
+            "metallic": "textures/madera_exterior/madera_exterior_Metallic.png",
+            "aO": "textures/madera_exterior/madera_exterior_AO.png",
+            "maskMap": "textures/madera_exterior/madera_exterior_MaskMap.png",
+            "metallicSmoothness": "textures/madera_exterior/madera_exterior_MetallicSmoothness.png"
+          },
+          "texelDensity": 2560,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 6680,
+      "triangleCountByLod": {
+        "LOD0": 6680,
+        "LOD1": 2648,
+        "LOD2": 984
+      },
+      "web": "assets/city-661/web.glb"
+    },
+    {
+      "id": "city-662",
+      "name": "Pasarela de marina",
+      "description": "Acceso de aluminio de 6 m con barandas, bisagras y rodillos.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Marina"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "modular",
+      "interactive": false,
+      "interaction": "",
+      "status": "exportado",
+      "dimensions": [
+        6.0,
+        1.211,
+        1.23
+      ],
+      "materials": [
+        "Acero inoxidable cepillado",
+        "Aluminio marino cepillado",
+        "Caucho negro",
+        "Pino tratado de marina"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-662/model.blend",
+      "fbx": "assets/city-662/model.fbx",
+      "thumbnail": "assets/city-662/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por revisar el desgaste localizado en tablones y pasamanos.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-662-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-662-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero inoxidable cepillado",
+          "slug": "acero_cepillado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_cepillado/acero_cepillado_BaseColor.png",
+            "normal": "textures/acero_cepillado/acero_cepillado_Normal.png",
+            "roughness": "textures/acero_cepillado/acero_cepillado_Roughness.png",
+            "metallic": "textures/acero_cepillado/acero_cepillado_Metallic.png",
+            "aO": "textures/acero_cepillado/acero_cepillado_AO.png",
+            "maskMap": "textures/acero_cepillado/acero_cepillado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_cepillado/acero_cepillado_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Aluminio marino cepillado",
+          "slug": "mar_aluminio",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_aluminio/mar_aluminio_BaseColor.png",
+            "normal": "textures/mar_aluminio/mar_aluminio_Normal.png",
+            "roughness": "textures/mar_aluminio/mar_aluminio_Roughness.png",
+            "metallic": "textures/mar_aluminio/mar_aluminio_Metallic.png",
+            "aO": "textures/mar_aluminio/mar_aluminio_AO.png",
+            "maskMap": "textures/mar_aluminio/mar_aluminio_MaskMap.png",
+            "metallicSmoothness": "textures/mar_aluminio/mar_aluminio_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Caucho negro",
+          "slug": "caucho",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/caucho/caucho_BaseColor.png",
+            "normal": "textures/caucho/caucho_Normal.png",
+            "roughness": "textures/caucho/caucho_Roughness.png",
+            "metallic": "textures/caucho/caucho_Metallic.png",
+            "aO": "textures/caucho/caucho_AO.png",
+            "maskMap": "textures/caucho/caucho_MaskMap.png",
+            "metallicSmoothness": "textures/caucho/caucho_MetallicSmoothness.png"
+          },
+          "texelDensity": 2731,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Pino tratado de marina",
+          "slug": "mar_peatonal",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_peatonal/mar_peatonal_BaseColor.png",
+            "normal": "textures/mar_peatonal/mar_peatonal_Normal.png",
+            "roughness": "textures/mar_peatonal/mar_peatonal_Roughness.png",
+            "metallic": "textures/mar_peatonal/mar_peatonal_Metallic.png",
+            "aO": "textures/mar_peatonal/mar_peatonal_AO.png",
+            "maskMap": "textures/mar_peatonal/mar_peatonal_MaskMap.png",
+            "metallicSmoothness": "textures/mar_peatonal/mar_peatonal_MetallicSmoothness.png"
+          },
+          "texelDensity": 5120,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "triangleCount": 13472,
+      "triangleCountByLod": {
+        "LOD0": 13472,
+        "LOD1": 5216,
+        "LOD2": 2112
+      },
+      "web": "assets/city-662/web.glb"
+    },
+    {
+      "id": "city-663",
+      "name": "Botadero de kayak y canoa",
+      "description": "Módulo flotante con canal, superficies antideslizantes y asideros.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Marina"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "modular",
+      "interactive": false,
+      "interaction": "",
+      "status": "exportado",
+      "dimensions": [
+        4.27,
+        1.51,
+        0.808
+      ],
+      "materials": [
+        "Acero inoxidable cepillado",
+        "Caucho negro",
+        "Polietileno recuperado de pontón"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-663/model.blend",
+      "fbx": "assets/city-663/model.fbx",
+      "thumbnail": "assets/city-663/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por revisar el acabado en el canal de roce y las zonas antideslizantes.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-663-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-663-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero inoxidable cepillado",
+          "slug": "acero_cepillado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_cepillado/acero_cepillado_BaseColor.png",
+            "normal": "textures/acero_cepillado/acero_cepillado_Normal.png",
+            "roughness": "textures/acero_cepillado/acero_cepillado_Roughness.png",
+            "metallic": "textures/acero_cepillado/acero_cepillado_Metallic.png",
+            "aO": "textures/acero_cepillado/acero_cepillado_AO.png",
+            "maskMap": "textures/acero_cepillado/acero_cepillado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_cepillado/acero_cepillado_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Caucho negro",
+          "slug": "caucho",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/caucho/caucho_BaseColor.png",
+            "normal": "textures/caucho/caucho_Normal.png",
+            "roughness": "textures/caucho/caucho_Roughness.png",
+            "metallic": "textures/caucho/caucho_Metallic.png",
+            "aO": "textures/caucho/caucho_AO.png",
+            "maskMap": "textures/caucho/caucho_MaskMap.png",
+            "metallicSmoothness": "textures/caucho/caucho_MetallicSmoothness.png"
+          },
+          "texelDensity": 2731,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Polietileno recuperado de pontón",
+          "slug": "mar_botadero",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_botadero/mar_botadero_BaseColor.png",
+            "normal": "textures/mar_botadero/mar_botadero_Normal.png",
+            "roughness": "textures/mar_botadero/mar_botadero_Roughness.png",
+            "metallic": "textures/mar_botadero/mar_botadero_Metallic.png",
+            "aO": "textures/mar_botadero/mar_botadero_AO.png",
+            "maskMap": "textures/mar_botadero/mar_botadero_MaskMap.png",
+            "metallicSmoothness": "textures/mar_botadero/mar_botadero_MetallicSmoothness.png"
+          },
+          "texelDensity": 8192,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "triangleCount": 11592,
+      "triangleCountByLod": {
+        "LOD0": 11592,
+        "LOD1": 4780,
+        "LOD2": 2136
+      },
+      "web": "assets/city-663/web.glb"
+    },
+    {
+      "id": "city-664",
+      "name": "Noray de amarre",
+      "description": "Noray de fundición de cabeza simple y placa con cuatro anclajes.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Marina"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "prop",
+      "interactive": false,
+      "interaction": "",
+      "status": "exportado",
+      "dimensions": [
+        0.36,
+        0.328,
+        0.39
+      ],
+      "materials": [
+        "Acero galvanizado",
+        "Hierro fundido oxidado"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-664/model.blend",
+      "fbx": "assets/city-664/model.fbx",
+      "thumbnail": "assets/city-664/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por revisar la abrasión del hierro en los puntos de amarre.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-664-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-664-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero galvanizado",
+          "slug": "acero_galvanizado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_galvanizado/acero_galvanizado_BaseColor.png",
+            "normal": "textures/acero_galvanizado/acero_galvanizado_Normal.png",
+            "roughness": "textures/acero_galvanizado/acero_galvanizado_Roughness.png",
+            "metallic": "textures/acero_galvanizado/acero_galvanizado_Metallic.png",
+            "aO": "textures/acero_galvanizado/acero_galvanizado_AO.png",
+            "maskMap": "textures/acero_galvanizado/acero_galvanizado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_galvanizado/acero_galvanizado_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Hierro fundido oxidado",
+          "slug": "fundicion",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/fundicion/fundicion_BaseColor.png",
+            "normal": "textures/fundicion/fundicion_Normal.png",
+            "roughness": "textures/fundicion/fundicion_Roughness.png",
+            "metallic": "textures/fundicion/fundicion_Metallic.png",
+            "aO": "textures/fundicion/fundicion_AO.png",
+            "maskMap": "textures/fundicion/fundicion_MaskMap.png",
+            "metallicSmoothness": "textures/fundicion/fundicion_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 1752,
+      "triangleCountByLod": {
+        "LOD0": 1752,
+        "LOD1": 952,
+        "LOD2": 432
+      },
+      "web": "assets/city-664/web.glb"
+    },
+    {
+      "id": "city-665",
+      "name": "Defensa esférica",
+      "description": "Defensa inflable de amarre con ojal reforzado.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Marina"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "prop",
+      "interactive": false,
+      "interaction": "",
+      "status": "exportado",
+      "dimensions": [
+        0.368,
+        0.369,
+        0.495
+      ],
+      "materials": [
+        "Plástico azul de cable",
+        "Plástico negro satinado",
+        "Polietileno naranja de seguridad"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-665/model.blend",
+      "fbx": "assets/city-665/model.fbx",
+      "thumbnail": "assets/city-665/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por refinar las marcas de roce en el cuerpo y el ojal.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-665-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-665-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Plástico azul de cable",
+          "slug": "plastico_azul",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_azul/plastico_azul_BaseColor.png",
+            "normal": "textures/plastico_azul/plastico_azul_Normal.png",
+            "roughness": "textures/plastico_azul/plastico_azul_Roughness.png",
+            "metallic": "textures/plastico_azul/plastico_azul_Metallic.png",
+            "aO": "textures/plastico_azul/plastico_azul_AO.png",
+            "maskMap": "textures/plastico_azul/plastico_azul_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_azul/plastico_azul_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico negro satinado",
+          "slug": "plastico_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_negro/plastico_negro_BaseColor.png",
+            "normal": "textures/plastico_negro/plastico_negro_Normal.png",
+            "roughness": "textures/plastico_negro/plastico_negro_Roughness.png",
+            "metallic": "textures/plastico_negro/plastico_negro_Metallic.png",
+            "aO": "textures/plastico_negro/plastico_negro_AO.png",
+            "maskMap": "textures/plastico_negro/plastico_negro_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_negro/plastico_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Polietileno naranja de seguridad",
+          "slug": "plastico_naranja",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_naranja/plastico_naranja_BaseColor.png",
+            "normal": "textures/plastico_naranja/plastico_naranja_Normal.png",
+            "roughness": "textures/plastico_naranja/plastico_naranja_Roughness.png",
+            "metallic": "textures/plastico_naranja/plastico_naranja_Metallic.png",
+            "aO": "textures/plastico_naranja/plastico_naranja_AO.png",
+            "maskMap": "textures/plastico_naranja/plastico_naranja_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_naranja/plastico_naranja_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 22296,
+      "triangleCountByLod": {
+        "LOD0": 22296,
+        "LOD1": 11400,
+        "LOD2": 5240
+      },
+      "web": "assets/city-665/web.glb"
+    },
+    {
+      "id": "city-666",
+      "name": "Muro costero recto",
+      "description": "Tramo recto de hormigón de 4 m con remate peatonal.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Marina"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "modular",
+      "interactive": false,
+      "interaction": "",
+      "status": "exportado",
+      "dimensions": [
+        4.0,
+        1.005,
+        2.34
+      ],
+      "materials": [
+        "Hormigón claro",
+        "Hormigón con verdín salobre",
+        "Hormigón de vereda"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-666/model.blend",
+      "fbx": "assets/city-666/model.fbx",
+      "thumbnail": "assets/city-666/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por refinar la continuidad de la humedad entre el muro y la esquina.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-666-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-666-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Hormigón claro",
+          "slug": "hormigon",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/hormigon/hormigon_BaseColor.png",
+            "normal": "textures/hormigon/hormigon_Normal.png",
+            "roughness": "textures/hormigon/hormigon_Roughness.png",
+            "metallic": "textures/hormigon/hormigon_Metallic.png",
+            "aO": "textures/hormigon/hormigon_AO.png",
+            "maskMap": "textures/hormigon/hormigon_MaskMap.png",
+            "metallicSmoothness": "textures/hormigon/hormigon_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            2048
+          ]
+        },
+        {
+          "name": "Hormigón con verdín salobre",
+          "slug": "mar_mojado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_mojado/mar_mojado_BaseColor.png",
+            "normal": "textures/mar_mojado/mar_mojado_Normal.png",
+            "roughness": "textures/mar_mojado/mar_mojado_Roughness.png",
+            "metallic": "textures/mar_mojado/mar_mojado_Metallic.png",
+            "aO": "textures/mar_mojado/mar_mojado_AO.png",
+            "maskMap": "textures/mar_mojado/mar_mojado_MaskMap.png",
+            "metallicSmoothness": "textures/mar_mojado/mar_mojado_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            2048
+          ]
+        },
+        {
+          "name": "Hormigón de vereda",
+          "slug": "hormigon_vereda",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/hormigon_vereda/hormigon_vereda_BaseColor.png",
+            "normal": "textures/hormigon_vereda/hormigon_vereda_Normal.png",
+            "roughness": "textures/hormigon_vereda/hormigon_vereda_Roughness.png",
+            "metallic": "textures/hormigon_vereda/hormigon_vereda_Metallic.png",
+            "aO": "textures/hormigon_vereda/hormigon_vereda_AO.png",
+            "maskMap": "textures/hormigon_vereda/hormigon_vereda_MaskMap.png",
+            "metallicSmoothness": "textures/hormigon_vereda/hormigon_vereda_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "triangleCount": 1544,
+      "triangleCountByLod": {
+        "LOD0": 1544,
+        "LOD1": 948,
+        "LOD2": 496
+      },
+      "web": "assets/city-666/web.glb"
+    },
+    {
+      "id": "city-667",
+      "name": "Esquina de muro costero",
+      "description": "Esquina exterior de 90 grados con el perfil del muro recto.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Marina"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "modular",
+      "interactive": false,
+      "interaction": "",
+      "status": "exportado",
+      "dimensions": [
+        2.005,
+        2.005,
+        2.34
+      ],
+      "materials": [
+        "Hormigón claro",
+        "Hormigón con verdín salobre",
+        "Hormigón de vereda"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-667/model.blend",
+      "fbx": "assets/city-667/model.fbx",
+      "thumbnail": "assets/city-667/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por refinar la continuidad de la humedad entre el muro y la esquina.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-667-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-667-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Hormigón claro",
+          "slug": "hormigon",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/hormigon/hormigon_BaseColor.png",
+            "normal": "textures/hormigon/hormigon_Normal.png",
+            "roughness": "textures/hormigon/hormigon_Roughness.png",
+            "metallic": "textures/hormigon/hormigon_Metallic.png",
+            "aO": "textures/hormigon/hormigon_AO.png",
+            "maskMap": "textures/hormigon/hormigon_MaskMap.png",
+            "metallicSmoothness": "textures/hormigon/hormigon_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            2048
+          ]
+        },
+        {
+          "name": "Hormigón con verdín salobre",
+          "slug": "mar_mojado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_mojado/mar_mojado_BaseColor.png",
+            "normal": "textures/mar_mojado/mar_mojado_Normal.png",
+            "roughness": "textures/mar_mojado/mar_mojado_Roughness.png",
+            "metallic": "textures/mar_mojado/mar_mojado_Metallic.png",
+            "aO": "textures/mar_mojado/mar_mojado_AO.png",
+            "maskMap": "textures/mar_mojado/mar_mojado_MaskMap.png",
+            "metallicSmoothness": "textures/mar_mojado/mar_mojado_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            2048
+          ]
+        },
+        {
+          "name": "Hormigón de vereda",
+          "slug": "hormigon_vereda",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/hormigon_vereda/hormigon_vereda_BaseColor.png",
+            "normal": "textures/hormigon_vereda/hormigon_vereda_Normal.png",
+            "roughness": "textures/hormigon_vereda/hormigon_vereda_Roughness.png",
+            "metallic": "textures/hormigon_vereda/hormigon_vereda_Metallic.png",
+            "aO": "textures/hormigon_vereda/hormigon_vereda_AO.png",
+            "maskMap": "textures/hormigon_vereda/hormigon_vereda_MaskMap.png",
+            "metallicSmoothness": "textures/hormigon_vereda/hormigon_vereda_MetallicSmoothness.png"
+          },
+          "texelDensity": 3724,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "triangleCount": 646,
+      "triangleCountByLod": {
+        "LOD0": 646,
+        "LOD1": 402,
+        "LOD2": 222
+      },
+      "web": "assets/city-667/web.glb"
+    },
+    {
+      "id": "city-668",
+      "name": "Escollera modular",
+      "description": "Tramo de 4 m de costa inclinada con roca de protección y filtro.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Marina"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "modular",
+      "interactive": false,
+      "interaction": "",
+      "status": "exportado",
+      "dimensions": [
+        4.0,
+        7.851,
+        3.981
+      ],
+      "materials": [
+        "Grava gris de sendero",
+        "Roca de escollera húmeda",
+        "Roca gris de escollera"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-668/model.blend",
+      "fbx": "assets/city-668/model.fbx",
+      "thumbnail": "assets/city-668/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "pendiente",
+        "comment": ""
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por revisar las repeticiones y uniones entre tramos consecutivos.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-668-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-668-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Grava gris de sendero",
+          "slug": "grava",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/grava/grava_BaseColor.png",
+            "normal": "textures/grava/grava_Normal.png",
+            "roughness": "textures/grava/grava_Roughness.png",
+            "metallic": "textures/grava/grava_Metallic.png",
+            "aO": "textures/grava/grava_AO.png",
+            "maskMap": "textures/grava/grava_MaskMap.png",
+            "metallicSmoothness": "textures/grava/grava_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Roca de escollera húmeda",
+          "slug": "mar_roca_humeda",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_roca_humeda/mar_roca_humeda_BaseColor.png",
+            "normal": "textures/mar_roca_humeda/mar_roca_humeda_Normal.png",
+            "roughness": "textures/mar_roca_humeda/mar_roca_humeda_Roughness.png",
+            "metallic": "textures/mar_roca_humeda/mar_roca_humeda_Metallic.png",
+            "aO": "textures/mar_roca_humeda/mar_roca_humeda_AO.png",
+            "maskMap": "textures/mar_roca_humeda/mar_roca_humeda_MaskMap.png",
+            "metallicSmoothness": "textures/mar_roca_humeda/mar_roca_humeda_MetallicSmoothness.png"
+          },
+          "texelDensity": 2731,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Roca gris de escollera",
+          "slug": "mar_roca",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/mar_roca/mar_roca_BaseColor.png",
+            "normal": "textures/mar_roca/mar_roca_Normal.png",
+            "roughness": "textures/mar_roca/mar_roca_Roughness.png",
+            "metallic": "textures/mar_roca/mar_roca_Metallic.png",
+            "aO": "textures/mar_roca/mar_roca_AO.png",
+            "maskMap": "textures/mar_roca/mar_roca_MaskMap.png",
+            "metallicSmoothness": "textures/mar_roca/mar_roca_MetallicSmoothness.png"
+          },
+          "texelDensity": 2731,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "triangleCount": 14432,
+      "triangleCountByLod": {
+        "LOD0": 14432,
+        "LOD1": 7708,
+        "LOD2": 2576
+      },
+      "web": "assets/city-668/web.glb"
+    },
+    {
+      "id": "city-669",
+      "name": "Pala simple de canoa",
+      "description": "Pala de madera de 1,52 m con empuñadura redondeada.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Marina"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "prop",
+      "interactive": false,
+      "interaction": "",
+      "status": "exportado",
+      "dimensions": [
+        1.52,
+        0.172,
+        0.044
+      ],
+      "materials": [
+        "Roble natural"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-669/model.blend",
+      "fbx": "assets/city-669/model.fbx",
+      "thumbnail": "assets/city-669/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "requiere_revision",
+        "comment": "estan separadas las partes , tiene que estar unidas"
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por revisar el desgaste de la empuñadura y el borde de la pala.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-669-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-669-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Roble natural",
+          "slug": "roble_natural",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/roble_natural/roble_natural_BaseColor.png",
+            "normal": "textures/roble_natural/roble_natural_Normal.png",
+            "roughness": "textures/roble_natural/roble_natural_Roughness.png",
+            "metallic": "textures/roble_natural/roble_natural_Metallic.png",
+            "aO": "textures/roble_natural/roble_natural_AO.png",
+            "maskMap": "textures/roble_natural/roble_natural_MaskMap.png",
+            "metallicSmoothness": "textures/roble_natural/roble_natural_MetallicSmoothness.png"
+          },
+          "texelDensity": 5120,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "triangleCount": 1544,
+      "triangleCountByLod": {
+        "LOD0": 1544,
+        "LOD1": 756,
+        "LOD2": 334
+      },
+      "web": "assets/city-669/web.glb"
+    },
+    {
+      "id": "city-670",
+      "name": "Pala doble de kayak",
+      "description": "Remo de 2,20 m con hojas asimétricas y eje desmontable.",
+      "category": "Náutica y costa",
+      "tags": [
+        "Náutica y costa",
+        "Agua",
+        "Costa",
+        "Marina"
+      ],
+      "sourceId": null,
+      "source": "Ampliación Náutica y costa · 655–670",
+      "type": "prop",
+      "interactive": false,
+      "interaction": "",
+      "status": "exportado",
+      "dimensions": [
+        2.2,
+        0.168,
+        0.039
+      ],
+      "materials": [
+        "Acero inoxidable cepillado",
+        "Plástico azul de cable",
+        "Plástico negro satinado"
+      ],
+      "lod": [
+        "LOD0",
+        "LOD1",
+        "LOD2"
+      ],
+      "animations": [],
+      "blend": "assets/city-670/model.blend",
+      "fbx": "assets/city-670/model.fbx",
+      "thumbnail": "assets/city-670/thumbnail.png",
+      "urp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "hdrp": "importado y validado (U1 y recorrido U2 de marina, paso 53)",
+      "approvals": {
+        "aaa": "pendiente",
+        "realism": "pendiente"
+      },
+      "humanReview": {
+        "status": "requiere_revision",
+        "comment": "estan separadas las partes"
+      },
+      "quality": {
+        "level": "Validación técnica y jugable",
+        "reviewed": true,
+        "review": "escala, PBR, LOD, renders y recorrido U2 de marina en URP y HDRP",
+        "date": "2026-11-16",
+        "result": "No demostrado",
+        "notes": "Queda por revisar el desgaste de las palas y la unión del eje.",
+        "evidence": [
+          "registro/evidencias/nautica-655-670/revision/city-670-general.png",
+          "registro/evidencias/nautica-655-670/revision/city-670-cerca.png"
+        ]
+      },
+      "materialProfiles": [
+        {
+          "name": "Acero inoxidable cepillado",
+          "slug": "acero_cepillado",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/acero_cepillado/acero_cepillado_BaseColor.png",
+            "normal": "textures/acero_cepillado/acero_cepillado_Normal.png",
+            "roughness": "textures/acero_cepillado/acero_cepillado_Roughness.png",
+            "metallic": "textures/acero_cepillado/acero_cepillado_Metallic.png",
+            "aO": "textures/acero_cepillado/acero_cepillado_AO.png",
+            "maskMap": "textures/acero_cepillado/acero_cepillado_MaskMap.png",
+            "metallicSmoothness": "textures/acero_cepillado/acero_cepillado_MetallicSmoothness.png"
+          },
+          "texelDensity": 2048,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico azul de cable",
+          "slug": "plastico_azul",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_azul/plastico_azul_BaseColor.png",
+            "normal": "textures/plastico_azul/plastico_azul_Normal.png",
+            "roughness": "textures/plastico_azul/plastico_azul_Roughness.png",
+            "metallic": "textures/plastico_azul/plastico_azul_Metallic.png",
+            "aO": "textures/plastico_azul/plastico_azul_AO.png",
+            "maskMap": "textures/plastico_azul/plastico_azul_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_azul/plastico_azul_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "Plástico negro satinado",
+          "slug": "plastico_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/plastico_negro/plastico_negro_BaseColor.png",
+            "normal": "textures/plastico_negro/plastico_negro_Normal.png",
+            "roughness": "textures/plastico_negro/plastico_negro_Roughness.png",
+            "metallic": "textures/plastico_negro/plastico_negro_Metallic.png",
+            "aO": "textures/plastico_negro/plastico_negro_AO.png",
+            "maskMap": "textures/plastico_negro/plastico_negro_MaskMap.png",
+            "metallicSmoothness": "textures/plastico_negro/plastico_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        }
+      ],
+      "triangleCount": 1500,
+      "triangleCountByLod": {
+        "LOD0": 1500,
+        "LOD1": 772,
+        "LOD2": 356
+      },
+      "web": "assets/city-670/web.glb"
     }
   ]
 }

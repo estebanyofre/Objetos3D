@@ -216,7 +216,8 @@ def _source(entry, kind):
         path = POLYHAVEN / name / "textures" / f"{name}_{suffix}_2k.jpg"
         return path if path.exists() else None
     folder = DOWNLOADS / entry["src"]
-    hits = sorted(folder.glob(f"{entry['src']}_*-JPG_{kind}.jpg"))
+    resolution = entry.get("source_resolution", "*")
+    hits = sorted(folder.glob(f"{entry['src']}_{resolution}-JPG_{kind}.jpg"))
     return hits[0] if hits else None
 
 

@@ -2,7 +2,7 @@
 
 Para conocer la cobertura real y elegir el siguiente lote, consultá [CONTINUAR.md](../Catalogo/registro/CONTINUAR.md) y el [inventario verificado](../Catalogo/registro/INVENTARIO-VERIFICADO.md).
 
-Los proyectos URP y HDRP utilizan Unity 6000.6.7f1 y el mismo código fuente en `Shared`. Ejecutar `Preparar.ps1` después de modificar ese código para sincronizarlo en los proyectos. Abrir cada proyecto desde Unity Hub y ejecutar `Ciudad > Importar catálogo y crear escena`. El importador lee `Catalogo/manifest.json` y los modelos y miniaturas locales, genera prefabs, materiales específicos del pipeline y la escena `Assets/City/Generated/EscenaPiloto.unity`.
+Los proyectos URP y HDRP utilizan Unity 6000.6.9f1 y el mismo código fuente en `Shared`. Ejecutar `Preparar.ps1` después de modificar ese código para sincronizarlo en los proyectos. Abrir cada proyecto desde Unity Hub y ejecutar `Ciudad > Importar catálogo y crear escena`. El importador lee `Catalogo/manifest.json` y los modelos y miniaturas locales, genera prefabs, materiales específicos del pipeline y la escena `Assets/City/Generated/EscenaPiloto.unity`.
 
 La escena permite desplazarse con WASD, mirar con el ratón y accionar elementos con E. Escape libera el cursor. El buscador está disponible en `Ciudad > Buscar catálogo`.
 
@@ -13,6 +13,8 @@ Para reimportar una selección, definir `CITY_ASSET_IDS` con los IDs exportados 
 `Ciudad > Importar prefabs del catálogo` actualiza los modelos exportados sin rehacer la escena (CLI: `CityCatalog.Editor.CityCatalogTools.ImportPrefabs`). `Ciudad > Buscar catálogo` muestra los prefabs fijos, los empujables con su masa en kg y las fichas que todavía no tienen modelo. Se pueden localizar los prefabs desde la ficha.
 
 Los prefabs tienen colisión desde el LOD principal: cajas por pieza y malla en pasos, arcos y rampas donde hace falta conservar la forma. Los objetos sueltos seleccionados llevan un `Rigidbody` dinámico con gravedad y masa estimada en `CityCatalogPhysics.cs`. Se empujan caminando contra ellos con el jugador de la escena. Las piezas instaladas o pesadas conservan colisión fija. `Ciudad > Validar física del catálogo` comprueba cobertura, colisiones y masas; deja un CSV por pipeline en `Catalogo/registro/evidencias/prefabs-fisica-unity` (CLI: `CityCatalog.Editor.CityCatalogValidation.ValidatePhysics`).
+
+El ensayo automatizado de empuje se ejecuta en ambos proyectos con `-batchmode -nographics -executeMethod CityCatalog.Editor.CityPushVerification.Run`. Entra en Play Mode con una escena temporal y comprueba el contacto del jugador, la gravedad y el paso sobre decoración. El ensayo cierra el editor al terminar.
 
 La creación de prefabs y escena no equivale a aprobar el asset. Es necesario comprobar en el editor ambos pipelines, materiales, clips, colisiones y rendimiento. Los proyectos necesitan resolver los paquetes URP/HDRP y una licencia funcional de Unity.
 
@@ -40,7 +42,7 @@ Ejecutá desde la raíz. Ajustá el ejecutable y los IDs. Elegí un nombre de ev
 
 ```powershell
 ./unity/Preparar.ps1
-$unity = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Unity.exe'
+$unity = 'C:/Program Files/Unity/Hub/Editor/6000.6.9f1/Editor/Unity.exe'
 $env:CITY_ASSET_IDS = 'city-200,city-201'
 $env:CITY_EVIDENCIA = 'lote-en-revision'
 $evidencia = Join-Path (Resolve-Path 'Catalogo/registro/evidencias') $env:CITY_EVIDENCIA

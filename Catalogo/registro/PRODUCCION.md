@@ -21,13 +21,17 @@ El lote agrega bolsas y acumulaciones, papeles sueltos, hojarasca, residuos, mus
 
 Para reconstruirlo en Windows, con la biblioteca PBR del proyecto preparada, ejecutá `./tools/download_environment.ps1` para obtener los fotoescaneos y mapas CC0 y `./tools/environment_prints.ps1` para los impresos. `./tools/produce_environment.ps1` genera los modelos, prepara el visor, guarda los renders y ejecuta la validación de ambos proyectos de Unity. Usá `-Stage Build`, `Prepare`, `Review`, `URP` o `HDRP` para repetir una etapa. `-ChangedIds` limita las reconstrucciones y exportaciones a los IDs corregidos. El ensayo de Unity genera `PatioCervecero.unity` en cada proyecto.
 
+## Náutica y costa, city-655–670
+
+Cuatro embarcaciones, dos boyas laterales, una marina modular, tramos de costa y accesorios. Las referencias, la línea de agua, la reconstrucción y el uso en Unity están en [NÁUTICA Y COSTA](NAUTICA-Y-COSTA.md). El generador `tools/nautical.py` usa la biblioteca PBR compartida y fuentes CC0 nativas 4K para superficies principales.
+
 ## Herramientas: plugins y CLI
 
 | Herramienta | Estado comprobado el 2026-11-07 | Uso |
 |---|---|---|
 | Blender 5.2 CLI (`blender -b --factory-startup --python ...`) | Funciona | Todo el modelado, la conversión de texturas, las exportaciones y las miniaturas |
 | Plugin MCP de Blender (`blender_mcp.py` en el perfil de usuario de Blender 5.2) | Instalado; el servidor `blender-mcp.exe` está corriendo | Esta sesión de Claude Code no tiene herramientas MCP conectadas, así que no se pudo usar. Para usarlo, agregar el servidor MCP a la configuración de Claude Code |
-| Unity 6000.6.7f1 CLI (`Unity.exe -batchmode -projectPath ... -executeMethod ...`) | Funciona | Importación, prefabs, validación U1, escenas y capturas |
+| Unity 6000.6.9f1 CLI (`Unity.exe -batchmode -projectPath ... -executeMethod ...`) | Funciona | Importación, prefabs, validación U1, escenas y capturas |
 | Plugin MCP de Unity (skill `unity-mcp-skill`) | El paquete MCP **no está instalado** en `unity/URP` ni en `unity/HDRP` (no figura en `Packages/manifest.json`), y no hay herramientas MCP conectadas | Para usarlo, instalar el paquete MCP for Unity en los proyectos y conectar el servidor |
 | Editor de Unity abierto por el usuario | El proyecto URP estaba abierto (existe `unity/URP/Temp/UnityLockfile`) | Mientras esté abierto, la CLI solo puede trabajar sobre HDRP. Hay que cerrar el editor para validar URP por CLI |
 

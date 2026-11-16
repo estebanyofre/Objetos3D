@@ -161,9 +161,9 @@ namespace CityCatalog.Editor
         public static void CheckNegative()
         {
             EditorSceneManager.OpenScene(Root + "/EscenaPiloto.unity");
-            var table = Object.FindObjectsByType<Transform>(FindObjectsSortMode.InstanceID).First(t => t.name.StartsWith("city-041"));
+            var table = Object.FindObjectsByType<Transform>().First(t => t.name.StartsWith("city-041"));
             table.position = new Vector3(4.65f, 0, -0.07f);   // encima de la silla sur: superposición
-            var armchair = Object.FindObjectsByType<Transform>(FindObjectsSortMode.InstanceID).First(t => t.name.StartsWith("city-029"));
+            var armchair = Object.FindObjectsByType<Transform>().First(t => t.name.StartsWith("city-029"));
             armchair.position = new Vector3(2.5f, 0, 0);       // en el comedor y en el barrido de la puerta interior
             Check("distribucion-prueba-negativa");
             EditorSceneManager.OpenScene(Root + "/EscenaPiloto.unity");   // descarta el cambio
@@ -172,9 +172,9 @@ namespace CityCatalog.Editor
         private static void Check(string label)
         {
             if (label == "distribucion" && SceneManager_ActivePath() != Root + "/EscenaPiloto.unity") EditorSceneManager.OpenScene(Root + "/EscenaPiloto.unity");
-            var furniture = Object.FindObjectsByType<Transform>(FindObjectsSortMode.InstanceID)
+            var furniture = Object.FindObjectsByType<Transform>()
                 .Where(t => t.parent != null && (t.parent.name == "Dormitorio" || t.parent.name == "Comedor")).Select(t => t.gameObject).ToArray();
-            var walls = Object.FindObjectsByType<Transform>(FindObjectsSortMode.InstanceID)
+            var walls = Object.FindObjectsByType<Transform>()
                 .Where(t => t.parent != null && t.parent.name == "Muros").Select(t => t.gameObject).ToArray();
             var problems = new List<string>();
             var report = new StringBuilder("{\"muebles\":[");

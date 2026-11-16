@@ -6,7 +6,7 @@ $ErrorActionPreference='Stop'
 $root=Split-Path $PSScriptRoot
 Set-Location $root
 $blender='C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
-$unity='C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Unity.exe'
+$unity='C:/Program Files/Unity/Hub/Editor/6000.6.9f1/Editor/Unity.exe'
 $evidence=Join-Path $root 'Catalogo/registro/evidencias/ambiente-595-654'
 New-Item -ItemType Directory -Force $evidence | Out-Null
 $selection=@(); $ids=@()

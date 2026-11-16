@@ -1317,3 +1317,32 @@ Pedido del usuario: "terminar de generar los modelos". Se produjeron todos los I
 - **Documentación:** el comando quedó mencionado en `AGENTS.md` (Development Commands), `README.md` (sección "Llevar la biblioteca a otro proyecto") y `CONTINUAR.md` (Biblioteca exportable).
 - **Instalación:** Package Manager > + > Add package from disk, eligiendo el `package.json` de la carpeta del paquete. No instalarlo en `unity/URP` ni `unity/HDRP`: comparten GUID con `Assets/City/Generated`.
 - **Pendiente:** repetir en un proyecto URP vacío la comprobación de referencias de la 1.1.0 (paso 47) con los 654 prefabs.
+
+## Migración a Unity 6000.6.9f1 — 2026-11-16
+
+- Alcance: proyectos URP y HDRP y los 654 prefabs presentes; sin cambios de IDs ni de contenido de assets.
+- Ambos proyectos se abrieron y compilaron con Unity 6000.6.9f1 (8c45277fb9c5), conservando los paquetes del pipeline 17.6.0. Se actualizaron las instrucciones y el script de producción.
+- Validación automática U1: URP, 654 prefabs y 0 con problemas; HDRP, 654 prefabs y 0 con problemas. Informes y registros en `evidencias/migracion-unity-6000.6.9f1/`.
+- U2: pendiente de prueba visual y jugable en ambos pipelines; la validación automática no acredita la revisión humana ni el comportamiento en Play Mode.
+
+## Aviso HDRP y APIs de Unity — 2026-11-16
+
+- Unity Hub advierte sobre el futuro de HDRP para todas las versiones de editor. Se conserva el proyecto HDRP para compatibilidad; URP es el pipeline previsto por Unity para el futuro. HDRP 17.6.0 coincide con el paquete integrado en Unity 6000.6.9f1.
+- Se actualizaron las búsquedas de objetos que utilizaban sobrecargas obsoletas en los scripts compartidos y se sincronizaron ambos proyectos.
+- Compilación y validación automática: 654 prefabs en URP y 654 en HDRP, sin problemas; sin advertencias CS0618 en los registros. Evidencia: `evidencias/apis-unity-6000.6.9f1/`. U2 visual y jugable pendiente en ambos pipelines.
+
+## Paso 53. Náutica y costa, city-655–670 — 2026-11-16
+
+- **Alcance.** Cuatro embarcaciones, dos boyas IALA B, un conjunto de marina, tres módulos costeros y dos remos. Cada ficha tiene Blender, FBX, miniatura, GLB y copia para el visor local. Las referencias de medidas y la reconstrucción están en [Náutica y costa](NAUTICA-Y-COSTA.md).
+- **Blender 5.3.** Reimportación de los 16 FBX, tres niveles de detalle con recuentos decrecientes, medidas dentro de 2,5 cm respecto de los ejes de referencia y retorno de los dos clips a su pose inicial. Se midió la densidad de texel por triángulo LOD0. Los mapas principales nuevos usan fuentes nativas 4K de ambientCG con SHA-256 en el informe de descargas. [FBX](evidencias/nautica-655-670/validacion-blender.json) · [Texel](evidencias/nautica-655-670/texel-1024.json) · [Fuentes](evidencias/nautica-655-670/fuentes-texturas.json)
+- **Catálogo.** Las cuatro pruebas del servidor pasaron. Chrome mostró las 16 fichas al filtrar por Náutica y costa y cargó los 16 GLB desde la vista local. [Verificación del catálogo](evidencias/nautica-655-670/catalogo-chrome.json)
+- **Unity 6000.6.9f1.** URP y HDRP importaron 16 prefabs por pipeline, con cero problemas U1. La escena `Marina.unity` usa una lámina de agua de referencia y permite recorrer el paseo, la pasarela y los pontones. Los informes de Play Mode detallan los recorridos y las pruebas de escotillas y linternas. [U1 URP](evidencias/nautica-655-670/validacion-URP.json) · [U1 HDRP](evidencias/nautica-655-670/validacion-HDRP.json) · [Recorrido URP](evidencias/nautica-655-670/recorrido-URP/recorrido.txt) · [Recorrido HDRP](evidencias/nautica-655-670/recorrido-HDRP/recorrido.txt)
+- **Rendimiento.** 90 muestras por pipeline en Play Mode a 1600 × 900, con NVIDIA GeForce RTX 3050 Laptop GPU y D3D11. Medianas de hilo principal y GPU de cámara, respectivamente: URP 2,49 y 2,51 ms, HDRP 11,29 y 11,01 ms. El contador de GPU de fotograma completo quedó sin muestras. [Perfil URP](evidencias/nautica-655-670/recorrido-URP/perfil.csv) · [Perfil HDRP](evidencias/nautica-655-670/recorrido-HDRP/perfil.csv)
+- **Dictamen visual.** Los renders y las dos escenas quedan disponibles para revisión. La calificación AAAA sigue sin demostrarse. Queda por refinar el desgaste localizado en cascos, boyas y defensas, el detalle de equipamiento cercano en la semirrígida y el velero, y la continuidad visual de la humedad entre tramos costeros. Las revisiones humanas y las aprobaciones siguen pendientes. [Vistas generales](evidencias/nautica-655-670/galeria-nautica.png) · [Vistas cercanas](evidencias/nautica-655-670/galeria-cercana.png)
+
+## Paso 54. Física de objetos pequeños — 2026-11-16
+
+- Se incorporaron 28 objetos empujables con gravedad, colisión LOD0 y masa estimada en kilogramos. IDs agregados: city-007, 010, 146, 152, 153, 198, 205, 218, 290, 366, 519, 571–575, 583–588, 610, 629, 630, 665, 669 y 670. El jugador detecta los residuos pequeños a ras del suelo y limita su velocidad de empuje.
+- **U1 de física.** Unity 6000.6.9f1 reimportó los 28 prefabs por pipeline sin regenerar las escenas. URP y HDRP validaron 670 prefabs cada uno, con 125 empujables y cero errores. [URP](evidencias/fisica-objetos-pequenos/fisica-URP.csv) · [HDRP](evidencias/fisica-objetos-pequenos/fisica-HDRP.csv)
+- **U2 automatizado.** En ambos pipelines, el movimiento de `CityPlayer` desplazó el vaso 5,5 cm, la lata 5,8 cm, la caja 40,3 cm y la maceta 32,2 cm. El vaso y la lata se mantuvieron por debajo de 0,7 m/s. El muro bloqueó el paso, la hojarasca dejó pasar y el método que llama la tecla E activó la puerta. La prueba ejecutó la lógica del jugador en Play Mode mediante pasos de tiempo controlados, sin pulsaciones físicas. [URP](evidencias/fisica-objetos-pequenos/recorrido-URP.log) · [HDRP](evidencias/fisica-objetos-pequenos/recorrido-HDRP.log)
+- Pasaron las cuatro pruebas del servidor local.

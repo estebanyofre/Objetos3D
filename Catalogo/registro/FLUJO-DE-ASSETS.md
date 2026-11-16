@@ -1,6 +1,6 @@
 # Flujo de producción e integración por objeto
 
-Seguí este proceso para un ID existente del manifiesto. Para un lote, repetí los argumentos `--id` en las herramientas que los admiten. Usá Blender 5.2 y Unity `6000.6.7f1`, las versiones registradas para el proyecto. Abrí Unity Hub o verificá la instalación local antes de asumir que una herramienta, licencia o conexión MCP está disponible.
+Seguí este proceso para un ID existente del manifiesto. Para un lote, repetí los argumentos `--id` en las herramientas que los admiten. Usá Blender 5.2 y Unity `6000.6.9f1`, las versiones registradas para el proyecto. Abrí Unity Hub o verificá la instalación local antes de asumir que una herramienta, licencia o conexión MCP está disponible.
 
 ## 1. Identificar el objeto y preparar el modelo
 

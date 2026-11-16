@@ -5,7 +5,7 @@ Las descargas quedan en <carpeta_descargas>/<ID>/; nunca se ejecuta nada de su c
 """
 import hashlib
 import json
-import sys
+import argparse
 import urllib.request
 import zipfile
 from datetime import datetime
@@ -42,9 +42,15 @@ IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
 
 
 def main():
-    root, evidence = Path(sys.argv[1]), Path(sys.argv[2])
+    parser = argparse.ArgumentParser()
+    parser.add_argument("root", type=Path)
+    parser.add_argument("evidence", type=Path)
+    parser.add_argument("--asset-4k", action="append")
+    args = parser.parse_args()
+    root, evidence = args.root, args.evidence
     records = []
-    for asset_id, resolution in SELECTION.items():
+    selection = dict.fromkeys(args.asset_4k, "4K") if args.asset_4k else SELECTION
+    for asset_id, resolution in selection.items():
         url = f"https://ambientcg.com/get?file={asset_id}_{resolution}-JPG.zip"
         folder = root / asset_id
         folder.mkdir(parents=True, exist_ok=True)

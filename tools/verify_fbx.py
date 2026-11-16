@@ -8,6 +8,7 @@ from mathutils import Vector
 
 root = Path(__file__).resolve().parent.parent / "Catalogo"
 sys.path.insert(0, str(root.parent / "tools"))
+from nautical_specs import REFERENCE_AXES, SPECS as NAUTICAL
 from vegetation_specs import PLANTS, TREES
 
 parser = argparse.ArgumentParser()
@@ -73,6 +74,17 @@ for asset in assets:
     assert max(abs(a-b) for a,b in zip(size,asset["dimensions"])) < .025, (asset["id"],size,asset["dimensions"])
     row = {"id":asset["id"],"meshes":len(meshes),"sizeMeters":size,"animatedNodes":0}
     number = int(asset["id"].split("-")[1])
+    if number in NAUTICAL:
+        reference = REFERENCE_AXES.get(number, ())
+        assert all(abs(actual - expected) < .025 for actual, expected in zip(size, reference)), (
+            asset["id"], "medidas de referencia", size, reference)
+        row["referenceMeters"] = reference
+        row["trianglesByLod"] = {}
+        for level in range(3):
+            parts = [obj for obj in meshes if obj.name.endswith(f"_LOD{level}")]
+            assert parts, (asset["id"], f"Falta LOD{level}")
+            row["trianglesByLod"][f"LOD{level}"] = sum(
+                len(poly.vertices)-2 for obj in parts for poly in obj.data.polygons)
     if number in PLANTS or number in TREES:
         row["trianglesByLod"] = vegetation_lods(meshes, number)
     expected = asset.get("variant", {}).get("leafWidths", [])
@@ -89,7 +101,7 @@ for asset in assets:
             widths.append(round(width, 4))
         row["measuredLeafWidthsMeters"] = widths
     moving = []
-    if asset["interactive"]:
+    if asset["interactive"] and asset.get("interaction") != "linterna":
         assert last > first, (asset["id"], "sin ciclo de animación")
         initial = {o.name:o.matrix_world.copy() for o in scene.objects}
         scene.frame_set(round((first + last)/2))
@@ -99,7 +111,7 @@ for asset in assets:
             moving = [o.name for o in scene.objects if changed(o.matrix_world, initial[o.name])]
         assert moving, asset["id"]
         assert all(leaf.name in moving for leaf in leaves), (asset["id"], "alguna hoja no se mueve")
-        if asset.get("variant"):
+        if asset.get("variant") or asset.get("interaction") == "apertura":
             scene.frame_set(last)
             assert all(not changed(o.matrix_world, initial[o.name]) for o in scene.objects), (asset["id"], "no vuelve al cierre")
             row["cycleFrames"] = [first, last]

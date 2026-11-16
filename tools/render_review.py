@@ -244,7 +244,7 @@ for asset_id in args[1:]:
     floor.data.materials.append(floor_mat)
     setup(scene)
     number = int(asset_id.split("-")[1])
-    if number in PLANTS or number in TREES or 595 <= number <= 654:
+    if number in PLANTS or number in TREES or 595 <= number <= 670:
         scene.render.resolution_x, scene.render.resolution_y = 1120, 700
         scene.cycles.samples = 40
         scene.cycles.transparent_max_bounces = 16
@@ -264,7 +264,7 @@ for asset_id in args[1:]:
     elif number in PLANTS:
         focus = Vector((center.x, center.y - size.y * .15, hi.z - size.z * .31))
         camera(scene, (focus.x + .40, focus.y - .78, 1.65), focus)
-    elif 595 <= number <= 654 and not 641 <= number <= 646:
+    elif 595 <= number <= 670 and not 641 <= number <= 646:
         reach = max(.18,min(.8,max(size.x,size.y)*.65))
         camera(scene, center+Vector((reach*.35,-reach,reach*.9)),center)
     elif asset_id in CLOSE:
@@ -273,6 +273,13 @@ for asset_id in args[1:]:
         camera(scene, Vector((focus.x + .35, focus.y - .9, 1.65)), focus)
     scene.render.filepath = str(out / f"{asset_id}-cerca.png")
     bpy.ops.render.render(write_still=True)
+    if 655 <= number <= 658:
+        floor.hide_render = True
+        focus = Vector((center.x, center.y, lo.z * .5))
+        under = Vector((center.x + size.x * .28, center.y - size.x * .98, lo.z - size.x * .13))
+        camera(scene, under, focus)
+        scene.render.filepath = str(out / f"{asset_id}-casco.png")
+        bpy.ops.render.render(write_still=True)
     if asset_id == "city-029":
         light = bpy.data.lights.new("Relleno para inspeccionar costuras", "AREA")
         light.energy = 120

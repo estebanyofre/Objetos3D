@@ -183,9 +183,9 @@ namespace CityCatalog.Editor
             cam.targetTexture = rt;
             int count = 0;
             // Los carteles quedan delante de cada objeto: se ocultan para que no tapen las capturas de piezas chicas.
-            var labels = Object.FindObjectsByType<MeshRenderer>(FindObjectsSortMode.None).Where(r => r.gameObject.name.StartsWith("Cartel ")).ToArray();
+            var labels = Object.FindObjectsByType<MeshRenderer>().Where(r => r.gameObject.name.StartsWith("Cartel ")).ToArray();
             foreach (var r in labels) r.enabled = false;
-            foreach (var row in Object.FindObjectsByType<Transform>(FindObjectsSortMode.None).Where(t => t.parent == null && t.name.StartsWith("Fila ")))
+            foreach (var row in Object.FindObjectsByType<Transform>().Where(t => t.parent == null && t.name.StartsWith("Fila ")))
             {
                 foreach (Transform child in row)
                 {

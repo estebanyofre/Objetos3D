@@ -15,6 +15,7 @@ namespace CityCatalog
         private float pitch;
         private float verticalSpeed;
         private Vector3 walkingDirection;
+        private float movementDeltaTime;
 
         private void Awake()
         {
@@ -33,14 +34,37 @@ namespace CityCatalog
                 view.transform.localRotation = Quaternion.Euler(pitch, 0, 0);
             }
             Vector3 move = transform.right * Input.GetAxisRaw("Horizontal") + transform.forward * Input.GetAxisRaw("Vertical");
-            move = Vector3.ClampMagnitude(move, 1) * speed;
+            Move(move, Time.deltaTime);
+            if (Input.GetKeyDown(KeyCode.E)) Interact();
+        }
+
+        private void Interact()
+        {
+            if (!Physics.Raycast(view.transform.position, view.transform.forward, out var hit, 3f)) return;
+            if (hit.collider.GetComponentInParent<CityInteraction>() is CityInteraction interaction)
+                interaction.Toggle();
+            else
+                hit.collider.GetComponentInParent<CityBeacon>()?.Toggle();
+        }
+
+        internal void Move(Vector3 input, float deltaTime)
+        {
+            Vector3 move = Vector3.ClampMagnitude(input, 1) * speed;
             walkingDirection = move.normalized;
+            movementDeltaTime = deltaTime;
             pushedBodies.Clear();
-            verticalSpeed = controller.isGrounded ? -1 : verticalSpeed + Physics.gravity.y * Time.deltaTime;
+            verticalSpeed = controller.isGrounded ? -1 : verticalSpeed + Physics.gravity.y * deltaTime;
             move.y = verticalSpeed;
-            controller.Move(move * Time.deltaTime);
-            if (Input.GetKeyDown(KeyCode.E) && Physics.Raycast(view.transform.position, view.transform.forward, out var hit, 3f))
-                hit.collider.GetComponentInParent<CityInteraction>()?.Toggle();
+            controller.Move(move * deltaTime);
+
+            // La cápsula redondeada puede pasar por encima de residuos que quedan a ras del suelo.
+            if (!controller.isGrounded || walkingDirection == Vector3.zero) return;
+            Bounds bounds = controller.bounds;
+            var foot = new Vector3(bounds.center.x, bounds.min.y - controller.skinWidth + .016f, bounds.center.z);
+            if (Physics.SphereCast(foot, .012f, walkingDirection, out RaycastHit hit,
+                controller.radius, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore) &&
+                hit.rigidbody != null && hit.rigidbody.mass < .1f)
+                Push(hit.rigidbody, walkingDirection, 1f);
         }
 
         private void OnControllerColliderHit(ControllerColliderHit hit)
@@ -49,12 +73,18 @@ namespace CityCatalog
             // No aplicar empuje a objetos bajo los pies ni al pasar de costado.
             if (body == null || body.isKinematic || Mathf.Abs(hit.normal.y) > 0.6f) return;
             Vector3 away = Vector3.ProjectOnPlane(-hit.normal, Vector3.up).normalized;
-            float contact = Vector3.Dot(walkingDirection, away);
-            float speedLeft = speed - Vector3.Dot(body.linearVelocity, away);
-            if (contact < 0.2f || speedLeft <= 0f || !pushedBodies.Add(body)) return;
+            Push(body, away, Vector3.Dot(walkingDirection, away));
+        }
+
+        private void Push(Rigidbody body, Vector3 direction, float contact)
+        {
+            if (body.isKinematic || contact < .2f) return;
+            float speedLimit = Mathf.Min(speed, .8f + body.mass * 4f);
+            float speedLeft = speedLimit - Vector3.Dot(body.linearVelocity, direction);
+            if (speedLeft <= 0f || !pushedBodies.Add(body)) return;
             // El mismo empuje produce menos aceleración en los objetos más pesados.
-            float impulse = Mathf.Min(pushForce * contact * Time.deltaTime, body.mass * speedLeft);
-            body.AddForce(away * impulse, ForceMode.Impulse);
+            float impulse = Mathf.Min(pushForce * contact * movementDeltaTime, body.mass * speedLeft);
+            body.AddForce(direction * impulse, ForceMode.Impulse);
         }
     }
 }

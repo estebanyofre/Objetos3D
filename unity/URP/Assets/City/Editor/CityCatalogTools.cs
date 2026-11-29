@@ -16,7 +16,9 @@ namespace CityCatalog.Editor
         public bool interactive;
         public int triangleCount;
         public MaterialProfile[] materialProfiles;
+        public VehicleFinishEntry[] vehicleFinishes;
     }
+    [Serializable] public sealed class VehicleFinishEntry { public string id, label, slug; }
     [Serializable] public sealed class MaterialProfile
     {
         public string name, slug;
@@ -32,10 +34,31 @@ namespace CityCatalog.Editor
 
     public static class CityCatalogTools
     {
-        private const string Root = "Assets/City/Generated";
+        private const string ProductionRoot = "Assets/City/Generated";
+        private static string Root => previewDirectory == null ? ProductionRoot : ProductionRoot + "/ReferenceVehiclePilot";
+        private static string previewDirectory;
         private static string Workspace => Path.GetFullPath(Path.Combine(Application.dataPath, "../../.."));
         private static string CatalogDir => Path.Combine(Workspace, "Catalogo");
-        private static string Manifest => Path.Combine(CatalogDir, "manifest.json");
+        private static string Manifest => Path.Combine(previewDirectory ?? CatalogDir, "manifest.json");
+
+        public static void ImportReferenceVehiclePilot()
+        {
+            string path = Environment.GetEnvironmentVariable("CITY_VEHICLE_PREVIEW");
+            if (string.IsNullOrWhiteSpace(path))
+                throw new InvalidDataException("CITY_VEHICLE_PREVIEW debe apuntar a la carpeta del piloto.");
+            previewDirectory = Path.GetFullPath(path);
+            try
+            {
+                Import(createScene: false);
+                var preview = JsonUtility.FromJson<Catalog>(File.ReadAllText(Manifest));
+                CityCatalogValidation.ValidateSelection(preview.assets.Select(entry => entry.id).ToHashSet(), Root);
+            }
+            finally { previewDirectory = null; }
+        }
+
+        private static string ModelSource(Entry entry, string file) => previewDirectory == null
+            ? Path.Combine(CatalogDir, "assets", entry.id, file)
+            : Path.Combine(previewDirectory, entry.id, file);
 
         [MenuItem("Ciudad/Importar catálogo y crear escena")]
         public static void ImportCatalog() => Import(createScene: true);
@@ -58,7 +81,7 @@ namespace CityCatalog.Editor
                 .Split(',').Select(id => id.Trim()).Where(id => id.Length > 0).ToHashSet();
             var entries = selected.Count == 0 ? catalog.assets : catalog.assets.Where(entry => selected.Contains(entry.id)).ToArray();
             if (selected.Count > 0 && (entries.Length != selected.Count ||
-                entries.Any(entry => !File.Exists(Path.Combine(CatalogDir, "assets", entry.id, "model.fbx")))))
+                entries.Any(entry => !File.Exists(ModelSource(entry, "model.fbx")))))
                 throw new InvalidDataException("CITY_ASSET_IDS debe contener IDs de modelos exportados.");
             Directory.CreateDirectory(Root);
             Directory.CreateDirectory(Root + "/Models");
@@ -68,7 +91,7 @@ namespace CityCatalog.Editor
             Directory.CreateDirectory(Root + "/Materials");
             File.Copy(Manifest, Root + "/manifest.json", true);
             AssetDatabase.Refresh();
-            ConfigurePipeline();
+            if (previewDirectory == null) ConfigurePipeline();
             processed.Clear();
             int imported = 0;
             var preview = EditorSceneManager.NewPreviewScene();
@@ -76,16 +99,17 @@ namespace CityCatalog.Editor
             {
                 foreach (Entry entry in entries)
                 {
-                    string source = Path.Combine(CatalogDir, "assets", entry.id, "model.fbx");
+                    string source = ModelSource(entry, "model.fbx");
                     if (!File.Exists(source)) continue;
                     string model = Root + "/Models/" + entry.id + ".fbx";
                     if (CopyIfChanged(source, model) || AssetImporter.GetAtPath(model) == null)
                         AssetDatabase.ImportAsset(model, ImportAssetOptions.ForceSynchronousImport);
-                    string image = Path.Combine(CatalogDir, "assets", entry.id, "thumbnail.png");
+                    string image = ModelSource(entry, "thumbnail.png");
                     if (File.Exists(image)) CopyIfChanged(image, Root + "/Thumbnails/" + entry.id + ".png");
                     var importer = (ModelImporter)AssetImporter.GetAtPath(model);
                     // Evita desenvolver UV2 en las mallas más pesadas (por ejemplo, árboles fotoescaneados).
-                    bool lightmapUV = entry.triangleCount <= 150000;
+                    // Los vehículos con acabados intercambiables usan sondas en vez de lightmaps estáticos.
+                    bool lightmapUV = entry.triangleCount <= 150000 && !(entry.vehicleFinishes?.Length > 0);
                     if (importer.animationType != ModelImporterAnimationType.Generic || !importer.importAnimation ||
                         importer.generateSecondaryUV != lightmapUV || importer.importNormals != ModelImporterNormals.Import ||
                         !importer.useFileScale || importer.globalScale != 1f)
@@ -140,6 +164,10 @@ namespace CityCatalog.Editor
             }
             CityCatalogPhysics.Configure(root, entry);
             ConfigureLods(root, CityCatalogPhysics.IsVegetation(entry) || CityCatalogPhysics.UsesDressingRendering(entry.id));
+            if (HasVehicleLights(entry.id))
+                ConfigureVehicleLights(root);
+            if (entry.vehicleFinishes?.Length > 0)
+                ConfigureVehicleFinishes(root, entry);
             if (entry.interaction == "linterna")
             {
                 var lenses = root.GetComponentsInChildren<MeshRenderer>()
@@ -201,6 +229,46 @@ namespace CityCatalog.Editor
             UnityEngine.Object.DestroyImmediate(root);
             if (!saved) throw new IOException("No se pudo guardar el prefab: " + entry.id);
         }
+
+        internal static bool HasVehicleLights(string id) =>
+            id is "city-225" or "city-226" or "city-227" or "city-228" or
+                  "city-275" or "city-276" or "city-277" or "city-278" or
+                  "city-279" or "city-280" or "city-281" or "city-282" or "city-283" or
+                  "city-284" or "city-287" or "city-288" or "city-299" or "city-314" or
+                  "city-371" or "city-372" or "city-373" or "city-374" or "city-375" or
+                  "city-376" or "city-377" or "city-378" or "city-379" or "city-658" or
+                  "city-671" or "city-672" or "city-673" or "city-674" or "city-675";
+
+        private static void ConfigureVehicleLights(GameObject root)
+        {
+            string emission = IsHdrp ? "_EmissiveColor" : "_EmissionColor";
+            var targets = root.GetComponentsInChildren<MeshRenderer>()
+                .Where(renderer => IsVehicleLens(renderer.name))
+                .SelectMany(renderer => renderer.sharedMaterials
+                    .Select((material, slot) => (material, slot))
+                    .Where(item => item.material != null && item.material.HasProperty(emission) &&
+                        item.material.GetColor(emission).maxColorComponent > 0.001f)
+                    .Select(item => new CityVehicleLights.Lens
+                    {
+                        renderer = renderer,
+                        slot = item.slot,
+                        emissionProperty = emission,
+                        emission = item.material.GetColor(emission)
+                    })).ToArray();
+            if (targets.Length == 0)
+                throw new InvalidDataException("Faltan materiales emisivos en " + root.name);
+            root.AddComponent<CityVehicleLights>().Configure(targets);
+        }
+
+        private static bool IsVehicleLens(string name) =>
+            name.StartsWith("Faro", StringComparison.Ordinal) ||
+            name.StartsWith("Cristal de óptica", StringComparison.Ordinal) ||
+            name.StartsWith("Vidrio de faro", StringComparison.Ordinal) ||
+            name.StartsWith("Piloto", StringComparison.Ordinal) ||
+            name.StartsWith("Luz trasera", StringComparison.Ordinal) ||
+            name.StartsWith("Luz de navegación", StringComparison.Ordinal) ||
+            name.StartsWith("Baliza", StringComparison.Ordinal) ||
+            name.StartsWith("Barra de luces", StringComparison.Ordinal);
 
         private static bool Varies(AnimationClip clip, EditorCurveBinding binding)
         {
@@ -268,21 +336,46 @@ namespace CityCatalog.Editor
             return AssetDatabase.LoadAssetAtPath<Texture2D>(target);
         }
 
+        private static void ConfigureVehicleFinishes(GameObject root, Entry entry)
+        {
+            var options = entry.vehicleFinishes.Select(finish =>
+            {
+                var profile = entry.materialProfiles?.FirstOrDefault(p => p.slug == finish.slug);
+                if (profile == null) throw new InvalidDataException($"Falta perfil de acabado {finish.slug} en {entry.id}.");
+                return new CityVehicleFinish.Finish
+                {
+                    id = finish.id, label = finish.label, material = ConvertMaterial(profile.name, profile),
+                };
+            }).ToArray();
+            var slots = root.GetComponentsInChildren<MeshRenderer>(true)
+                .SelectMany(renderer => renderer.sharedMaterials.Select((material, index) => (material, index))
+                    .Where(slot => slot.material == options[0].material)
+                    .Select(slot => new CityVehicleFinish.Slot { renderer = renderer, index = slot.index })).ToArray();
+            var finishes = root.AddComponent<CityVehicleFinish>();
+            finishes.Configure(options, slots);
+            if (!finishes.IsConfigured) throw new InvalidDataException($"Acabados sin asignar en {entry.id}.");
+        }
+
         private static Material ConvertMaterial(Material original, Entry entry)
         {
             if (original == null) return null;
             var profile = entry.materialProfiles?.FirstOrDefault(p => p.name == original.name);
-            string key = !string.IsNullOrEmpty(profile?.slug) ? profile.slug : entry.id + "_" + original.name;
+            return ConvertMaterial(original.name, profile, original, entry);
+        }
+
+        private static Material ConvertMaterial(string name, MaterialProfile profile, Material original = null, Entry entry = null)
+        {
+            string key = !string.IsNullOrEmpty(profile?.slug) ? profile.slug : entry?.id + "_" + name;
             string safe = string.Concat(key.Select(c => char.IsLetterOrDigit(c) || c == '_' ? c : '_'));
             // Un material por slug, compartido por todos los assets que lo usan.
             string path = Root + "/Materials/" + safe + ".mat";
             var material = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (material != null && processed.Contains(path)) return material;
             var shader = Shader.Find(IsHdrp ? "HDRP/Lit" : "Universal Render Pipeline/Lit");
-            if (shader == null) { Debug.LogError("Shader de pipeline no disponible para " + original.name); return original; }
+            if (shader == null) { Debug.LogError("Shader de pipeline no disponible para " + name); return original; }
             if (material == null)
             {
-                material = new Material(shader) { name = profile?.name ?? original.name };
+                material = new Material(shader) { name = profile?.name ?? name };
                 AssetDatabase.CreateAsset(material, path);
             }
             material.shader = shader;
@@ -292,7 +385,7 @@ namespace CityCatalog.Editor
             if (profile.textured && profile.textures != null)
             {
                 var baseMap = ImportTexture(profile.textures.baseColor, true, false,
-                    profile.alphaClip && (CityCatalogPhysics.IsVegetation(entry) || CityCatalogPhysics.UsesDressingRendering(entry.id)));
+                    profile.alphaClip && entry != null && (CityCatalogPhysics.IsVegetation(entry) || CityCatalogPhysics.UsesDressingRendering(entry.id)));
                 var normalMap = ImportTexture(profile.textures.normal, false, true);
                 if (IsHdrp)
                 {

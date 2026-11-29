@@ -145,7 +145,8 @@ def save(manifest):
         "", "El registro paso a paso con evidencia está en `registro/REGISTRO.md`.", ""]
     (CATALOG/"ESTADO.md").write_text("\n".join(lines),encoding="utf-8")
 
-def build(asset):
+def build(asset, output_root=None):
+    from vehicle_finish_specs import FINISHES, REFERENCES, manifest_finishes
     import bpy
     from mathutils import Vector
     import architecture
@@ -171,12 +172,15 @@ def build(asset):
     import vegetation_specs
     import environment_specs
     import nautical_specs
+    import vehicle_road_specs
     number = int(asset["id"].split("-")[1])
+    if number in (280, 299, 373, 675):
+        asset.update(interactive=True, interaction="apertura")
     animated = asset["interactive"] and asset.get("interaction") != "linterna"
     entryway = import_module(ENTRYWAY_BUILDERS[number]) if number in ENTRYWAY_BUILDERS else None
     if entryway:
         asset.update(entryway.SPECS[number])
-    out = CATALOG / "assets" / asset["id"]
+    out = (output_root if output_root is not None else CATALOG / "assets") / asset["id"]
     out.mkdir(parents=True,exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
@@ -184,6 +188,9 @@ def build(asset):
     scene.render.fps = 30
     scene.frame_start = 1
     scene.frame_end = 60 if animated else 1
+    if number in FINISHES:
+        import vehicle_reference
+        vehicle_reference.prepare_finishes(number)
     variant = asset.get("variant")
     if variant:
         module_name = next(module for numbers, _, _, module in OPENING_FAMILIES if number in numbers)
@@ -206,6 +213,9 @@ def build(asset):
     elif number in cityworks.BUILDERS:
         cityworks.build(number)
         asset["description"] = cityworks.DESCRIPTIONS[number]
+    elif number in vehicle_road_specs.NEW_ROAD:
+        import vehicle_road
+        vehicle_road.build(number)
     elif number in vehicles.BUILDERS:
         vehicles.build(number)
         asset["description"] = vehicles.DESCRIPTIONS[number]
@@ -257,7 +267,13 @@ def build(asset):
     else:
         architecture.build(number)
     import pbr
+    if number in FINISHES:
+        vehicle_reference.batch_opaque_details()
     pbr.finalize_scene(seed=number, lods=number not in vegetation_specs.SPECS)
+    if number in FINISHES:
+        vehicle_reference.assign_finishes(number)
+        asset["vehicleFinishes"] = manifest_finishes(number)
+        asset["modelSource"] = f"Modelado propio a partir de referencias/autos/{REFERENCES[number]}"
     scene.frame_set(1)
     bpy.context.view_layer.update()
     meshes = [obj for obj in scene.objects if obj.type=="MESH"]
@@ -318,6 +334,8 @@ def build(asset):
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.render.filepath = str(out/"thumbnail.png")
+    if number == 299:
+        scene.frame_set(30)
     bpy.ops.render.render(write_still=True)
     if variant and asset["interactive"]:
         variant.pop("measuredLeafWidthsMeters", None)
@@ -329,9 +347,11 @@ def build(asset):
         camera.data.ortho_scale = max(extent, max(open_max-open_min)) * 1.52
         scene.render.filepath = str(out/"thumbnail-open.png")
         bpy.ops.render.render(write_still=True)
-        variant["openThumbnail"] = (out/"thumbnail-open.png").relative_to(CATALOG).as_posix()
+        variant["openThumbnail"] = (out/"thumbnail-open.png").relative_to(output_root or CATALOG).as_posix()
     for field,file in (("blend","model.blend"),("fbx","model.fbx"),("thumbnail","thumbnail.png")):
-        asset[field] = (out/file).relative_to(CATALOG).as_posix()
+        asset[field] = (out/file).relative_to(output_root or CATALOG).as_posix()
+    for field in ("materialProfiles", "triangleCount", "triangleCountByLod"):
+        asset.pop(field, None)
     asset.update(status="exportado",dimensions=[round(x,3) for x in maximum-minimum],
         materials=materials,lod=["LOD0","LOD1","LOD2"],animations=["Ciclo 1–60"] if animated else [],
         type="variante arquitectónica" if variant else "modular" if 481 <= number <= 540 or 641 <= number <= 646 or number in nautical_specs.MODULAR else "prop",
@@ -351,6 +371,7 @@ def main():
     import vegetation_specs
     import environment_specs
     import nautical_specs
+    import vehicle_road_specs
 
     manifest_file = CATALOG/"manifest.json"
     manifest = json.loads(manifest_file.read_text(encoding="utf-8")) if manifest_file.exists() else initialize(args.source)
@@ -362,6 +383,7 @@ def main():
         environment_specs.register(manifest)
     if any(number in nautical_specs.SPECS for number in args.id or []):
         nautical_specs.register(manifest)
+    vehicle_road_specs.register(manifest, set(args.id or []))
     save(manifest)
     selection = PILOT if args.pilot else set(args.id or [])
     if args.openings:
@@ -375,6 +397,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-

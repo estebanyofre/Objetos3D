@@ -57,7 +57,7 @@ DESCRIPTIONS = {
     266: "Cafetería en planta baja con vidrieras, toldo, mesas en vereda y cartel.",
     267: "Estación de servicio con marquesina, islas de surtidores, tienda vidriada y pilón de precios.",
     268: "Taller mecánico con dos portones, oficina, cartel y elevador visible.",
-    269: "Estacionamiento multinivel de cuatro niveles con rampas, barandas, escalera y cartel.",
+    269: "Estacionamiento de cuatro niveles transitables con rampas alternadas, descansos, plazas señalizadas y escalera exterior.",
 }
 
 _STATE = {"geo": None, "shells": []}
@@ -1029,24 +1029,147 @@ def car_workshop():
 
 
 def parking_garage():
-    W, D, fh, levels = 40.0, 32.0, 3.0, 4
-    conc = M("hormigon")
-    for k in range(levels + 1):
-        box("Losa", (0, 0, k * fh + .15), (W, D, .30), conc, bevel=.02)
-        if k:
-            for s in (-1, 1):
-                box("Antepecho", (0, s * (D / 2 - .1), k * fh + .75), (W, .20, .9), conc, bevel=.01)
-                box("Antepecho", (s * (W / 2 - .1), 0, k * fh + .75), (.20, D, .9), conc, bevel=.01)
-    for x in [-W / 2 + 1 + k * 7.6 for k in range(6)]:
-        for y in [-D / 2 + 1 + k * 7.5 for k in range(5)]:
-            box("Columna", (x, y, levels * fh / 2), (.6, .6, levels * fh), conc, bevel=.01)
+    geo = Geo()
+    T = Matrix.Identity(4)
+    levels, rise, base, slab = 4, 3.0, .30, .30
+    lanes = ((5.0, 12.5), (12.5, 20.0))
+
+    def block(group, lo, hi, material="hormigon"):
+        geo.box(group, material, T, lo, hi)
+
+    def slab_at(group, x0, x1, y0, y1, z):
+        block(group, (x0, y0, z - slab), (x1, y1, z))
+
+    def barrier(x0, x1, y0, y1, z):
+        block("Protecciones", (x0, y0, z), (x1, y1, z + 1.10))
+
+    def grade_strip(group, material, x0, x1, stations, bottom, top):
+        profile = [(y, z + bottom) for y, z in stations]
+        profile += [(y, z + top) for y, z in reversed(stations)]
+        geo.prism_u(group, material, T, x0, x1, profile)
+
     for k in range(levels):
-        r = box("Rampa", (W / 2 - 4.0, 0, k * fh + fh / 2 + .15), (6.0, 14.0, .30), conc, bevel=.02)
-        r.rotation_euler.x = math.atan2(fh, 14.0) * (1 if k % 2 == 0 else -1)
-    box("Torre de escalera", (-W / 2 + 2.5, -D / 2 + 2.5, levels * fh / 2 + 1.0), (4.0, 4.0, levels * fh + 2.0), M("revoque"), bevel=.02)
-    _sign("ESTACIONAMIENTO", 0, -D / 2, fh * 1.5, 14.0, 1.2, bg="esmalte_azul")
-    box("Barrera", (5.0, -D / 2 - .5, 1.0), (3.5, .08, .1), M("esmalte_rojo"), bevel=.01)
-    text_mesh("Altura", "ALTURA MÁX. 2,10 m", (0, -D / 2 - .03, fh - .5), .3, M("esmalte_amarillo"), depth=.01)
+        z = base + k * rise
+        slab_at("Plantas", -20, 5, -18, 18, z)
+        for end in (-1, 1):
+            landing = sorted((end * 12, end * 18))
+            slab_at("Descansos", 5, 20, *landing, z)
+            for lane, (x0, x1) in enumerate(lanes):
+                connected = (k < levels - 1 and lane == k % 2 and end == (-1 if lane == 0 else 1))
+                connected |= (k > 0 and lane == (k - 1) % 2 and end == (1 if lane == 0 else -1))
+                if not connected:
+                    y0, y1 = sorted((end * 12, end * 12.20))
+                    barrier(x0, x1, y0, y1, z)
+        barrier(4.80, 5, -12, 12, z)
+        if k:
+            barrier(-20, 20, -18, -17.78, z)
+        barrier(-20, 20, 17.78, 18, z)
+        barrier(19.78, 20, -18, -12, z)
+        barrier(19.78, 20, 12, 18, z)
+        barrier(-20, -19.8, -18, -15, z)
+        barrier(-20, -19.8, -11, 18, z)
+
+        for x0, x1 in ((-19.0, -14.0), (-.7, 4.3)):
+            for i in range(9):
+                y = -10.40 + 2.60 * i
+                block("Demarcación", (x0, y - .045, z), (x1, y + .045, z + .004), "esmalte_blanco")
+            for i in range(8):
+                y = -9.10 + 2.60 * i
+                x = x0 + .33 if x0 < -10 else x1 - .33
+                block("Topes", (x - .10, y - .70, z), (x + .10, y + .70, z + .13))
+                block("Demarcación", (x - .102, y - .69, z + .129), (x + .102, y + .69, z + .135), "esmalte_amarillo")
+        if k < levels - 1:
+            for x in (-17.3, -7.8, 2.5):
+                for y in (-12.0, -4.0, 4.0, 12.0):
+                    block("Luminarias", (x - .72, y - .08, z + rise - slab - .09),
+                          (x + .72, y + .08, z + rise - slab), "acero_galvanizado")
+                    block("Difusores", (x - .68, y - .055, z + rise - slab - .095),
+                          (x + .68, y + .055, z + rise - slab - .088), "difusor_frio")
+
+        # Escalera exterior de dos tramos. Los descansos de planta se abren hacia el estacionamiento.
+        slab_at("Escalera descansos", -24.7, -20, -15, -11, z)
+        barrier(-24.7, -24.52, -15, -11, z)
+        barrier(-24.7, -20, -11.18, -11, z)
+        if k == 0:
+            barrier(-24.7, -22.35, -15, -14.82, z)
+        if k == levels - 1:
+            barrier(-22.35, -20.05, -15, -14.82, z)
+            continue
+        mid = z + rise / 2
+        slab_at("Escalera descansos", -24.7, -20, -19.2, -17.52, mid)
+        barrier(-24.7, -24.52, -19.2, -17.52, mid)
+        barrier(-24.7, -20, -19.2, -19.02, mid)
+        barrier(-20.18, -20, -19.2, -17.52, mid)
+        for i in range(9):
+            y = -15 - i * .28
+            low = z + (i + 1) * rise / 18
+            high = mid + (9 - i) * rise / 18
+            block("Escalera peldaños", (-22.22, y - .28, low - .27), (-20.05, y, low))
+            block("Escalera peldaños", (-24.52, y - .28, high - .27), (-22.35, y, high))
+        for x, start, finish_z in ((-20.07, z, mid), (-22.29, z, mid),
+                                  (-22.29, z + rise, mid), (-24.50, z + rise, mid)):
+            for j in range(3):
+                t = j / 2
+                y = -15 - 2.52 * t
+                h = start + (finish_z - start) * t
+                rod("Montante escalera", (x, y, h), (x, y, h + 1.05), .023, M("acero_galvanizado"), 8)
+            rod("Pasamanos escalera", (x, -15, start + 1.05), (x, -17.52, finish_z + 1.05),
+                .028, M("acero_galvanizado"), 10)
+
+    for k in range(levels - 1):
+        x0, x1 = lanes[k % 2]
+        z = base + k * rise
+        heights = (0, rise / 14, rise * 13 / 14, rise)
+        if k % 2:
+            heights = heights[::-1]
+        stations = [(y, z + h) for y, h in zip((-12, -9, 9, 12), heights)]
+        grade_strip("Rampas", "hormigon", x0, x1, stations, -slab, 0)
+        for edge in (x0 + .12, x1 - .12):
+            grade_strip("Defensas rampas", "hormigon", edge - .12, edge + .12, stations, 0, 1.10)
+        for i in range(len(stations) - 1):
+            y0, z0 = stations[i]
+            y1, z1 = stations[i + 1]
+            for y in range(math.ceil(y0), math.ceil(y1)):
+                a, b = (y + .15 - y0) / (y1 - y0), (y + .65 - y0) / (y1 - y0)
+                grade_strip("Demarcación", "esmalte_amarillo", (x0 + x1) / 2 - .05, (x0 + x1) / 2 + .05,
+                            [(y + .15, z0 + a * (z1 - z0)), (y + .65, z0 + b * (z1 - z0))], 0, .004)
+
+    for x in (-19.7, 4.7, 19.7):
+        for y in (-17.7, -12.3, 12.3, 17.7):
+            block("Estructura", (x - .25, y - .25, 0), (x + .25, y + .25, base + 3 * rise))
+    for x in (-24.45, -20.28):
+        block("Estructura", (x - .20, -19.02, 0), (x + .20, -18.62, base + 3 * rise + 1.10))
+    slab_at("Acceso", -20, 20, -21, -18, base)
+    geo.prism_u("Acceso", "hormigon", T, -20, 20, [(-24, 0), (-21, 0), (-21, base)])
+    block("Fachada", (-24.7, -19.2, 0), (-20, -19.02, base + 3 * rise + 1.10))
+    rng = random.Random(269)
+    for k in range(levels):
+        z = base + k * rise
+        _sign(f"NIVEL {k}", -22.35, -19.2, z + .85, 2.70, .55, bg="esmalte_azul")
+        geo.decal("Suciedad", "suciedad_fachada", T, -24.65, -20.05, z, z + .55, -19.203, 4, bool(k % 2))
+        if k:
+            for x in (-18, -12, -6, 0, 6, 12, 18):
+                w = rng.uniform(.9, 2.4)
+                geo.decal("Suciedad", "suciedad_fachada", T, x - w, x + w, z - .18,
+                          z + rng.uniform(.45, .85), -18.003, rng.randrange(4), rng.random() < .5)
+        color = ("esmalte_amarillo", "esmalte_azul", "esmalte_rojo", "esmalte_amarillo")[k]
+        for x in (-19.7, 4.7):
+            for y in (-12.3, 12.3):
+                block("Demarcación", (x - .253, y - .253, z + .15), (x + .253, y + .253, z + .58), color)
+    _sign("ESTACIONAMIENTO", -4, -18, base + rise + .55, 12, .88, bg="esmalte_azul")
+    for x in (-8.9, -6.1):
+        block("Luminarias", (x - .024, -18.075, base + 2.50), (x + .024, -18.041, base + rise), "acero_galvanizado")
+        block("Luminarias", (x - .065, -18.08, base + rise - .25), (x + .065, -17.92, base + rise - .20), "acero_galvanizado")
+    _sign("ACCESO  /  2,10 m", -7.5, -18, base + 2.35, 4.1, .38, bg="esmalte_amarillo", fg="pintura_antracita")
+    for obj in geo.build():
+        if obj.name.startswith("Suciedad"):
+            continue
+        if obj.name.startswith(("Demarcación", "Luminarias", "Difusores")):
+            obj["lod_drop"] = 1 if obj.name.startswith("Difusores") else 2
+            continue
+        bevel = obj.modifiers.new("Bisel", "BEVEL")
+        bevel.width, bevel.segments = .008, 1
+        obj["lod_flat"] = True
 
 
 BUILDERS = {

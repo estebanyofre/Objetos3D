@@ -38,11 +38,15 @@ namespace CityCatalog
             if (Input.GetKeyDown(KeyCode.E)) Interact();
         }
 
-        private void Interact()
+        public void Interact()
         {
             if (!Physics.Raycast(view.transform.position, view.transform.forward, out var hit, 3f)) return;
-            if (hit.collider.GetComponentInParent<CityInteraction>() is CityInteraction interaction)
+            var interaction = hit.collider.GetComponentInParent<CityInteraction>();
+            var lights = hit.collider.GetComponentInParent<CityVehicleLights>();
+            if (interaction != null && (lights == null || interaction.Controls(hit.collider)))
                 interaction.Toggle();
+            else if (lights != null)
+                lights.Toggle();
             else
                 hit.collider.GetComponentInParent<CityBeacon>()?.Toggle();
         }

@@ -16,15 +16,17 @@ from catalog import CATALOG, save
 from prepare_catalog import prepare_model
 
 
-def export(asset, res):
-    bpy.ops.wm.open_mainfile(filepath=str(CATALOG / asset["blend"]))
+def export_glb(asset, res, blend, target):
+    if asset.get("vehicleFinishes"):
+        from vehicle_reference import enable_gltf_variants
+        enable_gltf_variants()
+    bpy.ops.wm.open_mainfile(filepath=str(blend))
     for obj in list(bpy.context.scene.objects):
         if obj.name.endswith(("_LOD1", "_LOD2")) or obj.type in {"CAMERA", "LIGHT"}:
             bpy.data.objects.remove(obj)
     for image in bpy.data.images:
         if image.size[0] > res:
             image.scale(res, max(1, int(res * image.size[1] / image.size[0])))
-    target = CATALOG / "assets" / asset["id"] / "web.glb"
     # Una sola animación con todas las piezas móviles: el visor reproduce la primera, y en Blender 5.2 el modo
     # "SCENE" todavía separa una animación por objeto (en las puertas dobles solo se abría una hoja). Paso 28.
     animated = asset["interactive"] and asset.get("interaction") != "linterna"
@@ -32,10 +34,15 @@ def export(asset, res):
     bpy.ops.export_scene.gltf(filepath=str(target), export_format="GLB", export_image_format="WEBP",
                               export_image_quality=82, export_apply=True, export_animations=animated,
                               export_cameras=False, export_lights=False, **animation)
+    print("WEB", asset["id"], round(target.stat().st_size / 1e6, 2), "MB", flush=True)
+
+
+def export(asset, res):
+    target = CATALOG / "assets" / asset["id"] / "web.glb"
+    export_glb(asset, res, CATALOG / asset["blend"], target)
     relative = target.relative_to(CATALOG).as_posix()
     prepare_model(CATALOG, relative)
     asset["web"] = relative
-    print("WEB", asset["id"], round(target.stat().st_size / 1e6, 2), "MB", flush=True)
 
 
 def main():
@@ -61,4 +68,5 @@ def main():
     save(fresh)
 
 
-main()
+if __name__ == "__main__":
+    main()

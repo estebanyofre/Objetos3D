@@ -9,6 +9,7 @@ Para cada asset abre Catalogo/assets/<id>/model.blend y genera:
 Solo se renderiza LOD0. Iluminación: cielo físico de Blender con sol a 40°.
 """
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -18,8 +19,12 @@ from mathutils import Vector
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pbr
 from vegetation_specs import PLANTS, TREES
+from vehicles import BUILDERS as VEHICLES
+from vehicle_road_specs import NEW_ROAD
+from measure_dimensions import world_bounds
 
 ROOT = Path(__file__).resolve().parent.parent / "Catalogo"
+MODEL_ROOT = Path(os.getenv("CITY_REVIEW_MODELS", ROOT / "assets")).resolve()
 # Punto de interés del primer plano (coordenadas de mundo, m): lo que un jugador mira de cerca.
 FOCUS = {
     "city-001": (.38, -.03, 1.0), "city-017": (0, -.05, .62), "city-029": (0, -.35, .5), "city-041": (.7, -.4, .7),
@@ -156,7 +161,12 @@ CLOSE = {
     "city-449": ((.9, -1.2, 1.1), (0, 0, .5)),
     # Paso 32 (PR-L1) y paso 33 (PR-L2).
     "city-013": ((.25, -.55, .40), (0, -.08, .24)), "city-498": ((.45, -.75, .65), (0, 0, .2)),
-    "city-500": ((.35, -.65, .55), (0, 0, .25)), "city-509": ((.45, -.75, .60), (0, 0, .25)),
+    "city-286": ((3.2, 7.3, 3.3), (0, 4.32, 1.04)),
+    "city-299": ((3.45, -.40, 1.65), (1.0, .42, 1.77)),
+    "city-374": ((1.47, -.41, 1.62), (0, -.49, .57)),
+    "city-500": ((.35, -.65, .55), (0, 0, .25)), "city-509": ((.33, -.62, .47), (0, 0, .24)),
+    "city-534": ((.40, -1.07, .91), (0, -.23, .68)),
+    "city-536": ((.56, -.94, .84), (-.12, .0, .57)),
     "city-525": ((.35, -.90, 1.40), (0, -.1, 1.15)), "city-497": ((.6, -1.4, 1.3), (0, 0, .9)),
     "city-496": ((.45, -1.3, 1.5), (0, 0, 1.1)), "city-503": ((.5, -1.2, 1.4), (0, 0, .95)),
     "city-535": ((.45, -.9, .80), (0, 0, .45)), "city-529": ((.4, -1.1, 1.3), (0, 0, .9)),
@@ -221,7 +231,7 @@ def camera(scene, location, target, lens=35):
 
 
 for asset_id in args[1:]:
-    bpy.ops.wm.open_mainfile(filepath=str(ROOT / "assets" / asset_id / "model.blend"))
+    bpy.ops.wm.open_mainfile(filepath=str(MODEL_ROOT / asset_id / "model.blend"))
     scene = bpy.context.scene
     scene.frame_set(1)
     for obj in scene.objects:
@@ -230,9 +240,8 @@ for asset_id in args[1:]:
         if obj.type in {"CAMERA", "LIGHT"}:
             bpy.data.objects.remove(obj, do_unlink=True)
     meshes = [o for o in scene.objects if o.type == "MESH" and not o.hide_render]
-    pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]
-    lo = Vector([min(p[i] for p in pts) for i in range(3)])
-    hi = Vector([max(p[i] for p in pts) for i in range(3)])
+    bounds = world_bounds(meshes, bpy.context.evaluated_depsgraph_get())
+    lo, hi = (Vector(values.tolist()) for values in bounds)
     center, size = (lo + hi) / 2, hi - lo
     # Piso de referencia de hormigón si existe en la biblioteca; si no, gris neutro.
     bpy.ops.mesh.primitive_plane_add(size=max(size.x, size.y) * 4 + 4, location=(center.x, center.y, lo.z - .001))
@@ -248,6 +257,13 @@ for asset_id in args[1:]:
         scene.render.resolution_x, scene.render.resolution_y = 1120, 700
         scene.cycles.samples = 40
         scene.cycles.transparent_max_bounces = 16
+    if number == 269:
+        scene.render.resolution_x, scene.render.resolution_y = 1200, 750
+        scene.cycles.samples = 24
+    if number in VEHICLES or number in NEW_ROAD:
+        scene.render.resolution_x, scene.render.resolution_y = 960, 600
+        scene.cycles.samples = 20
+        scene.cycles.transparent_max_bounces = 12
     # Vista general: la esfera que envuelve el objeto entra completa en el encuadre vertical (lente 35 mm, 16:10).
     radius = max(size.length / 2, .25)
     fov = 2 * math.atan(18 / 35 / 1.6)
@@ -256,6 +272,8 @@ for asset_id in args[1:]:
     camera(scene, center + direction * distance, center)
     scene.render.filepath = str(out / f"{asset_id}-general.png")
     bpy.ops.render.render(write_still=True)
+    if number == 299:
+        scene.frame_set(30)
     # Primer plano en primera persona: ojos a 1,65 m, a 0,9 m por delante del punto de interés.
     focus = Vector(FOCUS.get(asset_id, (center.x, lo.y, center.z)))
     if number in TREES:
@@ -264,15 +282,50 @@ for asset_id in args[1:]:
     elif number in PLANTS:
         focus = Vector((center.x, center.y - size.y * .15, hi.z - size.z * .31))
         camera(scene, (focus.x + .40, focus.y - .78, 1.65), focus)
+    elif number == 269:
+        camera(scene, (-2.0, -25, 1.65), (-6, -11, 1.65), lens=27)
     elif 595 <= number <= 670 and not 641 <= number <= 646:
         reach = max(.18,min(.8,max(size.x,size.y)*.65))
         camera(scene, center+Vector((reach*.35,-reach,reach*.9)),center)
     elif asset_id in CLOSE:
         camera(scene, Vector(CLOSE[asset_id][0]), Vector(CLOSE[asset_id][1]))
+    elif number in VEHICLES or number in NEW_ROAD:
+        reach = min(1.48,max(.46,size.x*.68))
+        focus = Vector((hi.x*.6,lo.y+min(size.y*.36,1.22),min(1.16,center.z)))
+        camera(scene, (hi.x+reach,focus.y-reach*1.17,1.65), focus, lens=38)
     else:
         camera(scene, Vector((focus.x + .35, focus.y - .9, 1.65)), focus)
     scene.render.filepath = str(out / f"{asset_id}-cerca.png")
     bpy.ops.render.render(write_still=True)
+    if number == 280 and scene.frame_end >= 30:
+        for view, position, target, lens in (
+            ("frente", (0, -7.8, 1.52), (0, -1.85, 1.43), 52),
+            ("lateral", (8.6, 0, 1.58), (0, 0, 1.35), 48),
+        ):
+            camera(scene, position, target, lens=lens)
+            scene.render.filepath = str(out / f"{asset_id}-{view}.png")
+            bpy.ops.render.render(write_still=True)
+        scene.frame_set(30)
+        camera(scene, (1.2, 4.25, 1.65), (0, 2.1, 1.35), lens=32)
+        scene.render.filepath = str(out / f"{asset_id}-puertas.png")
+        bpy.ops.render.render(write_still=True)
+    if number == 269:
+        for x in (-17.3, -7.8, 2.5):
+            for y in (-12, -4, 4, 12):
+                data = bpy.data.lights.new("Luz de inspección interior", "AREA")
+                data.energy, data.shape, data.size = 110, "DISK", .55
+                light = bpy.data.objects.new(data.name, data)
+                scene.collection.objects.link(light)
+                light.location = (x, y, 5.87)
+        views = {
+            "descanso": ((16.6, 15.9, 4.95), (10, 9, 3.65), 22),
+            "plazas": ((-9.3, 8, 4.95), (-7.5, -6, 4.65), 24),
+            "cubierta": ((34, 23, 24), (6, 0, 4), 30),
+        }
+        for view, (position, target, lens) in views.items():
+            camera(scene, position, target, lens)
+            scene.render.filepath = str(out / f"{asset_id}-{view}.png")
+            bpy.ops.render.render(write_still=True)
     if 655 <= number <= 658:
         floor.hide_render = True
         focus = Vector((center.x, center.y, lo.z * .5))

@@ -57,4 +57,7 @@ model-viewer { width: 100%; flex: 1; min-height: 0; background: #171e25; }
 #editor { box-sizing: border-box; width: min(94vw, 520px); }
 #editor form, fieldset { display: grid; gap: .8rem; }
 fieldset { border: 1px solid #546677; border-radius: 6px; padding: .8rem; }
+#vehicle-finish-options { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+#vehicle-finish-options > div { display: flex; align-items: center; gap: .35rem; }
+#vehicle-finish-options label { cursor: pointer; padding: .6rem 0; }
 textarea { resize: vertical; }

@@ -15,6 +15,7 @@ from pathlib import Path
 import bpy
 import bmesh
 import numpy as np
+from vehicle_finish_specs import library_entries
 
 ROOT = Path(__file__).resolve().parent.parent
 DOWNLOADS = ROOT / "descargas" / "ambientcg"
@@ -140,6 +141,7 @@ LIBRARY = {
     "impresos":          dict(name="Impresos (revistas y diarios)", generated=True, res=2048, size=(1.12, 1.12)),
     # Paso 45: calcos translúcidos de suciedad de fachada (tools/grime_atlas.py), con UV propia y mezcla por alfa.
     "suciedad_fachada":  dict(name="Suciedad y chorreaduras de fachada", generated=True, res=2048, size=(4, 4), alpha_blend=True),
+    "auto_polvo_zocalo": dict(name="Polvo de carretera", generated=True, res=2048, size=(2, .40), alpha_blend=True),
 }
 POLYHAVEN = ROOT / "descargas" / "polyhaven"
 # Materiales externos ya convertidos (modelos fotoescaneados del lote PH-1, tools/polyhaven_assets.py):
@@ -147,6 +149,8 @@ POLYHAVEN = ROOT / "descargas" / "polyhaven"
 for _meta in sorted(TEXTURES.glob("*/material.json")):
     LIBRARY.setdefault(_meta.parent.name, json.loads(_meta.read_text(encoding="utf-8")))
 # Materiales físicos sin textura (se registran como tales).
+LIBRARY.update(library_entries())
+
 PLAIN = {
     "vidrio":      dict(name="Vidrio float incoloro", color=(.92, .95, .95), roughness=.03, transmission=1.0, alpha=.18),
     "vidrio_gris": dict(name="Vidrio laminado gris azulado", color=(.55, .65, .68), roughness=.05, transmission=1.0, alpha=.28),

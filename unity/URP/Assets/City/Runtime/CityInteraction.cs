@@ -14,6 +14,8 @@ namespace CityCatalog
         private bool opening;
         private bool moving;
 
+        public int MovingColliderCount => movingColliders?.Length ?? 0;
+
         public void Configure(Collider[] colliders, float duration)
         {
             movingColliders = colliders;
@@ -32,6 +34,9 @@ namespace CityCatalog
             opening = !opening;
             moving = true;
         }
+
+        public bool Controls(Collider collider) => movingColliders != null &&
+            System.Array.IndexOf(movingColliders, collider) >= 0;
 
         private void Update()
         {

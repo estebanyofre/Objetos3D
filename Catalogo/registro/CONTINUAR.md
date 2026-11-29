@@ -24,6 +24,12 @@ Este es el punto de entrada para una persona o un LLM que retoma el proyecto. El
 
 El lote 655–670 incorpora kayak, canoa, semirrígida, velero, boyas, muelle flotante, costa modular y accesorios. Los modelos y la escena de prueba se reconstruyen con el flujo de [Náutica y costa](NAUTICA-Y-COSTA.md). Para conocer la cobertura actual de Blender, web y Unity, consultá el [inventario verificado](INVENTARIO-VERIFICADO.md) y la entrada del lote en [REGISTRO.md](REGISTRO.md).
 
+## Revisión de vehículos del 21 de noviembre de 2026
+
+El paso 57 cubre los 33 vehículos del lote PR-J y las cuatro embarcaciones 655–658. El registro enlaza los renders y la validación FBX de la versión actual. Quedan pendientes la importación y U1/U2 de Unity en ambos pipelines y los refinamientos visuales de cerca indicados por familia. [Paso 57](REGISTRO.md#paso-57-realismo-de-vehículos-y-embarcaciones---2026-11-21)
+
+La renovación basada en `referencias/autos` tiene un [inventario de 30 diseños y un piloto aislado](VEHICULOS-REFERENCIAS.md). Consultá esa página antes de reemplazar una ficha de producción.
+
 ## Próximas tareas al corte del 10 de noviembre de 2026 (paso 50)
 
 El inventario tiene 594 fichas construidas con GLB y prefabs en HDRP y URP. Los pasos 32 a 39 completaron el inventario original y rehicieron el jacarandá (193). El paso 49 amplió el catálogo con 12 plantas de interior y 12 árboles (571–594). Ver el [inventario verificado](INVENTARIO-VERIFICADO.md) y el [registro de producción](REGISTRO.md#paso-49-vegetación-para-primera-persona--2026-11-10).

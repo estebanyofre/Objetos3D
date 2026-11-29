@@ -379,9 +379,26 @@ def cigarette(location, angle=0):
 
 
 def rubbish(index, rng):
-    if index < 2:
-        for j in range(1 if index == 0 else 3):
-            scan("cardboard_box_01", (j*.22, j*.18, 0), (1-j*.15, .9, .85-j*.15), j*.7)
+    if index == 0:
+        scan("cardboard_box_01", (0, 0, 0), (1, .9, .85))
+    elif index == 1:
+        cardboard = pbr.get("carton")
+        tape = pbr.get("plastico_beige")
+        for x, y, width, length, height in ((-.28, -.05, .47, .36, .29), (.22, .04, .36, .30, .22)):
+            panel = .004
+            box("Fondo de caja", (x, y, panel/2), (width, length, panel), cardboard, bevel=.001)
+            for side in (-1, 1):
+                box("Pared larga", (x, y+side*(length-panel)/2, height/2),
+                    (width, panel, height), cardboard, bevel=.001)
+                box("Testero", (x+side*(width-panel)/2, y, height/2),
+                    (panel, length-2*panel, height), cardboard, bevel=.001)
+                box("Solapa cerrada", (x, y+side*length/4, height+panel/2),
+                    (width, length/2-.0025, panel), cardboard, bevel=.001)
+            box("Cinta de embalaje", (x, y, height+panel+.00035),
+                (width-.009, .050, .0007), tape, bevel=.0002)
+        for z, x, y, angle in ((.300, -.277, -.047, -.07), (.311, -.287, -.055, .08)):
+            sheet = box("Cartón plegado", (x, y, z), (.385, .276, .012), cardboard, bevel=.004)
+            sheet.rotation_euler.z = angle
     elif index in (2, 3):
         bags(5 if index == 2 else 6, rng)
         for j in range(8):

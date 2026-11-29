@@ -170,6 +170,10 @@ def kayak():
         for side in (-1, 1):
             cylinder("Anclaje de elástico", (x, side*half_width, .275), .022, .018, mat("plastico_negro"))
         rod("Cabo elástico", (x, -half_width, .285), (x+.12, half_width, .287), .006, mat("caucho"))
+    for side in (-1,1):
+        rod("Cable de ajuste de asiento", (-.44,side*.153,.143),(-.21,side*.209,.05),.006,mat("caucho"))
+        box("Hebilla de asiento", (-.29,side*.193,.082), (.052,.026,.018),mat("plastico_negro"),.005)
+    box("Protector de quilla en popa", (-1.65,0,.067), (.24,.062,.022), mat("caucho"), .009)
     hatch(-.96, .264, .46, .30, True)
     pivot("BoardingPoint", (-.20, 0, .068))
 
@@ -186,6 +190,11 @@ def canoe():
             box("Cincha longitudinal", (x, i*.047, .152), (.23, .036, .004), mat("lino_grafito"), .001)
         for dx in (-.067, 0, .067):
             box("Cincha transversal", (x+dx, 0, .155), (.036, .52, .004), mat("lino_grafito"), .001)
+        for dx in (-.113,.113):
+            for side in (-1,1):
+                rod("Tirante de asiento", (x+dx,side*.265,.125),(x+dx,side*.356,.219),
+                    .012,mat("roble_natural"),vertices=10)
+                cylinder("Cabeza de tornillo", (x+dx,side*.356,.226), .012,.009,mat("acero_cepillado"))
     box("Travesaño de transporte", (0, 0, .184), (.092, .87, .045), mat("roble_natural"), .018)
     for x in (-2.05, 2.05):
         rod("Asa", (x, -.12, .334), (x, .12, .334), .017, mat("roble_natural"))
@@ -196,7 +205,7 @@ def rib():
     aluminum = mat("mar_aluminio")
     fabric = mat("mar_tubo")
     rim = hull(3.15, 1.37, -.28, .25, .09, aluminum, bottom=.14)
-    # Open transom and continuous U-shaped collar.
+    # Collar continuo en U, unido al casco por la banda de fijación.
     route = [(-1.41, -.62, .35), (-.60, -.64, .34), (.49, -.59, .35),
              (1.02, -.43, .42), (1.45, -.17, .48), (1.49, .0, .50),
              (1.45, .17, .48), (1.02, .43, .42), (.49, .59, .35),
@@ -205,31 +214,59 @@ def rib():
     for side in (-1, 1):
         sphere("Contera de flotador", (-1.47, side*.62, .35), .21, fabric)
         cylinder("Válvula", (-.74, side*.63, .55), .033, .021, mat("plastico_negro"))
-        tube_path("Defensa longitudinal", [(-1.47, side*.805, .39), (-.65, side*.84, .38),
-                  (.43, side*.79, .39), (1.05, side*.58, .48)], .018, mat("caucho"), bend=.12)
-        for x in (-1.19, -.66, -.06, .56):
-            box("Base de línea de vida", (x, side*.61, .539), (.085, .085, .034),
-                mat("plastico_negro"), .018)
-        tube_path("Línea de vida", [(-1.19,side*.61,.568),(-.93,side*.661,.554),(-.66,side*.61,.57),
-                                    (-.36,side*.649,.55),(-.06,side*.61,.57),(.24,side*.64,.55),
-                                    (.56,side*.61,.57)], .009, mat("caucho"), bend=.085)
+        tube_path("Defensa longitudinal", [(-1.47, side*.815, .37), (-.65, side*.827, .36),
+                  (.43, side*.789, .37), (1.03, side*.612, .43)], .023, mat("caucho"), bend=.09)
+        tube_path("Banda de fijación al casco", [(-1.25, side*.465, .243), (-.68, side*.585, .244),
+                  (.48, side*.540, .255), (1.06, side*.358, .287), (1.46, side*.080, .326)],
+                  .044, fabric, bend=.10)
+        anchors = [(-1.19, side*.625, .566), (-.66, side*.635, .560),
+                   (-.06, side*.615, .567), (.56, side*.565, .580)]
+        for x, y, z in anchors:
+            box("Base de línea de vida", (x, y, z-.020), (.097, .085, .046),
+                mat("plastico_negro"), .014)
+        for a, b in zip(anchors, anchors[1:]):
+            mid = ((a[0]+b[0])/2, (a[1]+b[1])/2+side*.043, (a[2]+b[2])/2+.004)
+            tube_path("Tramo de línea de vida", [a, mid, b], .009, mat("caucho"), bend=.085)
     floor = [(x*.77, y*.62, .12) for x, y, _ in rim]
     strips("Piso antideslizante", [[(x, y, z-.018) for x,y,z in floor], floor], mat("caucho"), cap=True)
-    box("Espejo de popa", (-1.26, 0, .25), (.09, .86, .31), aluminum, .012)
+    box("Espejo de popa", (-1.26, 0, .22), (.10, .91, .40), aluminum, .012)
+    for y in (-.29, .29):
+        rod("Cartabón de espejo", (-1.24, y, .34), (-.93, y, .117), .032, aluminum, 16)
     box("Consola", (.20, .07, .34), (.40, .38, .44), mat("mar_gelcoat"), .046)
-    box("Parabrisas", (.33,.07,.647), (.012,.325,.18), mat("vidrio_negro"), .004).rotation_euler.y = -.21
+    box("Zócalo de parabrisas", (.349, .07, .555), (.066, .35, .034), aluminum, .008)
+    box("Parabrisas", (.330, .07, .642), (.012, .325, .178), mat("vidrio_negro"), .004).rotation_euler.y = -.21
     tube_path("Asa de consola", [(.36,-.10,.55),(.34,-.10,.76),(.34,.24,.76),(.36,.24,.55)],
               .014, aluminum, bend=.055)
     for y in (.017,.126):
-        cylinder("Reloj de consola", (.041,y,.545), .028,.012, mat("plastico_negro"),
+        cylinder("Reloj de consola", (.002, y, .491), .026, .026, mat("plastico_negro"),
                  rotation=(0,math.pi/2,0))
-    eye("Volante", (.04,.07,.57), (1,2), (.107,.107), .014, mat("caucho"))
+    box("Apoyo de volante", (.023, .07, .428), (.078, .12, .10), aluminum, .017)
+    rod("Columna de volante", (.039, .07, .423), (-.067, .07, .53), .022, aluminum, 18)
+    eye("Volante", (-.068, .07, .53), (1,2), (.107,.107), .014, mat("caucho"))
+    for angle in (TAU/12, 5*TAU/12, 9*TAU/12):
+        rod("Radio de volante", (-.068, .07, .53),
+            (-.068, .07+.104*math.cos(angle), .53+.104*math.sin(angle)), .009, aluminum, 10)
+    cylinder("Base de asiento", (-.46, .07, .136), .109, .031, aluminum, 32)
+    cylinder("Pedestal de asiento", (-.46, .07, .224), .043, .193, aluminum, 32)
+    box("Soporte de asiento", (-.46, .07, .299), (.239, .24, .034), aluminum, .012)
     box("Asiento de piloto", (-.46, .07, .36), (.33, .43, .12), mat("plastico_blanco"), .039)
+    for y in (-.103, .103):
+        box("Garra del fueraborda", (-1.378, y, .399), (.273, .077, .089), aluminum, .016)
+        rod("Perno de montaje", (-1.46, y, .34), (-1.177, y, .34), .018, aluminum, 16)
+    tube_path("Manguera de combustible", [(-1.48,-.115,.51),(-1.28,-.247,.451),
+              (-1.18,-.299,.182),(-.92,-.294,.143),(-.69,-.297,.168)],
+              .013,mat("caucho"),vertices=10,bend=.065)["lod_drop"] = 2
+    box("Depósito de combustible portátil", (-.82,-.27,.227), (.245,.248,.181),
+        mat("esmalte_rojo_liso"), .032)
+    cylinder("Tapa de depósito", (-.77,-.292,.326), .031,.022,mat("plastico_negro"))
+    tube_path("Cabo de arrastre", [(1.44,0,.322),(1.51,0,.302),(1.496,0,.259),(1.448,0,.254)],
+              .017,mat("acero_cepillado"),vertices=12,bend=.025)
     box("Carcasa del motor", (-1.54, 0, .54), (.30, .34, .32), mat("plastico_negro"), .065)
     for y in (-.171,.171):
         box("Franja de carenado", (-1.54,y,.56), (.20,.003,.024), mat("plastico_blanco"), .002)
     box("Placa anticavitación", (-1.56,0,-.17), (.235,.23,.015), aluminum, .006)
     rod("Pata del fueraborda", (-1.54, 0, .42), (-1.57, 0, -.31), .067, aluminum)
+    rod("Cubo de hélice", (-1.665, 0, -.28), (-1.536, 0, -.28), .046, aluminum, 24)
     for turn in range(3):
         angle = turn * TAU/3
         blade = box("Pala de hélice", (-1.59, .085*math.cos(angle), -.28+.085*math.sin(angle)),
@@ -271,6 +308,12 @@ def sailboat():
         cylinder("Winche", (-1.11,side*.72,.727), .069,.106,metal)
         cylinder("Tope de winche", (-1.11,side*.72,.784), .079,.023,mat("plastico_negro"))
         box("Guía de escota", (-.73,side*.70,.710), (.62,.031,.036), metal)
+        tube_path("Escota de foque en cubierta", [(2.77,side*.17,.814),(1.39,side*.39,.736),
+                  (.55,side*.64,.721),(-.50,side*.71,.738),(-1.11,side*.72,.776)],
+                  .008,mat("lona_azul"),vertices=9,bend=.042)["lod_drop"] = 2
+        for x,z in ((-2.72,.82),(2.83,.85)):
+            box("Luz de navegación", (x,side*.29,z), (.075,.034,.038),
+                mat("led_rojo" if side > 0 else "led_verde"), .009)
     rod("Mástil", (.51, 0, .91), (.25, 0, 8.75), .059, metal)
     rod("Botavara", (.45, 0, 1.85), (-2.84, 0, 1.85), .044, metal)
     tube_path("Vela plegada", [(.31, 0, 1.94), (-.54, .02, 1.96), (-1.79, -.025, 1.96),
@@ -278,6 +321,9 @@ def sailboat():
     for end in ((3.28, 0, .85), (-3.25, 0, .83), (.35, .99, .72), (.35, -.99, .72)):
         rod("Jarcia fija", (.26, 0, 8.64), end, .007, mat("acero_cepillado"), vertices=8)
     rod("Caña del timón", (-2.98, 0, .80), (-2.19, 0, .83), .025, mat("roble_natural"))
+    rod("Mecha de timón", (-2.98,0,.80),(-2.98,0,-.49), .036,metal,20)
+    prism("Pala del timón", [(-.25,-.17),(.04,-.17),(.038,-.63),(-.19,-.57)], .074,
+          skin,.012,axis="y",origin=(-2.98,0,0))
     prism("Quilla", [(-.35,-.28), (.27,-.28), (.17,-.94), (-.25,-.94)], .12,
           mat("mar_gelcoat"), .011, axis="y", origin=(.13,0,0))
 
@@ -456,7 +502,8 @@ def paddle(double):
     shaft = mat("acero_cepillado") if double else wood
     blade_mat = mat("plastico_azul") if double else wood
     half = 1.10 if double else .76
-    rod("Eje", (-half+(.36 if double else .09),0,.032), (half-.36,0,.032),
+    root = half-.33
+    rod("Eje", (-root-.048 if double else -.732, 0, .032), (root+.048, 0, .032),
         .0145, shaft, vertices=24)
     for side in ((-1,1) if double else (1,)):
         blade = [(.33,.018),(.275,.053),(.13,.089),(.031,.082),(0,.038),
@@ -466,9 +513,11 @@ def paddle(double):
                      blade_mat, cap=True)
         bevel = obj.modifiers.new("Bisel de pala", "BEVEL")
         bevel.width, bevel.segments = .003, 3
+        rod("Cuello de pala", (side*(root-.032), 0, .032), (side*(root+.080), 0, .032),
+            .016 if double else .017, blade_mat, vertices=24)
     if double:
-        rod("Manguito central", (-.073,0,.032), (.073,0,.032), .017, mat("plastico_negro"))
-        cylinder("Botón de ajuste", (.078,0,.05), .006, .007, shaft)
+        rod("Manguito central", (-.084,0,.032), (.084,0,.032), .017, mat("plastico_negro"))
+        cylinder("Botón de ajuste", (.067,0,.05), .006, .007, shaft)
     else:
         ellipsoid("Empuñadura", (-.726,0,.034), (.034,.049,.022), wood)
 

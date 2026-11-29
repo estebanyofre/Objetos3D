@@ -324,6 +324,9 @@ function loadViewer() {
 function clearModel() {
   modelRequest?.abort();
   modelRequest = undefined;
+  $('vehicle-finishes').hidden = true;
+  $('vehicle-finish-options').replaceChildren();
+  $('model').removeAttribute('variant-name');
   $('model').removeAttribute('src');
   $('model').hidden = true;
   if (modelBlobUrl) URL.revokeObjectURL(modelBlobUrl);
@@ -426,7 +429,28 @@ $('refresh').addEventListener('click', load);
 $('clear-tags').addEventListener('click', clearTags);
 $('close-viewer').addEventListener('click', () => $('viewer').close());
 $('viewer').addEventListener('close', clearModel);
-$('model').addEventListener('load', () => { $('viewer-status').textContent = ''; });
+$('model').addEventListener('load', () => {
+  $('viewer-status').textContent = '';
+  const variants = $('model').availableVariants ?? [];
+  if (variants.length < 2) return;
+  $('model').variantName = variants[0];
+  const options = variants.map((name, index) => {
+    const row = node('div');
+    const input = node('input');
+    input.type = 'radio';
+    input.name = 'vehicle-finish';
+    input.id = `vehicle-finish-${index}`;
+    input.value = name;
+    input.checked = index === 0;
+    input.addEventListener('change', () => { $('model').variantName = name; });
+    const label = node('label', name);
+    label.htmlFor = input.id;
+    row.append(input, label);
+    return row;
+  });
+  $('vehicle-finish-options').replaceChildren(...options);
+  $('vehicle-finishes').hidden = false;
+});
 $('model').addEventListener('error', (event) => {
   $('viewer-status').textContent = event.detail?.type === 'webglcontextlost' ?
     'El navegador perdió el contexto 3D. Cerrá el visor y volvé a abrirlo.' : 'No se pudo cargar el modelo 3D.';

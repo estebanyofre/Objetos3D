@@ -1,4 +1,4 @@
-# Inventario verificado al 16 de noviembre de 2026 (paso 53)
+# Inventario verificado al 21 de noviembre de 2026 (paso 57)
 
 Este corte cruza el [manifiesto](../manifest.json), los archivos locales de cada objeto y los prefabs de los dos proyectos de Unity. Se genera con `python -I tools/inventory_report.py`. [ESTADO.md](../ESTADO.md) enumera los objetos construidos por nombre, con su dictamen y sus observaciones. Para fichas pendientes y revisiones humanas, usá el [catálogo](../index.html) o el manifiesto.
 
@@ -6,7 +6,7 @@ El corte incorpora al inventario anterior la ambientación urbana 595–654 y la
 
 ## Cobertura por categoría
 
-SHA-256 del manifiesto en este corte: `492abb8a081b17a02dae66079a48db64889f5b1b8016458a900ff8cb1c38ca17`.
+SHA-256 del manifiesto en este corte: `35ac8ba62ef4ca7e4ae5fb3b2cc4a0a0a671c57f0be570a1ccce1a4fb89bb169`.
 
 | Categoría | Fichas | Construidos | Con GLB | Pendientes | Prefab HDRP | Prefab URP | IDs construidos |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -30,8 +30,10 @@ Los IDs de la tabla usan el prefijo `city-`. **Construido** significa que hay .b
 
 ## Qué está validado
 
-- **Blender y calidad.** 513 **Pasa**, 61 **No demostrado** y 96 **Sin revisar**. El jacarandá 193 se rehízo en el paso 38.
-- **Náutica y costa.** Los 16 modelos 655–670 tienen GLB, pasaron U1 y el recorrido automatizado de marina en URP y HDRP. La evidencia artística de AAAA queda pendiente. [Paso 53](REGISTRO.md#paso-53-náutica-y-costa-city-655670--2026-11-16)
+- **Blender y calidad.** 476 **Pasa**, 93 **No demostrado** y 101 **Sin revisar**. El jacarandá 193 se rehízo en el paso 38.
+- **City-269.** El FBX y el GLB ya contienen las rampas corregidas. Los prefabs de URP y HDRP están pendientes de reimportación y validación. [Paso 56](REGISTRO.md#paso-56-estacionamiento-multinivel-city-269--2026-11-21)
+- **Vehículos.** El paso 57 reconstruyó y verificó en Blender los 33 vehículos de PR-J y las cuatro embarcaciones 655–658. Sus prefabs están pendientes de reimportación, U1 y U2 en ambos pipelines. [Paso 57](REGISTRO.md#paso-57-realismo-de-vehículos-y-embarcaciones---2026-11-21)
+- **Náutica y costa.** El paso 53 validó los 16 modelos 655-670 en URP y HDRP. Las cuatro embarcaciones del paso 57 y las revisiones de city-669 y city-670 del paso 55 están pendientes de reimportación. [Paso 53](REGISTRO.md#paso-53-náutica-y-costa-city-655670--2026-11-16)
 - **Medidas.** `catalog.build` y `verify_fbx` miden sobre los vértices reales (`tools/measure_dimensions.py`).
 - **HDRP.** [Validación del paso 39](evidencias/paso-39-unity/validacion-HDRP.json): 570 prefabs, 0 con problemas.
 - **URP.** [Validación del paso 39](evidencias/paso-39-unity/validacion-URP.json): 570 prefabs, 0 con problemas.
@@ -48,21 +50,8 @@ Los IDs de la tabla usan el prefijo `city-`. **Construido** significa que hay .b
 - **Construidos sin prefab URP (0).** ninguno.
 - **FBX en fichas pendientes (0).** ninguno.
 
-Calidad: {'No demostrado': 61, 'Sin revisar': 96, 'Pasa': 513}
-Revisión humana: {'pendiente': 641, 'sin_observaciones': 17, 'corregido': 7, 'requiere_revision': 5}
-| city-140 | Carrito de limpieza | corregido |
-| city-169 | Alambrado tejido | corregido |
-| city-173 | Medidor de gas domiciliario | corregido |
-| city-286 | Retroexcavadora | requiere_revision |
-| city-299 | Food truck | requiere_revision |
-| city-374 | Bicicleta de carga | requiere_revision |
-| city-384 | Rejilla pluvial urbana | corregido |
-| city-385 | Boca de tormenta | corregido |
-| city-429 | Macizo de flores | corregido |
-| city-441 | Hotel de insectos | corregido |
-| city-534 | Contenedor soterrado de residuos | requiere_revision |
-| city-626 | Cartones acumulados | requiere_revision |
-
+Calidad: {'No demostrado': 93, 'Sin revisar': 101, 'Pasa': 476}
+Revisión humana: {'pendiente': 635, 'sin_observaciones': 17, 'corregido': 18}
 
 ## Revisión humana
 
@@ -70,30 +59,24 @@ La revisión humana es del usuario: `catalog.save` conserva siempre la versión 
 
 | ID | Objeto | Estado |
 |---|---|---|
-| city-022 | Reja de ventana | corregido |
-| city-094 | Plataforma salvaescaleras | corregido |
-| city-098 | Gabinete de hidrante | corregido |
-| city-110 | Transformador seco | corregido |
-| city-122 | Tragaluz | corregido |
-| city-139 | Compactadora de basura | corregido |
 | city-140 | Carrito de limpieza | corregido |
-| city-141 | Máquina lustradora de pisos | sin observaciones |
 | city-169 | Alambrado tejido | corregido |
 | city-173 | Medidor de gas domiciliario | corregido |
-| city-204 | Horno de barro | sin observaciones |
-| city-231 | Garita de vigilancia | sin observaciones |
+| city-269 | Estacionamiento multinivel | corregido |
+| city-286 | Retroexcavadora | corregido |
+| city-299 | Food truck | corregido |
+| city-374 | Bicicleta de carga | corregido |
 | city-384 | Rejilla pluvial urbana | corregido |
 | city-385 | Boca de tormenta | corregido |
-| city-422 | Torre de avistamiento | sin observaciones |
-| city-423 | Telescopio público | sin observaciones |
 | city-429 | Macizo de flores | corregido |
 | city-441 | Hotel de insectos | corregido |
-| city-522 | Atril de sala de conferencias | sin observaciones |
-| city-523 | Torno de acceso a biblioteca | sin observaciones |
-| city-542 | Puerta moderna de nogal | sin observaciones |
-| city-544 | Puerta doble francesa | sin observaciones |
-| city-545 | Puerta doble de madera | sin observaciones |
-| city-548 | Puerta de servicio metálica | sin observaciones |
+| city-509 | Cortadora de fiambre | corregido |
+| city-534 | Contenedor soterrado de residuos | corregido |
+| city-536 | Fuente pública para mascotas | corregido |
+| city-626 | Cartones acumulados | corregido |
+| city-657 | Lancha semirrígida | corregido |
+| city-669 | Pala simple de canoa | corregido |
+| city-670 | Pala doble de kayak | corregido |
 
 ## Cómo actualizar este corte
 

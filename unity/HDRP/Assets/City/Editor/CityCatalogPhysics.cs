@@ -207,6 +207,21 @@ namespace CityCatalog.Editor
                 box.center = pot.center;
                 box.size = pot.size;
             }
+            else if (entry.vehicleFinishes?.Length > 0)
+            {
+                // Solo volúmenes estructurales: las franjas, cristales laterales y ópticas no son obstáculos.
+                string[] pieces = entry.id switch
+                {
+                    "city-227" => new[] { "Carrocería", "Rueda", "Panel curvo de techo", "Parabrisas laminado",
+                                         "Luneta térmica", "Defensa tubular", "Piso de caja" },
+                    "city-280" or "city-373" or "city-675" =>
+                        new[] { "Chapa estampada del furgón", "Rueda reforzada", "Paso metálico trasero", "Hoja posterior" },
+                    _ => new[] { "Carrocería", "Rueda", "Panel curvo de techo", "Parabrisas laminado", "Luneta térmica" },
+                };
+                var shell = filters.Where(f => pieces.Any(p => f.name.StartsWith(p, StringComparison.Ordinal))).ToArray();
+                if (shell.Length < 5) throw new InvalidOperationException("Falta la carrocería de " + entry.id);
+                ConfigurePieces(entry, shell);
+            }
             else ConfigurePieces(entry, filters);
 
             float mass = MassKg(entry);
@@ -241,12 +256,15 @@ namespace CityCatalog.Editor
         {
             bool meshCollision = MeshCollision.Contains(entry.id);
             bool nautical = entry.category == "Náutica y costa";
+            bool vehicle = IsLandVehicle(entry.id);
             var pieces = filters.Where(f => !f.name.StartsWith("Planta", StringComparison.OrdinalIgnoreCase) &&
                 !f.name.StartsWith("Tierra", StringComparison.OrdinalIgnoreCase) &&
                 !f.name.StartsWith("Suciedad", StringComparison.Ordinal) &&
                 !f.name.Contains("leaf", StringComparison.OrdinalIgnoreCase) &&
                 !f.name.Contains("leaves", StringComparison.OrdinalIgnoreCase) &&
                 (!nautical || !NauticalDetail(f.name)) &&
+                (!vehicle || !VehicleDetail(f.name)) &&
+                (entry.id != "city-269" || !ParkingDetail(f.name)) &&
                 f.GetComponent<MeshRenderer>().bounds.size.magnitude >= 0.03f).ToArray();
             // Las piezas diminutas y las plantas también necesitan colisión; usar su pieza principal.
             if (pieces.Length == 0 && filters.Length > 0)
@@ -256,7 +274,10 @@ namespace CityCatalog.Editor
             foreach (var piece in pieces)
             {
                 var mesh = piece.sharedMesh;
-                if (meshCollision && (!nautical ||
+                if ((entry.id == "city-299" && piece.name.StartsWith("Módulo de cocina", StringComparison.Ordinal)) ||
+                    ((entry.id is "city-280" or "city-373" or "city-675") &&
+                        piece.name.StartsWith("Chapa estampada del furgón", StringComparison.Ordinal)) ||
+                    meshCollision && (!nautical ||
                     piece.name.StartsWith("Casco", StringComparison.Ordinal) ||
                     piece.name.StartsWith("Cubierta", StringComparison.Ordinal) ||
                     piece.name.StartsWith("Flotador", StringComparison.Ordinal) ||
@@ -276,6 +297,28 @@ namespace CityCatalog.Editor
                 box.size = Vector3.Max(mesh.bounds.size, new Vector3(
                     MinimumSize(scale.x), MinimumSize(scale.y), MinimumSize(scale.z)));
             }
+        }
+
+        private static bool IsLandVehicle(string id) =>
+            int.TryParse(id.Substring(5), out int number) &&
+            (number is >= 222 and <= 228 or >= 275 and <= 288 or 299 or 313 or 314 or >= 371 and <= 379 or >= 671 and <= 675);
+
+        private static bool VehicleDetail(string name) =>
+            name.StartsWith("Banda de rodadura", StringComparison.Ordinal) ||
+            name.StartsWith("Tuercas de rueda", StringComparison.Ordinal) ||
+            name.StartsWith("Burlete", StringComparison.Ordinal) ||
+            name.StartsWith("Limpiaparabrisas", StringComparison.Ordinal) ||
+            name.StartsWith("Franja lateral", StringComparison.Ordinal) ||
+            name.StartsWith("Librea", StringComparison.Ordinal) ||
+            name.StartsWith("Leyenda", StringComparison.Ordinal) ||
+            name.StartsWith("Nervio interior de tapa", StringComparison.Ordinal);
+
+        private static bool ParkingDetail(string name)
+        {
+            // Thin paint and ceiling fixtures must not catch the player at the ramp seams.
+            return name.StartsWith("Demarcación", StringComparison.Ordinal) ||
+                name.StartsWith("Luminarias", StringComparison.Ordinal) ||
+                name.StartsWith("Difusores", StringComparison.Ordinal);
         }
 
         private static bool NauticalDetail(string name) =>

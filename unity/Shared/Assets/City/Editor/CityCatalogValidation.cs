@@ -81,14 +81,17 @@ namespace CityCatalog.Editor
         [MenuItem("Ciudad/Validar prefabs")]
         public static void Validate() => ValidateSelection(null);
 
-        internal static void ValidateSelection(HashSet<string> ids)
+        internal static void ValidateSelection(HashSet<string> ids, string assetRoot = Root)
         {
             string pipeline = GraphicsSettings.defaultRenderPipeline != null && GraphicsSettings.defaultRenderPipeline.GetType().Name.Contains("HD") ? "HDRP" : "URP";
             string[] texProps = pipeline == "HDRP" ? new[] { "_BaseColorMap", "_NormalMap", "_MaskMap" } : new[] { "_BaseMap", "_BumpMap", "_MetallicGlossMap", "_OcclusionMap" };
             var sb = new StringBuilder();
             sb.Append("{\"pipeline\":\"").Append(pipeline).Append("\",\"unity\":\"").Append(Application.unityVersion).Append("\",\"prefabs\":[");
             int problems = 0;
-            var paths = Directory.GetFiles(Root + "/Prefabs", "*.prefab")
+            var manifest = JsonUtility.FromJson<Catalog>(File.ReadAllText(assetRoot + "/manifest.json"));
+            var finishCounts = manifest.assets.Where(entry => entry.vehicleFinishes?.Length > 0)
+                .ToDictionary(entry => entry.id, entry => entry.vehicleFinishes.Length);
+            var paths = Directory.GetFiles(assetRoot + "/Prefabs", "*.prefab")
                 .Where(path => ids == null || ids.Contains(Path.GetFileNameWithoutExtension(path))).OrderBy(p => p).ToArray();
             for (int i = 0; i < paths.Length; i++)
             {
@@ -103,17 +106,35 @@ namespace CityCatalog.Editor
                     .Where(m => texProps.Any(p => m.HasProperty(p) && m.GetTexture(p) == null)).Select(m => m.name).ToArray();
                 int colliders = prefab.GetComponentsInChildren<Collider>(true).Length;
                 bool animator = prefab.GetComponent<Animator>() != null;
-                bool interaction = prefab.GetComponent<CityInteraction>() != null;
+                var interactionComponent = prefab.GetComponent<CityInteraction>();
+                bool interaction = interactionComponent != null;
                 string id = Path.GetFileNameWithoutExtension(paths[i]);
+                var finishes = prefab.GetComponent<CityVehicleFinish>();
+                bool finishesOk = finishCounts.TryGetValue(id, out int finishCount)
+                    ? finishes != null && finishes.IsConfigured && finishes.Count == finishCount &&
+                      Enumerable.Range(0, finishCount).All(index => texProps.All(property =>
+                          finishes.GetMaterial(index).GetTexture(property) != null)) && finishes.UsesFinish(0)
+                    : finishes == null;
+                if (assetRoot != Root && finishesOk && finishes != null)
+                    finishesOk = VerifyFinishSwitch(prefab);
                 var beacon = prefab.GetComponent<CityBeacon>();
                 bool beaconOk = id is "city-659" or "city-660" ? beacon != null && beacon.IsConfigured : beacon == null;
-                bool openingOk = id is "city-655" or "city-658" ? animator && interaction : animator == interaction;
+                var vehicleLights = prefab.GetComponent<CityVehicleLights>();
+                bool lightsOk = CityCatalogTools.HasVehicleLights(id)
+                    ? vehicleLights != null && vehicleLights.IsConfigured
+                    : vehicleLights == null;
+                bool vanDoors = (id is "city-280" or "city-373" or "city-675") && finishCounts.ContainsKey(id);
+                bool openingOk = (id is "city-299" or "city-655" or "city-658") || vanDoors
+                    ? animator && interaction
+                    : animator == interaction;
+                if (vanDoors)
+                    openingOk &= interactionComponent?.MovingColliderCount == 2;
                 bool boardingOk = id is not ("city-655" or "city-656") ||
                     prefab.GetComponentsInChildren<Transform>().Any(child => child.name == "BoardingPoint");
                 var bounds = renderers.Select(r => r.bounds).Aggregate((a, b) => { a.Encapsulate(b); return a; });
                 bool collisionOk = CityCatalogPhysics.IsSurfaceDressing(prefab.name) ? colliders == 0 : colliders > 0;
                 bool ok = perLevel.Length == 3 && perLevel.All(n => n > 0) && missing.Length == 0 &&
-                    collisionOk && openingOk && beaconOk && boardingOk;
+                    collisionOk && openingOk && beaconOk && boardingOk && lightsOk && finishesOk;
                 if (!ok) problems++;
                 sb.Append(i == 0 ? "" : ",").Append("{\"prefab\":\"").Append(Path.GetFileNameWithoutExtension(paths[i]))
                   .Append("\",\"renderers\":").Append(renderers.Length)
@@ -125,6 +146,8 @@ namespace CityCatalog.Editor
                   .Append(",\"animator\":").Append(animator ? "true" : "false")
                   .Append(",\"interaccion\":").Append(interaction ? "true" : "false")
                   .Append(",\"linterna\":").Append(beacon != null ? "true" : "false")
+                  .Append(",\"lucesVehiculo\":").Append(vehicleLights != null ? "true" : "false")
+                  .Append(",\"acabadosVehiculo\":").Append(finishes?.Count ?? 0)
                   .Append(",\"medidas\":[").Append(bounds.size.x.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture)).Append(",")
                   .Append(bounds.size.y.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture)).Append(",")
                   .Append(bounds.size.z.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture)).Append("]")
@@ -137,6 +160,23 @@ namespace CityCatalog.Editor
             Directory.CreateDirectory(outDir);
             File.WriteAllText(Path.Combine(outDir, "validacion-" + pipeline + ".json"), sb.ToString());
             Debug.Log($"Ciudad: validación {pipeline}: {paths.Length} prefabs, {problems} con problemas.");
+        }
+
+        private static bool VerifyFinishSwitch(GameObject prefab)
+        {
+            var instance = UnityEngine.Object.Instantiate(prefab);
+            try
+            {
+                var finishes = instance.GetComponent<CityVehicleFinish>();
+                foreach (int index in Enumerable.Range(0, finishes.Count).Reverse())
+                {
+                    string id = finishes.GetId(index);
+                    if (!finishes.SetFinish(id) || finishes.CurrentId != id || !finishes.UsesFinish(index))
+                        return false;
+                }
+                return !finishes.SetFinish("") && finishes.UsesFinish(0);
+            }
+            finally { UnityEngine.Object.DestroyImmediate(instance); }
         }
     }
 }

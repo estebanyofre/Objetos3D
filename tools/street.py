@@ -237,8 +237,8 @@ def underground_bin():
     box("Boca", (0, -.29, .92), (.34, .06, .22), M("plastico_negro"), bevel=.02)
     box("Tapa de boca", (0, -.322, .95), (.30, .012, .16), M("lona_verde"), bevel=.006)
     handle_bar("Tirador", (-.08, -.33, 1.00), (.08, -.33, 1.00), .02, .01, M("cromo"), axis="-y")
-    box("Pedal", (0, -.36, .07), (.22, .12, .03), M("acero_grafito"), bevel=.005)
-    rod("Varilla del pedal", (0, -.31, .07), (0, -.31, .80), .008, M("acero_grafito"), 8)
+    box("Soporte de pedal", (0, -.268, .063), (.24, .13, .081), M("acero_grafito"), bevel=.007)
+    box("Pedal", (0, -.36, .07), (.22, .16, .03), M("acero_grafito"), bevel=.005)
     box("Etiqueta", (0, -.302, .62), (.28, .004, .18), M("lona_verde"), bevel=.002)
     text_mesh("Leyenda", "RESIDUOS\nRECICLABLES", (0, -.3045, .62), .03, M("esmalte_blanco"), depth=.001)
     torus("Gancho de izaje", (0, 0, 1.19), .05, .012, M("cromo"), "+y", 24, 8)
@@ -263,17 +263,31 @@ def retractable_bollard():
 
 def pet_fountain():
     steel = M("inox_electro")
-    box("Losa", (0, 0, .03), (1.0, .70, .06), M("hormigon"), bevel=.008)
-    lathe("Columna", [(0, 0), (.10, 0), (.10, .85), (0, .85)], steel, (0, .10, .06), segments=48)
-    lathe("Pileta", [(0, 0), (.04, 0), (.20, .06), (.20, .10), (.18, .10), (.04, .025), (0, .025)], steel, (0, -.02, .91), segments=64)
-    rod("Pico", (0, .05, .98), (0, -.04, 1.0), .008, M("cromo"), 12)
-    box("Pulsador", (0, -.003, .80), (.05, .02, .05), M("cromo"), bevel=.008)
-    lathe("Bebedero de perros", [(0, 0), (.04, 0), (.22, .03), (.22, .10), (.20, .10), (.04, .04), (0, .04)], steel, (-.30, -.10, .06), segments=64)
-    rod("Pico bajo", (-.12, .05, .26), (-.20, -.02, .24), .008, M("cromo"), 12)
-    box("Pedal", (.25, -.20, .08), (.14, .16, .03), M("acero_grafito"), bevel=.005)
-    box("Rejilla", (0, -.20, .061), (.70, .14, .004), M("fundicion"), bevel=.001)
-    box("Placa", (0, .0, .55), (.12, .004, .10), M("esmalte_azul"), bevel=.001).location.y = .10 - .102
-    text_mesh("Leyenda", "AGUA\nMASCOTAS", (0, -.0045, .55), .018, M("esmalte_blanco"), depth=.0006)
+    chrome = M("cromo")
+    box("Losa", (-.04, 0, .03), (1.12, .76, .06), M("hormigon"), bevel=.008)
+    cylinder("Brida de anclaje", (0, .12, .071), .142, .024, steel, 48, bevel=.004)
+    lathe("Columna", [(0, 0), (.102, 0), (.102, .81), (.097, .875), (0, .875)],
+          steel, (0, .12, .072), segments=48)
+    bowl = [(0, 0), (.067, 0), (.153, .044), (.18, .078), (.18, .099),
+            (.168, .102), (.145, .073), (.059, .022), (0, .022)]
+    box("Ménsula de pileta", (0, -.033, .865), (.112, .276, .075), steel, bevel=.022)
+    lathe("Pileta superior", bowl, steel, (0, -.126, .895), segments=64)
+    tube_path("Pico superior", [(.065, -.022, .971), (.065, -.038, 1.078), (.044, -.105, 1.079)],
+              .012, chrome, vertices=16, bend=.028)
+    box("Pulsador", (0, .015, .751), (.054, .032, .054), chrome, bevel=.010)
+    box("Apoyo del bebedero de perros", (-.21, .020, .117), (.332, .101, .074), steel, bevel=.020)
+    cylinder("Pedestal del bebedero", (-.320, .009, .109), .074, .104, steel, 36, bevel=.008)
+    lathe("Bebedero de perros", bowl, steel, (-.320, .009, .156), segments=64)
+    tube_path("Pico bajo", [(-.085, .067, .290), (-.171, .063, .290), (-.217, .038, .268)],
+              .011, chrome, vertices=16, bend=.018)
+    box("Soporte de pedal", (.105, -.009, .092), (.172, .125, .062), steel, bevel=.011)
+    box("Pedal", (.137, -.110, .091), (.124, .148, .030), M("acero_grafito"), bevel=.006)
+    box("Rejilla", (-.055, -.268, .061), (.61, .124, .006), M("fundicion"), bevel=.002)
+    for x in (-.29, -.14, .14, .26):
+        cylinder("Anclaje de losa", (x, .194, .063), .009, .009, chrome, 6, bevel=.001)
+    box("Soporte de placa", (0, .023, .55), (.129, .034, .107), steel, bevel=.005)
+    box("Placa", (0, .003, .55), (.120, .010, .099), M("esmalte_azul"), bevel=.003)
+    text_mesh("Leyenda", "AGUA\nMASCOTAS", (0, -.004, .55), .018, M("esmalte_blanco"), depth=.0006)
 
 
 # --------------------------------------------------------------------------- 537 · rampa de escenario

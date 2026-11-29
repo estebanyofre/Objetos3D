@@ -8,13 +8,13 @@ import math
 import random
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 import pbr
 from geo import box, cylinder, rod, tube_path, sphere
 from household import AXES, CUTTERS, lathe, loft, cutter_box, cutter, cut, merge, finish, handle_bar, knob, feet
 from furniture import text_mesh, caster
-from neighborhood import extrude_y, torus, fabric, joined_cutter
+from neighborhood import extrude_y, torus, fabric, joined_cutter, moved
 
 M = pbr.get
 
@@ -32,7 +32,7 @@ DESCRIPTIONS = {
     506: "Estación de autoservicio de supermercado con pantalla táctil, escáner, balanza de embolsado, terminal y señalero.",
     507: "Carrito de reparto de bandejas de acero inoxidable con diez guías, bandejas y cuatro ruedas giratorias.",
     508: "Armario refrigerado industrial de dos puertas de acero inoxidable con manijas, controlador y patas regulables.",
-    509: "Cortadora de fiambre de mostrador con cuchilla de 300 mm, protector, carro con pisón, perilla de espesor y fiambre.",
+    509: "Cortadora de fiambre de mostrador con cuchilla inclinada de 300 mm, carro sobre guía, pisón, regulador y afilador integrado.",
     510: "Exhibidor inclinado de frutas de madera con tres cajones de manzanas, naranjas y limones y cartel de precios.",
     525: "Gabinete de desfibrilador de pared con puerta de vidrio, equipo DEA, cartel verde y alarma.",
 }
@@ -449,29 +449,56 @@ def industrial_fridge():
 # --------------------------------------------------------------------------- 509 · cortadora de fiambre
 
 def meat_slicer():
-    alu = M("acero_cepillado")
-    base = loft("Base", [(0, 0, 0, .26, .22, 4), (0, 0, .10, .25, .21, 4), (0, 0, .12, .23, .19, 4)], alu, count=64)
-    for x in (-.22, .22):
-        for y in (-.18, .18):
-            cylinder("Pata", (x, y, -.012), .018, .024, M("caucho"), 16, bevel=.003)
-    tilt = math.radians(-25)
-    cx, cy, cz = .06, .05, .30
-    disc = lathe("Cuchilla", [(0, 0), (.15, 0), (.152, .003), (.15, .006), (0, .006)], M("cromo"), (0, 0, 0), "+z", 96)
-    guard = torus("Protector", (0, 0, .004), .156, .010, alu, "+z", 96, 8)
-    hub = lathe("Tapa de cuchilla", [(0, 0), (.06, 0), (.06, .02), (.03, .035), (0, .04)], alu, (0, 0, .006), segments=48)
-    for o in (disc, guard, hub):
-        o.rotation_euler = (math.pi / 2, 0, tilt)
-        o.location = Vector((cx, cy, cz)) + Vector(o.location)
-    box("Cuerpo del motor", (cx + .05, cy + .10, .22), (.20, .16, .22), alu, bevel=.02)
-    box("Mesa de corte", (-.06, -.04, .17), (.24, .26, .012), alu, bevel=.004)
-    box("Placa de espesor", (cx - .02, -.08, .24), (.008, .20, .14), alu, bevel=.003)
-    knob("Perilla de espesor", (cx - .02, -.20, .18), .03, .025, M("plastico_negro"), axis="-y")
-    box("Carro", (-.10, -.04, .19), (.20, .22, .02), alu, bevel=.004)
-    rod("Pisón", (-.10, -.04, .42), (-.10, -.04, .335), .008, alu, 12)
-    box("Garra del pisón", (-.10, -.04, .33), (.12, .16, .015), alu, bevel=.004)
-    lathe("Fiambre", [(0, 0), (.055, 0), (.06, .02), (.06, .14), (.055, .16), (0, .16)], M("fiambre"), (-.17, -.04, .262), "+x", 40)
-    box("Interruptor", (cx + .05, cy + .181, .22), (.05, .004, .03), M("esmalte_rojo"), bevel=.002)
-    box("Bandeja de salida", (.20, -.18, .125), (.16, .14, .006), alu, bevel=.003)
+    alu, steel, black = M("acero_cepillado"), M("cromo"), M("plastico_negro")
+    loft("Bancada fundida", [(0, 0, .025, .29, .224, 5), (0, 0, .062, .287, .222, 5),
+                           (0, .018, .117, .255, .197, 4)], alu, count=64)
+    for x in (-.232, .232):
+        for y in (-.175, .175):
+            cylinder("Pie de goma", (x, y, .017), .026, .034, M("caucho"), 24, bevel=.005)
+    box("Cuerpo de transmisión", (-.109, .120, .203), (.243, .192, .250), alu, bevel=.051)
+    box("Bandeja receptora", (-.146, -.088, .121), (.232, .163, .017), alu, bevel=.013)
+    for x in (-.247, -.046):
+        box("Reborde de bandeja", (x, -.088, .133), (.009, .150, .014), alu, bevel=.003)
+
+    def blade_assembly():
+        lathe("Cuchilla de 300 mm", [(0, 0), (.140, 0), (.150, .003), (.141, .008), (0, .008)],
+              steel, segments=96)
+        lathe("Anillo protector", [(.151, -.005), (.16, -.005), (.162, .008),
+                                  (.158, .014), (.152, .014)], alu, segments=96, closed=True)
+        lathe("Cubrecentro", [(0, .007), (.132, .007), (.137, .012), (.13, .021), (0, .029)],
+              alu, segments=80)
+        lathe("Maza de cuchilla", [(0, -.079), (.048, -.079), (.048, .012), (0, .012)], steel, segments=32)
+        box("Soporte del afilador", (-.053, .149, -.016), (.047, .047, .054), alu, bevel=.010)
+        box("Cubierta del afilador", (-.043, .174, .004), (.090, .061, .068), alu, bevel=.017)
+        cylinder("Mando de afilado", (-.043, .175, .043), .012, .020, black, 24, bevel=.003)
+        box("Apoyo de placa de espesor", (.092, -.080, -.068), (.13, .085, .14), alu, bevel=.019)
+        box("Placa de espesor", (.202, -.010, .006), (.096, .267, .018), alu, bevel=.015)
+
+    moved(blade_assembly, Vector((-.104, .065, .292)), rotation=Matrix.Rotation(math.radians(73), 4, "X"))
+
+    rod("Guía del carro", (-.223, -.168, .092), (.244, -.168, .092), .015, steel, 24)
+    box("Ménsula del carro", (.103, -.162, .148), (.131, .056, .114), alu, bevel=.015)
+    rack_center = Vector((.123, -.106, .208))
+
+    def carriage():
+        box("Mesa acanalada", (0, 0, 0), (.249, .194, .016), alu, bevel=.009)
+        for x in (-.095, -.064, -.032, 0, .032, .064, .095):
+            box("Nervio de mesa", (x, 0, .010), (.005, .161, .004), alu, bevel=.0015)
+        box("Respaldo de mesa", (.119, 0, .046), (.015, .190, .100), alu, bevel=.007)
+        rod("Guía del pisón", (.117, -.077, .068), (.117, .082, .079), .008, steel, 18)
+        tube_path("Brazo del pisón", [(.117, .008, .075), (.091, .008, .107), (.029, .008, .091)],
+                  .011, alu, vertices=14, bend=.019)
+        box("Prensa del producto", (-.015, .008, .087), (.102, .093, .017), alu, bevel=.009)
+        rod("Asa del carro", (.112, -.074, .012), (.112, -.126, .028), .013, black, 18)
+        rod("Empuñadura", (.112, -.128, .025), (.112, -.174, .036), .020, black, 20)
+
+    moved(carriage, rack_center, rotation=Matrix.Rotation(math.radians(20), 4, "X"))
+    box("Apoyo del regulador", (.201, -.112, .133), (.110, .159, .082), alu, bevel=.020)
+    knob("Perilla graduada de espesor", (.203, -.188, .139), .034, .024, black, axis="-y")
+    box("Marco de mandos", (-.153, -.198, .063), (.089, .013, .034), black, bevel=.005)
+    for x, slug in ((-.173, "plastico_verde"), (-.135, "esmalte_rojo_liso")):
+        cylinder("Pulsador", (x, -.206, .063), .011, .008, M(slug), 20,
+                 rotation=AXES["-y"], bevel=.0015)
 
 
 # --------------------------------------------------------------------------- 510 · exhibidor de frutas

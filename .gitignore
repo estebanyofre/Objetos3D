@@ -11,6 +11,7 @@ unity/*/*.sln
 *.blend
 *.blend1
 *.blend@
+!Catalogo/assets/**/*.blend
 
 # Vistas previas descartables de texturas (no son evidencia).
 /descargas
@@ -21,13 +22,9 @@ __pycache__/
 *.pyc
 
 **/*.log
-# Binarios regenerables del catálogo (decisión del usuario, 2026-11-07: versionar solo código y registro).
-# Se regeneran con tools/catalog.py, tools/process_materials.py, tools/export_web.py y la importación de Unity;
-# las descargas se reconstruyen con tools/download_textures.py y tools/polyhaven_assets.py (SHA-256 en las evidencias).
-Catalogo/assets/**/*.blend
-Catalogo/assets/**/*.fbx
+# Binarios regenerables del catálogo (las texturas, .blend y .fbx se versionan con Git LFS;
+# .glb, descargas y generados de Unity siguen excluidos porque se regeneran con los scripts).
 Catalogo/assets/**/*.glb
-Catalogo/textures/
 descargas/*
 !descargas/ph-api/
 unity/*/Assets/City/Generated/

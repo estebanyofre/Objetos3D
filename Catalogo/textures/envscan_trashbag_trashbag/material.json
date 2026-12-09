@@ -1,0 +1,32 @@
+{
+  "name": "trashbag (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "trashbag",
+  "sources": [
+    "trashbag_diff_2k.jpg",
+    "trashbag_nor_gl_2k.jpg",
+    "trashbag_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      11,
+      11,
+      11
+    ],
+    "pct_pixeles_fuera_30_240": 93.54,
+    "rugosidad_media": 0.177,
+    "metalicidad_media": 0.003
+  }
+}

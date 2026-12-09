@@ -1,0 +1,1 @@
+{'name': 'Roca de escollera húmeda', 'src': 'Rock060', 'res': 4096, 'size': (1.5, 1.5), 'estimated': True, 'ratio_min': 0.5, 'ratio_max': 1.7, 'source_resolution': '4K', 'tint': (0.2, 0.191, 0.172), 'rough_mean': 0.63, 'normal_strength': 1.1}

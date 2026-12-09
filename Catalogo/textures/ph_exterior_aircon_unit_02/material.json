@@ -1,0 +1,32 @@
+{
+  "name": "exterior_aircon_unit_02 (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": true,
+  "transmission": 0.0,
+  "polyhaven_material": "exterior_aircon_unit_02",
+  "sources": [
+    "exterior_aircon_unit_01_opacity_2k.jpg",
+    "exterior_aircon_unit_02_nor_gl_2k.jpg",
+    "exterior_aircon_unit_02_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      51,
+      50,
+      50
+    ],
+    "pct_pixeles_fuera_30_240": 51.78,
+    "rugosidad_media": 0.724,
+    "metalicidad_media": 0.144
+  }
+}

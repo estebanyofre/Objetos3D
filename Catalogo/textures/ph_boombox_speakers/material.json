@@ -1,0 +1,31 @@
+{
+  "name": "boombox_speakers (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": true,
+  "transmission": 0.0,
+  "polyhaven_material": "boombox_speakers",
+  "sources": [
+    "boombox_speakers_diff_2k.jpg",
+    "boombox_speakers_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      31,
+      31,
+      31
+    ],
+    "pct_pixeles_fuera_30_240": 48.87,
+    "rugosidad_media": 0.253,
+    "metalicidad_media": 0.518
+  }
+}

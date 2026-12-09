@@ -1,0 +1,32 @@
+{
+  "name": "fire_hydrant (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "fire_hydrant",
+  "sources": [
+    "fire_hydrant_diff_2k.jpg",
+    "fire_hydrant_nor_gl_2k.jpg",
+    "fire_hydrant_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      135,
+      72,
+      57
+    ],
+    "pct_pixeles_fuera_30_240": 1.32,
+    "rugosidad_media": 0.583,
+    "metalicidad_media": 0.031
+  }
+}

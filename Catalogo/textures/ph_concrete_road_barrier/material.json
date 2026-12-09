@@ -1,0 +1,32 @@
+{
+  "name": "concrete_road_barrier (Poly Haven)",
+  "external": true,
+  "res": 4096,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "concrete_road_barrier",
+  "sources": [
+    "concrete_road_barrier_diff_4k.jpg",
+    "concrete_road_barrier_nor_gl_4k.jpg",
+    "concrete_road_barrier_arm_4k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      4096,
+      4096
+    ],
+    "color_medio_srgb": [
+      114,
+      101,
+      84
+    ],
+    "pct_pixeles_fuera_30_240": 0.0,
+    "rugosidad_media": 0.806,
+    "metalicidad_media": 0.004
+  }
+}

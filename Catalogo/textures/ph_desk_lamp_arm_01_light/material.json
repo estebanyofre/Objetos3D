@@ -1,0 +1,32 @@
+{
+  "name": "desk_lamp_arm_01_light (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "desk_lamp_arm_01_light",
+  "sources": [
+    "desk_lamp_arm_01_diff_2k.jpg",
+    "desk_lamp_arm_01_nor_gl_2k.jpg",
+    "desk_lamp_arm_01_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      190,
+      130,
+      102
+    ],
+    "pct_pixeles_fuera_30_240": 3.48,
+    "rugosidad_media": 0.342,
+    "metalicidad_media": 0.363
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "jacaranda_tree_leaves (Poly Haven)",
+  "external": true,
+  "res": 4096,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": true,
+  "transmission": 0.0,
+  "polyhaven_material": "jacaranda_tree_leaves",
+  "sources": [
+    "jacaranda_tree_leaves_diff_4k.jpg",
+    "jacaranda_tree_leaves_nor_gl_4k.jpg",
+    "jacaranda_tree_leaves_arm_4k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      4096,
+      4096
+    ],
+    "color_medio_srgb": [
+      27,
+      30,
+      15
+    ],
+    "pct_pixeles_fuera_30_240": 75.53,
+    "rugosidad_media": 0.499,
+    "metalicidad_media": 0.002
+  }
+}

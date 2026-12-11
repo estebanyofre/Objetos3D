@@ -1,0 +1,32 @@
+{
+  "name": "metal_office_desk (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "metal_office_desk",
+  "sources": [
+    "metal_office_desk_diff_2k.jpg",
+    "metal_office_desk_nor_gl_2k.jpg",
+    "metal_office_desk_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      95,
+      96,
+      98
+    ],
+    "pct_pixeles_fuera_30_240": 0.02,
+    "rugosidad_media": 0.267,
+    "metalicidad_media": 0.099
+  }
+}

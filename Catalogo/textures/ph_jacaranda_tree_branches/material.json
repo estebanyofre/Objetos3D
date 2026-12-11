@@ -1,0 +1,32 @@
+{
+  "name": "jacaranda_tree_branches (Poly Haven)",
+  "external": true,
+  "res": 4096,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "jacaranda_tree_branches",
+  "sources": [
+    "jacaranda_tree_branches_diff_4k.jpg",
+    "jacaranda_tree_branches_nor_gl_4k.jpg",
+    "jacaranda_tree_branches_arm_4k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      4096,
+      4096
+    ],
+    "color_medio_srgb": [
+      71,
+      55,
+      37
+    ],
+    "pct_pixeles_fuera_30_240": 8.9,
+    "rugosidad_media": 0.87,
+    "metalicidad_media": 0.001
+  }
+}

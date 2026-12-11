@@ -1,0 +1,32 @@
+{
+  "name": "modern_coffee_table_01 (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "modern_coffee_table_01",
+  "sources": [
+    "modern_coffee_table_01_diff_2k.jpg",
+    "modern_coffee_table_01_nor_gl_2k.jpg",
+    "modern_coffee_table_01_rough_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      137,
+      106,
+      75
+    ],
+    "pct_pixeles_fuera_30_240": 0.0,
+    "rugosidad_media": 0.484,
+    "metalicidad_media": 0.484
+  }
+}

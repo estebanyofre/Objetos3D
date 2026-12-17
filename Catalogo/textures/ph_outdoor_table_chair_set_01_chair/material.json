@@ -1,0 +1,32 @@
+{
+  "name": "outdoor_table_chair_set_01_chair (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "outdoor_table_chair_set_01_chair",
+  "sources": [
+    "outdoor_table_chair_set_01_chair_diff_2k.jpg",
+    "outdoor_table_chair_set_01_chair_nor_gl_2k.jpg",
+    "outdoor_table_chair_set_01_chair_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      140,
+      99,
+      64
+    ],
+    "pct_pixeles_fuera_30_240": 0.0,
+    "rugosidad_media": 0.543,
+    "metalicidad_media": 0.263
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "modular_pipes_metal (Poly Haven)",
+  "external": true,
+  "res": 4096,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "modular_pipes_metal",
+  "sources": [
+    "modular_pipes_metal_diff_4k.jpg",
+    "modular_pipes_metal_nor_gl_4k.jpg",
+    "modular_pipes_metal_arm_4k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      4096,
+      4096
+    ],
+    "color_medio_srgb": [
+      130,
+      130,
+      131
+    ],
+    "pct_pixeles_fuera_30_240": 0.09,
+    "rugosidad_media": 0.555,
+    "metalicidad_media": 0.781
+  }
+}

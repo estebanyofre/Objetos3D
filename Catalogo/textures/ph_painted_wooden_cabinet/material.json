@@ -1,0 +1,32 @@
+{
+  "name": "painted_wooden_cabinet (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "painted_wooden_cabinet",
+  "sources": [
+    "painted_wooden_cabinet_diff_2k.jpg",
+    "painted_wooden_cabinet_nor_gl_2k.jpg",
+    "painted_wooden_cabinet_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      106,
+      95,
+      83
+    ],
+    "pct_pixeles_fuera_30_240": 11.81,
+    "rugosidad_media": 0.691,
+    "metalicidad_media": 0.014
+  }
+}

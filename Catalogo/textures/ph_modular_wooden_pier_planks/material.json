@@ -1,0 +1,32 @@
+{
+  "name": "modular_wooden_pier_planks (Poly Haven)",
+  "external": true,
+  "res": 4096,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "modular_wooden_pier_planks",
+  "sources": [
+    "modular_wooden_pier_planks_diff_4k.jpg",
+    "modular_wooden_pier_planks_nor_gl_4k.jpg",
+    "modular_wooden_pier_planks_arm_4k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      4096,
+      4096
+    ],
+    "color_medio_srgb": [
+      81,
+      72,
+      61
+    ],
+    "pct_pixeles_fuera_30_240": 3.3,
+    "rugosidad_media": 0.862,
+    "metalicidad_media": 0.01
+  }
+}

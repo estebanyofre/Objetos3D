@@ -1,0 +1,32 @@
+{
+  "name": "modular_wooden_pier_poles.001 (Poly Haven)",
+  "external": true,
+  "res": 4096,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "modular_wooden_pier_poles.001",
+  "sources": [
+    "modular_wooden_pier_poles_diff_4k.jpg",
+    "modular_wooden_pier_poles_nor_gl_4k.jpg",
+    "modular_wooden_pier_poles_arm_4k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      4096,
+      4096
+    ],
+    "color_medio_srgb": [
+      79,
+      71,
+      56
+    ],
+    "pct_pixeles_fuera_30_240": 4.03,
+    "rugosidad_media": 0.641,
+    "metalicidad_media": 0.006
+  }
+}

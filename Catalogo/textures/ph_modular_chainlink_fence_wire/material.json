@@ -1,0 +1,32 @@
+{
+  "name": "modular_chainlink_fence_wire (Poly Haven)",
+  "external": true,
+  "res": 4096,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": true,
+  "transmission": 0.0,
+  "polyhaven_material": "modular_chainlink_fence_wire",
+  "sources": [
+    "modular_chainlink_fence_wire_diff_4k.jpg",
+    "modular_chainlink_fence_wire_nor_gl_4k.jpg",
+    "modular_chainlink_fence_wire_arm_4k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      4096,
+      4096
+    ],
+    "color_medio_srgb": [
+      15,
+      19,
+      17
+    ],
+    "pct_pixeles_fuera_30_240": 84.08,
+    "rugosidad_media": 0.678,
+    "metalicidad_media": 0.009
+  }
+}

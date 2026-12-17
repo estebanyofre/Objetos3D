@@ -1,0 +1,32 @@
+{
+  "name": "modular_electricity_poles (Poly Haven)",
+  "external": true,
+  "res": 4096,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "modular_electricity_poles",
+  "sources": [
+    "modular_electricity_poles_diff_4k.jpg",
+    "modular_electricity_poles_nor_gl_4k.jpg",
+    "modular_electricity_poles_arm_4k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      4096,
+      4096
+    ],
+    "color_medio_srgb": [
+      77,
+      64,
+      47
+    ],
+    "pct_pixeles_fuera_30_240": 1.92,
+    "rugosidad_media": 0.711,
+    "metalicidad_media": 0.005
+  }
+}

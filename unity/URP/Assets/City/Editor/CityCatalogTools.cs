@@ -14,6 +14,7 @@ namespace CityCatalog.Editor
     {
         public string id, name, category, description, status, fbx, thumbnail, interaction;
         public bool interactive;
+        public float[] dimensions;
         public int triangleCount;
         public MaterialProfile[] materialProfiles;
         public VehicleFinishEntry[] vehicleFinishes;
@@ -164,7 +165,9 @@ namespace CityCatalog.Editor
             }
             CityCatalogPhysics.Configure(root, entry);
             ConfigureLods(root, CityCatalogPhysics.IsVegetation(entry) || CityCatalogPhysics.UsesDressingRendering(entry.id));
-            if (HasVehicleLights(entry.id))
+            if (entry.interaction == "aether")
+                ConfigureAether(root);
+            else if (HasVehicleLights(entry.id))
                 ConfigureVehicleLights(root);
             if (entry.vehicleFinishes?.Length > 0)
                 ConfigureVehicleFinishes(root, entry);
@@ -196,7 +199,7 @@ namespace CityCatalog.Editor
                 foreach (var renderer in lenses) renderer.sharedMaterial = lens;
                 root.AddComponent<CityBeacon>().Configure(lenses, color);
             }
-            else if (entry.interactive)
+            else if (entry.interactive && entry.interaction != "aether")
             {
                 AnimationClip clip = AssetDatabase.LoadAllAssetsAtPath(modelPath).OfType<AnimationClip>()
                     .Where(c => !c.name.StartsWith("__preview__", StringComparison.Ordinal)).OrderByDescending(c => c.length).FirstOrDefault();
@@ -238,6 +241,94 @@ namespace CityCatalog.Editor
                   "city-371" or "city-372" or "city-373" or "city-374" or "city-375" or
                   "city-376" or "city-377" or "city-378" or "city-379" or "city-658" or
                   "city-671" or "city-672" or "city-673" or "city-674" or "city-675";
+
+        private static void ConfigureAether(GameObject root)
+        {
+            var transforms = root.GetComponentsInChildren<Transform>();
+            var renderers = root.GetComponentsInChildren<MeshRenderer>();
+            var corners = Enum.GetNames(typeof(CityAether.Corner));
+            Transform Pivot(string name) => transforms.Single(t => t.name == name);
+            MeshRenderer Surface(string name) => renderers.Single(r => r.name == name + "_LOD0");
+            Vector3 front = (Pivot("AetherWheelFrontLeft").position - Pivot("AetherWheelRearLeft").position).normalized;
+            Vector3 up = root.transform.up;
+            Vector3 right = Vector3.Cross(up, front).normalized;
+            CityAether.Joint Joint(string name, Vector3 axis, BoxCollider collider = null)
+            {
+                var joint = Pivot(name);
+                return new CityAether.Joint { pivot = joint, axis = joint.InverseTransformDirection(axis), collider = collider };
+            }
+            var doors = corners.Select(corner =>
+            {
+                string name = "AetherDoor" + corner;
+                var hinge = Pivot(name);
+                var collider = hinge.gameObject.AddComponent<BoxCollider>();
+                var skin = Surface("AetherDoorSkin" + corner);
+                var glass = hinge.GetComponentsInChildren<MeshRenderer>().Single(renderer =>
+                    renderer.name.StartsWith("Ventanilla lateral curva", StringComparison.Ordinal) && renderer.name.EndsWith("_LOD0"));
+                var bounds = new Bounds(hinge.InverseTransformPoint(skin.bounds.center), Vector3.zero);
+                foreach (var part in new[] { skin, glass })
+                {
+                    var meshBounds = part.GetComponent<MeshFilter>().sharedMesh.bounds;
+                    foreach (int x in new[] { -1, 1 })
+                        foreach (int y in new[] { -1, 1 })
+                            foreach (int z in new[] { -1, 1 })
+                                bounds.Encapsulate(hinge.InverseTransformPoint(part.transform.TransformPoint(meshBounds.center +
+                                    Vector3.Scale(meshBounds.extents, new Vector3(x, y, z)))));
+                }
+                collider.center = bounds.center;
+                collider.size = bounds.size;
+                float direction = Vector3.Dot(Vector3.Cross(up, -front), hinge.position - root.transform.position);
+                return Joint(name, up * Mathf.Sign(direction), collider);
+            }).ToArray();
+            var wheels = corners.Select(corner => Joint("AetherWheel" + corner, right)).ToArray();
+            var steering = corners.Take(2).Select(corner => Joint("AetherSteer" + corner, up)).ToArray();
+
+            string emission = IsHdrp ? "_EmissiveColor" : "_EmissionColor";
+            var channels = new[]
+            {
+                ("Head", CityAether.Channel.Headlights), ("Tail", CityAether.Channel.Headlights),
+                ("Brake", CityAether.Channel.Brake), ("Reverse", CityAether.Channel.Reverse),
+                ("TurnFront", CityAether.Channel.LeftSignal), ("TurnRear", CityAether.Channel.LeftSignal),
+            };
+            var lenses = (from channel in channels
+                          from side in new[] { "Left", "Right" }
+                          from lod in Enumerable.Range(0, 3)
+                          let lensName = $"Aether{channel.Item1}{side}_LOD{lod}"
+                          let renderer = renderers.Single(r => r.name == lensName)
+                          let authored = renderer.sharedMaterial.GetColor(emission)
+                          let intensity = channel.Item1 switch
+                          {
+                              "Head" => IsHdrp ? 140f : 2.6f,
+                              "Tail" => IsHdrp ? 24f : .65f,
+                              "Brake" => IsHdrp ? 90f : 2.2f,
+                              "Reverse" => IsHdrp ? 85f : 2.0f,
+                              _ => IsHdrp ? 100f : 2.4f,
+                          }
+                          let color = authored * (intensity / Mathf.Max(.001f, authored.maxColorComponent))
+                          select new CityAether.Lens
+                          {
+                              renderer = renderer, slot = 0, emission = color,
+                              channel = channel.Item2 == CityAether.Channel.LeftSignal && side == "Right"
+                                  ? CityAether.Channel.RightSignal : channel.Item2,
+                          }).ToArray();
+            if (lenses.Any(lens => lens.emission.maxColorComponent <= .001f))
+                throw new InvalidDataException("El Aether tiene una óptica sin emisión configurada.");
+            var beams = new[] { "Left", "Right" }.Select(side =>
+            {
+                var beam = new GameObject("AetherBeam" + side).AddComponent<Light>();
+                beam.transform.SetParent(root.transform, false);
+                beam.transform.SetPositionAndRotation(Surface("AetherHead" + side).bounds.center + front * .025f,
+                    Quaternion.LookRotation(front - up * .070f, up));
+                beam.type = LightType.Spot;
+                beam.range = 24f;
+                beam.spotAngle = 47f;
+                beam.innerSpotAngle = 24f;
+                beam.intensity = IsHdrp ? 1350f : 4f;
+                beam.enabled = false;
+                return beam;
+            }).ToArray();
+            root.AddComponent<CityAether>().Configure(doors, wheels, steering, lenses, beams, emission);
+        }
 
         private static void ConfigureVehicleLights(GameObject root)
         {

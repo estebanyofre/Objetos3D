@@ -5,7 +5,7 @@ Las imágenes de `referencias/autos/` son referencias de diseño, no texturas fi
 | Lámina | Reemplazos, con el ID original | Altas pendientes de asignar |
 |---|---|---|
 | `kup0mlkup0mlkup0` | Streetfox S5 (`city-226`, piloto) | — |
-| `kup0mlkup0mlkup0 (1)` | — | Sedán Aether (`city-671`, reservado) |
+| `kup0mlkup0mlkup0 (1)` | — | Sedán Aether (`city-671`, piloto con piezas móviles) |
 | `kup0mlkup0mlkup0 (2)` | — | SUV Aeterna (`city-672`, reservado) |
 | `kup0mlkup0mlkup0 (3)` | — | Coupé Vulcan (`city-673`, reservado) |
 | `r80wskr80wskr80w` | Pickup rústica (`city-227`), furgoneta (`city-373`) | Autoelevador, UTV de carga |
@@ -61,3 +61,19 @@ Para retestar una revisión de ambulancia sin reimportar el compacto, con ese pr
 ```
 
 El comando coteja el SHA-256 del FBX en ambos proyectos y comprueba el informe U1, los dos modos de interacción (portón y luces) y seis muestras del LOD automático por pipeline.
+
+## Sedán Aether `city-671`
+
+`CityAether` controla las cuatro puertas y ruedas, la dirección delantera y las ópticas. La tecla **E** abre o cierra la puerta apuntada. Al apuntar a la carrocería, alterna los faros y la posición trasera. Las puertas interrumpen el cierre mientras haya un obstáculo. Cualquier controlador de juego puede usar el mismo componente.
+
+```csharp
+sedan.ToggleDoor(CityAether.Corner.FrontLeft);
+sedan.SetWheelRotation(CityAether.Corner.RearRight, 120f);
+sedan.SetSteering(18f);
+sedan.SetHeadlights(true);
+sedan.SetBrakeLights(true);
+sedan.SetReverseLights(false);
+sedan.SetTurnSignal(CityAether.TurnSignal.Left);
+```
+
+Para regenerar el piloto usá `tools/preview_reference_vehicles.py` con `--id 671`. Reimportalo con `CityCatalogTools.ImportReferenceVehiclePilot` y ejecutá `CityCatalog.Editor.CityAetherVerification.Run` en cada pipeline con `-batchmode -force-d3d11 -profiler-enable`. El ensayo entra en Play Mode, por lo que se ejecuta sin `-quit`. Produce capturas, un informe de interacción y 120 muestras de rendimiento con diez autos.

@@ -176,7 +176,9 @@ def build(asset, output_root=None):
     number = int(asset["id"].split("-")[1])
     if number in (280, 299, 373, 675):
         asset.update(interactive=True, interaction="apertura")
-    animated = asset["interactive"] and asset.get("interaction") != "linterna"
+    if number == 671:
+        asset.update(interactive=True, interaction="aether")
+    animated = asset["interactive"] and asset.get("interaction") not in ("linterna", "aether")
     entryway = import_module(ENTRYWAY_BUILDERS[number]) if number in ENTRYWAY_BUILDERS else None
     if entryway:
         asset.update(entryway.SPECS[number])

@@ -91,6 +91,8 @@ namespace CityCatalog.Editor
             var manifest = JsonUtility.FromJson<Catalog>(File.ReadAllText(assetRoot + "/manifest.json"));
             var finishCounts = manifest.assets.Where(entry => entry.vehicleFinishes?.Length > 0)
                 .ToDictionary(entry => entry.id, entry => entry.vehicleFinishes.Length);
+            var aetherSizes = manifest.assets.Where(entry => entry.interaction == "aether")
+                .ToDictionary(entry => entry.id, entry => entry.dimensions);
             var paths = Directory.GetFiles(assetRoot + "/Prefabs", "*.prefab")
                 .Where(path => ids == null || ids.Contains(Path.GetFileNameWithoutExtension(path))).OrderBy(p => p).ToArray();
             for (int i = 0; i < paths.Length; i++)
@@ -120,7 +122,10 @@ namespace CityCatalog.Editor
                 var beacon = prefab.GetComponent<CityBeacon>();
                 bool beaconOk = id is "city-659" or "city-660" ? beacon != null && beacon.IsConfigured : beacon == null;
                 var vehicleLights = prefab.GetComponent<CityVehicleLights>();
-                bool lightsOk = CityCatalogTools.HasVehicleLights(id)
+                var aether = prefab.GetComponent<CityAether>();
+                bool isAether = aetherSizes.TryGetValue(id, out var aetherSize);
+                bool aetherOk = isAether ? aether != null && aether.IsConfigured : aether == null;
+                bool lightsOk = CityCatalogTools.HasVehicleLights(id) && !isAether
                     ? vehicleLights != null && vehicleLights.IsConfigured
                     : vehicleLights == null;
                 bool vanDoors = (id is "city-280" or "city-373" or "city-675") && finishCounts.ContainsKey(id);
@@ -132,9 +137,16 @@ namespace CityCatalog.Editor
                 bool boardingOk = id is not ("city-655" or "city-656") ||
                     prefab.GetComponentsInChildren<Transform>().Any(child => child.name == "BoardingPoint");
                 var bounds = renderers.Select(r => r.bounds).Aggregate((a, b) => { a.Encapsulate(b); return a; });
+                if (isAether)
+                {
+                    // Los montantes inclinados expanden los AABB de sus renderers aunque la malla no lo haga.
+                    bounds = AetherMeshBounds(renderers);
+                    aetherOk &= aetherSize?.Length == 3 && Mathf.Abs(bounds.min.y) < .025f &&
+                        Vector3.Distance(bounds.size, new Vector3(aetherSize[0], aetherSize[2], aetherSize[1])) < .025f;
+                }
                 bool collisionOk = CityCatalogPhysics.IsSurfaceDressing(prefab.name) ? colliders == 0 : colliders > 0;
                 bool ok = perLevel.Length == 3 && perLevel.All(n => n > 0) && missing.Length == 0 &&
-                    collisionOk && openingOk && beaconOk && boardingOk && lightsOk && finishesOk;
+                    collisionOk && openingOk && beaconOk && boardingOk && lightsOk && finishesOk && aetherOk;
                 if (!ok) problems++;
                 sb.Append(i == 0 ? "" : ",").Append("{\"prefab\":\"").Append(Path.GetFileNameWithoutExtension(paths[i]))
                   .Append("\",\"renderers\":").Append(renderers.Length)
@@ -147,6 +159,7 @@ namespace CityCatalog.Editor
                   .Append(",\"interaccion\":").Append(interaction ? "true" : "false")
                   .Append(",\"linterna\":").Append(beacon != null ? "true" : "false")
                   .Append(",\"lucesVehiculo\":").Append(vehicleLights != null ? "true" : "false")
+                  .Append(",\"aetherConfigurado\":").Append(aether != null && aetherOk ? "true" : "false")
                   .Append(",\"acabadosVehiculo\":").Append(finishes?.Count ?? 0)
                   .Append(",\"medidas\":[").Append(bounds.size.x.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture)).Append(",")
                   .Append(bounds.size.y.ToString("0.000", System.Globalization.CultureInfo.InvariantCulture)).Append(",")
@@ -160,6 +173,23 @@ namespace CityCatalog.Editor
             Directory.CreateDirectory(outDir);
             File.WriteAllText(Path.Combine(outDir, "validacion-" + pipeline + ".json"), sb.ToString());
             Debug.Log($"Ciudad: validación {pipeline}: {paths.Length} prefabs, {problems} con problemas.");
+        }
+
+        private static Bounds AetherMeshBounds(MeshRenderer[] renderers)
+        {
+            var bounds = new Bounds();
+            bool first = true;
+            foreach (var renderer in renderers.Where(renderer => renderer.name.EndsWith("_LOD0", StringComparison.Ordinal)))
+            {
+                var matrix = renderer.localToWorldMatrix;
+                foreach (var local in renderer.GetComponent<MeshFilter>().sharedMesh.vertices)
+                {
+                    var world = matrix.MultiplyPoint3x4(local);
+                    if (first) { bounds = new Bounds(world, Vector3.zero); first = false; }
+                    else bounds.Encapsulate(world);
+                }
+            }
+            return bounds;
         }
 
         private static bool VerifyFinishSwitch(GameObject prefab)

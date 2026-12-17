@@ -4,7 +4,7 @@ from pathlib import Path
 import sys
 
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 root = Path(__file__).resolve().parent.parent / "Catalogo"
 sys.path.insert(0, str(root.parent / "tools"))
@@ -135,7 +135,40 @@ for asset in assets:
             widths.append(round(width, 4))
         row["measuredLeafWidthsMeters"] = widths
     moving = []
-    if asset["interactive"] and asset.get("interaction") != "linterna":
+    if asset.get("interaction") == "aether":
+        from measure_dimensions import world_bounds
+        for corner in ("FrontLeft", "FrontRight", "RearLeft", "RearRight"):
+            door = scene.objects["AetherDoor" + corner]
+            wheel = scene.objects["AetherWheel" + corner]
+            assert abs(wheel.matrix_world.translation.z - .333) < .005, (corner, "eje fuera de la rueda")
+            if corner.startswith("Front"):
+                assert wheel.parent.name == "AetherSteer" + corner
+            for level in range(3):
+                skin = scene.objects[f"AetherDoorSkin{corner}_LOD{level}"]
+                assert skin.parent == door
+                assert scene.objects[f"Rueda {corner}_LOD{level}"].parent == wheel
+                assert any(obj.name.startswith("Ventanilla") and obj.name.endswith(f"_LOD{level}")
+                           for obj in door.children)
+            skin = scene.objects[f"AetherDoorSkin{corner}_LOD0"]
+            before = world_bounds([skin], bpy.context.evaluated_depsgraph_get())
+            rest = door.matrix_world.copy()
+            axis = Vector((0, 0, 1))
+            direction = 1 if corner.endswith("Left") else -1
+            origin = rest.translation
+            door.matrix_world = (Matrix.Translation(origin) @ Matrix.Rotation(direction*1.1, 4, axis)
+                                 @ Matrix.Translation(-origin) @ rest)
+            bpy.context.view_layer.update()
+            after = world_bounds([skin], bpy.context.evaluated_depsgraph_get())
+            assert direction*(after[0][0]-before[0][0] + after[1][0]-before[1][0]) < -.32, (
+                corner, "la hoja no abre hacia afuera")
+            door.matrix_world = rest
+            bpy.context.view_layer.update()
+        for side in ("Left", "Right"):
+            for channel in ("Head", "Tail", "Brake", "Reverse", "TurnFront", "TurnRear"):
+                for level in range(3):
+                    assert scene.objects.get(f"Aether{channel}{side}_LOD{level}"), (side, channel, level)
+        row["runtimeRig"] = {"doors": 4, "wheels": 4, "steering": 2, "lensMeshes": 36}
+    elif asset["interactive"] and asset.get("interaction") != "linterna":
         assert last > first, (asset["id"], "sin ciclo de animación")
         initial = {o.name:o.matrix_world.copy() for o in scene.objects}
         scene.frame_set(round((first + last)/2))

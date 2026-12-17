@@ -46,8 +46,9 @@ async function main() {
         const card = page.locator('article').filter({ hasText: asset.id });
         await card.getByRole('button', { name: 'Ver en 3D' }).click();
         const radios = page.getByRole('group', { name: 'Acabado del vehículo' });
-        const names = asset.vehicleFinishes.map((finish) => finish.label);
-        await radios.getByText(names[0]).waitFor({ timeout: 45000 });
+        const names = (asset.vehicleFinishes || []).map((finish) => finish.label);
+        await page.waitForFunction(() => document.querySelector('model-viewer')?.loaded, null, { timeout: 45000 });
+        if (names.length) await radios.getByText(names[0]).waitFor({ timeout: 45000 });
         assert.equal(await radios.getByRole('radio').count(), names.length);
         for (const name of names) {
           await radios.getByRole('radio', { name }).check();

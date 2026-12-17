@@ -297,6 +297,23 @@ for asset_id in args[1:]:
         camera(scene, Vector((focus.x + .35, focus.y - .9, 1.65)), focus)
     scene.render.filepath = str(out / f"{asset_id}-cerca.png")
     bpy.ops.render.render(write_still=True)
+    if number == 671:
+        views = (
+            ("frente", (0, -8, .95), (0, 0, .74), 57),
+            ("perfil", (-8, 0, 1.05), (0, 0, .74), 53),
+            ("planta", (0, 0, 8), (0, 0, 0), 48),
+            ("trasera", (-4.9, 6.2, 2.2), (0, 0, .76), 52),
+        )
+        for label, eye, aim, lens in views:
+            camera(scene, eye, aim, lens)
+            scene.render.filepath = str(out / f"{asset_id}-{label}.png")
+            bpy.ops.render.render(write_still=True)
+        for corner in ("FrontLeft", "RearLeft", "FrontRight", "RearRight"):
+            door = scene.objects["AetherDoor" + corner]
+            door.rotation_euler.z = math.radians(64 if corner.endswith("Left") else -64)
+        camera(scene, (-4.8, -.48, 2.37), (-.18, .03, .69), 36)
+        scene.render.filepath = str(out / f"{asset_id}-puertas.png")
+        bpy.ops.render.render(write_still=True)
     if number == 280 and scene.frame_end >= 30:
         for view, position, target, lens in (
             ("frente", (0, -7.8, 1.52), (0, -1.85, 1.43), 52),

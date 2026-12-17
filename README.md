@@ -1,52 +1,58 @@
 # Ciudad FPS
 
-## Documentación para continuar el proyecto
+Biblioteca de objetos 3D para construir y recorrer una ciudad contemporánea en primera persona. Incluye arquitectura modular, mobiliario, vegetación, vehículos y elementos de ambientación. Los modelos se producen en Blender a escala real (1 unidad = 1 metro), con materiales PBR y tres niveles de detalle (LOD0–LOD2). El proyecto incluye un catálogo web y flujos de importación para Unity URP y HDRP.
 
-- [Guía de traspaso](Catalogo/registro/CONTINUAR.md) para retomar una sesión y elegir la próxima tarea.
-- [Inventario verificado](Catalogo/registro/INVENTARIO-VERIFICADO.md) y [estado por objeto](Catalogo/ESTADO.md) para consultar qué está construido y qué falta por ID.
-- [Flujo de producción](Catalogo/registro/FLUJO-DE-ASSETS.md) para modelar, exportar y dar de alta un objeto en el catálogo.
-- [Criterios AAA](Catalogo/registro/CRITERIOS-AAA.md) para revisar realismo, escala, materiales PBR, LOD y calidad en primera persona.
-- [Guía de Unity](unity/README.md) para importar y validar prefabs en URP y HDRP.
-- [Plan por lotes](Catalogo/registro/PRODUCCION.md) y [registro de trabajo](Catalogo/registro/REGISTRO.md) para consultar avances y evidencias.
+Ciudad FPS se desarrolló con asistencia de inteligencia artificial usando **Claude (Anthropic), Codex (OpenAI) y Gemini (Google)**. Gemini también se usó para generar láminas de referencia para el diseño de vehículos. [Referencias de vehículos](Catalogo/registro/VEHICULOS-REFERENCIAS.md)
 
-El punto de entrada es `Catalogo/index.html`. El inventario conserva los IDs del listado original y suma 60 entradas. Los modelos que ya tienen archivos se pueden abrir desde su ficha. La lista para reanudar el trabajo está en `Catalogo/ESTADO.md`.
+## Primeros pasos
 
-## Blender
+1. **Explorá el catálogo.** Abrí `Catalogo/index.html` para navegar las fichas. **Ver en 3D** abre el GLB indicado en el campo `web` cuando está disponible localmente.
+2. **Registrá una revisión.** En Windows, ejecutá `ver-catalogo.cmd`, abrí **Editar revisión** en la ficha y guardá en `manifest.json`. El formulario permite marcar **Requiere revisión** y registrar las decisiones de AAA y Realismo.
+3. **Probá los prefabs.** Abrí el proyecto URP o HDRP en Unity y ejecutá **Ciudad > Importar catálogo y crear escena**. Para actualizar prefabs conservando la escena, usá **Ciudad > Importar prefabs del catálogo**. [Guía de Unity](unity/README.md)
 
-El piloto contiene 20 assets de referencia y una escalera adicional para probar circulación vertical. Cada carpeta de `Catalogo/assets` incluye la fuente editable, el FBX con LOD0, LOD1 y LOD2, y una miniatura. Los FBX interactivos contienen un ciclo horneado de 60 fotogramas a 30 fps. Todo se modela a escala real: 1 unidad = 1 metro. Las medidas del manifiesto usan los ejes X, Y, Z de Blender.
+El [manifiesto](Catalogo/manifest.json) conserva los IDs `city-###`, las rutas y las revisiones. `quality` guarda el dictamen técnico y `approvals` y `humanReview` registran las decisiones manuales. Si editás el manifiesto a mano, ejecutá `python tools/prepare_catalog.py` para actualizar la vista local.
 
-Los materiales salen de una biblioteca PBR común (`tools/pbr.py`), armada con texturas fotoescaneadas CC0 de ambientCG y plantas de Poly Haven. Las descargas originales están en `descargas/` y los mapas procesados en `Catalogo/textures/<material>/`. Cada material tiene color base, normal OpenGL, rugosidad, metalicidad, oclusión, `MaskMap` para HDRP y `MetallicSmoothness` para URP.
+## Origen de las texturas
 
-Desde la raíz del proyecto:
+| Fuente | Uso en el proyecto | Licencia |
+| --- | --- | --- |
+| ambientCG | Mapas PBR de la biblioteca común, variantes de materiales, hojas y capas de desgaste. | [CC0 1.0](https://docs.ambientcg.com/license/) |
+| Poly Haven | Texturas de vegetación y ambientación, además de mapas procedentes de modelos fotoescaneados. | [CC0 1.0](https://polyhaven.com/license) |
+| Producción propia | Atlas de señalética, paneles e impresos, grafitis y mapas procedurales de vegetación o polvo. Algunos atlas combinan gráfica propia con mapas CC0 o renders del catálogo. | [CC0 1.0](LICENSE) |
+
+El **[índice de procedencia por material](Catalogo/registro/TEXTURAS.md)** identifica la fuente original o el generador de cada carpeta. Las descargas originales se guardan localmente en `descargas/` y los mapas procesados en `Catalogo/textures/<material>/`. La biblioteca prepara color base, normal OpenGL, rugosidad, metalicidad y oclusión, además de `MaskMap` para HDRP y `MetallicSmoothness` para URP. [Biblioteca PBR](tools/pbr.py)
+
+## Reconstruir en Blender
+
+Los objetos exportados pueden incluir la fuente editable, un FBX con los tres LOD, una miniatura y un GLB para el visor. Usá `blender` desde la terminal o reemplazalo por la ruta al ejecutable. Este ejemplo reconstruye `city-481` desde la raíz del repositorio.
 
 ```powershell
-$blender = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
 python -I tools/download_textures.py descargas/ambientcg Catalogo/registro/evidencias/paso-04-descargas/descargas-ambientcg.json
 python -I tools/download_models.py descargas/polyhaven Catalogo/registro/evidencias/paso-04-descargas/descargas-polyhaven.json
-& $blender --background --factory-startup --python tools/build_library.py -- Catalogo/registro/evidencias/paso-05-biblioteca/biblioteca.json
-& $blender --background --factory-startup --threads 6 --python-exit-code 1 --python tools/catalog.py -- --pilot --force
-& $blender --background --factory-startup --threads 4 --python-exit-code 1 --python tools/profile_materials.py
-& $blender --background --factory-startup --threads 4 --python-exit-code 1 --python tools/verify_fbx.py
+blender -b --factory-startup --python-exit-code 1 --python tools/build_library.py -- Catalogo/registro/evidencias/paso-05-biblioteca/biblioteca.json
+blender -b --factory-startup --python-exit-code 1 --python tools/catalog.py -- --id 481 --force
+blender -b --factory-startup --python-exit-code 1 --python tools/export_web.py -- --id 481
 ```
 
-Usá `--id 481 --force` en lugar de `--pilot` para reconstruir un asset específico. Toda nueva exportación deja la calidad del asset "Sin revisar". `tools/render_review.py` genera los renders de revisión: una vista general y un primer plano en primera persona.
+Usá `--pilot --force` en el comando de `catalog.py` para reconstruir el piloto. Cada reconstrucción deja el dictamen técnico del objeto pendiente de revisión. Ejecutá `tools/profile_materials.py` y `tools/verify_fbx.py` desde Blender para medir materiales y comprobar los FBX. `tools/render_review.py` genera una vista general y un primer plano para inspección. [Fuentes y pasos por familia](Catalogo/registro/PRODUCCION.md)
 
-## Registro y calidad
+## Usar la biblioteca en otro proyecto de Unity
 
-Cada paso del trabajo, con su evidencia (logs, checksums, renders y estadísticas), queda en [Catalogo/registro/REGISTRO.md](Catalogo/registro/REGISTRO.md). La calidad de cada item hecho, si fue revisado y si pasa o no pasa el estándar AAA, figura en `Catalogo/ESTADO.md`.
+- **URP** · Ejecutá `crear-paquete-urp.cmd [versión]` para generar `dist/upm/com.objetos3d.ciudad.urp`.
+- **HDRP** · Ejecutá `python tools/export_unity_package.py HDRP` para generar `dist/upm/com.objetos3d.ciudad.hdrp`.
 
-## Ver el catálogo
+En el proyecto de destino, abrí **Window > Package Manager > + > Add package from disk** y seleccioná el `package.json` generado. El paquete incluye prefabs, materiales PBR, la ventana **Ciudad > Biblioteca de objetos**, el constructor de casas y la sala de exhibición como muestra. Instalalo en un proyecto distinto de `unity/URP` y `unity/HDRP` para evitar GUID duplicados con `Assets/City/Generated`.
 
-Ejecutá `ver-catalogo.cmd` para abrir el catálogo editable en tu PC. **Editar revisión** abre el formulario de cada objeto. Elegí **Requiere revisión**, describí el problema y pulsá **Guardar en manifest.json**. En el mismo formulario podés registrar las decisiones de AAA y Realismo. El filtro de revisión permite reunir los objetos que necesitan correcciones.
+Regenerá el paquete después de reimportar los prefabs. Para publicar una versión nueva, actualizá la versión y el CHANGELOG en [el exportador](tools/export_unity_package.py).
 
-También podés abrir `Catalogo/index.html` directamente. Las fichas se cargan solas y **Ver en 3D** abre el modelo indicado en el campo `web`. Desde esa vista, **Editar revisión** lleva a la ficha editable cuando el servidor local está iniciado. Las exportaciones y el servidor actualizan la vista de lectura. Después de una edición manual de `manifest.json`, ejecutá `python tools/prepare_catalog.py` para actualizarla.
+## Producción y validación
 
-El dictamen técnico previo sigue en `quality`; las decisiones manuales se guardan en `approvals` y `humanReview`, y se conservan al exportar o regenerar el inventario. Para guardarlas desde el catálogo, usá `ver-catalogo.cmd`. El plan de producción está en [Catalogo/registro/PRODUCCION.md](Catalogo/registro/PRODUCCION.md).
+- Retomá el trabajo con la [guía de traspaso](Catalogo/registro/CONTINUAR.md), consultá la [cobertura verificada](Catalogo/registro/INVENTARIO-VERIFICADO.md) y buscá el [estado por objeto](Catalogo/ESTADO.md).
+- Aplicá el [flujo de producción](Catalogo/registro/FLUJO-DE-ASSETS.md) y los [criterios AAA](Catalogo/registro/CRITERIOS-AAA.md). La validación de un objeto requiere U1 y U2 en ambos pipelines, URP y HDRP. [Guía de Unity](unity/README.md)
+- Consultá los resultados de revisión, las capturas y los informes técnicos en el [registro de producción](Catalogo/registro/REGISTRO.md).
 
-## Unity
+## Licencia
 
-Los proyectos de referencia y los pasos para ejecutar la importación están en [unity/README.md](unity/README.md). El importador crea un material por cada material de la biblioteca, con sus mapas, y lo comparte entre assets. También crea un `LODGroup` con los tres niveles, colisiones simples solo en LOD0 y UV2 para lightmaps.
+El código, la documentación y los recursos originales de Ciudad FPS se dedican al dominio público bajo **CC0 1.0 Universal**, en la medida permitida por la ley. Podés copiarlos, modificarlos y redistribuirlos, incluso para uso comercial, sin atribución obligatoria. [Texto legal](LICENSE) · [Resumen de Creative Commons](https://creativecommons.org/publicdomain/zero/1.0/deed.es)
 
-## Llevar la biblioteca a otro proyecto
-
-Ejecutá `crear-paquete-urp.cmd` (acepta versión opcional: `crear-paquete-urp.cmd 1.4.0`) y se genera `dist/upm/com.objetos3d.ciudad.urp`, el paquete UPM con toda la biblioteca lista para un proyecto URP distinto. En el otro proyecto: **Window > Package Manager > + > Add package from disk**, eligiendo el `package.json` de esa carpeta. Incluye los prefabs con LOD, colisiones, masas y animaciones, los materiales PBR, la ventana **Ciudad > Biblioteca de objetos**, el constructor de casas y la sala de exhibición como muestra opcional. Regenerá el paquete después de reimportar prefabs y, para una versión nueva, ajustá el número y el texto del CHANGELOG en `tools/export_unity_package.py`. No lo instales en `unity/URP` ni `unity/HDRP`: comparten GUID con `Assets/City/Generated`. La versión HDRP se exporta con `python tools/export_unity_package.py HDRP`.
+Los recursos de terceros conservan sus términos. ambientCG y Poly Haven publican sus recursos bajo CC0. El visor web incluye `<model-viewer>` y dependencias con avisos Apache 2.0, BSD de 3 cláusulas y MIT. Los paquetes de Unity se rigen por sus propias licencias. [Procedencia de las texturas](Catalogo/registro/TEXTURAS.md) · [Licencia del visor](Catalogo/vendor/model-viewer-LICENSE.txt) · [Avisos del código distribuido](Catalogo/vendor/model-viewer.min.js)

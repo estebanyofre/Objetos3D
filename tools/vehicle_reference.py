@@ -423,6 +423,8 @@ def rescue_van(number=280):
         for x, z in ((.653, .83), (.739, .852)):
             outline = tuple((x+.030*math.cos(i*math.tau/12), z+.026*math.sin(i*math.tau/12)) for i in range(12))
             _fascia(project, outline, -1, s, "Faro de proyección", "difusor_frio", .023, divisions=3)
+            rim = [project((s*u,-4,h), (0,1,0), .024) for u,h in outline]
+            v.tube_path("Bisel del proyector", rim+rim[:1], .004, pbr.get("acero_grafito"), vertices=8, bend=0)
         signature = [project((s*x, -4, z), (0, 1, 0), .022) for x, z in ((.605, .77), (.73, .788), (.794, .811))]
         v.tube_path("Faro de firma luminosa", signature, .006, pbr.get("difusor_frio"), vertices=8, bend=.012)
         _fascia(project, ((.579, .5), (.772, .51), (.819, .563), (.627, .568)),

@@ -159,6 +159,9 @@ def kayak():
     tube_path("Borde de bañera", cockpit + cockpit[:1], .012, mat("caucho"), vertices=8)
     box("Banqueta", (-.24, 0, .025), (.29, .40, .069), mat("caucho"), .024)
     box("Respaldo", (-.42, 0, .16), (.072, .36, .25), mat("plastico_negro"), .03)
+    for i in range(-3, 4):
+        box("Canal acolchado de respaldo", (-.382, i*.044, .164), (.019,.038,.192),
+            mat("caucho"), .008)["lod_drop"] = 2
     for side in (-1, 1):
         rod("Guía de pedal", (.22, side*.21, .012), (.64, side*.16, .062), .012, mat("acero_cepillado"))
         box("Pedal", (.43, side*.165, .06), (.085, .085, .065), mat("caucho"))
@@ -196,6 +199,11 @@ def canoe():
                     .012,mat("roble_natural"),vertices=10)
                 cylinder("Cabeza de tornillo", (x+dx,side*.356,.226), .012,.009,mat("acero_cepillado"))
     box("Travesaño de transporte", (0, 0, .184), (.092, .87, .045), mat("roble_natural"), .018)
+    for side in (-1, 1):
+        box("Escuadra de travesaño", (0, side*.387, .160), (.124,.084,.012), mat("acero_cepillado"), .004)
+        for y in (.366, .406):
+            cylinder("Arandela embutida", (0,side*y,.207), .013,.003,mat("acero_cepillado"),20)
+            cylinder("Perno hexagonal", (0,side*y,.211), .007,.006,mat("acero_grafito"),6)
     for x in (-2.05, 2.05):
         rod("Asa", (x, -.12, .334), (x, .12, .334), .017, mat("roble_natural"))
     pivot("BoardingPoint", (-1.12, 0, .164))
@@ -240,6 +248,9 @@ def rib():
     for y in (.017,.126):
         cylinder("Reloj de consola", (.002, y, .491), .026, .026, mat("plastico_negro"),
                  rotation=(0,math.pi/2,0))
+        eye("Bisel de instrumento", (-.011,y,.491), (1,2), (.024,.024), .002, aluminum)
+        rod("Aguja de instrumento", (-.012,y,.491), (-.012,y+.011,.504),
+            .0014,mat("esmalte_rojo_liso"),8)["lod_drop"] = 2
     box("Apoyo de volante", (.023, .07, .428), (.078, .12, .10), aluminum, .017)
     rod("Columna de volante", (.039, .07, .423), (-.067, .07, .53), .022, aluminum, 18)
     eye("Volante", (-.068, .07, .53), (1,2), (.107,.107), .014, mat("caucho"))
@@ -286,6 +297,12 @@ def sailboat():
            mat("madera_exterior"), cap=True)
     for side in (-1, 1):
         box("Banco de bañera", (-1.85, side*.44, .49), (1.67, .32, .068), mat("madera_exterior"), .032)
+        for i in (-2,-1,0,1,2):
+            box("Calafateado de banco", (-1.85,side*.44+i*.05,.524), (1.60,.004,.002),
+                mat("caucho"), .0007)["lod_drop"] = 2
+        for x in (-2.58,-1.12):
+            for offset in (-.115,.115):
+                cylinder("Fijación de banco", (x,side*.44+offset,.524), .009,.003,metal,16)["lod_drop"] = 2
         positions = [(x, side*y, z) for x,y,z in [(-3.12,.43,.77),(-2.25,.86,.71),
                      (-1.13,1.15,.65),(0,1.21,.65),(1.22,1.05,.67),(2.42,.70,.76),(3.32,.24,.82)]]
         for i, (x,y,z) in enumerate(positions):

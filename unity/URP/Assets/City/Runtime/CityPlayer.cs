@@ -41,6 +41,12 @@ namespace CityCatalog
         public void Interact()
         {
             if (!Physics.Raycast(view.transform.position, view.transform.forward, out var hit, 3f)) return;
+            var aether = hit.collider.GetComponentInParent<CityAether>();
+            if (aether != null)
+            {
+                if (!aether.TryToggleDoor(hit.collider)) aether.ToggleHeadlights();
+                return;
+            }
             var interaction = hit.collider.GetComponentInParent<CityInteraction>();
             var lights = hit.collider.GetComponentInParent<CityVehicleLights>();
             if (interaction != null && (lights == null || interaction.Controls(hit.collider)))

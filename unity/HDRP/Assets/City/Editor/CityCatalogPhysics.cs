@@ -185,7 +185,17 @@ namespace CityCatalog.Editor
             if (IsSurfaceDressing(entry.id)) return;
             var filters = root.GetComponentsInChildren<MeshFilter>()
                 .Where(f => f.sharedMesh != null && f.TryGetComponent<MeshRenderer>(out _) && !IsLowerLod(f.name)).ToArray();
-            if (IsVegetation(entry))
+            if (entry.interaction == "aether")
+            {
+                foreach (string name in new[] { "Carrocería_LOD0", "Panel curvo de techo_LOD0",
+                             "Parabrisas laminado_LOD0", "Luneta térmica_LOD0" })
+                {
+                    var filter = filters.Single(f => f.name == name);
+                    filter.gameObject.AddComponent<MeshCollider>().sharedMesh = filter.sharedMesh;
+                }
+                ConfigurePieces(entry, filters.Where(f => f.name.StartsWith("Rueda ", StringComparison.Ordinal)).ToArray());
+            }
+            else if (IsVegetation(entry))
             {
                 ConfigureVegetation(root, filters);
             }

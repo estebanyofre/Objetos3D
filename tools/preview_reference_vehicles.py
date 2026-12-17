@@ -13,12 +13,14 @@ from export_web import export_glb
 from profile_materials import profile_scene
 from vehicle_finish_specs import FINISHES
 from vehicle_road_specs import make_entry
+from vehicles import BUILDERS
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=lambda path: Path(path).resolve())
-    parser.add_argument("--id", action="append", type=int, choices=FINISHES)
+    parser.add_argument("--id", action="append", type=int,
+                        choices=sorted(set(FINISHES) | set(BUILDERS) | set(range(655, 659))))
     parser.add_argument("--profile-existing", action="store_true", help="No regenera la geometría ni el GLB")
     args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
     numbers = args.id or [226, 280]

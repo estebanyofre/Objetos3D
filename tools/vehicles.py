@@ -93,9 +93,10 @@ def _tread(c, r, w, rows=3):
     bpy.context.collection.objects.link(obj)
     mesh.materials.append(M("caucho"))
     obj["lod_drop"] = 1
+    return obj
 
 
-def wheel(name, c, r, w, rim="acero_cepillado", spokes=5, hub=.6, outer=1):
+def wheel(name, c, r, w, rim="acero_cepillado", spokes=5, hub=.6, outer=1, parent=None):
     """Rueda con cubierta, llanta y rayos, eje X. outer = ±1 indica el lado visible de la llanta."""
     x, y, z = c
     rr = r * hub
@@ -104,7 +105,7 @@ def wheel(name, c, r, w, rim="acero_cepillado", spokes=5, hub=.6, outer=1):
             (r-tread, -.29*w), (r-tread, .29*w), (.965*r, .42*w),
             (.9*r, .49*w), (.79*r, .51*w), (rr, .43*w)]
     parts = [lathe(name, prof, M("caucho"), c, "+x", 64, closed=True)]
-    _tread(c, r, w)
+    tread_mesh = _tread(c, r, w)
     parts.append(lathe("Aro con garganta", [(rr*.88, -.44*w), (rr*1.024, -.44*w),
                       (rr*1.024, .44*w), (rr*.88, .44*w), (rr*.91, .29*w),
                       (rr*.91, -.29*w)], M(rim), c, "+x", 48, closed=True))
@@ -117,13 +118,36 @@ def wheel(name, c, r, w, rim="acero_cepillado", spokes=5, hub=.6, outer=1):
     for k in range(spokes):
         t = k * math.tau / spokes
         p = (x + outer*w*.34, y + rr*.57*math.cos(t), z + rr*.57*math.sin(t))
-        b = box("Rayo de llanta", p, (w*.10, rr*.83, r*.13), M(rim), bevel=min(.006, r*.012))
-        b.rotation_euler.x = t
-        parts.append(b)
-        fasteners.append(cylinder("Tuerca", (x+outer*w*.42, y+r*.165*math.cos(t), z+r*.165*math.sin(t)),
-                                  r*.025, r*.03, M("acero_cepillado"), 6, AXES["+x"], bevel=0))
-    merge("Tuercas de rueda", fasteners)["lod_drop"] = 2
-    return merge(name, parts)
+        if r < .41 and spokes >= 5:
+            # Brazos bifurcados con garganta oscura y caras mecanizadas.
+            for branch in (-1, 1):
+                end = t + branch * math.pi / (spokes * 2.4)
+                root = (x+outer*w*.36, y+rr*.29*math.cos(t), z+rr*.29*math.sin(t))
+                tip = (x+outer*w*.39, y+rr*.94*math.cos(end), z+rr*.94*math.sin(end))
+                parts.append(rod("Brazo de aleación", root, tip, r*.038, M(rim), 7))
+        else:
+            b = box("Rayo de llanta", p, (w*.10, rr*.83, r*.13), M(rim), bevel=min(.006, r*.012))
+            b.rotation_euler.x = t
+            parts.append(b)
+    for k in range(5 if r < .41 else 8):
+        t = k * math.tau / (5 if r < .41 else 8)
+        fasteners.append(cylinder("Tuerca", (x+outer*(w*.435+r*.015), y+r*.158*math.cos(t), z+r*.158*math.sin(t)),
+                                  r*.029, r*.037, M("acero_grafito"), 6, AXES["+x"], bevel=.0007))
+    parts.append(lathe("Tapacubo", [(0,0), (.115*r,0), (.102*r,.015*r), (0,.015*r)],
+                       M("acero_grafito"), (x+outer*w*.435,y,z), axis, 24))
+    parts.append(torus("Labio torneado", (x+outer*w*.439,y,z), rr*.974, r*.012,
+                       M("acero_cepillado"), "+x", 56, 6))
+    for band in (.76, .91):
+        fasteners.append(torus("Nervio del flanco", (x+outer*w*(.505 if band < .8 else .481),y,z),
+                               r*band, r*.005, M("caucho"), "+x", 52, 5))
+    nuts = merge("Tuercas de rueda", fasteners)
+    nuts["lod_drop"] = 2
+    wheel_mesh = merge(name, parts)
+    if parent is not None:
+        for mesh in (wheel_mesh, tread_mesh, nuts):
+            mesh.parent = parent
+            mesh.matrix_parent_inverse = parent.matrix_world.inverted()
+    return wheel_mesh
 
 
 def spoke_wheel(name, c, r, w=.035, rim="cromo", n=24):
@@ -145,6 +169,11 @@ def spoke_wheel(name, c, r, w=.035, rim="cromo", n=24):
         a = (x+side, y+w*.48*math.cos(hub_angle), z+w*.48*math.sin(hub_angle))
         b = (x, y+(r-depth)*math.cos(t), z+(r-depth)*math.sin(t))
         parts.append(rod("Rayo", a, b, .0015 if n > 8 else .006, M(rim), 5))
+    for side in (-1, 1):
+        parts.append(cylinder("Tuerca de eje", (x+side*w,y,z), w*.31, w*.29,
+                              M("acero_cepillado"), 6, AXES["+x"], bevel=.0008))
+        parts.append(torus("Pista de frenado", (x+side*w*.14,y,z), r-depth, w*.105,
+                           M("acero_cepillado"), "+x", 48, 6))
     return merge(name, parts)
 
 
@@ -247,7 +276,7 @@ def _car_window(name, lower, upper, end, material):
     _seam("Burlete de " + name.lower(), outline,.014,3)
 
 
-def _car_cabin(lower, upper, paint, roof_paint, width, streetfox=False):
+def _car_cabin(lower, upper, paint, roof_paint, width, streetfox=False, open_sides=False):
     """Paños independientes con montantes y un interior visible detrás del vidrio."""
     trim = M("plastico_negro")
     glass = M("vidrio_control_solar")
@@ -255,7 +284,7 @@ def _car_cabin(lower, upper, paint, roof_paint, width, streetfox=False):
     _car_window("Luneta térmica",lower[1],upper[1],1,glass)
     _wipers(0, lower[0][0]-.053, lower[0][2]+.05, width*.78,
             slope=(upper[0][0]-lower[0][0])/(upper[0][2]-lower[0][2]))
-    for side in (-1, 1):
+    for side in (() if open_sides else (-1, 1)):
         def at(t, top):
             a, b = upper if top else lower
             crown = math.sin(t*math.pi) if streetfox else 0
@@ -294,6 +323,8 @@ def _car_cabin(lower, upper, paint, roof_paint, width, streetfox=False):
                                  (yb-.077, xb*1.018, zb-.024, zb+.052),
                                  (yb+.029, xb*.962, zb-.027, zb+.018)])
     roof_panel = _hull("Panel curvo de techo", roof, M(roof_paint), n=3.1 if streetfox else 4.1,count=64)
+    if open_sides:
+        return roof_panel
     middle = (lower[0][0]+lower[1][0])/2
     belt = (lower[0][2]+lower[1][2])/2
     box("Plataforma interior", (0,middle,belt-.024),
@@ -596,6 +627,9 @@ def food_truck():
         _mirror(s*1.07, -2.83, 1.99, s, trim)
         box("Manija de cabina", (s*1.103, -2.03, 1.47), (.031, .15, .036), steel, bevel=.009)
         box("Estribo de cabina", (s*1.037, -2.69, .457), (.31, .70, .092), trim, bevel=.017)
+        for i in range(8):
+            box("Estría de estribo", (s*1.145,-2.965+i*.078,.505), (.079,.019,.008),
+                steel, bevel=.003)["lod_drop"] = 2
         box("Faro", (s*.74, -3.156, 1.12), (.28, .055, .16), M("difusor_frio"), bevel=.020)
         box("Luz de giro", (s*.925, -3.137, 1.106), (.071, .040, .115), M("led_ambar"), bevel=.011)
         box("Luz trasera", (s*.94, 3.169, 1.06), (.115, .055, .27), M("led_rojo"), bevel=.016)
@@ -638,14 +672,14 @@ def food_truck():
 
 # --------------------------------------------------------------------------- camiones
 
-def _truck_cab(paint, W=2.40, y0=-4.0, H=2.90, crew=False):
+def _truck_cab(paint, W=2.40, y0=-4.0, H=2.90, crew=False, axle=1.0, radius=.50):
     """Cabina avanzada; y0 = frente. Devuelve el y de la espalda de la cabina."""
     depth = 2.6 if crew else 1.9
     hw = W / 2
     cab = _hull("Cabina", [(y0,hw*.93,.71,1.71),(y0+.11,hw,.67,H-.11),
                 (y0+.28,hw,.65,H-.024),(y0+depth-.09,hw,.65,H),
                 (y0+depth,hw*.964,.71,H-.05)], M(paint), n=7)
-    arches = [cylinder("Vano de rueda de cabina", (s*(hw-.05),y0+1.0,.50), .585, .67,
+    arches = [cylinder("Vano de rueda de cabina", (s*(hw-.17),y0+axle,radius), radius+.085, .70,
                        M(paint), 48, AXES["+x"], bevel=0) for s in (-1,1)]
     CUTTERS.extend(arches)
     cut(cab, joined_cutter(arches))
@@ -654,7 +688,21 @@ def _truck_cab(paint, W=2.40, y0=-4.0, H=2.90, crew=False):
     _panel("Parabrisas de cabina", windshield, M("vidrio_negro"), .012)
     _seam("Burlete de parabrisas", windshield+[windshield[0]], .021, 3)
     _wipers(0,y0-.038,1.77,W*.88, slope=.094)
+    box("Visera de parabrisas", (0,y0+.053,H-.248), (W*.848,.214,.062),
+        M("pintura_antracita"), bevel=.021).rotation_euler.x = .14
+    for i in (-2,-1,0,1,2):
+        box("Marcador de gálibo", (i*W*.178,y0-.054,H-.259), (.096,.019,.024),
+            M("led_ambar"), bevel=.007)
     for s in (-1, 1):
+        _fender("Arco protector de cabina", (s*(hw-.073),y0+axle,radius),
+                radius+.081,.158,M("pintura_antracita"),18,162)
+        tube_path("Soporte inferior de espejo", [(s*hw,y0+.30,1.86),(s*(hw+.28),y0+.30,1.86),
+                  (s*(hw+.28),y0+.30,1.96)], .017, M("acero_grafito"), vertices=12, bend=.042)
+        box("Rejilla auxiliar", (s*hw*.738,y0-.14,.65), (.442,.024,.154),
+            M("plastico_negro"), bevel=.011)
+        for z in (.605,.65,.695):
+            box("Lama auxiliar", (s*hw*.738,y0-.157,z), (.387,.018,.014),
+                M("acero_grafito"), bevel=.005)
         for y in ((y0+.76,y0+1.91) if crew else (y0+.76,)):
             box("Burlete de ventanilla", (s*(hw+.002),y,2.12), (.026,.974,.681),
                 M("plastico_negro"), bevel=.039)
@@ -667,7 +715,18 @@ def _truck_cab(paint, W=2.40, y0=-4.0, H=2.90, crew=False):
                   (s*(hw+.007),y+.51,1.16)], .006)
         rod("Brazo de espejo", (s * hw, y0 + .30, 2.30), (s * (hw + .25), y0 + .30, 2.30), .015, M("acero_grafito"), 8)
         box("Espejo", (s * (hw + .28), y0 + .30, 2.10), (.06, .22, .40), M("plastico_negro"), bevel=.02)
-        box("Faro", (s * hw * .75, y0 - .01, 1.00), (.35, .04, .16), M("difusor_frio"), bevel=.02)
+        lamp_x = s*hw*.75
+        box("Cazoleta de ópticas", (lamp_x,y0-.014,1.00), (.389,.072,.197), M("plastico_negro"), bevel=.026)
+        for offset in (-.075,.075):
+            center = (lamp_x+offset,y0-.054,1.01)
+            torus("Cerco de reflector", center, .057,.008,M("cromo"),"+y",32,8)
+            cylinder("Faro proyector", center,.050,.017,M("difusor_frio"),32,AXES["+y"],bevel=.005)
+        box("Piloto de giro", (lamp_x+s*.158,y0-.052,1.01), (.033,.018,.128), M("led_ambar"), bevel=.007)
+        box("Cristal de retrovisor", (s*(hw+.28),y0+.412,2.10), (.048,.008,.363), M("cromo"), bevel=.003)
+        for z in (.55,.90):
+            for i in range(6):
+                box("Relieve antideslizante", (s*(hw-.05),y0+.44+i*.063,z+.016),
+                    (.097,.014,.005), M("caucho"), bevel=.002)["lod_drop"] = 2
         merge("Estribos", [box("Estribo", (s * (hw - .05), y0 + .60, z), (.12, .45, .03), M("acero_cepillado"), bevel=.004) for z in (.55, .90)])
     _front_grille(y0-.012,1.296,W*.61,.497,7)
     box("Paragolpes", (0, y0 - .06, .65), (W, .16, .28), M("pintura_antracita"), bevel=.03)
@@ -718,6 +777,9 @@ def delivery_truck():
     for s in (-1, 1):
         _label("DISTRIBUCIÓN\nY LOGÍSTICA", s * 1.245, 1.3, 2.4, .28, "esmalte_azul", s)
     box("Equipo de frío", (0, back + .05, 3.20), (1.6, .25, .55), M("plastico_blanco_liso"), bevel=.03)
+    for i in range(8):
+        box("Rejilla de condensador", (0,back-.079,3.045+i*.043), (1.29,.012,.021),
+            M("acero_grafito"), bevel=.004)["lod_drop"] = 2
     for side in (-1,1):
         box("Guía de cortina", (side*1.112,3.617,2.043), (.061,.056,2.235),
             M("acero_galvanizado"), bevel=.009)
@@ -751,6 +813,9 @@ def tanker_truck():
     _chassis(-4.4, 4.6, [(-4.0, False), (2.4, True), (3.7, True)])
     tank = _hull("Tanque", [(back + .3, 1.15, 1.10, 2.90), (back + .5, 1.20, 1.05, 2.95), (4.4, 1.20, 1.05, 2.95), (4.6, 1.15, 1.10, 2.90)], M("acero_cepillado"), n=2.4, count=64)
     for y in [back + .8 + k * 1.6 for k in range(4)]:
+        band = _hull("Zuncho de cisterna", [(y-.029,1.212,1.043,2.957),(y+.029,1.212,1.043,2.957)],
+                     M("acero_grafito"), n=2.4, count=64)
+        band["lod_drop"] = 2
         lathe("Boca de carga", [(0, 0), (.25, 0), (.25, .08), (0, .10)], M("acero_cepillado"), (0, y, 2.93), segments=32)
     box("Pasarela", (0, 1.3, 3.05), (.60, 6.0, .03), M("acero_galvanizado"), bevel=.004)
     for k in range(5):
@@ -835,7 +900,7 @@ def _lattice_box(y0, y1, z, w, h, mat):
 
 
 def mobile_crane():
-    _truck_cab("esmalte_amarillo", y0=-5.6, W=2.5)
+    _truck_cab("esmalte_amarillo", y0=-5.6, W=2.5, radius=.55)
     _chassis(-5.0,5.0,[(-4.6,False),(2.6,False),(4.0,False)],W=2.5,r=.55,paint="esmalte_amarillo")
     box("Plataforma", (0, 0, 1.30), (2.5, 9.0, .40), M("esmalte_amarillo"), bevel=.03)
     for y in (-2.0, 3.3):
@@ -870,7 +935,7 @@ def mobile_crane():
 
 def fire_engine():
     red = "esmalte_rojo_liso"
-    back = _truck_cab(red, y0=-4.4, crew=True, H=3.0)
+    back = _truck_cab(red, y0=-4.4, crew=True, H=3.0, axle=1.1)
     _chassis(-3.8, 4.4, [(-3.3, False), (2.9, True)])
     box("Carrozado", (0, (back + .05 + 4.3) / 2, 1.85), (2.50, 4.3 - back - .05, 2.10), M(red), bevel=.03)
     doors = []
@@ -890,6 +955,10 @@ def fire_engine():
         cylinder("Tapa roscada", (x,4.48,1.4), .066,.04,M("acero_grafito"),12,AXES["+y"],bevel=.005)
         rod("Palanca de válvula", (x,4.41,1.63),(x+.093,4.48,1.68),.013,M("esmalte_rojo_liso"),10)
         cylinder("Manómetro", (-.75 + k * .5, 4.405, 1.95), .06, .02, M("esmalte_blanco"), 24, AXES["+y"], bevel=.005)
+        torus("Aro de manómetro", (x,4.416,1.95), .056,.006,M("acero_grafito"),"+y",32,8)
+        angle = .55+k*.52
+        rod("Aguja de manómetro", (x,4.418,1.95), (x+.041*math.cos(angle),4.418,1.95+.041*math.sin(angle)),
+            .003,M("pintura_antracita"),8)["lod_drop"] = 2
     for y in (back + .5, 3.8):
         for s in (-1, 1):
             rod("Soporte de escalera", (s * .5, y, 2.9), (s * .5, y, 3.1), .03, M("acero_cepillado"), 8)
@@ -902,7 +971,7 @@ def fire_engine():
 
 def ladder_truck():
     red = "esmalte_rojo_liso"
-    back = _truck_cab(red, y0=-5.4, crew=True, H=3.0)
+    back = _truck_cab(red, y0=-5.4, crew=True, H=3.0, axle=1.2)
     _chassis(-4.8, 5.0, [(-4.2, False), (2.6, True), (3.9, True)])
     box("Carrozado", (0, (back + 5.0) / 2, 1.65), (2.50, 5.0 - back, 1.70), M(red), bevel=.03)
     for s in (-1, 1):
@@ -1035,10 +1104,15 @@ def _bus_body(y0, y1, paint, H=3.0, W=2.55, zb=.30, front=True, rear=True, windo
         box("Cartel de destino", (0,y0-.018,H-.18), (W*.80,.079,.225), M("vidrio_negro"), bevel=.017)
         for sd in (-1, 1):
             box("Cuerpo de óptica", (sd*hw*.78,y0-.013,zb+.42), (.39,.064,.179), dark, bevel=.027)
-            box("Faro", (sd*hw*.757,y0-.046,zb+.427), (.264,.021,.118), M("difusor_frio"), bevel=.016)
-            box("Intermitente", (sd*hw*.893,y0-.045,zb+.427), (.065,.021,.108), M("led_ambar"), bevel=.012)
+            for offset in (-.061,.061):
+                center = (sd*hw*.757+offset,y0-.049,zb+.427)
+                torus("Cerco de óptica", center,.051,.006,M("cromo"),"+y",28,6)
+                cylinder("Faro de colectivo", center,.045,.018,M("difusor_frio"),24,AXES["+y"],bevel=.004)
+            box("Piloto de giro", (sd*hw*.893,y0-.045,zb+.427), (.065,.021,.108), M("led_ambar"), bevel=.012)
             tube_path("Brazo de espejo", [(sd * hw * .9, y0 + .2, H - .4), (sd * (hw + .30), y0 - .25, H - .5), (sd * (hw + .30), y0 - .35, H - .9)], .02, M("pintura_antracita"), vertices=8, bend=.1)
-            box("Espejo", (sd * (hw + .30), y0 - .38, H - 1.15), (.08, .06, .40), M("plastico_negro"), bevel=.02)
+            box("Espejo", (sd * (hw + .30), y0 - .38, H - 1.11), (.191, .091, .465), M("plastico_negro"), bevel=.033)
+            for dz, height in ((.07,.28),(-.142,.116)):
+                box("Cristal convexo", (sd*(hw+.30), y0-.332, H-1.11+dz), (.158,.012,height), M("cromo"), bevel=.005)
         box("Paragolpes", (0, y0 - .03, .45), (W, .10, .25), M("pintura_antracita"), bevel=.03)
     if rear:
         for sd in (-1, 1):
@@ -1071,6 +1145,11 @@ def city_bus():
     box("Carcasa HVAC", (0, 1.0, 3.10), (2.0, 3.0, .248), M("esmalte_blanco"), bevel=.069)
     for y in (.35,1.06,1.77):
         cylinder("Ventilador de techo", (0,y,3.222), .293,.029,M("acero_grafito"),36,bevel=.007)
+        for radius in (.086,.15,.214,.274):
+            torus("Rejilla concéntrica", (0,y,3.242), radius,.006,M("acero_cepillado"),"+z",36,6)["lod_drop"] = 2
+        for angle in (0,math.pi/3,2*math.pi/3):
+            dx,dy = .29*math.cos(angle), .29*math.sin(angle)
+            rod("Protector del ventilador", (-dx,y-dy,3.24), (dx,y+dy,3.24), .007,M("acero_cepillado"),8)
 
 
 def articulated_bus():
@@ -1140,6 +1219,12 @@ def _bogie(y, gauge=1.435, r=.46, axles=2, span=2.5):
                                   M("acero_cepillado"), 28, AXES["+x"], bevel=.018))
             parts.append(box("Guía de caja de grasa", (s*(gauge/2+.121),yy,r+.13), (.13,.43,.19),
                              M("acero_grafito"), bevel=.019))
+            parts.append(cylinder("Tapa de inspección", (s*(gauge/2+.232),yy,r), .109,.021,
+                                  M("pintura_antracita"), 28, AXES["+x"], bevel=.004))
+            for angle in range(0, 360, 60):
+                t = math.radians(angle)
+                parts.append(cylinder("Perno de caja", (s*(gauge/2+.244), yy+.083*math.cos(t), r+.083*math.sin(t)),
+                                      .013,.016,M("acero_cepillado"),6,AXES["+x"],bevel=0))
         parts.append(rod("Eje", (-gauge / 2, yy, r), (gauge / 2, yy, r), .08, M("acero_grafito"), 12))
     for s in (-1, 1):
         x = s*(gauge/2+.083)
@@ -1259,9 +1344,19 @@ def _bike_frame(rear, front, seat_h, mat, bb=None, r=.33):
     return merge("Cuadro", parts), bb, st, ht
 
 
-def _cranks(bb, mat):
+def _cranks(bb, mat, rear):
     y, z = bb
     parts = [torus("Plato", (.06, y, z), .09, .006, M("acero_grafito"), "+x", 32, 6)]
+    parts.append(rod("Eje de pedalier", (-.083,y,z), (.083,y,z), .016, M("acero_cepillado"), 16))
+    for i in range(5):
+        t = math.tau*i/5
+        parts.append(rod("Araña del plato", (.06,y,z), (.06,y+.09*math.cos(t),z+.09*math.sin(t)),
+                         .007, mat, 8))
+    ry, rz = rear
+    parts.append(cylinder("Piñón", (.06,ry,rz), .044,.009,M("acero_cepillado"),32,AXES["+x"]))
+    parts.append(rod("Eje de piñón", (0,ry,rz), (.069,ry,rz), .009,M("acero_grafito"),12))
+    for side in (-1,1):
+        parts.append(rod("Cadena", (.06,y,z+side*.092), (.06,ry,rz+side*.044), .004,M("acero_grafito"),8))
     for s in (-1, 1):
         p = Vector((s * .08, y + s * .14, z - s * .05))
         parts.append(rod("Biela", (s * .08, y, z), tuple(p), .010, M("acero_grafito"), 8))
@@ -1277,7 +1372,14 @@ def _saddle(y, z, mat="plastico_negro"):
 def _handlebar(y, z, w, mat):
     parts = [rod("Manubrio", (-w / 2, y, z), (w / 2, y, z), .011, mat, 10)]
     for s in (-1, 1):
-        parts.append(lathe("Puño", [(0, 0), (.016, 0), (.016, .10), (0, .10)], M("caucho"), (s * w / 2, y, z), "+x" if s > 0 else "-x", 12))
+        profile = [(0,0), (.019,0), (.019,.006), (.015,.008)]
+        for i in range(10):
+            d = .009+i*.008
+            profile.extend([(.016,d), (.016,d+.004), (.0148,d+.005)])
+        profile.extend([(.016,.091), (.018,.095), (.017,.10), (0,.10)])
+        parts.append(lathe("Puño estriado", profile, M("caucho"), (s*w/2,y,z), "+x" if s > 0 else "-x", 16))
+        parts.append(cylinder("Anillo de cierre", (s*(w/2-.004),y,z), .015,.009,
+                              M("acero_cepillado"),16,AXES["+x"],bevel=.001))
     return merge("Manubrio", parts)
 
 
@@ -1317,7 +1419,7 @@ def kids_bike():
     spoke_wheel("Rueda trasera", (0, rear[0], r), r, .045, n=20)
     spoke_wheel("Rueda delantera", (0, front[0], r), r, .045, n=20)
     frame, bb, st, ht = _bike_frame(rear, front, .52, color, bb=(.0, .17))
-    _cranks(bb, color)
+    _cranks(bb, color, rear)
     _saddle(st[0] + .02, .56)
     rod("Caño de asiento", (0, st[0], st[1]), (0, st[0] + .02, .56), .012, M("cromo"), 8)
     rod("Potencia", (0, ht[0], ht[1]), (0, ht[0] - .02, .66), .012, M("cromo"), 8)
@@ -1352,6 +1454,7 @@ def kick_scooter():
     box("Plataforma", (0, 0, .09), (.12, .55, .025), alu, bevel=.006)
     box("Lija", (0, .02, .1035), (.11, .45, .002), M("caucho"), bevel=0)
     for y in (-.33, .33):
+        torus("Banda de poliuretano", (0,y,.06), .053,.007,M("caucho"),"+x",44,8)
         cylinder("Rueda", (0, y, .06), .06, .025, M("plastico_azul"), 32, AXES["+x"], bevel=.006)
         cylinder("Rulemán", (0, y, .06), .02, .03, M("cromo"), 16, AXES["+x"], bevel=.002)
     tube_path("Cuello", [(0, -.27, .09), (0, -.33, .12), (0, -.36, .20)], .015, alu, vertices=8, bend=.03)
@@ -1406,6 +1509,11 @@ def _moto(paint, kind="calle"):
     rod("Amortiguador", (.10, .50, .40), (.08, .30, .72), .025, M("esmalte_rojo"), 10)
     box("Motor", (0, -.05, .42), (.28, .45, .30), M("acero_grafito"), bevel=.05)
     box("Tapa de motor", (.15, -.05, .42), (.02, .30, .22), M("acero_cepillado"), bevel=.03)
+    cylinder("Cárter circular", (.165,-.05,.42), .098,.026,M("acero_grafito"),36,AXES["+x"],bevel=.007)
+    for i in range(8):
+        angle = math.tau*i/8
+        cylinder("Tornillo de cárter", (.179,-.05+.08*math.cos(angle),.42+.08*math.sin(angle)),
+                 .006,.007,M("acero_cepillado"),6,AXES["+x"],bevel=.001)["lod_drop"] = 2
     block = box("Cilindro del motor", (0,-.135,.553), (.22,.21,.255),M("acero_grafito"),bevel=.016)
     block.rotation_euler.x = -.17
     fins = [box("Aleta de refrigeración", (0,-.125-.004*i,.478+.025*i), (.243,.238,.010),
@@ -1486,6 +1594,10 @@ def e_scooter():
     green = M("pintura_verde")
     box("Plataforma", (0, 0, .13), (.17, .70, .05), M("pintura_antracita"), bevel=.015)
     box("Batería", (0, 0, .095), (.14, .55, .03), green, bevel=.006)
+    box("Goma de plataforma", (0, .005, .156), (.145,.625,.006), M("caucho"), bevel=.002)
+    for i in range(-4,5):
+        box("Estría de plataforma", (i*.014,.005,.160), (.005,.592,.003),
+            M("caucho"), bevel=.001)["lod_drop"] = 2
     for y, rr in ((-.42, .13), (.40, .13)):
         cylinder("Rueda", (0, y, rr), rr, .06, M("caucho"), 40, AXES["+x"], bevel=.015)
         cylinder("Llanta", (0, y, rr), rr * .6, .065, M("acero_grafito"), 24, AXES["+x"], bevel=.004)
@@ -1526,7 +1638,7 @@ def cargo_bike():
     rod("Brazo de mando", (0, .107, .445), (.15, .074, .432), .014, mat, 12)
     rod("Brazo de horquilla", (0, -1.16, .483), (.15, -1.12, .43), .014, mat, 12)
     rod("Barra de dirección bajo la caja", (.15, .074, .432), (.15, -1.12, .43), .009, M("cromo"), 12)
-    _cranks((.40, .32), mat)
+    _cranks((.40, .32), mat, rear)
     _saddle(.58, .98)
     rod("Tija", (0, .58, .88), (0, .58, .951), .017, M("cromo"), 14)
     crate = box("Caja de carga", (0, -.60, .567), (.62, .86, .32), M("contrachapado"), bevel=.020)
@@ -1559,7 +1671,7 @@ def delivery_trike():
     rod("Tubo", (0, -.10, .30), (0, .45, .45), .03, mat, 10)
     for s in (-1, 1):
         rod("Horquilla", (s * .05, -.85, r), (s * .02, -.70, .95), .012, mat, 8)
-    _cranks((-.10, .30), mat)
+    _cranks((-.10, .30), mat, (.55,.30))
     _saddle(.12, .95)
     _handlebar(-.72, 1.08, .55, mat)
     rod("Potencia", (0, -.70, .95), (0, -.72, 1.08), .015, mat, 8)
@@ -1582,9 +1694,15 @@ def delivery_trike():
 def cargo_trailer():
     r = .30
     caja = box("Caja", (0, .3, .80), (1.40, 2.40, .50), M("acero_galvanizado"), bevel=.01)
-    cut(caja, cutter_box((0, .3, .92), (1.34, 2.34, .50)))
-    box("Piso", (0, .3, .57), (1.34, 2.34, .03), M("contrachapado"), bevel=.002)
+    cut(caja, cutter_box((0, .3, .86), (1.34, 2.34, .56)))
+    for i in range(-3, 4):
+        box("Tabla de piso", (i*.19, .3, .594), (.187, 2.335, .03), M("contrachapado"), bevel=.002)
     for s in (-1, 1):
+        for y in (-.84, -.16, .76, 1.44):
+            box("Refuerzo lateral", (s*.71,y,.81), (.028,.068,.48), M("acero_grafito"), bevel=.006)
+            for z in (.63, .99):
+                cylinder("Bulón de caja", (s*.726,y,z), .012,.009, M("acero_galvanizado"),6,AXES["+x"],bevel=.001)
+        box("Perfil superior", (s*.69,.30,1.052), (.07,2.41,.034), M("acero_galvanizado"), bevel=.005)
         wheel("Rueda", (s * .85, .30, r), r, .18, outer=s)
         _fender("Guardabarros", (s*.85,.30,r),.36,.205,M("acero_galvanizado"),12,168)
         box("Luz trasera", (s * .55, 1.51, .70), (.15, .02, .08), M("led_rojo"), bevel=.01)
@@ -1610,6 +1728,11 @@ def excavator():
             cylinder("Rueda guía de oruga", (x,y,.44), .356,.402,track,48,AXES["+x"],bevel=.025)
             cylinder("Maza motriz de oruga", (x+s*.207,y,.44), .205,.061,
                      M("acero_cepillado"),36,AXES["+x"],bevel=.014)
+            torus("Retén de maza", (x+s*.239,y,.44), .165,.009,track,"+x",40,8)
+            for i in range(10):
+                t = math.tau*i/10
+                cylinder("Bulón de oruga", (x+s*.242,y+.136*math.cos(t),.44+.136*math.sin(t)),
+                         .021,.019,track,6,AXES["+x"],bevel=.002)["lod_drop"] = 2
         for i in range(8):
             cylinder("Rodillo inferior de oruga", (x,-1.50+i*.43,.267), .163,.379,
                      track,32,AXES["+x"],bevel=.016)
@@ -1704,6 +1827,15 @@ def backhoe():
         wheel("Rueda trasera", (s * 1.00, 1.10, .78), .78, .50, rim="esmalte_amarillo", spokes=6, outer=s)
     box("Chasis", (0, 0, 1.00), (1.4, 4.0, .60), yellow, bevel=.06)
     box("Capó", (0, -1.20, 1.55), (1.1, 1.6, .70), yellow, bevel=.08)
+    _front_grille(-2.005, 1.58, .88, .46, 9)
+    for side in (-1, 1):
+        for i in range(8):
+            box("Lama de ventilación", (side*.55,-1.78+i*.083,1.68),
+                (.024,.044,.26), M("acero_grafito"), bevel=.009).rotation_euler.x = -.24
+        box("Junta de puerta", (side*.85,.7,2.14), (.025,1.49,.056), M("caucho"), bevel=.008)
+        tube_path("Asidero de cabina", [(side*.85,1.28,2.21),(side*.92,1.28,2.21),
+                  (side*.92,1.28,2.54),(side*.85,1.28,2.54)],
+                  .015, M("acero_grafito"), vertices=12, bend=.032)
     box("Cabina", (0, .70, 2.20), (1.70, 1.60, 1.80), M("vidrio_negro"), bevel=.04)
     box("Techo", (0, .70, 3.12), (1.85, 1.75, .10), yellow, bevel=.03)
     for x in (-.82, .82):
@@ -1747,6 +1879,13 @@ def road_roller():
     box("Bastidor del rodillo", (0, -1.60, 1.25), (2.0, 1.0, .40), yellow, bevel=.05)
     for s in (-1, 1):
         box("Horquilla", (s * .95, -1.60, 1.0), (.10, .80, .60), yellow, bevel=.03)
+        cylinder("Brida de vibrador", (s*1.01,-1.60,.75), .23,.048,yellow,36,AXES["+x"],bevel=.009)
+        for i in range(8):
+            angle = math.pi*i/4
+            cylinder("Bulón de brida", (s*1.043,-1.60+.176*math.cos(angle),.75+.176*math.sin(angle)),
+                     .026,.024,M("acero_grafito"),6,AXES["+x"],bevel=.003)
+        tube_path("Baranda de operador", [(s*.81,-.22,1.93),(s*.81,-.22,2.56),
+                  (s*.81,.35,2.56),(s*.81,.35,1.93)], .023, M("acero_grafito"), vertices=12, bend=.085)
         cylinder("Tapa de motor vibratorio", (s*.91,-1.60,.75),.325,.17,
                  M("acero_grafito"),44,AXES["+x"],bevel=.024)
         box("Bisagra de raspador", (s*.76,-2.101,1.31), (.159,.215,.075),yellow,bevel=.014)
@@ -1758,6 +1897,9 @@ def road_roller():
     box("Articulación", (0, -.80, 1.0), (.6, .5, .5), M("pintura_antracita"), bevel=.04)
     box("Plataforma", (0, .30, 1.90), (1.8, 1.4, .08), M("pintura_antracita"), bevel=.02)
     box("Asiento", (0, .55, 2.20), (.50, .45, .12), M("plastico_negro"), bevel=.04)
+    box("Suspensión de asiento", (0,.55,2.04), (.32,.31,.21), M("caucho"), bevel=.025)
+    rod("Columna de dirección", (0,-.06,2.47), (0,.05,2.61), .034, M("acero_grafito"), 16)
+    rod("Radio de volante", (-.17,.055,2.608), (.17,.055,2.608), .014, M("plastico_negro"), 12)
     box("Respaldo", (0, .76, 2.45), (.50, .08, .45), M("plastico_negro"), bevel=.03)
     box("Consola", (0, -.05, 2.25), (.60, .25, .60), M("pintura_antracita"), bevel=.04)
     lathe("Volante", [(.16, 0), (.18, 0), (.18, .02), (.16, .02)], M("plastico_negro"), (0, .05, 2.60), segments=32, closed=True).rotation_euler.x = math.radians(-50)

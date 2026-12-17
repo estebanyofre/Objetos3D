@@ -1,0 +1,32 @@
+{
+  "name": "portable_generator (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "portable_generator",
+  "sources": [
+    "portable_generator_diff_2k.jpg",
+    "portable_generator_nor_gl_2k.jpg",
+    "portable_generator_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      85,
+      75,
+      56
+    ],
+    "pct_pixeles_fuera_30_240": 0.87,
+    "rugosidad_media": 0.533,
+    "metalicidad_media": 0.155
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "projector_screen_frame (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "projector_screen_frame",
+  "sources": [
+    "projector_screen_frame_diff_2k.jpg",
+    "projector_screen_frame_nor_gl_2k.jpg",
+    "projector_screen_frame_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      134,
+      144,
+      149
+    ],
+    "pct_pixeles_fuera_30_240": 1.36,
+    "rugosidad_media": 0.402,
+    "metalicidad_media": 0.671
+  }
+}

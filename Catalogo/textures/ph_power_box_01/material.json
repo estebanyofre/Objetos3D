@@ -1,0 +1,32 @@
+{
+  "name": "power_box_01 (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "power_box_01",
+  "sources": [
+    "power_box_01_diff_2k.jpg",
+    "power_box_01_nor_gl_2k.jpg",
+    "power_box_01_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      144,
+      142,
+      142
+    ],
+    "pct_pixeles_fuera_30_240": 0.38,
+    "rugosidad_media": 0.373,
+    "metalicidad_media": 0.057
+  }
+}

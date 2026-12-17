@@ -1,0 +1,32 @@
+{
+  "name": "rock_moss_set_01 (Poly Haven)",
+  "external": true,
+  "res": 4096,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "rock_moss_set_01",
+  "sources": [
+    "rock_moss_set_01_diff_4k.jpg",
+    "rock_moss_set_01_nor_gl_4k.jpg",
+    "rock_moss_set_01_rough_4k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      4096,
+      4096
+    ],
+    "color_medio_srgb": [
+      62,
+      50,
+      32
+    ],
+    "pct_pixeles_fuera_30_240": 34.1,
+    "rugosidad_media": 0.569,
+    "metalicidad_media": 0.569
+  }
+}

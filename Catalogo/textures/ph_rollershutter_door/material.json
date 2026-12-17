@@ -1,0 +1,32 @@
+{
+  "name": "rollershutter_door (Poly Haven)",
+  "external": true,
+  "res": 4096,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "rollershutter_door",
+  "sources": [
+    "rollershutter_door_diff_4k.jpg",
+    "rollershutter_door_nor_gl_4k.jpg",
+    "rollershutter_door_arm_4k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      4096,
+      4096
+    ],
+    "color_medio_srgb": [
+      199,
+      195,
+      198
+    ],
+    "pct_pixeles_fuera_30_240": 0.0,
+    "rugosidad_media": 0.672,
+    "metalicidad_media": 0.996
+  }
+}

@@ -35,6 +35,44 @@ Match adjacent code. Use four spaces and `snake_case` for Python functions, four
 
 Run `python -B tools/test_serve_catalog.py` for the `unittest` suite. Name new tests `test_*` and use temporary manifests for write tests. Use the [batch plan](Catalogo/registro/PRODUCCION.md) to choose a family. Record validation evidence in `Catalogo/registro/REGISTRO.md`.
 
+## GitHub Tickets
+
+Every pending task is tracked as a GitHub issue in `estebanyofre/Objetos3D`. Create issues with the fixed labels (`tipo::asset`, `tipo::validacion`, `tipo::calidad`, `tipo::documentacion`, `tipo::paquete`, `tipo::constructor`, `tipo::revision-humana`, `area::referencias-autos`, `area::unity`, `area::blender`, `area::catalogo`, `area::constructor-casas`, `pipeline::urp`, `pipeline::hdrp`, `pipeline::ambos`, `prioridad::alta`, `prioridad::media`, `prioridad::baja`, `bloqueado`) and one milestone per epic ("Referencias autos", "Unity y U2", "Calidad AAA", "Revisión humana", "Constructor de casas", "Paquetes y documentación").
+
+Granularity is atomic: one ticket per asset and per kind of work (model/build, quality verdict, Unity reimport), so an asset usually has linked tickets; implementing once may close several linked tickets only if each acceptance list is met. The only transversal exceptions are the U2 representative run plus block profiling, constructor improvements, package/documentation tasks, and the `595–654` engine-status investigation, which are grouped tickets. Grouped tickets must still list every affected ID.
+
+Title format: `[Tipo][Área] city-### Nombre — acción` (for new reference designs without an assigned ID, state the sheet and reserve the next free ID from `676` onward when the ticket is implemented). Search existing titles by `city-###` before creating a ticket to avoid duplicates and to cross-link related tickets instead of repeating their numbers in the body.
+
+Every ticket body must use this exact structure, filled with the ticket's own IDs, commands, and expected results — no section may be omitted:
+
+````markdown
+## Contexto
+- Hallazgo y paso de `Catalogo/registro/REGISTRO.md` que lo origina.
+- Estado en `Catalogo/manifest.json`: `status`, `quality.result`/`level`, `urp`, `hdrp`, `humanReview`, `approvals`.
+- Evidencia actual (rutas en `Catalogo/registro/evidencias/`) y documentos que aplican (`FLUJO-DE-ASSETS.md`, `CRITERIOS-AAA.md`, `INVENTARIO-VERIFICADO.md`).
+
+## Alcance
+- IDs exactos y archivos/generadores a tocar.
+- Fuera de alcance (explícito).
+
+## Plan de trabajo
+1. Pasos numerados en orden, con los comandos literales de `FLUJO-DE-ASSETS.md` para Blender, catálogo web y Unity en ambos pipelines.
+
+## Criterios de aceptación
+- [ ] Checklist mapeado a `CRITERIOS-AAA.md`: T1–T7 y V1–V4 según el tipo de ticket, U1 en URP y HDRP con 0 problemas, U2 jugable cuando aplique.
+- [ ] `approvals` solo si `quality.result` es Pasa y U1+U2 pasaron en ambos pipelines; nunca pisar `humanReview` por script.
+
+## Tests
+- Comandos exactos de Blender (`verify_fbx.py`, `render_review.py`, perfil de materiales), web (`tools/test_serve_catalog.py`) y Unity (importación/validación y Play Mode) con el resultado esperado de cada uno (medidas ±2,5 cm, LOD decrecientes, texel ≥1024 px/m, 4 tests del servidor, informes U1 sin problemas).
+
+## Evidencia y cierre
+- Carpeta `Catalogo/registro/evidencias/<lote>/` con informes y capturas por pipeline.
+- Paso nuevo en `REGISTRO.md` con IDs, resultado separado por pipeline y próximo paso; regenerar `ESTADO.md` y re-correr `tools/inventory_report.py`.
+- Dependencias y bloqueos (`bloqueado`): un mismo ID no se trabaja en paralelo en dos sesiones.
+````
+
+Do not close a ticket without its evidence registered in the repo. If a rebuilt FBX invalidates a previous Unity validation, reopen or create the reimport ticket and mark the asset `pendiente de reimportar` in the manifest through the recording tools, not by hand-editing approvals.
+
 ## Commits and Pull Requests
 
 Use one commit per production batch and a concise Spanish action subject, such as `Producir el lote PR-H1`. Stage only the batch’s code, catalog records, and evidence. Keep regenerable model binaries, local viewer bundles, and Unity caches out of commits. In a PR, list affected asset IDs or behavior, report validation by pipeline, and link relevant evidence and issues. Include captures for visual changes.

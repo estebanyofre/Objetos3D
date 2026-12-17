@@ -1,0 +1,32 @@
+{
+  "name": "wooden_bookshelf_worn (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "wooden_bookshelf_worn",
+  "sources": [
+    "wooden_bookshelf_worn_diff_2k.jpg",
+    "wooden_bookshelf_worn_nor_gl_2k.jpg",
+    "wooden_bookshelf_worn_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      126,
+      107,
+      97
+    ],
+    "pct_pixeles_fuera_30_240": 0.27,
+    "rugosidad_media": 0.723,
+    "metalicidad_media": 0.014
+  }
+}

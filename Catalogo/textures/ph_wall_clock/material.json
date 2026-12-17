@@ -1,0 +1,32 @@
+{
+  "name": "wall_clock (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "wall_clock",
+  "sources": [
+    "wall_clock_diff_2k.jpg",
+    "wall_clock_nor_gl_2k.jpg",
+    "wall_clock_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      132,
+      137,
+      144
+    ],
+    "pct_pixeles_fuera_30_240": 29.56,
+    "rugosidad_media": 0.371,
+    "metalicidad_media": 0.439
+  }
+}

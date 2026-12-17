@@ -1,0 +1,32 @@
+{
+  "name": "tree_stump_01 (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "tree_stump_01",
+  "sources": [
+    "tree_stump_01_diff_2k.jpg",
+    "tree_stump_01_nor_gl_2k.jpg",
+    "tree_stump_01_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      94,
+      78,
+      56
+    ],
+    "pct_pixeles_fuera_30_240": 0.14,
+    "rugosidad_media": 0.911,
+    "metalicidad_media": 0.004
+  }
+}

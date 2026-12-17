@@ -1,0 +1,32 @@
+{
+  "name": "standing_chalkboard_01_frame (Poly Haven)",
+  "external": true,
+  "res": 2048,
+  "size": [
+    1,
+    1
+  ],
+  "double_sided": true,
+  "alpha_clip": false,
+  "transmission": 0.0,
+  "polyhaven_material": "standing_chalkboard_01_frame",
+  "sources": [
+    "standing_chalkboard_01_frame_diff_2k.jpg",
+    "standing_chalkboard_01_frame_nor_gl_2k.jpg",
+    "standing_chalkboard_01_frame_arm_2k.jpg"
+  ],
+  "stats": {
+    "resolucion": [
+      2048,
+      2048
+    ],
+    "color_medio_srgb": [
+      107,
+      70,
+      44
+    ],
+    "pct_pixeles_fuera_30_240": 0.47,
+    "rugosidad_media": 0.836,
+    "metalicidad_media": 0.041
+  }
+}

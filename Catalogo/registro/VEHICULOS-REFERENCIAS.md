@@ -4,7 +4,7 @@ Las imágenes de `referencias/autos/` son referencias de diseño, no texturas fi
 
 | Lámina | Reemplazos, con el ID original | Altas pendientes de asignar |
 |---|---|---|
-| `kup0mlkup0mlkup0` | Streetfox S5 (`city-226`, piloto) | — |
+| `kup0mlkup0mlkup0` | [Streetfox S5](evidencias/referencias-city-226/revision/city-226-general.png) (`city-226`, publicado, revisión visual abierta) | — |
 | `kup0mlkup0mlkup0 (1)` | — | Sedán Aether (`city-671`, piloto con piezas móviles) |
 | `kup0mlkup0mlkup0 (2)` | — | SUV Aeterna (`city-672`, reservado) |
 | `kup0mlkup0mlkup0 (3)` | — | Coupé Vulcan (`city-673`, reservado) |

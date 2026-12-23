@@ -12,7 +12,9 @@ namespace CityCatalog.Editor
 {
     public static class CityFleetVerification
     {
-        private const string Root = "Assets/City/Generated/ReferenceVehiclePilot";
+        private const string Production = "Assets/City/Generated";
+        private static string Root => SessionState.GetBool(Key + ".production", false)
+            ? Production : Production + "/ReferenceVehiclePilot";
         private const string Key = "City.FleetVerification";
         private static string Pipeline => GraphicsSettings.defaultRenderPipeline.GetType().Name.Contains("HD") ? "HDRP" : "URP";
         private static string Evidence => Path.Combine(Application.dataPath, "../../../Catalogo/registro/evidencias",
@@ -31,7 +33,27 @@ namespace CityCatalog.Editor
 
         public static void Run()
         {
+            SessionState.SetBool(Key + ".production", false);
             CityCatalogTools.ImportReferenceVehiclePilot();
+            StartScene();
+        }
+
+        public static void RunProduction()
+        {
+            var ids = SelectedIds();
+            if (ids.Count == 0) throw new InvalidOperationException("Falta CITY_ASSET_IDS");
+            SessionState.SetBool(Key + ".production", true);
+            CityCatalogTools.ImportPrefabs();
+            CityCatalogValidation.ValidateSelection(ids, Production);
+            StartScene();
+        }
+
+        private static HashSet<string> SelectedIds() =>
+            (Environment.GetEnvironmentVariable("CITY_ASSET_IDS") ?? "").Split(',')
+                .Select(id => id.Trim()).Where(id => id.Length > 0).ToHashSet();
+
+        private static void StartScene()
+        {
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var sun = new GameObject("Sol").AddComponent<Light>();
             sun.type = LightType.Directional;
@@ -60,6 +82,12 @@ namespace CityCatalog.Editor
                 if (catalog == null)
                 {
                     catalog = JsonUtility.FromJson<Catalog>(File.ReadAllText(Root + "/manifest.json"));
+                    if (Root == Production)
+                    {
+                        var ids = SelectedIds();
+                        catalog.assets = catalog.assets.Where(entry => ids.Contains(entry.id)).ToArray();
+                        if (catalog.assets.Length != ids.Count) throw new InvalidDataException("Selección incompleta");
+                    }
                     camera = Object.FindAnyObjectByType<Camera>();
                     camera.fieldOfView = 42f;
                     camera.nearClipPlane = .015f;
@@ -135,6 +163,16 @@ namespace CityCatalog.Editor
             var body = model.GetComponent<Rigidbody>();
             if (body != null) body.isKinematic = true;
             group = model.GetComponent<LODGroup>();
+            var finish = model.GetComponent<CityVehicleFinish>();
+            if (catalog.assets[index].vehicleFinishes?.Length > 0)
+            {
+                if (!finish || !finish.IsConfigured || finish.Count != catalog.assets[index].vehicleFinishes.Length)
+                    throw new InvalidDataException("Acabados incompletos en " + id);
+                for (int i = finish.Count - 1; i >= 0; i--)
+                    if (!finish.SetFinish(finish.GetId(i)) || !finish.UsesFinish(i))
+                        throw new InvalidOperationException($"Error de acabado {i} en {id}");
+                Debug.Log($"{id} acabados comprobados en todos los LOD: {finish.Count}");
+            }
             var lights = model.GetComponent<CityVehicleLights>();
             lights?.SetLit(false);
             var interaction = model.GetComponent<CityInteraction>();
@@ -142,9 +180,43 @@ namespace CityCatalog.Editor
             if (moving != null) { closed = moving.rotation; position = moving.position; }
             elapsed = extraWait = 0;
             ground.position = Vector3.up * (group.GetLODs()[0].renderers.Min(r => r.bounds.min.y) - .002f);
+            if (id == "city-226" && Root == Production) VerifyCompact(lights);
             var target = group.transform.TransformPoint(group.localReferencePoint);
             var direction = new Vector3(.84f,.39f,1).normalized;
             camera.transform.SetPositionAndRotation(target+direction*group.size*1.85f, Quaternion.LookRotation(-direction));
+        }
+
+        private static void VerifyCompact(CityVehicleLights lights)
+        {
+            var actor = new GameObject("Prueba de aproximación lateral");
+            try
+            {
+                actor.transform.position = new Vector3(2.6f, .02f, 0);
+                var controller = actor.AddComponent<CharacterController>();
+                controller.height = 1.8f;
+                controller.radius = .3f;
+                controller.center = Vector3.up * .9f;
+                var player = actor.AddComponent<CityPlayer>();
+                player.enabled = false;
+                player.view = camera;
+                Physics.SyncTransforms();
+                bool blocked = false;
+                for (int i = 0; i < 60; i++)
+                    blocked |= (controller.Move(new Vector3(-.05f, -.01f, 0)) & CollisionFlags.Sides) != 0;
+                float x = actor.transform.position.x;
+                if (!blocked || x < .85f || x > 1.45f)
+                    throw new InvalidOperationException($"Colisión lateral incorrecta: {x}");
+                camera.transform.position = actor.transform.position + Vector3.up * 1.62f;
+                camera.transform.LookAt(Vector3.up * .8f);
+                Capture("jugador");
+                player.Interact();
+                if (!lights || !lights.IsLit) throw new InvalidOperationException("No encendieron los faros");
+                player.Interact();
+                if (lights.IsLit) throw new InvalidOperationException("No se apagaron los faros");
+                File.WriteAllText(Path.Combine(Evidence, $"jugador-{Pipeline}.txt"),
+                    FormattableString.Invariant($"city-226, contacto lateral x={x:F3} m, CityPlayer.Interact encendido y apagado OK, acabados={model.GetComponent<CityVehicleFinish>().Count}"));
+            }
+            finally { Object.Destroy(actor); }
         }
 
         private static void Capture(string view)

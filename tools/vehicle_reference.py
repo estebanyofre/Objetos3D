@@ -245,6 +245,16 @@ def cabin_trim(steering, nose, belt, width):
     v.merge("Ventilas del tablero", vents)["lod_drop"] = 2
 
 
+def _streetfox_projector(project, side, x, z, rx, rz, offset):
+    # Mantener los anillos sobre la doble curvatura del paragolpes.
+    for scale, depth, material in ((1, 0, "cromo"), (.84, .003, "vidrio_negro"),
+                                   (.60, .006, "acero_cepillado"), (.44, .009, "difusor_frio")):
+        shape = [(x+rx*scale*math.cos(i*math.tau/24), z+rz*scale*math.sin(i*math.tau/24))
+                 for i in range(24)]
+        _fascia(project, shape, -1, side, "Proyector lenticular", material,
+                offset+depth, thickness=.003, divisions=2)
+
+
 def streetfox_details(body, roof, plate):
     project = _surface(body)
     from vehicle_dirt import add_rocker_dirt
@@ -259,6 +269,16 @@ def streetfox_details(body, roof, plate):
     edge = [cover(a.lerp(b, i/12)) for a, b in zip(outline, outline[1:]+outline[:1]) for i in range(12)]
     v._seam("Junta del techo solar", edge+[edge[0]], .0035, 3)
     for side in (-1, 1):
+        rail = [on_roof((side*.523, y, 3), (0, 0, -1), h)
+                for y, h in ((-.29, .004), (-.19, .036), (.28, .042), (.81, .035), (.99, .004))]
+        v.tube_path("Riel longitudinal", rail, .016, pbr.get("acero_cepillado"), vertices=12, bend=.045)
+        v._seam("Base de riel", [p-Vector((0, 0, .014)) for p in rail], .017, 2)
+        pillar = [Vector((side*.745, -.98, .925)).lerp(Vector((side*.646, -.43, 1.433)), t)
+                  for t in (0, .25, .5, .75, 1)]
+        pillar.insert(0, project((side*.744, -1.003, 2), (0, 0, -1), -.035))
+        pillar.append(on_roof((side*.605, -.36, 2), (0, 0, -1), -.033))
+        v.tube_path("Montante A redondeado", pillar, .025, pbr.get(base_paint(226)), vertices=12, bend=0)
+        v._seam("Junquillo interior", [p+Vector((-side*.024, -.009, .005)) for p in pillar], .007, 3)
         outline = ((.354, .730), (.435, .773), (.640, .806), (.723, .768),
                    (.698, .704), (.574, .673), (.389, .686))
         pts = _fascia(project, outline, -1, side, "Alojamiento de óptica", "plastico_negro", .008)
@@ -273,8 +293,14 @@ def streetfox_details(body, roof, plate):
                           (.711, .803), (.561, .809)), 1, side, "Piloto envolvente", "led_rojo", .012)
         _fascia(project, ((.544, .479), (.71, .501), (.699, .421), (.568, .420)),
                 -1, side, "Toma inferior", "plastico_negro", .011)
-    _fascia(project, ((-.369, .700), (-.314, .578), (.314, .578), (.369, .700)),
-            -1, 1, "Parrilla superior trapezoidal", "plastico_negro", .012)
+        _streetfox_projector(project, side, .556, .746, .052, .031, .021)
+        _streetfox_projector(project, side, .626, .453, .034, .028, .016)
+        _fascia(project, ((.413, .716), (.452, .720), (.466, .750), (.432, .738)),
+                -1, side, "Señal de giro", "led_ambar", .022, divisions=3)
+    grille = _fascia(project, ((-.369, .700), (-.314, .602), (-.218, .578),
+                               (.218, .578), (.314, .602), (.369, .700)),
+                     -1, 1, "Parrilla superior trapezoidal", "plastico_negro", .012)
+    v.tube_path("Marco de parrilla", grille+[grille[0]], .008, pbr.get("cromo"), vertices=8, bend=0)
     _fascia(project, ((-.439, .506), (-.360, .416), (.360, .416), (.439, .506)),
             -1, 1, "Entrada de aire inferior", "plastico_negro", .013)
     for i in range(5):

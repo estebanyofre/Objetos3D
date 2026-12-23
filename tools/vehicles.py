@@ -441,7 +441,14 @@ def _car(paint, L=4.4, W=1.78, kind="sedan", trim="cromo", plate="AB 123 CD",
                 points.append(hit)
         hood.append(points)
     if all(len(points) > 1 for points in hood):
-        _seam("Perímetro de capó",hood[0][::-1]+hood[1],.0035)
+        front = []
+        if streetfox:
+            for i in range(-15, 16):
+                u = i/16
+                hit = projected((hw*.64*u, hood[0][0].y-.067*(1-u*u), 1.055), (0,0,-1), .002)
+                if hit is not None:
+                    front.append(hit)
+        _seam("Perímetro de capó",hood[0][::-1]+front+hood[1],.0035)
 
     for s in (-1, 1):
         a, c = wy[0]+.43, min(wy[1]-.31, rear_base)

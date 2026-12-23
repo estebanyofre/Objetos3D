@@ -1,4 +1,4 @@
-# Inventario verificado al 21 de noviembre de 2026 (paso 57)
+# Inventario verificado al 22 de diciembre de 2026 (paso 62)
 
 Este corte cruza el [manifiesto](../manifest.json), los archivos locales de cada objeto y los prefabs de los dos proyectos de Unity. Se genera con `python -I tools/inventory_report.py`. [ESTADO.md](../ESTADO.md) enumera los objetos construidos por nombre, con su dictamen y sus observaciones. Para fichas pendientes y revisiones humanas, usá el [catálogo](../index.html) o el manifiesto.
 
@@ -6,7 +6,7 @@ El corte incorpora al inventario anterior la ambientación urbana 595–654 y la
 
 ## Cobertura por categoría
 
-SHA-256 del manifiesto en este corte: `35ac8ba62ef4ca7e4ae5fb3b2cc4a0a0a671c57f0be570a1ccce1a4fb89bb169`.
+SHA-256 del manifiesto en este corte: `58e6f3116a9041883b2cc2b4acdce34495f795c289dbf14558151aad2eb4e711`.
 
 | Categoría | Fichas | Construidos | Con GLB | Pendientes | Prefab HDRP | Prefab URP | IDs construidos |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -32,7 +32,7 @@ Los IDs de la tabla usan el prefijo `city-`. **Construido** significa que hay .b
 
 - **Blender y calidad.** 476 **Pasa**, 93 **No demostrado** y 101 **Sin revisar**. El jacarandá 193 se rehízo en el paso 38.
 - **City-269.** El FBX y el GLB ya contienen las rampas corregidas. Los prefabs de URP y HDRP están pendientes de reimportación y validación. [Paso 56](REGISTRO.md#paso-56-estacionamiento-multinivel-city-269--2026-11-21)
-- **Vehículos.** El paso 57 reconstruyó y verificó en Blender los 33 vehículos de PR-J y las cuatro embarcaciones 655–658. Sus prefabs están pendientes de reimportación, U1 y U2 en ambos pipelines. [Paso 57](REGISTRO.md#paso-57-realismo-de-vehículos-y-embarcaciones---2026-11-21)
+- **Vehículos.** El paso 57 reconstruyó y verificó en Blender los 33 vehículos de PR-J y las cuatro embarcaciones 655–658. El paso 62 reemplazó city-226 por el Streetfox S5 con U1 sin problemas en [URP](evidencias/referencias-city-226/unity/validacion-URP.json) y [HDRP](evidencias/referencias-city-226/unity/validacion-HDRP.json). U2 parcial. El resto del lote del paso 57 sigue pendiente de reimportación. [Paso 57](REGISTRO.md#paso-57-realismo-de-vehículos-y-embarcaciones---2026-11-21)
 - **Náutica y costa.** El paso 53 validó los 16 modelos 655-670 en URP y HDRP. Las cuatro embarcaciones del paso 57 y las revisiones de city-669 y city-670 del paso 55 están pendientes de reimportación. [Paso 53](REGISTRO.md#paso-53-náutica-y-costa-city-655670--2026-11-16)
 - **Medidas.** `catalog.build` y `verify_fbx` miden sobre los vértices reales (`tools/measure_dimensions.py`).
 - **HDRP.** [Validación del paso 39](evidencias/paso-39-unity/validacion-HDRP.json): 570 prefabs, 0 con problemas.

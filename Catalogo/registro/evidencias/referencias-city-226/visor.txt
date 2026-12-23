@@ -1,0 +1,2 @@
+city-226: 4 acabados seleccionables (HTTP)
+city-226: 4 acabados seleccionables (archivo local)

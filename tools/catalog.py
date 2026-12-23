@@ -221,6 +221,8 @@ def build(asset, output_root=None):
     elif number in vehicles.BUILDERS:
         vehicles.build(number)
         asset["description"] = vehicles.DESCRIPTIONS[number]
+        if number == 226:
+            asset["name"] = "Streetfox S5 (automóvil compacto)"
     elif number in buildings.BUILDERS:
         buildings.build(number)
         asset["description"] = buildings.DESCRIPTIONS[number]

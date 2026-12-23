@@ -45398,35 +45398,36 @@
     },
     {
       "id": "city-226",
-      "name": "Automóvil compacto",
+      "name": "Streetfox S5 (automóvil compacto)",
       "category": "Barrio",
-      "description": "Automóvil compacto de cinco puertas genérico, con faros, paragolpes, espejos, manijas y patentes.",
+      "description": "Streetfox S5, compacto de cinco puertas con faros envolventes, cristales curvos y llantas multirradio.",
       "sourceId": 226,
       "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
       "status": "exportado",
       "dimensions": [
-        1.971,
-        4.108,
-        1.527
+        1.998,
+        3.982,
+        1.57
       ],
       "materials": [
         "Acero inoxidable cepillado",
         "Aluminio lacado grafito",
+        "Auto 226 Plata metalizado",
         "Caucho negro",
         "Cromo pulido",
         "Difusor LED blanco frío",
-        "Difusor de policarbonato",
         "Esmalte azul",
         "Esmalte blanco cálido",
-        "Esmalte rojo",
         "LED rojo",
         "LED ámbar",
         "Lino grafito",
         "Pintura en polvo antracita",
         "Plástico negro satinado",
-        "Vidrio de control solar"
+        "Polvo de carretera",
+        "Vidrio de control solar",
+        "Vidrio templado negro"
       ],
       "lod": [
         "LOD0",
@@ -45437,8 +45438,8 @@
       "blend": "assets/city-226/model.blend",
       "fbx": "assets/city-226/model.fbx",
       "thumbnail": "assets/city-226/thumbnail.png",
-      "urp": "pendiente de reimportar",
-      "hdrp": "pendiente de reimportar",
+      "urp": "importado y validado (U1, paso 62); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 62); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -45450,18 +45451,39 @@
       "quality": {
         "level": "AAAA+ pendiente de demostrar",
         "reviewed": true,
-        "review": "reimportación FBX, perfiles PBR, GLB y renders de Blender",
-        "date": "2026-11-21",
+        "review": "FBX, perfiles PBR, GLB y renders general y cercano",
+        "date": "2026-12-22",
         "result": "No demostrado",
-        "notes": "Paso 57. Esculpido de carrocería, holguras de paneles y acabado automotriz de cerca. U1 y U2 pendientes en URP y HDRP.",
-        "batch": "PR-J",
-        "evidence": [
-          "registro/evidencias/vehiculos-realismo/validacion-blender.json",
-          "registro/evidencias/vehiculos-realismo/validacion-web.json",
-          "registro/evidencias/vehiculos-realismo/renders/city-226-general.png",
-          "registro/evidencias/vehiculos-realismo/renders/city-226-cerca.png"
-        ]
+        "notes": "Paso 62. Streetfox S5 publicado. Afinar la unión superior del parabrisas y la lectura del habitáculo de cerca. Falta verificar las transiciones automáticas de LOD."
       },
+      "web": "assets/city-226/web.glb",
+      "tags": [
+        "Barrio",
+        "Vehículos"
+      ],
+      "vehicleFinishes": [
+        {
+          "id": "plata",
+          "label": "Plata metalizado",
+          "slug": "auto_226_plata"
+        },
+        {
+          "id": "azul",
+          "label": "Azul medianoche",
+          "slug": "auto_226_azul"
+        },
+        {
+          "id": "rojo",
+          "label": "Rojo granate",
+          "slug": "auto_226_rojo"
+        },
+        {
+          "id": "blanco",
+          "label": "Blanco perla",
+          "slug": "auto_226_blanco"
+        }
+      ],
+      "modelSource": "Modelado propio a partir de referencias/autos/Gemini_Generated_Image_kup0mlkup0mlkup0.jpg",
       "materialProfiles": [
         {
           "name": "Acero inoxidable cepillado",
@@ -45526,6 +45548,130 @@
           ]
         },
         {
+          "name": "Auto 226 Azul medianoche",
+          "slug": "auto_226_azul",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/auto_226_azul/auto_226_azul_BaseColor.png",
+            "normal": "textures/auto_226_azul/auto_226_azul_Normal.png",
+            "roughness": "textures/auto_226_azul/auto_226_azul_Roughness.png",
+            "metallic": "textures/auto_226_azul/auto_226_azul_Metallic.png",
+            "aO": "textures/auto_226_azul/auto_226_azul_AO.png",
+            "maskMap": "textures/auto_226_azul/auto_226_azul_MaskMap.png",
+            "metallicSmoothness": "textures/auto_226_azul/auto_226_azul_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Auto 226 Blanco perla",
+          "slug": "auto_226_blanco",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/auto_226_blanco/auto_226_blanco_BaseColor.png",
+            "normal": "textures/auto_226_blanco/auto_226_blanco_Normal.png",
+            "roughness": "textures/auto_226_blanco/auto_226_blanco_Roughness.png",
+            "metallic": "textures/auto_226_blanco/auto_226_blanco_Metallic.png",
+            "aO": "textures/auto_226_blanco/auto_226_blanco_AO.png",
+            "maskMap": "textures/auto_226_blanco/auto_226_blanco_MaskMap.png",
+            "metallicSmoothness": "textures/auto_226_blanco/auto_226_blanco_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Auto 226 Plata metalizado",
+          "slug": "auto_226_plata",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/auto_226_plata/auto_226_plata_BaseColor.png",
+            "normal": "textures/auto_226_plata/auto_226_plata_Normal.png",
+            "roughness": "textures/auto_226_plata/auto_226_plata_Roughness.png",
+            "metallic": "textures/auto_226_plata/auto_226_plata_Metallic.png",
+            "aO": "textures/auto_226_plata/auto_226_plata_AO.png",
+            "maskMap": "textures/auto_226_plata/auto_226_plata_MaskMap.png",
+            "metallicSmoothness": "textures/auto_226_plata/auto_226_plata_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Auto 226 Rojo granate",
+          "slug": "auto_226_rojo",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/auto_226_rojo/auto_226_rojo_BaseColor.png",
+            "normal": "textures/auto_226_rojo/auto_226_rojo_Normal.png",
+            "roughness": "textures/auto_226_rojo/auto_226_rojo_Roughness.png",
+            "metallic": "textures/auto_226_rojo/auto_226_rojo_Metallic.png",
+            "aO": "textures/auto_226_rojo/auto_226_rojo_AO.png",
+            "maskMap": "textures/auto_226_rojo/auto_226_rojo_MaskMap.png",
+            "metallicSmoothness": "textures/auto_226_rojo/auto_226_rojo_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
           "name": "Caucho negro",
           "slug": "caucho",
           "color": [
@@ -45586,26 +45732,6 @@
             2048,
             2048
           ]
-        },
-        {
-          "name": "Difusor de policarbonato",
-          "slug": "difusor",
-          "color": [
-            1.0,
-            0.86,
-            0.62,
-            1.0
-          ],
-          "roughness": 0.35,
-          "metallic": 0.0,
-          "textured": false,
-          "transparent": false,
-          "emission": [
-            1.0,
-            0.86,
-            0.62
-          ],
-          "emissionStrength": 6.0
         },
         {
           "name": "Difusor LED blanco frío",
@@ -45681,37 +45807,6 @@
             "aO": "textures/esmalte_blanco/esmalte_blanco_AO.png",
             "maskMap": "textures/esmalte_blanco/esmalte_blanco_MaskMap.png",
             "metallicSmoothness": "textures/esmalte_blanco/esmalte_blanco_MetallicSmoothness.png"
-          },
-          "texelDensity": 2048,
-          "resolution": 2048,
-          "textureDimensions": [
-            2048,
-            2048
-          ]
-        },
-        {
-          "name": "Esmalte rojo",
-          "slug": "esmalte_rojo",
-          "color": [
-            1,
-            1,
-            1,
-            1
-          ],
-          "roughness": -1,
-          "metallic": -1,
-          "textured": true,
-          "doubleSided": false,
-          "transparent": false,
-          "alphaClip": false,
-          "textures": {
-            "baseColor": "textures/esmalte_rojo/esmalte_rojo_BaseColor.png",
-            "normal": "textures/esmalte_rojo/esmalte_rojo_Normal.png",
-            "roughness": "textures/esmalte_rojo/esmalte_rojo_Roughness.png",
-            "metallic": "textures/esmalte_rojo/esmalte_rojo_Metallic.png",
-            "aO": "textures/esmalte_rojo/esmalte_rojo_AO.png",
-            "maskMap": "textures/esmalte_rojo/esmalte_rojo_MaskMap.png",
-            "metallicSmoothness": "textures/esmalte_rojo/esmalte_rojo_MetallicSmoothness.png"
           },
           "texelDensity": 2048,
           "resolution": 2048,
@@ -45854,6 +45949,37 @@
           ]
         },
         {
+          "name": "Polvo de carretera",
+          "slug": "auto_polvo_zocalo",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/auto_polvo_zocalo/auto_polvo_zocalo_BaseColor.png",
+            "normal": "textures/auto_polvo_zocalo/auto_polvo_zocalo_Normal.png",
+            "roughness": "textures/auto_polvo_zocalo/auto_polvo_zocalo_Roughness.png",
+            "metallic": "textures/auto_polvo_zocalo/auto_polvo_zocalo_Metallic.png",
+            "aO": "textures/auto_polvo_zocalo/auto_polvo_zocalo_AO.png",
+            "maskMap": "textures/auto_polvo_zocalo/auto_polvo_zocalo_MaskMap.png",
+            "metallicSmoothness": "textures/auto_polvo_zocalo/auto_polvo_zocalo_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Vidrio de control solar",
           "slug": "vidrio_control_solar",
           "color": [
@@ -45872,19 +45998,45 @@
             0
           ],
           "emissionStrength": 0.0
+        },
+        {
+          "name": "Vidrio templado negro",
+          "slug": "vidrio_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/vidrio_negro/vidrio_negro_BaseColor.png",
+            "normal": "textures/vidrio_negro/vidrio_negro_Normal.png",
+            "roughness": "textures/vidrio_negro/vidrio_negro_Roughness.png",
+            "metallic": "textures/vidrio_negro/vidrio_negro_Metallic.png",
+            "aO": "textures/vidrio_negro/vidrio_negro_AO.png",
+            "maskMap": "textures/vidrio_negro/vidrio_negro_MaskMap.png",
+            "metallicSmoothness": "textures/vidrio_negro/vidrio_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
         }
       ],
-      "triangleCount": 41886,
+      "triangleCount": 97330,
       "triangleCountByLod": {
-        "LOD0": 41886,
-        "LOD1": 18422,
-        "LOD2": 7825
-      },
-      "web": "assets/city-226/web.glb",
-      "tags": [
-        "Barrio",
-        "Vehículos"
-      ]
+        "LOD0": 97330,
+        "LOD1": 52412,
+        "LOD2": 25750
+      }
     },
     {
       "id": "city-227",

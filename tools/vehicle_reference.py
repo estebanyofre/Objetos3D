@@ -312,18 +312,67 @@ def streetfox_details(body, roof, plate):
         v._plate(0, y, z, plate, facing=end)
 
 
+def _pickup_front(steel, trim):
+    bright = pbr.get("acero_cepillado")
+    box("Fondo de radiador", (0, -2.644, .805), (1.08, .02, .314), trim, bevel=.009)
+    for i in range(-15, 16):
+        box("Aleta de radiador", (i*.032, -2.662, .805), (.008, .017, .27),
+            steel, bevel=.002, segments=1)["lod_drop"] = 1
+    for i in range(-3, 4):
+        blade = box("Lama inclinada", (0, -2.688, .805+i*.040), (1.032, .052, .012),
+                    steel, bevel=.004, segments=2)
+        blade.rotation_euler.x = -.24
+    for side in (-1, 1):
+        box("Pilar de parrilla", (side*.523, -2.675, .805), (.038, .085, .33), trim, bevel=.013)
+        box("Marco de parrilla", (0, -2.678, .805+side*.151), (1.05, .081, .029), trim, bevel=.012)
+        box("Anclaje del cabrestante", (side*.218, -2.744, .49), (.054, .164, .182),
+            steel, bevel=.014)
+        for z in (.495, .553):
+            cylinder("Perno hexagonal", (side*.218, -2.832, z), .013, .015,
+                     bright, 6, v.AXES["+y"], bevel=.001)["lod_drop"] = 2
+    box("Carcasa de cabrestante", (0, -2.748, .526), (.405, .143, .156), steel, bevel=.022)
+    box("Guía del cable", (0, -2.823, .53), (.342, .024, .084), bright, bevel=.011)
+    box("Ranura del cable", (0, -2.838, .53), (.27, .009, .032), trim, bevel=.004)
+    v.tube_path("Gancho de remolque", [(0, -2.819, .53), (0, -2.887, .502),
+                (0, -2.896, .446), (.041, -2.896, .426), (.062, -2.896, .462)],
+                .011, bright, vertices=12, bend=.016)
+    box("Soporte de patente", (.491, -2.71, .341), (.43, .068, .148), trim, bevel=.012)
+    v._plate(.491, -2.749, .341, "AF 908 PL")
+
+
 def rural_pickup_details(body):
     paint = pbr.get(base_paint(227))
     steel, trim = pbr.get("acero_grafito"), pbr.get("plastico_negro")
     project = _surface(body)
     from vehicle_dirt import add_rocker_dirt
     add_rocker_dirt(project, -1.18, 1.02, 2, .365, .41)
-    v._front_grille(-2.650, .805, 1.08, .29, 7)
+    _pickup_front(steel, trim)
+    for y in (-.245, .49):
+        box("Travesaño de techo", (0, y, 1.905), (1.47, .048, .035), steel, bevel=.012)
+    for x in (-.37, 0, .37):
+        box("Guía de portaequipajes", (x, .122, 1.922), (.026, .768, .022), steel, bevel=.007)
     for side in (-1, 1):
+        for y in (-.245, .49):
+            box("Pie de portaequipajes", (side*.617, y, 1.83), (.093, .127, .146), trim, bevel=.026)
+        rod("Larguero de techo", (side*.687, -.31, 1.933), (side*.687, .556, 1.933),
+            .021, steel, 12)
+        # La junta sigue la curvatura de la chapa entre el habitáculo y la caja.
+        joint = [project((side*2, .786, .397+i*.027), (-side, 0, 0), .002) for i in range(27)]
+        v._seam("Separación de cabina y caja", joint, .009, 3)
+        v._seam("Holgura de portón", [(side*.759, 2.636, 1.084),
+                (side*.759, 2.646, .663), (0, 2.646, .657)], .007, 3)
+        for y in (1.16, 2.20):
+            box("Refuerzo de amarre", (side*.843, y, .813), (.072, .126, .177), steel, bevel=.012)
+        box("Bisagra de portón", (side*.469, 2.654, .654), (.166, .034, .054), steel, bevel=.009)
+        box("Cierre del baúl", (side*.515, 1.132, .901), (.091, .022, .064), trim, bevel=.009)
+        for i in range(3):
+            x = .622+i*.087
+            _fascia(project, ((x-.033,.742), (x+.033,.742), (x+.033,.855), (x-.033,.855)),
+                    -1, side, "Faro de pickup", "difusor_frio", .029, divisions=3)
         _fascia(project, ((.545, .655), (.902, .682), (.931, .888), (.852, .968), (.561, .941)),
                 -1, side, "Alojamiento de faro de pickup", "plastico_negro", .012)
         _fascia(project, ((.578, .716), (.826, .721), (.861, .816), (.839, .890), (.578, .885)),
-                -1, side, "Faro de pickup", "difusor_frio", .021)
+                -1, side, "Reflector de pickup", "acero_cepillado", .021)
         _fascia(project, ((.852, .716), (.887, .733), (.907, .838), (.876, .839)),
                 -1, side, "Intermitente de pickup", "led_ambar", .019)
         _fascia(project, ((.776, .719), (.894, .745), (.908, .953), (.839, 1.005), (.779, .976)),
@@ -333,7 +382,16 @@ def rural_pickup_details(body):
         rod("Montante de defensa", (side*.506, -2.761, .39), (side*.506, -2.721, .775),
             .034, steel, 16)
         # Borde superior de la caja con labios de chapa doblada y puntos de amarre.
-        box("Remate de caja", (side*.903, 1.64, 1.110), (.095, 1.71, .032), trim, bevel=.012)
+        box("Chapa interior de caja", (side*.887, 1.676, .982), (.069, 1.732, .238), paint, bevel=.013)
+        box("Remate de caja", (side*.892, 1.676, 1.110), (.095, 1.755, .032), trim, bevel=.012)
+        # El arco de la caja debe dejar libre el mismo radio que el corte exterior.
+        well = box("Pasarruedas de caja", (side*.756, 1.51, .783),
+                   (.244, .768, .224), trim, bevel=.043, segments=4)
+        # Iniciar el corte a 706 mm del centro deja cerrada la cara que mira a la carga.
+        clearance = cylinder("Cortador del pasarruedas", (side*.876, 1.51, .408),
+                             .453, .34, trim, 48, v.AXES["+x"], bevel=0)
+        v.CUTTERS.append(clearance)
+        v.cut(well, clearance)
         for y in (1.16, 2.20):
             loc = (side*.816, y, .845)
             box("Placa de amarre", (loc[0], loc[1], loc[2]-.022), (.09, .118, .025), steel, bevel=.009)
@@ -352,6 +410,7 @@ def rural_pickup_details(body):
     box("Pestillo del portón", (0, 2.656, .986), (.21, .032, .043), trim, bevel=.013)
     box("Caja de herramientas", (0, .98, .832), (1.50, .295, .216),
         pbr.get("acero_cepillado"), bevel=.014)
+    box("Tapa de baúl", (0, .98, .951), (1.522, .306, .029), steel, bevel=.008)
     box("Tapa de herramientas", (0, .98, .951), (1.52, .31, .032), steel, bevel=.011)
 
 

@@ -8,7 +8,7 @@ Las imágenes de `referencias/autos/` son referencias de diseño, no texturas fi
 | `kup0mlkup0mlkup0 (1)` | — | Sedán Aether (`city-671`, piloto con piezas móviles) |
 | `kup0mlkup0mlkup0 (2)` | — | SUV Aeterna (`city-672`, reservado) |
 | `kup0mlkup0mlkup0 (3)` | — | Coupé Vulcan (`city-673`, reservado) |
-| `r80wskr80wskr80w` | Pickup rústica (`city-227`), furgoneta (`city-373`) | Autoelevador, UTV de carga |
+| `r80wskr80wskr80w` | [Pickup rústica](evidencias/referencias-city-227/revision/city-227-general.png) (`city-227`, publicada, revisión visual abierta), furgoneta (`city-373`) | Autoelevador, UTV de carga |
 | `6zdcuw6zdcuw6zdc` | Autobomba (`city-279`), ambulancia (`city-280`, piloto) | Pickup de Defensa Civil, UTV de rescate |
 | `dm3qhtdm3qhtdm3q` | SUV de patrulla (`city-278`), moto policial (`city-376`), hormigonera (`city-287`) | Pickup policial |
 | `v204wrv204wrv204` | Colectivo articulado (`city-276`) | Bus escolar, transfer de aeropuerto (`city-675`, reservado), microauto eléctrico (`city-674`, reservado) |
@@ -17,7 +17,7 @@ Las imágenes de `referencias/autos/` son referencias de diseño, no texturas fi
 
 Son 30 diseños: 11 reemplazos y 19 altas. Ni la locomotora diésel `city-314` ni los otros vehículos sin equivalente en las referencias se reemplazan. Varios perfiles de un mismo diseño no producen fichas adicionales. Una referencia con carrocería, función o equipamiento distintos no cuenta como cambio de color.
 
-La pickup rústica `city-227` comenzó como extensión del piloto. Usá `--id 227` en el generador de previsualización y en los verificadores de FBX y GLB para probarla sin tocar su ficha publicada.
+La pickup rústica `city-227` se publicó en el paso 63. Usá `--id 227` en el generador de previsualización y en los verificadores de FBX y GLB para probarla sin tocar su ficha publicada. El render de revisión incluye [perfil](evidencias/referencias-city-227/revision/city-227-perfil.png), [parrilla](evidencias/referencias-city-227/revision/city-227-parrilla.png) y [caja](evidencias/referencias-city-227/revision/city-227-caja.png).
 
 ## Piloto en Blender 5.3
 

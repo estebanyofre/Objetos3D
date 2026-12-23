@@ -1,0 +1,16 @@
+{
+  "cambios": [
+    {
+      "id": "city-227",
+      "campo": "urp",
+      "antes": "pendiente de reimportar",
+      "despues": "importado y validado (U1, paso 63); falta recorrido jugable"
+    },
+    {
+      "id": "city-227",
+      "campo": "hdrp",
+      "antes": "pendiente de reimportar",
+      "despues": "importado y validado (U1, paso 63); falta recorrido jugable"
+    }
+  ]
+}

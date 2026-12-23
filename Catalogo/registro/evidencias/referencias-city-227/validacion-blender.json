@@ -1,0 +1,23 @@
+[
+  {
+    "id": "city-227",
+    "meshes": 141,
+    "sizeMeters": [
+      2.295,
+      5.626,
+      1.954
+    ],
+    "animatedNodes": 0,
+    "trianglesByLod": {
+      "LOD0": 107730,
+      "LOD1": 52246,
+      "LOD2": 21043
+    },
+    "meshesByLod": {
+      "LOD0": 52,
+      "LOD1": 50,
+      "LOD2": 39
+    },
+    "minimumHeightMeters": 0.0
+  }
+]

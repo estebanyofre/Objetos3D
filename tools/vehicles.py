@@ -24,7 +24,7 @@ DESCRIPTIONS = {
     224: "Triciclo infantil con cuadro, rueda delantera con pedales, dos ruedas traseras, asiento y canasto.",
     225: "Motocicleta de calle de 150 cc estacionada sobre el pie lateral, con tanque, motor, escape, horquilla y espejos.",
     226: "Streetfox S5, compacto de cinco puertas con faros envolventes, cristales curvos y llantas multirradio.",
-    227: "Pickup rústica doble cabina, caja abierta con chapa corrugada, defensa tubular y estribos.",
+    227: "Pickup rústica de doble cabina con defensa tubular, cabrestante, portaequipajes y caja abierta con piso nervado y baúl de herramientas.",
     228: "Remolque de carga liviano de un eje con caja de chapa, guardabarros, lanza, enganche, rueda de apoyo y luces.",
     275: "Autobús urbano de 12 m de piso bajo con puertas dobles, ventanillas, cartel de destino, espejos y patente.",
     276: "Colectivo articulado de 18 m con dos módulos, fuelle de articulación, tres puertas y cartel de destino.",
@@ -442,10 +442,11 @@ def _car(paint, L=4.4, W=1.78, kind="sedan", trim="cromo", plate="AB 123 CD",
         hood.append(points)
     if all(len(points) > 1 for points in hood):
         front = []
-        if streetfox:
+        if streetfox or kind == "pickup":
             for i in range(-15, 16):
                 u = i/16
-                hit = projected((hw*.64*u, hood[0][0].y-.067*(1-u*u), 1.055), (0,0,-1), .002)
+                height = 1.31 if kind == "pickup" else 1.055
+                hit = projected((hw*.64*u, hood[0][0].y-.067*(1-u*u), height), (0,0,-1), .002)
                 if hit is not None:
                     front.append(hit)
         _seam("Perímetro de capó",hood[0][::-1]+front+hood[1],.0035)
@@ -470,6 +471,16 @@ def _car(paint, L=4.4, W=1.78, kind="sedan", trim="cromo", plate="AB 123 CD",
         if streetfox:
             from vehicle_reference import compact_mirror
             compact_mirror(s, M(paint))
+        elif kind == "pickup":
+            for axle in wy:
+                angles = [-.05+(math.pi+.10)*i/32 for i in range(33)]
+                lip = [flank(axle+.469*math.cos(t), r+.469*math.sin(t), s, .004) for t in angles]
+                _seam("Protector de guardabarros", lip, .018, 3)
+            rod("Brazo de retrovisor", (s*.864, -1.02, 1.125), (s*1.026, -.99, 1.206),
+                .022, M("plastico_negro"), 12)
+            box("Retrovisor de trabajo", (s*1.054, -.99, 1.22), (.187, .102, .146),
+                M("plastico_negro"), bevel=.033)
+            box("Cristal de espejo", (s*1.054, -.939, 1.22), (.153, .008, .112), M("cromo"), bevel=.004)
         else:
             _mirror(s*hw*.88, lower[0][0]+.11, belt+.035, s, M(paint))
     for s in (-1, 1):
@@ -500,21 +511,31 @@ def _car(paint, L=4.4, W=1.78, kind="sedan", trim="cromo", plate="AB 123 CD",
         _hull("Paragolpes envolvente",[(y-end*.17,hw*.955,.345,.51),
               (y+end*.001,hw*.91,.34,.51),(y+end*.071,hw*.776,.378,.49)],
               M("plastico_negro"),n=4.4)
-    _plate(0, -L / 2 - .075, .42, plate)
+    if kind != "pickup":
+        _plate(0, -L / 2 - .075, .42, plate)
     _plate(0, L / 2 + .075, .48, plate, facing=1)
-    box("Bajo", (0, 0, .22), (W - .25, L - .6, .06), M("plastico_negro"), bevel=.01)
+    if kind == "pickup":
+        for side in (-1, 1):
+            box("Larguero de chasis", (side*.458, 0, .285), (.114, L-.92, .139),
+                M("acero_grafito"), bevel=.015)
+        for y in wy:
+            rod("Eje de transmisión", (-.85, y, r), (.85, y, r), .068, M("acero_grafito"), 16)
+    else:
+        box("Bajo", (0, 0, .22), (W - .25, L - .6, .06), M("plastico_negro"), bevel=.01)
     if kind == "pickup":
         start, end = .823, L/2-.126
         cy, length = (start+end)/2, end-start
         cut(body, cutter_box((0, cy, 1.105), (W-.27, length, .79)))
-        box("Piso de caja", (0,cy,.712), (W-.29,length-.01,.022), M("plastico_negro"), bevel=.007)
+        floor = box("Piso de caja", (0,cy,.712), (W-.29,length-.01,.022), M("plastico_negro"), bevel=.007)
+        for s in (-1, 1):
+            cut(floor, cutter_box((s*.787, wy[1], .712), (.25, .72, .08)))
         rails = [box("Nervadura del piso", (k*.126,cy,.728), (.032,length-.10,.016),
                      M("plastico_negro"), bevel=.005) for k in range(-5,6)]
         merge("Nervaduras estampadas", rails)["lod_drop"] = 2
         tube_path("Barra antivuelco", [(-hw+.12,start,1.0),(-hw+.15,start,1.58),
                   (hw-.15,start,1.58),(hw-.12,start,1.0)], .031, M("acero_grafito"), vertices=16, bend=.12)
         for s in (-1, 1):
-            box("Estribo", (s*(hw+.027),-.48,.333), (.145,1.82,.057), M("acero_grafito"), bevel=.02)
+            box("Estribo", (s*(hw+.027),-.30,.333), (.145,1.94,.057), M("acero_grafito"), bevel=.02)
     return body
 
 

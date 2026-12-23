@@ -1,0 +1,1 @@
+city-227, contacto lateral x=1.375 m, CityPlayer.Interact encendido y apagado OK, acabados=4

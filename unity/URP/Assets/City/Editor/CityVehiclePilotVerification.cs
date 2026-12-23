@@ -122,6 +122,11 @@ namespace CityCatalog.Editor
             EditorSceneManager.OpenScene(Root + "/VerificacionVehiculos.unity");
             var camera = Object.FindAnyObjectByType<Camera>();
             Require(camera != null, "falta la cámara de verificación");
+            CompareAutomaticLods(camera, GameObject.Find("Cube"), null);
+        }
+
+        internal static void CompareAutomaticLods(Camera camera, GameObject ground, CityVehicleFinish vehicle)
+        {
             // Proyección y calidad fijas para poder convertir la altura de pantalla en distancia.
             const int width = 960, height = 600;
             var target = RenderTexture.GetTemporary(width, height, 24);
@@ -130,17 +135,19 @@ namespace CityCatalog.Editor
             var bias = QualitySettings.lodBias;
             var maximum = QualitySettings.maximumLODLevel;
             var csv = new List<string> { "id;umbral;lado;altura_relativa;distancia_m;esperado;detectado;error_esperado;error_otro;diferencia_niveles;diferencia_relativa_objeto" };
-            var subjects = Object.FindObjectsByType<CityVehicleFinish>(FindObjectsSortMode.None).OrderBy(subject => subject.name).ToArray();
+            var subjects = vehicle != null ? new[] { vehicle } :
+                Object.FindObjectsByType<CityVehicleFinish>(FindObjectsSortMode.None).OrderBy(subject => subject.name).ToArray();
             var selected = (Environment.GetEnvironmentVariable("CITY_LOD_ASSET_IDS") ?? "").Split(',')
                 .Select(id => id.Trim()).Where(id => id.Length != 0).Distinct().ToArray();
-            if (selected.Length != 0)
+            if (vehicle == null && selected.Length != 0)
             {
                 foreach (var subject in subjects) Object.DestroyImmediate(subject.gameObject);
                 subjects = selected.Select(id => Instantiate(id, Vector3.zero).GetComponent<CityVehicleFinish>()).ToArray();
                 Require(subjects.All(subject => subject != null), "la selección contiene un prefab sin acabados");
             }
             Require(subjects.Length != 0, "faltan prefabs para comprobar LOD automático");
-            var ground = GameObject.Find("Cube");
+            var originalTarget = camera.targetTexture;
+            var groundActive = ground != null && ground.activeSelf;
             Directory.CreateDirectory(Evidence);
             int failures = 0;
             try
@@ -211,7 +218,8 @@ namespace CityCatalog.Editor
             finally
             {
                 foreach (var subject in subjects) subject.gameObject.SetActive(true);
-                camera.targetTexture = null;
+                if (ground != null) ground.SetActive(groundActive);
+                camera.targetTexture = originalTarget;
                 RenderTexture.active = previous;
                 RenderTexture.ReleaseTemporary(target);
                 Object.DestroyImmediate(image);

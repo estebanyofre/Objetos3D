@@ -1,0 +1,7 @@
+id;umbral;lado;altura_relativa;distancia_m;esperado;detectado;error_esperado;error_otro;diferencia_niveles;diferencia_relativa_objeto
+city-227;0.45;antes;0.531;13.45;0;0;0;0.145;0.144;0.006
+city-227;0.45;después;0.369;19.35;1;1;0;0.072;0.071;0.007
+city-227;0.15;antes;0.177;40.34;1;1;0;0.046;0.045;0.019
+city-227;0.15;después;0.123;58.06;2;2;0;0.028;0.027;0.037
+city-227;0.02;antes;0.0236;302.58;2;2;0;0.031;0.032;1
+city-227;0.02;después;0.0164;435.41;3;3;0;0.014;0.014;1

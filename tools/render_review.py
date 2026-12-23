@@ -314,6 +314,15 @@ for asset_id in args[1:]:
         camera(scene, (-4.8, -.48, 2.37), (-.18, .03, .69), 36)
         scene.render.filepath = str(out / f"{asset_id}-puertas.png")
         bpy.ops.render.render(write_still=True)
+    if number == 227:
+        for label, eye, target, lens in (
+            ("parrilla", (.72, -4.28, 1.14), (0, -2.62, .76), 34),
+            ("caja", (1.78, 4.26, 2.57), (0, 1.62, .91), 36),
+            ("perfil", (8.6, 0, 1.35), (0, 0, .93), 46),
+        ):
+            camera(scene, eye, target, lens=lens)
+            scene.render.filepath = str(out / f"{asset_id}-{label}.png")
+            bpy.ops.render.render(write_still=True)
     if number == 280 and scene.frame_end >= 30:
         for view, position, target, lens in (
             ("frente", (0, -7.8, 1.52), (0, -1.85, 1.43), 52),

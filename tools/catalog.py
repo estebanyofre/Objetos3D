@@ -223,6 +223,8 @@ def build(asset, output_root=None):
         asset["description"] = vehicles.DESCRIPTIONS[number]
         if number == 226:
             asset["name"] = "Streetfox S5 (automóvil compacto)"
+        elif number == 227:
+            asset["name"] = "Pickup rústica de doble cabina"
     elif number in buildings.BUILDERS:
         buildings.build(number)
         asset["description"] = buildings.DESCRIPTIONS[number]

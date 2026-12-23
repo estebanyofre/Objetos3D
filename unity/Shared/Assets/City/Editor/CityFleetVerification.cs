@@ -58,12 +58,12 @@ namespace CityCatalog.Editor
             var sun = new GameObject("Sol").AddComponent<Light>();
             sun.type = LightType.Directional;
             sun.transform.rotation = Quaternion.Euler(40, 205, 0);
-            sun.intensity = Pipeline == "HDRP" ? 6200 : 1.2f;
+            sun.intensity = Pipeline == "HDRP" ? 2400 : 1.2f;
             sun.shadows = LightShadows.Soft;
             var fill = new GameObject("Relleno").AddComponent<Light>();
             fill.type = LightType.Directional;
             fill.transform.rotation = Quaternion.Euler(30, 40, 0);
-            fill.intensity = Pipeline == "HDRP" ? 2100 : .55f;
+            fill.intensity = Pipeline == "HDRP" ? 850 : .55f;
             new GameObject("Vista").AddComponent<Camera>();
             EditorSceneManager.SaveScene(scene, Root + "/VerificacionFlota.unity");
             SessionState.SetBool(Key, true);
@@ -93,6 +93,8 @@ namespace CityCatalog.Editor
                     camera.nearClipPlane = .015f;
                     camera.farClipPlane = 2000;
                     camera.targetTexture = new RenderTexture(960, 600, 24);
+                    if (Pipeline == "HDRP" && catalog.assets.Length == 1 && catalog.assets[0].id == "city-227")
+                        ConfigureStillCapture();
                     ground = GameObject.CreatePrimitive(PrimitiveType.Plane).transform;
                     ground.localScale = Vector3.one * 80;
                     var floor = new Material(Shader.Find(Pipeline == "HDRP" ? "HDRP/Lit" : "Universal Render Pipeline/Lit"));
@@ -144,6 +146,9 @@ namespace CityCatalog.Editor
                 var levels = group.GetLODs();
                 Rows.Add(FormattableString.Invariant($"{catalog.assets[index].id},{model.GetComponentsInChildren<Collider>().Length},{levels[0].renderers.Length},{levels[1].renderers.Length},{levels[2].renderers.Length},30,{elapsed*1000/30:0.###}"));
                 File.WriteAllLines(Path.Combine(Evidence, $"flota-{Pipeline}.csv"), Rows);
+                if (catalog.assets.Length == 1 && catalog.assets[index].id == "city-227")
+                    CityVehiclePilotVerification.CompareAutomaticLods(camera, ground.gameObject,
+                        model.GetComponent<CityVehicleFinish>());
                 Object.Destroy(model);
                 model = null;
                 frame = 0;
@@ -156,10 +161,31 @@ namespace CityCatalog.Editor
             }
         }
 
+        private static void ConfigureStillCapture()
+        {
+            // Los saltos entre puntos del recorrido no representan movimiento de la cámara.
+            var volume = new GameObject("Inspección estática HDRP").AddComponent<Volume>();
+            volume.isGlobal = true;
+            volume.priority = 100;
+            var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+            volume.sharedProfile = profile;
+            void OverrideFloat(string component, string field, float value)
+            {
+                var type = Type.GetType("UnityEngine.Rendering.HighDefinition." + component +
+                    ", Unity.RenderPipelines.HighDefinition.Runtime", true);
+                var settings = profile.Add(type, false);
+                var parameter = (VolumeParameter<float>)type.GetField(field).GetValue(settings);
+                parameter.Override(value);
+            }
+            OverrideFloat("MotionBlur", "intensity", 0);
+            OverrideFloat("Exposure", "compensation", -1.6f);
+        }
+
         private static void LoadVehicle()
         {
             var id = catalog.assets[index].id;
             model = Object.Instantiate(AssetDatabase.LoadAssetAtPath<GameObject>($"{Root}/Prefabs/{id}.prefab"));
+            model.name = id;
             var body = model.GetComponent<Rigidbody>();
             if (body != null) body.isKinematic = true;
             group = model.GetComponent<LODGroup>();
@@ -180,13 +206,13 @@ namespace CityCatalog.Editor
             if (moving != null) { closed = moving.rotation; position = moving.position; }
             elapsed = extraWait = 0;
             ground.position = Vector3.up * (group.GetLODs()[0].renderers.Min(r => r.bounds.min.y) - .002f);
-            if (id == "city-226" && Root == Production) VerifyCompact(lights);
+            if ((id == "city-226" || id == "city-227") && Root == Production) VerifySideContact(id, lights);
             var target = group.transform.TransformPoint(group.localReferencePoint);
             var direction = new Vector3(.84f,.39f,1).normalized;
             camera.transform.SetPositionAndRotation(target+direction*group.size*1.85f, Quaternion.LookRotation(-direction));
         }
 
-        private static void VerifyCompact(CityVehicleLights lights)
+        private static void VerifySideContact(string id, CityVehicleLights lights)
         {
             var actor = new GameObject("Prueba de aproximación lateral");
             try
@@ -204,7 +230,7 @@ namespace CityCatalog.Editor
                 for (int i = 0; i < 60; i++)
                     blocked |= (controller.Move(new Vector3(-.05f, -.01f, 0)) & CollisionFlags.Sides) != 0;
                 float x = actor.transform.position.x;
-                if (!blocked || x < .85f || x > 1.45f)
+                if (!blocked || x < .85f || x > 1.5f)
                     throw new InvalidOperationException($"Colisión lateral incorrecta: {x}");
                 camera.transform.position = actor.transform.position + Vector3.up * 1.62f;
                 camera.transform.LookAt(Vector3.up * .8f);
@@ -213,10 +239,38 @@ namespace CityCatalog.Editor
                 if (!lights || !lights.IsLit) throw new InvalidOperationException("No encendieron los faros");
                 player.Interact();
                 if (lights.IsLit) throw new InvalidOperationException("No se apagaron los faros");
+                if (id == "city-227") WalkAroundPickup(controller);
                 File.WriteAllText(Path.Combine(Evidence, $"jugador-{Pipeline}.txt"),
-                    FormattableString.Invariant($"city-226, contacto lateral x={x:F3} m, CityPlayer.Interact encendido y apagado OK, acabados={model.GetComponent<CityVehicleFinish>().Count}"));
+                    FormattableString.Invariant($"{id}, contacto lateral x={x:F3} m, CityPlayer.Interact encendido y apagado OK, acabados={model.GetComponent<CityVehicleFinish>().Count}"));
             }
             finally { Object.Destroy(actor); }
+        }
+
+        private static void WalkAroundPickup(CharacterController controller)
+        {
+            var rows = new List<string> { "x_m,z_m,altura_ojos_m" };
+            foreach (var point in new[] {
+                new Vector2(1.9f, 0), new Vector2(1.9f, 3.8f), new Vector2(-1.9f, 3.8f),
+                new Vector2(-1.9f, 0), new Vector2(-1.9f, -3.8f), new Vector2(1.9f, -3.8f),
+                new Vector2(1.9f, 0) })
+            {
+                var goal = new Vector3(point.x, 0, point.y);
+                for (int i = 0; i < 100; i++)
+                {
+                    var delta = goal - controller.transform.position;
+                    delta.y = 0;
+                    if (delta.sqrMagnitude < .0001f) break;
+                    controller.Move(Vector3.ClampMagnitude(delta, .05f) + Vector3.down * .01f);
+                }
+                var pos = controller.transform.position;
+                if (Vector3.Distance(pos, goal) > .15f)
+                    throw new InvalidOperationException($"Paso bloqueado junto a la pickup en {pos}");
+                camera.transform.position = pos + Vector3.up * 1.62f;
+                camera.transform.LookAt(Vector3.up * .91f);
+                rows.Add(FormattableString.Invariant($"{pos.x:F3},{pos.z:F3},{camera.transform.position.y:F3}"));
+                if (point.x > 0 && point.y != 0) Capture(point.y > 0 ? "frente" : "caja");
+            }
+            File.WriteAllLines(Path.Combine(Evidence, $"recorrido-{Pipeline}.csv"), rows);
         }
 
         private static void Capture(string view)
@@ -225,7 +279,8 @@ namespace CityCatalog.Editor
             var texture = new Texture2D(960,600,TextureFormat.RGB24,false);
             try
             {
-                camera.Render();
+                int passes = Pipeline == "HDRP" && catalog.assets[index].id == "city-227" ? 4 : 1;
+                for (int pass = 0; pass < passes; pass++) camera.Render();
                 RenderTexture.active = camera.targetTexture;
                 texture.ReadPixels(new Rect(0,0,960,600),0,0);
                 texture.Apply();

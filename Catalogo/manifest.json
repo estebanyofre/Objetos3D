@@ -46040,26 +46040,26 @@
     },
     {
       "id": "city-227",
-      "name": "Camioneta pickup",
+      "name": "Pickup rústica de doble cabina",
       "category": "Barrio",
-      "description": "Camioneta pickup doble cabina genérica con caja de carga, barra antivuelco, estribos y llantas de acero.",
+      "description": "Pickup rústica de doble cabina con defensa tubular, cabrestante, portaequipajes y caja abierta con piso nervado y baúl de herramientas.",
       "sourceId": 227,
       "type": "prop",
       "source": "Inventario adjunto",
       "interactive": false,
       "status": "exportado",
       "dimensions": [
-        2.112,
-        5.458,
-        1.787
+        2.295,
+        5.626,
+        1.954
       ],
       "materials": [
         "Acero inoxidable cepillado",
         "Aluminio lacado grafito",
+        "Auto 227 Verde oliva",
         "Caucho negro",
         "Cromo pulido",
         "Difusor LED blanco frío",
-        "Difusor de policarbonato",
         "Esmalte azul",
         "Esmalte blanco cálido",
         "LED rojo",
@@ -46067,7 +46067,9 @@
         "Lino grafito",
         "Pintura en polvo antracita",
         "Plástico negro satinado",
-        "Vidrio de control solar"
+        "Polvo de carretera",
+        "Vidrio de control solar",
+        "Vidrio templado negro"
       ],
       "lod": [
         "LOD0",
@@ -46078,8 +46080,8 @@
       "blend": "assets/city-227/model.blend",
       "fbx": "assets/city-227/model.fbx",
       "thumbnail": "assets/city-227/thumbnail.png",
-      "urp": "pendiente de reimportar",
-      "hdrp": "pendiente de reimportar",
+      "urp": "importado y validado (U1, paso 63); falta recorrido jugable",
+      "hdrp": "importado y validado (U1, paso 63); falta recorrido jugable",
       "approvals": {
         "aaa": "pendiente",
         "realism": "pendiente"
@@ -46091,18 +46093,39 @@
       "quality": {
         "level": "AAAA+ pendiente de demostrar",
         "reviewed": true,
-        "review": "reimportación FBX, perfiles PBR, GLB y renders de Blender",
-        "date": "2026-11-21",
+        "review": "FBX, PBR, GLB, cinco vistas en Blender y pruebas de juego en URP y HDRP",
+        "date": "2026-12-22",
         "result": "No demostrado",
-        "notes": "Paso 57. Esculpido de carrocería, holguras de paneles y acabado automotriz de cerca. U1 y U2 pendientes en URP y HDRP.",
-        "batch": "PR-J",
-        "evidence": [
-          "registro/evidencias/vehiculos-realismo/validacion-blender.json",
-          "registro/evidencias/vehiculos-realismo/validacion-web.json",
-          "registro/evidencias/vehiculos-realismo/renders/city-227-general.png",
-          "registro/evidencias/vehiculos-realismo/renders/city-227-cerca.png"
-        ]
+        "notes": "Paso 63. Pickup rústica publicada. Faltan desgaste de uso rural, detalle interior y profundidad de las ópticas. U1 y pruebas individuales de jugador y LOD correctas. Falta perfilado de manzana."
       },
+      "web": "assets/city-227/web.glb",
+      "tags": [
+        "Barrio",
+        "Vehículos"
+      ],
+      "vehicleFinishes": [
+        {
+          "id": "oliva",
+          "label": "Verde oliva",
+          "slug": "auto_227_oliva"
+        },
+        {
+          "id": "arena",
+          "label": "Arena de trabajo",
+          "slug": "auto_227_arena"
+        },
+        {
+          "id": "azul",
+          "label": "Azul pizarra",
+          "slug": "auto_227_azul"
+        },
+        {
+          "id": "gris",
+          "label": "Gris acero",
+          "slug": "auto_227_gris"
+        }
+      ],
+      "modelSource": "Modelado propio a partir de referencias/autos/Gemini_Generated_Image_r80wskr80wskr80w.jpg",
       "materialProfiles": [
         {
           "name": "Acero inoxidable cepillado",
@@ -46167,6 +46190,130 @@
           ]
         },
         {
+          "name": "Auto 227 Arena de trabajo",
+          "slug": "auto_227_arena",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/auto_227_arena/auto_227_arena_BaseColor.png",
+            "normal": "textures/auto_227_arena/auto_227_arena_Normal.png",
+            "roughness": "textures/auto_227_arena/auto_227_arena_Roughness.png",
+            "metallic": "textures/auto_227_arena/auto_227_arena_Metallic.png",
+            "aO": "textures/auto_227_arena/auto_227_arena_AO.png",
+            "maskMap": "textures/auto_227_arena/auto_227_arena_MaskMap.png",
+            "metallicSmoothness": "textures/auto_227_arena/auto_227_arena_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Auto 227 Azul pizarra",
+          "slug": "auto_227_azul",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/auto_227_azul/auto_227_azul_BaseColor.png",
+            "normal": "textures/auto_227_azul/auto_227_azul_Normal.png",
+            "roughness": "textures/auto_227_azul/auto_227_azul_Roughness.png",
+            "metallic": "textures/auto_227_azul/auto_227_azul_Metallic.png",
+            "aO": "textures/auto_227_azul/auto_227_azul_AO.png",
+            "maskMap": "textures/auto_227_azul/auto_227_azul_MaskMap.png",
+            "metallicSmoothness": "textures/auto_227_azul/auto_227_azul_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Auto 227 Gris acero",
+          "slug": "auto_227_gris",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/auto_227_gris/auto_227_gris_BaseColor.png",
+            "normal": "textures/auto_227_gris/auto_227_gris_Normal.png",
+            "roughness": "textures/auto_227_gris/auto_227_gris_Roughness.png",
+            "metallic": "textures/auto_227_gris/auto_227_gris_Metallic.png",
+            "aO": "textures/auto_227_gris/auto_227_gris_AO.png",
+            "maskMap": "textures/auto_227_gris/auto_227_gris_MaskMap.png",
+            "metallicSmoothness": "textures/auto_227_gris/auto_227_gris_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "name": "Auto 227 Verde oliva",
+          "slug": "auto_227_oliva",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/auto_227_oliva/auto_227_oliva_BaseColor.png",
+            "normal": "textures/auto_227_oliva/auto_227_oliva_Normal.png",
+            "roughness": "textures/auto_227_oliva/auto_227_oliva_Roughness.png",
+            "metallic": "textures/auto_227_oliva/auto_227_oliva_Metallic.png",
+            "aO": "textures/auto_227_oliva/auto_227_oliva_AO.png",
+            "maskMap": "textures/auto_227_oliva/auto_227_oliva_MaskMap.png",
+            "metallicSmoothness": "textures/auto_227_oliva/auto_227_oliva_MetallicSmoothness.png"
+          },
+          "texelDensity": 4096,
+          "resolution": 4096,
+          "textureDimensions": [
+            4096,
+            4096
+          ]
+        },
+        {
           "name": "Caucho negro",
           "slug": "caucho",
           "color": [
@@ -46227,26 +46374,6 @@
             2048,
             2048
           ]
-        },
-        {
-          "name": "Difusor de policarbonato",
-          "slug": "difusor",
-          "color": [
-            1.0,
-            0.86,
-            0.62,
-            1.0
-          ],
-          "roughness": 0.35,
-          "metallic": 0.0,
-          "textured": false,
-          "transparent": false,
-          "emission": [
-            1.0,
-            0.86,
-            0.62
-          ],
-          "emissionStrength": 6.0
         },
         {
           "name": "Difusor LED blanco frío",
@@ -46464,6 +46591,37 @@
           ]
         },
         {
+          "name": "Polvo de carretera",
+          "slug": "auto_polvo_zocalo",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": true,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/auto_polvo_zocalo/auto_polvo_zocalo_BaseColor.png",
+            "normal": "textures/auto_polvo_zocalo/auto_polvo_zocalo_Normal.png",
+            "roughness": "textures/auto_polvo_zocalo/auto_polvo_zocalo_Roughness.png",
+            "metallic": "textures/auto_polvo_zocalo/auto_polvo_zocalo_Metallic.png",
+            "aO": "textures/auto_polvo_zocalo/auto_polvo_zocalo_AO.png",
+            "maskMap": "textures/auto_polvo_zocalo/auto_polvo_zocalo_MaskMap.png",
+            "metallicSmoothness": "textures/auto_polvo_zocalo/auto_polvo_zocalo_MetallicSmoothness.png"
+          },
+          "texelDensity": 1024,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
+        },
+        {
           "name": "Vidrio de control solar",
           "slug": "vidrio_control_solar",
           "color": [
@@ -46482,19 +46640,45 @@
             0
           ],
           "emissionStrength": 0.0
+        },
+        {
+          "name": "Vidrio templado negro",
+          "slug": "vidrio_negro",
+          "color": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness": -1,
+          "metallic": -1,
+          "textured": true,
+          "doubleSided": false,
+          "transparent": false,
+          "alphaClip": false,
+          "textures": {
+            "baseColor": "textures/vidrio_negro/vidrio_negro_BaseColor.png",
+            "normal": "textures/vidrio_negro/vidrio_negro_Normal.png",
+            "roughness": "textures/vidrio_negro/vidrio_negro_Roughness.png",
+            "metallic": "textures/vidrio_negro/vidrio_negro_Metallic.png",
+            "aO": "textures/vidrio_negro/vidrio_negro_AO.png",
+            "maskMap": "textures/vidrio_negro/vidrio_negro_MaskMap.png",
+            "metallicSmoothness": "textures/vidrio_negro/vidrio_negro_MetallicSmoothness.png"
+          },
+          "texelDensity": 3413,
+          "resolution": 2048,
+          "textureDimensions": [
+            2048,
+            2048
+          ]
         }
       ],
-      "triangleCount": 51540,
+      "triangleCount": 107730,
       "triangleCountByLod": {
-        "LOD0": 51540,
-        "LOD1": 22596,
-        "LOD2": 9239
-      },
-      "web": "assets/city-227/web.glb",
-      "tags": [
-        "Barrio",
-        "Vehículos"
-      ]
+        "LOD0": 107730,
+        "LOD1": 52246,
+        "LOD2": 21043
+      }
     },
     {
       "id": "city-228",

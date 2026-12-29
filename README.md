@@ -4,6 +4,8 @@ Biblioteca de objetos 3D para construir y recorrer una ciudad contemporánea en 
 
 Ciudad FPS se desarrolló con asistencia de inteligencia artificial usando **Claude (Anthropic), Codex (OpenAI) y Gemini (Google)**. Gemini también se usó para generar láminas de referencia para el diseño de vehículos. [Referencias de vehículos](Catalogo/registro/VEHICULOS-REFERENCIAS.md)
 
+**[Ver el catálogo completo con imágenes](Catalogo/CATALOGO.md)**: todos los assets por categoría, con miniatura, medidas y estado, sin instalar nada.
+
 ## Contenido en una vista
 
 Al 17 de diciembre de 2026 el manifiesto registra **670 assets** (`city-001` a `city-670`, sin huecos), **46 interactivos** y **263 carpetas de material** en `Catalogo/textures/`. Los conteos por categoría salen de `Catalogo/manifest.json`; si el catálogo crece, esa es la fuente a reconsultar.
